@@ -1,0 +1,9 @@
+peticiones: 20
+TTFT media 0.584 s · p50 0.485 s · p95 1.364 s · max 1.620 s
+tokens/s media 66.2 · p50 67.0 · min 57.7
+
+pesos fp16: 14.0 GB
+pesos int8: 7.0 GB
+pesos int4: 3.5 GB
+
+peticiones por encima de 1 s: 2 de 20

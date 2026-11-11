@@ -1,0 +1,4 @@
+# P63 · Ventana de undercut. Probado con Python 3.12.10, numpy 2.5.2 y pandas 3.0.6.
+# Licencias: numpy BSD-3-Clause, pandas BSD-3-Clause.
+numpy>=1.26
+pandas>=2.0

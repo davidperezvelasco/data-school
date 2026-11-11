@@ -1,0 +1,11 @@
+documentos: 10 · preguntas: 4 · k=3
+
+cuanto dura el plazo de devoluci P@3 0.33  R@3 0.50  MRR 0.50
+que cubre la garantia            P@3 0.67  R@3 0.67  MRR 1.00
+como sigo mi pedido              P@3 0.00  R@3 0.00  MRR 0.00
+que formas de pago hay           P@3 0.67  R@3 1.00  MRR 1.00
+
+macro P@3: 0.417
+macro R@3: 0.542
+macro MRR: 0.625
+hit@3    : 0.75 (3 de 4 preguntas)

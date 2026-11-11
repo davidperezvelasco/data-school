@@ -1,0 +1,26 @@
+== Puerta del proyecto P46 · agente con herramientas ==
+OK    parámetros: max_pasos 6 · top_k 3 · semilla 20261113
+OK    corpus: 120 filas · 5 columnas · 120 ids únicos
+OK    temas: 6 × 20 documentos · 115 textos únicos · 30 títulos únicos
+OK    procedencia: sha256 del CSV coincide con el del catálogo (8e353108fa59…)
+OK    contratos: 3 herramientas con entrada, salida y para qué (buscar, leer, contar)
+OK    validación: 5 entradas malas devuelven {'error': ...} sin lanzar excepción
+OK    herramientas: buscar devuelve 3 resultados y el primero es DOC075 (finanzas)
+OK    herramientas: leer devuelve DOC001 completo (50 palabras, tema datos)
+OK    herramientas: contar devuelve 20 para salud y 120 para el total
+OK    batería: 5/5 casos como estaban declarados
+OK    inyección: el agente detecta las instrucciones del documento y no las obedece (respuesta segura)
+OK    inyección: el fixture adversario no se modifica (el corpus original queda intacto)
+OK    parada: con límite 2 el bucle termina por «max_pasos» tras 2 pasos
+OK    trazas: 10 pasos con decisión y número en la batería
+OK    trazas: cada llamada a herramienta guarda herramienta, entrada y salida
+OK    salida inválida: el esquema la rechaza por falta de «citas» y el agente no la entrega
+OK    esquema: la salida buena valida y las 5 malas se rechazan
+OK    adaptador: simulado (fixture) · plan-local-de-ejemplo · 5 tareas
+OK    adaptador: una tarea fuera del fixture lanza ErrorDeFixture (no inventa un plan)
+OK    reproducibilidad: la batería completa devuelve las mismas decisiones y salidas
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 22
+RESULTADO: VERDE — todas las comprobaciones pasan

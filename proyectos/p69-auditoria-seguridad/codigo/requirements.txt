@@ -1,0 +1,2 @@
+# Solo biblioteca estándar de Python 3.10+ (argparse, json, re, pathlib, subprocess, sys).
+# No hay dependencias que instalar: el proyecto se ejecuta sin red y sin paquetes externos.

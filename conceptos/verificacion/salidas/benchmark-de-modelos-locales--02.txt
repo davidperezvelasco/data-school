@@ -1,0 +1,3 @@
+p95 puntual: 1.364 s · IC 95% bootstrap: [0.571, 1.620] s · ancho 1050 ms
+media puntual: 0.584 s · IC 95% bootstrap: [0.471, 0.735] s · ancho 264 ms
+replicas: 10000 · semilla fija para que el resultado se repita

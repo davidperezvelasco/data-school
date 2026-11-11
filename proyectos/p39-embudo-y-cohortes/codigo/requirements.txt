@@ -1,0 +1,3 @@
+# Python 3.10 o superior.
+# pandas: lectura del CSV, agrupación por usuario y cohortes de semana (licencia BSD-3-Clause).
+pandas>=2.2

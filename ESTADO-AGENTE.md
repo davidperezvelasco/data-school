@@ -1,8 +1,165 @@
 titulo: Data School — la casa del contenido de datos e IA
-resumen: Hechas las 7 tareas del backlog —comprobador de enlaces semanal en local, plantilla de fuentes, fichas y verificación de los 10 datasets, 4 fichas de proyecto— y cerrada la consolidación con lo que se descarta y por qué.
+resumen: El portal sirve ya 45 paquetes descargables: a los 43 anteriores se suman P18 (fuga de datos y partición por carrera; 42 comprobaciones) y P20 (modelo en estrella; 49), elegidos por un ranking de los 12 proyectos sin paquete con cuatro criterios y cuatro escenarios de pesos. La puerta de descargas recorre los 45 ZIP y sus verificadores desde el ZIP extraído: 498 comprobaciones en verde. Además, el portal estrena inventario medido de sus 33 pantallas con 10 problemas de interfaz y un plan de despliegue estático gratuito; nada de eso toca contenido.
 estado: en-curso
-tarea: backlog cerrado; falta el commit y el push de esta sesión
+tarea: paquetes P18/P20 construidos, verificados y copiados al portal; portal regenerado con 45 paquetes; diagnóstico de interfaz y plan de despliegue entregados desde el portal
 nivel: 1
-siguiente: escribir las 10 fichas de proyecto que faltan (P01–P10) y la revisión trimestral de fuentes
-bloqueado: sincronización archivo ↔ portal Muestra (nivel 3, anotada en DECISIONES.md)
-fecha: 2026-11-04
+siguiente: el siguiente par por valor es P29 (streaming, ventanas y marcas de agua) y P13 (hipótesis y control del compuesto), según el ranking del informe
+bloqueado: alta de P66–P70 en el portal (otra sesión) y datos legales del titular solo antes de publicar
+fecha: 2026-11-09
+
+## Lo añadido en esta sesión
+
+**1 · Marca: Data School.** `sitio/marca.js` (`NOMBRE: "Data School"`, `SIGLA: "DS"`) es la fuente
+única; el generador lee de ahí el título, la cabecera y el manifiesto PWA, así que no quedan literales
+con el nombre viejo. `package.json` pasa a `"name": "data-school"` (y el lock alineado); también
+`sitio/config.js`, los correos de plataforma y `.devcontainer`. **El consentimiento no se toca**:
+`muestra.v1.consentimiento` sigue igual. Comprobado con `node generar.mjs`, en Chromium por HTTP y
+`file://`, y con las puertas `comprobar-entrega` y `probar-arranque` del portal.
+
+**2 · Código descargable: 33 paquetes.** El piloto de P65 se extendió a 30 proyectos (P35–P64) y, en la
+última tanda, a **P11** (telemetría: grano, paradas y ritmo por compuesto) y **P31** (datos abiertos:
+contrato, frescura y linaje), los dos con código comentado, CSV de ejemplo y verificador.
+`generar.mjs` publica `web/datos/paquetes.js` con **tamaño y sha256** de cada ZIP (32 en el manifiesto;
+P65 lo declara en sus metadatos) y la ficha del proyecto pinta «Código descargable» con botón, tamaño y
+lecciones asociadas. Los hashes del manifiesto coinciden con los ficheros y la descarga por HTTP devuelve
+el ZIP correcto.
+
+**3 · Segunda captura de guardados: 343.** El importador capturó el 2026-11-07 a las 11:56 UTC:
+**325 → 343** (+18: Instagram 10, TikTok 4, YouTube 4). Clasificados en
+`proyectos/guardados-clasificacion.json` (`i` 325–342) y en
+`INFORMES/guardados-nuevos-2026-11-07.md`: **2 fuentes** candidatas (roadmaps de 12 semanas y 45 días),
+**1 concepto** que ya existía (`f06/importancia-de-variables`), **3 herramientas** (Databricks Data
+Feed, ECC y 5 repos), **8 ideas** y **4 descartes** de promoción/empleo. Incorporado: la nueva fuente en
+`fuentes/DESDE-GUARDADOS-2026-11-07.md`, las herramientas en `proyectos/HERRAMIENTAS-GUARDADOS.md`, el
+brief **I-05 · Auditoría de explicabilidad** en `proyectos/IDEAS-GUARDADOS.md` y la aritmética nueva:
+**152 descartados + 86 con destino + 91 cerrados + 14 incorporados = 343**.
+
+**4 · Estado del resto.** Los **35/35** proyectos de data-school siguen con código ejecutable y la
+puerta en verde (1.346 comprobaciones con `--ejecutar`); no queda ningún guardado sin decisión.
+
+**Puertas (2026-11-07):** portal — catálogo 1.430/0, fichas 55/55, `comprobar-entrega` y
+`probar-arranque` correctos, 30 paquetes con hash verificado; data-school — código **35/35 · 1.346**,
+fichas **35/35 · 4.264**, rutas 479, datasets 147+85, conceptos 464 (459 con evidencia, 0 fallos),
+`npm test` 8/8 y enlaces 82 sin caídos.
+
+**Re-verificación del 2026-11-07 (14:55):** se regeneró el sitio (`node generar.mjs`, salida 0). Siguen
+Data School en título, cabecera y manifiesto, 0 apariciones de «Urdimbre»; `comprobar-entrega` y
+`probar-arranque` correctos; catálogo 1.430/0 y fichas 55/55; **30/30 hashes de paquetes** coinciden y
+las descargas de P65 (4.786 bytes) y P37 (15.295 bytes) devuelven el ZIP correcto. Los 343 guardados
+siguen clasificados (0 sin destino) y la biblioteca no ha cambiado.
+
+**Verificación del 2026-11-08 (15:12):** se volvió a regenerar el sitio y a pasar todas las puertas.
+Marca: título «Data School», cabecera «DS Data School», manifiesto Data School, 0 «Urdimbre»; Chromium
+da título y cabecera correctos y P65 sigue enlazado. Legal: las páginas se regeneran con **6/8/3
+«pendiente de rellenar»** en aviso, privacidad y términos, con su aviso de incompleto y **sin ningún dato
+inventado** (los 9 campos del titular siguen vacíos; comprobador legal 81/0). Código: 35/35 y 1.346; 31
+paquetes y 30/30 hashes; guardados 343 (0 sin destino). Sin cambios de fondo: todo estaba donde debía.
+
+**Mejora del 2026-11-08 (16:15):** la lista de `#/proyectos` muestra ahora **«Descargar código»** en la
+fila de cada proyecto con paquete: **31 enlaces** comprobados en Chromium (30 del manifiesto + P65), sin
+«Urdimbre» y con las puertas `probar-arranque` y `comprobar-entrega` correctas. No ha llegado captura
+nueva de guardados: siguen **343** con 0 sin destino.
+
+**Mejora del 2026-11-08 (16:50):** los ZIP descargados ya son autónomos. `tools/preparar-readme-zip.mjs`
+convierte en texto, al empaquetar, los enlaces del README a la ficha, los conceptos y los datasets del
+repositorio (los internos y las URLs se conservan). Regenerados los **35 ZIP**, copiados los **30** al
+portal y actualizados los hashes del manifiesto (30/30); P37 descargado por HTTP da 15.163 bytes con
+sha256 `1c89a204…` y **0 enlaces externos** en su README. Puertas del portal y data-school, verdes.
+
+**Índice de descargas del 2026-11-08 (17:15):** `#/proyectos` muestra el desplegable **«31 proyectos con
+código descargable»** con tabla de proyecto, paquete y tamaño, y un enlace por fila; verificado en
+Chromium (31 filas y 31 enlaces), con marca Data School y sin «Urdimbre». Las puertas del portal y los
+30/30 hashes siguen correctos.
+
+**Puerta de descargas del 2026-11-08 (17:30):** nuevo `tools/verificar-descargas.mjs --ejecutar`: abre
+los **35 ZIP**, comprueba que cada uno trae README, requisitos, datos de ejemplo y verificador, que su
+README no conserva enlaces al repositorio y que su `verificar.py` pasa **desde el ZIP extraído**.
+Resultado: **35/35 y 385 comprobaciones, verde**. Los guardados siguen en 343 (0 sin destino).
+
+**Índice de descargas del 2026-11-08 (18:00):** nuevo `proyectos/DESCARGAS.md`, generado por
+`tools/indice-descargas.mjs`: **35 paquetes** con enlace a su ficha, su README, su ZIP y las
+comprobaciones que declara su salida real (**849 en total**). Enlazado desde `proyectos/README.md`
+(sección 5 bis). 130 enlaces del índice y el README resuelven.
+
+**Verificación de las copias del portal (2026-11-08, 18:15):** `tools/verificar-descargas.mjs` acepta una
+carpeta plana de ZIP (`--carpeta`) y entiende el paquete especial de P65 (LEEME, CSV en la raíz y
+controles `--caso`). Pasado sobre `recursos/paquetes` del portal: **31/31 paquetes, 344 comprobaciones,
+verde**, incluidos los controles de P65 (idéntico 0 · invertido 2 · sin-id 3). Las 30 copias P35–P64
+ejecutan su `verificar.py` desde el ZIP servido, no solo desde data-school.
+
+**Dos paquetes nuevos del portal (2026-11-08, 21:35):** **P11** (limpieza de telemetría: grano, paradas
+y ritmo por compuesto; 25 comprobaciones) y **P31** (datos abiertos: contrato, frescura y linaje; 24
+comprobaciones), con README, CSV CC0-1.0 y verificador. El portal pasa a **33 paquetes** (32 en el
+manifiesto + P65): la tabla de `#/proyectos` muestra **33 filas y 33 enlaces**, P11 y P31 enseñan sus
+lecciones asociadas (4 y 3) y su descarga funciona. La puerta de descargas sobre `recursos/paquetes` da
+**33/33 y 366 comprobaciones**, y las puertas del portal siguen verdes (catálogo 1.430/0, fichas 55/55,
+`comprobar-entrega`, `probar-arranque` y legal 81/0).
+
+**Dos paquetes más: P22 y P26 (2026-11-08, 22:10):** **P22** (interés, inflación y riesgo; 18
+comprobaciones) y **P26** (volatilidad, saltos y caída máxima; 18), con README, CSV CC0-1.0 y
+verificador. El portal pasa a **35 paquetes** (34 en el manifiesto + P65): tabla de `#/proyectos` con
+**35 filas y 35 enlaces**, P22 y P26 con sus lecciones asociadas (3 cada uno) y descarga operativa. La
+puerta de descargas sobre el portal da **35/35 y 388 comprobaciones**; las puertas del portal siguen
+verdes.
+
+**P24 y P34: 37 paquetes en el portal (2026-11-08, 23:00):** **P24** (Elo validado con la jornada
+siguiente; 23 comprobaciones) y **P34** (saque y puntos de tenis; 27), con README, CSV CC0-1.0 y
+verificador. El portal pasa a **37 paquetes** (36 en el manifiesto + P65): tabla de `#/proyectos` con
+**37 filas y 37 enlaces**, P24 y P34 con sus 3 lecciones asociadas y su ficha (P34) o descarga en la app
+(P24). La puerta de descargas sobre el portal da **37/37 y 410 comprobaciones**; las puertas del portal
+siguen verdes.
+
+**P32 y P33: 39 paquetes en el portal (2026-11-08, 23:45):** **P32** (eficiencia NBA por posesión; 19
+comprobaciones) y **P33** (ciclismo: etapas, perfil y tiempo; 23), con README, CSV CC0-1.0 y verificador.
+El portal pasa a **39 paquetes** (38 en el manifiesto + P65): tabla de `#/proyectos` con **39 filas y 39
+enlaces**, P32 y P33 con sus 3 lecciones asociadas y su ficha. La puerta de descargas sobre el portal da
+**39/39 y 432 comprobaciones**; las puertas del portal siguen verdes.
+
+**P27 y P30: 41 paquetes en el portal (2026-11-09, 00:30):** **P27** (alerta de deriva del sensor; 21
+comprobaciones) y **P30** (churn: umbral por coste y calibración; 24), con README, CSV CC0-1.0 y
+verificador. El portal pasa a **41 paquetes** (40 en el manifiesto + P65): tabla de `#/proyectos` con
+**41 filas y 41 enlaces**, P27 y P30 con sus 3 lecciones asociadas y su ficha. La puerta de descargas
+sobre el portal da **41/41 y 454 comprobaciones**; las puertas del portal siguen verdes.
+
+**P14 y P28: 43 paquetes en el portal (2026-11-09, 00:55):** **P14** (riesgo de cartera: beta,
+volatilidad, caída, VaR95 y Sharpe; 17 comprobaciones) y **P28** (precios de la luz: perfil horario,
+laborable/fin, renovable y previsión; 19), con README, CSV CC0-1.0 y verificador. El portal pasa a **43
+paquetes** (42 en el manifiesto + P65): tabla de `#/proyectos` con **43 filas y 43 enlaces**, P14 y P28
+con sus lecciones asociadas (4 y 3) y su ficha (P28). La puerta de descargas sobre el portal da **43/43 y
+476 comprobaciones**; las puertas del portal siguen verdes.
+
+**Pendiente:** mantener el proceso con la próxima exportación de guardados, cerrar BACKLOG 14–16
+(licencias de los 4 datos/API, 3 conceptos, un brief a ficha), alta de P66–P70 en el portal y los datos
+legales cuando se publique. Sin commit, sin push, sin setup y sin reactivar GitHub Actions.
+
+## Estado de la sesión (2026-11-09)
+
+**El portal sirve 45 paquetes descargables.** De los **12 proyectos del catálogo sin paquete**
+(P12, P13, P15–P21, P23, P25, P29), se ordenaron por valor con cuatro criterios (impacto de
+aprendizaje, hueco competencial frente a los 43 paquetes servidos, datos locales y nivel) y cuatro
+escenarios de pesos. El podio es estable: **P20 primero en los cuatro** (modelo dimensional: grano,
+hecho y dimensiones, cuadre origen→hecho; nivel intermedio y sin solape) y **P18 segundo en tres de
+cuatro** (fuga de datos, partición por carrera y métrica de orden; resultado honesto: el modelo no
+bate a la parrilla).
+
+| Paquete | Dataset | Comprobaciones | Verificador |
+| --- | --- | --- | --- |
+| **P20** · Fútbol: ingesta y modelo en estrella | `futbol-partidos` 380×12, CC0-1.0 | **49** | `verificar.py` sin red, verde desde el ZIP |
+| **P18** · Predecir la clasificación sin mirar la carrera | `f1-clasificacion` 400×12, CC0-1.0 | **42** | `verificar.py` sin red, verde desde el ZIP |
+
+Los dos llevan README autónomo, código comentado paso a paso, datos de ejemplo, salida real y
+verificador propio; la fuente reproducible está en `recursos/paquetes-fuente/` del portal y los
+regenera `_paquete-nuevos-paquetes.mjs` (dos ejecuciones dan ZIP idénticos byte a byte). La puerta
+`tools/verificar-descargas.mjs --carpeta … --ejecutar` recorre **45/45 ZIP y 498 comprobaciones**,
+verde. El portal se regeneró (`node generar.mjs`, 0): manifiesto con 44 entradas + P65 y tabla de
+`#/proyectos` con 45 filas y 45 enlaces. Informe completo en
+[`INFORMES/paquetes-2026-11-09.md`](INFORMES/paquetes-2026-11-09.md).
+
+**Salvedad de la ficha agrupada:** `proyectos/fichas/f1-clasificacion.md` sigue citando P19 y P20 con
+datasets que el catálogo asigna a otros proyectos (avisos previos de la puerta de fichas, no de este
+lote). Es la ficha antigua agrupada por CSV; se corregirá al cerrar las fichas por proyecto
+(BACKLOG 2).
+
+**Siguiente par propuesto:** P29 (streaming: ventanas, marca de agua y eventos tardíos) y P13
+(hipótesis y control del compuesto), según el ranking: P29 es el hueco competencial más alto y P13
+aporta el método de contraste que ningún paquete enseña. Con ellos el portal pasaría a 47 paquetes.

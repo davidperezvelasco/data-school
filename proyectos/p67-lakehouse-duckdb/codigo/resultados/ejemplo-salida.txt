@@ -1,0 +1,28 @@
+== Puerta del proyecto P67 · lakehouse local con DuckDB ==
+OK    datos-ejemplo: ventas 180 filas · sensores 240 filas
+limpiar: lakehouse/ borrado
+base: lakehouse/lakehouse.duckdb
+bronze: ventas 180 filas · sensores 240 filas
+silver: ventas 180 filas · sensores 240 filas · filas malas 0 y 0
+gold: tiendas 3 · meses 6 · estados 3 · junio con 29 días
+recuentos ventas: bronze 180 · silver 180 · gold 3 · unidades 14295=14295 · ingresos 192292.08=192292.08
+recuentos sensores: bronze 240 · silver 240 · gold 3
+medicion: plan en resultados/plan.txt · operadores TABLE_SCAN, HASH_GROUP_BY · total 0.0038 s
+OK    bronze: {'ventas': 180, 'sensores': 240}
+OK    bronze guarda todas las columnas como texto: ['VARCHAR', 'VARCHAR', 'VARCHAR', 'VARCHAR']
+OK    silver: {'ventas': 180, 'sensores': 240}
+OK    auditoría de tipos: {'ventas': 0, 'sensores': 0}
+OK    gold: tiendas/meses/estados (3, 6, 3)
+OK    gold: junio tiene 29 días (debe ser 29, mes incompleto)
+OK    sumas silver=gold: 14295=14295 unidades y 192292.08=192292.08 EUR
+OK    gold: centro (4892, Decimal('65279.56'))
+OK    gold: avería (18, 91.15)
+recuentos ventas: bronze 180 · silver 180 · gold 3 · unidades 14295=14295 · ingresos 192292.08=192292.08
+recuentos sensores: bronze 240 · silver 240 · gold 3
+OK    recuentos reproducibles: [('sensores', 240, 240, 3), ('ventas', 180, 180, 3)]
+OK    plan.txt contiene TABLE_SCAN y HASH_GROUP_BY
+OK    el código no hace peticiones de red
+OK    el código no contiene claves ni cabeceras de autorización
+
+comprobaciones: 14
+RESULTADO: VERDE — todas las comprobaciones pasan

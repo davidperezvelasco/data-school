@@ -1,0 +1,38 @@
+[
+  {
+    "id": 4,
+    "full_name": "ejemplo/delta",
+    "html_url": "https://github.com/ejemplo/delta",
+    "description": "Herramienta con licencia copyleft.",
+    "license": {"key": "gpl-3.0", "name": "GNU General Public License v3.0", "spdx_id": "GPL-3.0"},
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 64,
+    "pushed_at": "2026-07-01T10:00:00Z",
+    "language": "Rust"
+  },
+  {
+    "id": 5,
+    "full_name": "ejemplo/epsilon",
+    "html_url": "https://github.com/ejemplo/epsilon",
+    "description": "Librería pequeña, licencia MIT.",
+    "license": {"key": "mit", "name": "MIT License", "spdx_id": "MIT"},
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 42,
+    "pushed_at": "2026-10-20T10:00:00Z",
+    "language": "JavaScript"
+  },
+  {
+    "id": 2,
+    "full_name": "ejemplo/beta",
+    "html_url": "https://github.com/ejemplo/beta",
+    "description": "Servicio de ejemplo en Go (renombrado en la segunda página).",
+    "license": {"key": "apache-2.0", "name": "Apache License 2.0", "spdx_id": "Apache-2.0"},
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 88,
+    "pushed_at": "2026-10-30T10:00:00Z",
+    "language": "Go"
+  }
+]

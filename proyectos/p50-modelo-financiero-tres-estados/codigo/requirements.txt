@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: panel de ejercicios, agrupación por empresa y salida a CSV (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: comparaciones vectorizadas y comprobación de valores no nulos (licencia BSD-3-Clause).
+numpy>=1.26

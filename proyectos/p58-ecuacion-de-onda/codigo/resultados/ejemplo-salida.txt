@@ -1,0 +1,28 @@
+== Puerta del proyecto P58 · ecuacion de onda: la membrana de un tambor ==
+OK    parámetros: semilla 20261111 · rejilla principal 64x64 · modo (1, 1)
+      rejilla N=16: dx=0.066667 · c·dt/dx=0.6250 (<= 0.7071) · pasos=24
+      rejilla N=32: dx=0.032258 · c·dt/dx=0.6327 (<= 0.7071) · pasos=49
+      rejilla N=64: dx=0.015873 · c·dt/dx=0.6364 (<= 0.7071) · pasos=99
+      rejilla N=128: dx=0.007874 · c·dt/dx=0.6350 (<= 0.7071) · pasos=200
+OK    rejilla: los cuatro tamaños declaran dx y respetan el margen CFL (limite 2D 0.7071)
+OK    muestra: 4096 nodos en datos-ejemplo/membrana-inicial.csv y coinciden con la semilla 20261111
+OK    muestra: la condicion inicial tiene amplitud 1.0181 (modo propio + ruido)
+aviso: c·dt/dx = 0.9130 supera el limite CFL 2D = 0.7071; se simula para verlo
+rejilla: 64x64 · dx=0.015873 · c·dt/dx=0.6364 (limite CFL 2D=0.7071) · pasos=99
+estabilidad: max|u| = 1.010860 al final 0.281243 (acotado, no explota)
+inestable: con margen 1.30 → c·dt/dx=0.9130 · max|u| = 1.003e+27 (el esquema explota al superar CFL)
+error frente a la analitica: N=16: 1.699e-03 · N=32: 3.649e-04 (orden 2.22) · N=64: 8.431e-05 (orden 2.11) · N=128: 2.113e-05 (orden 2.00)
+convergencia: el error baja de 1.699e-03 a 2.113e-05 al pasar de 16 a 128 nodos
+OK    estabilidad: max|u| = 1.010860 y final 0.281243 (acotado, sin explotar)
+OK    estabilidad: 99 pasos simulados hasta t=1.00
+OK    bordes fijos: los cuatro lados de la membrana final siguen a cero
+OK    inestable: con c·dt/dx=0.9130 (> 0.7071) max|u| llega a 1.00e+27
+OK    error: baja al afinar (1.699e-03, 3.649e-04, 8.431e-05, 2.113e-05)
+OK    orden: el error se reduce como dx² (2.22, 2.11, 2.00)
+OK    error: de 1.699e-03 a 2.113e-05 al pasar de 16 a 128 nodos
+OK    analitica: en t=0 la solución exacta coincide con la condición inicial del modo
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 14
+RESULTADO: VERDE — todas las comprobaciones pasan

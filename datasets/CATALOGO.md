@@ -256,3 +256,36 @@ Totales del catálogo: **10 conjuntos**, **2530 filas** y **63 definiciones de c
 - El checksum cubre el fichero completo, cabecera incluida: si se regenera con la misma semilla,
   los bytes y el SHA-256 vuelven a ser los mismos.
 - Para rehacer esta verificación, ver [`README.md`](README.md#cómo-se-verifica).
+
+## Datasets nuevos del lote 2026-11-05
+
+Añadidos el **2026-11-05** como piezas aparte: **no** forman parte de las tablas de arriba ni del
+manifiesto [`datasets.json`](datasets.json), que sigue declarando los **10** conjuntos del catálogo
+original. Los describe [`datasets-nuevos-2026-11-05.json`](datasets-nuevos-2026-11-05.json), con la
+misma forma de campos que el manifiesto principal (`id`, `titulo`, `fichero`, `filas`,
+`columnas[{nombre,tipo,unidad}]`, `descripcion`, `origen`, `licencia` y `checksum`).
+
+| # | Conjunto | Fichero | Filas | Cols. | Licencia | sha256 (manifiesto nuevo) |
+|---|---|---|---|---|---|---|
+| 1 | `precios-empresa` | `csv/precios-empresa.csv` | 4000 | 8 | CC0-1.0 | `sha256:2b01812744dbdc70bd17d2bff85bb4f061c5560993a8fe0c9519eb8af4895e20` |
+| 2 | `fundamentales-empresa` | `csv/fundamentales-empresa.csv` | 50 | 16 | CC0-1.0 | `sha256:e05cdc41668342dac3235cc7d8bd8f1871e355f8f720632ce681641c7b63f3cb` |
+| 3 | `credito-empresas` | `csv/credito-empresas.csv` | 300 | 8 | CC0-1.0 | `sha256:9a9ceb45d6d077d1916ff3f34a3db8e70cfd2be77baa62f704d52e9c8eec4926` |
+| 4 | `frenadas-f1` | `csv/frenadas-f1.csv` | 1200 | 8 | CC0-1.0 | `sha256:ddddfeec43b9f59c2af11cb5756efef93ce4d2835a205a3869aa61c5822210e8` |
+
+Totales del lote nuevo: **4 conjuntos**, **5550 filas** y **40 definiciones de columna**; todos
+sintéticos y CC0-1.0. El `sha256` de los cuatro ficheros de `csv/` coincide con el declarado en el
+manifiesto nuevo (4/4), comprobado el 2026-11-05.
+
+- **`precios-empresa`** — Precios diarios de ocho empresas: 500 sesiones por empresa (4000 filas),
+  con apertura, cierre, máximo, mínimo y volumen. Dos episodios de mercado comunes a las ocho.
+- **`fundamentales-empresa`** — Estados financieros de diez empresas: 5 ejercicios (2021–2025) × 10
+  empresas (50 filas), con cuenta de resultados, deuda, patrimonio y precio de la acción. Sin activo
+  total ni capex en el CSV.
+- **`credito-empresas`** — Riesgo de crédito de trescientas empresas: una fila por empresa, cinco
+  ratios y la etiqueta de impago (27/300, ≈9 %). `anyo` es un ciclo, no una serie por empresa.
+- **`frenadas-f1`** — Frenadas de dos pilotos en seis curvas: 10 carreras × 6 curvas × 2 pilotos ×
+  10 muestras (1200 filas); rejilla de 20 m y curva 1 de referencia.
+
+Fichas: [`FICHAS-NUEVOS-2026-11-05.md`](FICHAS-NUEVOS-2026-11-05.md). Perfil y contraste con el
+manifiesto: [`VERIFICACION-NUEVOS-2026-11-05.md`](VERIFICACION-NUEVOS-2026-11-05.md). Puerta
+reproducible: [`_verificar-nuevos.ps1`](_verificar-nuevos.ps1).

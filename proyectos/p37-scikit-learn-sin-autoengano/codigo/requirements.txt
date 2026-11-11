@@ -1,0 +1,4 @@
+# Dependencias del proyecto. Probado con pandas 3.0.6 y scikit-learn 1.9.1.
+# Se fijan versiones mínimas; las cifras de los últimos decimales pueden cambiar con otras.
+pandas>=2.0
+scikit-learn>=1.3

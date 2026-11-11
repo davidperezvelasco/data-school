@@ -1,0 +1,31 @@
+== Puerta del proyecto P57 · opciones: Black-Scholes y Monte Carlo ==
+OK    precios: 250 filas · 6 columnas · 250 fechas unicas
+OK    coherencia: la apertura coincide con el cierre anterior en 249/249 comparaciones
+OK    coherencia: máximo y mínimo acotan apertura y cierre en 250/250 filas
+OK    procedencia: sha256 del CSV coincide con el del catálogo (15c9d071f65b…)
+OK    volatilidad: diaria 1.16 % con 249 retornos
+OK    volatilidad: anual 22.24 % con sqrt(365)
+precios: 250 filas · 6 columnas · cierre 85.66-102.89 EUR · primer cierre 101.34 · ultimo 93.81
+volatilidad: diaria 1.16 % (249 retornos) · anual 22.24 % con sqrt(365)
+modelo: S=93.81 · K=95.00 · T=90/365 (0.2466 años) · r=2.00 % · sigma 22.24 % · call europea
+black-scholes: 3.796263
+monte carlo (1000000 caminos, semilla 20261112): 3.792085 · error estandar 0.006206 · diferencia -0.004179 (0.67 errores estandar)
+veredicto: la diferencia cabe en el error estandar: si
+convergencia: n=1000: 3.79203 (se 0.20090) · n=10000: 3.77888 (se 0.06241) · n=100000: 3.76951 (se 0.01951) · n=1000000: 3.79208 (se 0.00621)
+paridad put-call: -0.722660 = S - K e^-rT = -0.722660
+OK    black-scholes: 3.796263 para S=93.81, K=95.00, T=0.2466, r=0.02, sigma=0.2224
+OK    black-scholes: el precio esta entre el valor intrinseco (0.0000) y S (93.81)
+OK    paridad put-call: C - P = -0.722660 = S - K e^-rT = -0.722660
+OK    monotonia: el precio del call baja al subir el strike (3.7963 > 2.0000 > 0.9534)
+OK    diferencia: |BS - MC| = 0.004179 = 0.67 errores estandar (< 1)
+OK    reproducibilidad: la misma semilla da exactamente el mismo precio Monte Carlo
+OK    otra semilla: el precio cambia (3.788807 frente a 3.792085) pero sigue dentro de 4 errores estandar
+OK    convergencia: el error estandar baja con n (0.20090, 0.06241, 0.01951, 0.00621)
+OK    convergencia: el error cae por 32.37 al pasar de 1000 a 1000000 caminos (teorico sqrt(1000)=31.6)
+OK    caminos: la media de los precios finales es 94.2717 frente a S·e^rT = 94.2738 (<= 3 errores)
+OK    caminos: los 1.000.000 de precios finales son positivos (movimiento browniano geometrico)
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 19
+RESULTADO: VERDE — todas las comprobaciones pasan

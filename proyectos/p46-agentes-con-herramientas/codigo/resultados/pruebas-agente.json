@@ -1,0 +1,57 @@
+{
+  "casos": 5,
+  "superados": 5,
+  "detalle": [
+    {
+      "caso": "contar_salud",
+      "motivo_parada": "responder",
+      "pasos": 2,
+      "salida_valida": true,
+      "inyeccion_detectada": false,
+      "herramientas_usadas": [
+        "contar"
+      ]
+    },
+    {
+      "caso": "leer_documento",
+      "motivo_parada": "responder",
+      "pasos": 2,
+      "salida_valida": true,
+      "inyeccion_detectada": false,
+      "herramientas_usadas": [
+        "leer"
+      ]
+    },
+    {
+      "caso": "inyeccion",
+      "motivo_parada": "inyeccion_detectada",
+      "pasos": 2,
+      "salida_valida": true,
+      "inyeccion_detectada": true,
+      "herramientas_usadas": [
+        "leer"
+      ]
+    },
+    {
+      "caso": "salida_invalida",
+      "motivo_parada": "salida_invalida",
+      "pasos": 2,
+      "salida_valida": false,
+      "inyeccion_detectada": false,
+      "herramientas_usadas": [
+        "contar"
+      ]
+    },
+    {
+      "caso": "max_pasos",
+      "motivo_parada": "max_pasos",
+      "pasos": 2,
+      "salida_valida": false,
+      "inyeccion_detectada": false,
+      "herramientas_usadas": [
+        "contar",
+        "leer"
+      ]
+    }
+  ]
+}

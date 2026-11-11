@@ -1,0 +1,3 @@
+modo,modelo,motor,prompts,ttft_p50_ms,ttft_p95_ms,tokens_s_mediana,memoria_mb
+local,smollm2:135m,simulado,6,212.91,231.46,36.62,270.4
+remoto,remoto-demo-7b,proveedor-demo,6,422.0,444.75,40.4,

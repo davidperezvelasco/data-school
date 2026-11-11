@@ -1,0 +1,9 @@
+CONNECTED(00000003)
+depth=0 CN = monitor.localhost
+verify error:num=18:self-signed certificate
+verify return:1
+---
+Protocol: TLSv1.1
+Cipher: ECDHE-RSA-AES128-SHA
+Verify return code: 18 (self-signed certificate)
+notAfter=Oct 31 2025 23:59:59 GMT

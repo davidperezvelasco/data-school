@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: serie temporal, días de la semana y salidas (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: kernel gaussiano, RMSE, bootstrap y arrays (licencia BSD-3-Clause).
+numpy>=1.26

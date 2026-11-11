@@ -1,0 +1,3 @@
+# P45 · RAG sobre el propio temario
+# No hay dependencias externas: el proyecto usa solo la biblioteca estándar de Python 3.10+.
+# El modelo de embeddings del Hub se representa con un fixture; el índice real usa embeddings locales.

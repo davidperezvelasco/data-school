@@ -1,0 +1,2 @@
+# Solo biblioteca estándar de Python 3.10+ (argparse, csv, json, pathlib, re, sys, shutil).
+# No hay dependencias que instalar: la limpieza y la cuarentena se hacen sin paquetes externos.

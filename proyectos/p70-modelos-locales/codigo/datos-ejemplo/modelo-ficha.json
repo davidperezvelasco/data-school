@@ -1,0 +1,19 @@
+{
+  "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "pipeline_tag": "text-generation",
+  "gated": false,
+  "cardData": {
+    "license": "apache-2.0",
+    "language": [
+      "en"
+    ]
+  },
+  "safetensors": {
+    "parameters": {
+      "BF16": 134515008
+    },
+    "total": 134515008
+  },
+  "capturado": "2026-11-06",
+  "fuente": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct"
+}

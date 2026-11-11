@@ -99,6 +99,13 @@ La consolidación no requiere ningún cambio en el portal. Observaciones medidas
 6. **La verificación del portal está desfasada:** `.verificacion/` cubre 438 de los 459 conceptos. Hay **16 conceptos con bloque `python verificable` sin script ni salida** (`cadenas-de-markov`, `correccion-point-in-time`, `ecuaciones-diferenciales-estocasticas`, `enmascarado-y-retencion`, `eventos-push-y-webhooks`, `expansion-karhunen-loeve`, `flink-y-procesamiento-de-eventos`, `griegas-y-cobertura`, `indicadores-tecnicos`, `lema-de-ito`, `medir-tu-progreso`, `movimiento-browniano`, `problema-de-ficheros-pequenos`, `registro-de-esquemas`, `valoracion-de-opciones`, `volatility-drag`) y 5 sin código ejecutable (`fuentes-y-canales`, `rutas-de-aprendizaje`, `terminal-y-shell`, `iam-y-permisos-cloud`, `certificaciones-de-datos`). Aquí se ejecutaron los 16 y se guardó su salida; **en el portal conviene volver a lanzar `generar.mjs --ejemplos` + `verificar-ejemplos.ps1`** para que su `.verificacion` y su `manifiesto.json` queden al día. No se ha tocado el portal.
 7. **`ventas-mensuales` no es un panel tienda × día:** el CSV tiene una fila por día con la tienda rotando (cada tienda 60 días alternos), así que no se pueden comparar tiendas del mismo día. Si el portal lo describe como panel, la descripción hay que corregirla allí; aquí queda advertido en `datasets/FICHAS.md` y `datasets/VERIFICACION.md`.
 8. **Figuras duplicadas por tilde:** 20 de los 370 SVG son variantes con tilde de una figura ya referenciada (el script guarda con el nombre acentuado y el bloque `:::figura` enlaza el no acentuado). Se conservan y se explican en `conceptos/figuras/LEEME.md`; en el portal se podría dejar una sola variante por figura si se quiere ahorrar peso.
+9. **Datos legales: el titular sigue pendiente (2026-11-06).** `docs/LEGAL-PENDIENTE.md` y
+   `plataforma/legal/titular.json` del portal tienen los **9 campos vacíos** (titular, NIF, dirección,
+   ciudad, correo y sitio bloquean la publicación; alojamiento y regiones pueden esperar). La app publica
+   «pendiente de rellenar» y el comprobador legal del portal sigue en **81 comprobaciones, 0 fallos**.
+   **No se ha inventado nada y no se ha escrito en el portal**: el marcador ya está allí; el registro de
+   esta casa y lo que falta para desbloquear están en `INFORMES/legal-2026-11-06.md`. Es **nivel 3**:
+   los datos los pone David en `titular.json`.
 
 ## Decisiones tomadas en esta consolidación (nivel 2)
 

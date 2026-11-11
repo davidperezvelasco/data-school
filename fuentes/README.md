@@ -13,9 +13,12 @@ Ficheros:
 | [`POR-TRAMO.md`](POR-TRAMO.md) | Un principal y dos alternativas por tramo (F, DE, DS, AI), con el motivo de cada elección. |
 | [`PLANTILLA-RESUMEN.md`](PLANTILLA-RESUMEN.md) | La plantilla obligatoria para dar de alta una fuente: campos, fórmula del resumen y puerta de entrada. |
 | [`RESUMENES-EJEMPLO.md`](RESUMENES-EJEMPLO.md) | Diez fuentes reescritas con la plantilla, para ver el tono y el nivel de detalle. |
+| [`REVISION-2026-11-05.md`](REVISION-2026-11-05.md) | La revisión trimestral del catálogo: una fila por fuente (32) con enlace, licencia comprobada, coste y cambios, más lo que no se pudo comprobar. Próxima: 2027-02-05. |
+| [`DESDE-GUARDADOS-2026-11-06.md`](DESDE-GUARDADOS-2026-11-06.md) | 17 fuentes candidatas que aparecen en los 325 guardados y **no** están en el catálogo, con su licencia/uso **no verificado** y qué falta para darlas de alta. No se copia contenido de las plataformas. |
+| [`DESDE-GUARDADOS-2026-11-07.md`](DESDE-GUARDADOS-2026-11-07.md) | 2 fuentes candidatas de la segunda captura (roadmaps de 12 semanas y 45 días), con licencia/uso **no verificado** y qué falta para darlas de alta. |
 | `README.md` | Este documento: leyenda, reglas de entrada, clases de licencia y método de comprobación. |
 
-Comprobación hecha el **2026-11-04 (UTC)**. Cada fila del catálogo lleva su fecha, su enlace y la
+Comprobación hecha el **2026-11-05 (UTC)**. Cada fila del catálogo lleva su fecha, su enlace y la
 evidencia de la licencia; una fuente sin esa evidencia no entra.
 
 ## Cómo se lee la tabla de FUENTES.md
@@ -56,7 +59,7 @@ Cada columna responde a una pregunta distinta y no se mezclan:
 5. **El resumen es propio.** Se describe qué enseña y a quién sirve, con palabras propias y sin
    reproducir el temario.
 
-## Clases de licencia (medidas el 2026-11-04)
+## Clases de licencia (medidas el 2026-11-05)
 
 Las 32 fuentes se agrupan en tres clases según lo que permiten hacer con su contenido:
 
@@ -83,10 +86,11 @@ ML, IMDb y YouTube. La medición hecha en esta carpeta da **15**: las 14 listada
 Skills**, que la tabla del propio `FUENTES.md` describe como «Contenido © Google: solo enlace» y que
 la lista del recuento omite.
 
-La cifra operativa es **15** (clase «solo enlace + resumen propio»). `FUENTES.md` ya se ha corregido
-en la cabecera de esta sesión, pero su apartado «Recuento» sigue diciendo 11 y enumerando 14: la
-discrepancia queda registrada y reportada, no escondida. Las otras dos clases sí cuadran con su
-lista: 7 por ítem y 9 reutilizables.
+La cifra operativa es **15** (clase «solo enlace + resumen propio»). En la revisión del 2026-11-05 la
+medición vuelve a dar **15** ([`REVISION-2026-11-05.md`](REVISION-2026-11-05.md)), y el apartado
+«Recuento» de `FUENTES.md` sigue diciendo 11 y enumerando 14: la discrepancia queda registrada y
+propuesta en ese informe, no escondida. Las otras dos clases sí cuadran con su lista: 7 por ítem y 9
+reutilizables.
 
 ## Cómo se comprueba
 
@@ -94,8 +98,8 @@ La comprobación es mixta: automática para los enlaces y manual para licencias 
 
 - **Enlaces**: `npm run check:links` (o `tools/comprobar-enlaces.ps1`, que además falla si hay
   caídos) recorre las URLs del catálogo con una petición HTTP real (código de estado, redirección
-  final) y deja el informe en [`INFORMES/enlaces-2026-11-04.md`](../INFORMES/enlaces-2026-11-04.md).
-  Resultado de la última pasada: **82 enlaces comprobados, 79 vivos y 3 redirigen, 0 caídos,
+  final) y deja el informe en [`INFORMES/enlaces-2026-11-05.md`](../INFORMES/enlaces-2026-11-05.md).
+  Resultado de la última pasada: **82 enlaces comprobados, 80 vivos y 2 redirigen, 0 caídos,
   0 bloqueados**. Un «redirige» no es un fallo: se anota el destino nuevo y se actualiza la URL.
 - **Periódicamente**, sin GitHub Actions: `tools/comprobar-enlaces.ps1` es la puerta y
   `tools/programar-enlaces.ps1` registra una tarea semanal de Windows que la ejecuta sola (se lanza

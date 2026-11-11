@@ -1,0 +1,26 @@
+[
+  {
+    "id": 6,
+    "full_name": "ejemplo/zeta",
+    "html_url": "https://github.com/ejemplo/zeta",
+    "description": "Repositorio archivado; ya no se mantiene.",
+    "license": {"key": "bsd-3-clause", "name": "BSD 3-Clause", "spdx_id": "BSD-3-Clause"},
+    "archived": true,
+    "fork": false,
+    "stargazers_count": 210,
+    "pushed_at": "2025-12-01T10:00:00Z",
+    "language": "C"
+  },
+  {
+    "id": 7,
+    "full_name": "ejemplo/eta",
+    "html_url": "https://github.com/ejemplo/eta",
+    "description": "Fork de otro proyecto.",
+    "license": {"key": "mit", "name": "MIT License", "spdx_id": "MIT"},
+    "archived": false,
+    "fork": true,
+    "stargazers_count": 3,
+    "pushed_at": "2026-06-01T10:00:00Z",
+    "language": "Python"
+  }
+]

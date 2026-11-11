@@ -1,0 +1,3 @@
+# P44 · LLM por dentro: tokenizador BPE, atención y generación
+# No hay dependencias externas: el proyecto usa solo la biblioteca estándar de Python 3.10+.
+# No se descarga ningún paper ni modelo: los metadatos de arXiv y Semantic Scholar van en fixtures.

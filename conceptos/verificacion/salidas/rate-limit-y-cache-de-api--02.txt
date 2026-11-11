@@ -1,0 +1,5 @@
+peticiones: 10
+servidas de cache sin red: 3
+revalidaciones 304       : 2
+descargas 200            : 5
+bytes evitados: 5000 de 10000 (50%)

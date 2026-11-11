@@ -132,3 +132,36 @@ proyecto el id del dataset del catálogo con el que se practica.
 - 2530 filas y 63 definiciones de columna en total; todos sintéticos y CC0-1.0.
 - Manifiesto y generador presentes; el catálogo legible es `CATALOGO.md`.
 - Datasets externos: enlazados, nunca copiados.
+
+## Datasets nuevos del lote 2026-11-05
+
+Añadidos el **2026-11-05** cuatro conjuntos más, como piezas aparte para no tocar lo ya verificado:
+`precios-empresa` (4000 × 8), `fundamentales-empresa` (50 × 16), `credito-empresas` (300 × 8) y
+`frenadas-f1` (1200 × 8). Son **5550 filas y 40 definiciones de columna** en total, todos sintéticos y
+CC0-1.0, y viven en la misma carpeta [`csv/`](csv/).
+
+- **El manifiesto principal de 10 sigue intacto.** [`datasets.json`](datasets.json),
+  [`FICHAS.md`](FICHAS.md), [`VERIFICACION.md`](VERIFICACION.md) y
+  [`_verificar-fichas.ps1`](_verificar-fichas.ps1) **no se han modificado**: siguen declarando los 10
+  conjuntos originales (2530 filas y 63 columnas) con sus mismas tablas y sus mismos checksums. Los
+  cuatro nuevos se declaran en un manifiesto propio,
+  [`datasets-nuevos-2026-11-05.json`](datasets-nuevos-2026-11-05.json), con la misma forma de campos.
+- **Fichas nuevas:** [`FICHAS-NUEVOS-2026-11-05.md`](FICHAS-NUEVOS-2026-11-05.md) — una ficha por
+  conjunto con los mismos 12 campos que `FICHAS.md`.
+- **Perfil y contraste:** [`VERIFICACION-NUEVOS-2026-11-05.md`](VERIFICACION-NUEVOS-2026-11-05.md) —
+  los cuatro CSV perfilados con `data_profile` y contrastados con el manifiesto nuevo (4/4).
+- **Puerta propia:** [`_verificar-nuevos.ps1`](_verificar-nuevos.ps1) — comprueba manifiesto nuevo,
+  los cuatro CSV (existencia, `sha256`, cabecera, filas), las cuatro fichas (12 campos, licencia y
+  procedencia), `VERIFICACION-NUEVOS`, los enlaces relativos, la ausencia de marcadores pendientes y
+  que los cinco ficheros del manifiesto principal sigan intactos. Imprime el recuento de criterios;
+  exit 0 solo si pasan todos.
+
+**Procedencia de los cuatro CSV.** No se copiaron de `web/datos/datasets/` porque el portal todavía no
+ha volcado estos cuatro ficheros. Su fuente es el generador del portal: desde la raíz de `aprender`,
+`node datos/generar-datasets.mjs` con `URDIMBRE_DATOS_SALIDA` y `URDIMBRE_DATOS_MANIFIESTO` apuntando
+a una carpeta temporal. Ese mismo script reproduce byte a byte los **19/19** CSV que el portal ya
+publica, y de la misma ejecución salen los cuatro nuevos; sus `sha256` están en el manifiesto nuevo y
+los del fichero copiado coinciden (4/4).
+
+**Total del catálogo con el lote nuevo:** 14 conjuntos, 8080 filas y 103 definiciones de columna (10
+del manifiesto principal + 4 del nuevo).

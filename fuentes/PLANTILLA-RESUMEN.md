@@ -22,7 +22,7 @@ puedes resumir sin copiar, la fuente no entra.
 | **Licencia** | Clase medida y enlace a la evidencia (LICENSE o página legal) | «PSF-2.0 · reutilizable con atribución.» |
 | **Coste** | Gratis · gratis con cuenta · mixto (avisado) · de pago | «Gratis.» |
 | **Idioma** | El del contenido, no el de la interfaz | «Inglés (traducción parcial al español).» |
-| **Estado y fecha** | `viva` / `viva (rebrand)` / `muerta` + fecha `AAAA-MM-DD` de la comprobación | «viva · 2026-11-04.» |
+| **Estado y fecha** | `viva` / `viva (rebrand)` / `muerta` + fecha `AAAA-MM-DD` de la comprobación | «viva · 2026-11-05.» |
 | **Por qué entra** | Una frase de criterio: cobertura, calidad, coste o hueco que cubre | «No hay otra fuente primaria del lenguaje; es la que se consulta a diario.» |
 | **Clase de licencia** | Solo enlace · por ítem · reutilizable con atribución (ver README) | «Reutilizable con atribución.» |
 
@@ -49,7 +49,7 @@ se usan para recomendar.
 > **Docs de SQLite** — La documentación oficial del motor SQL embebido más desplegado. Enseña el
 > dialecto SQL de SQLite, sus tipos y su API desde el propio proyecto; sirve como referencia de
 > consulta, no como curso guiado. Para F (SQL) y como apoyo de DE. No cubre SQL de servidor
-> (PostgreSQL, MySQL) ni modelado. Licencia: dominio público. Gratis, inglés, viva (2026-11-04).
+> (PostgreSQL, MySQL) ni modelado. Licencia: dominio público. Gratis, inglés, viva (2026-11-05).
 > Entra porque es la fuente primaria y la licencia permite citar sus ejemplos con atribución.
 
 ## Contraejemplo (lo que no se hace)

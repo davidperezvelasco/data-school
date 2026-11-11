@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: lectura del CSV, cuartiles, tramos de calibración y salida (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: sigmoide, descenso de gradiente, AUC por rangos y muestreo con semilla (licencia BSD-3-Clause).
+numpy>=1.26

@@ -1,0 +1,52 @@
+== Puerta del proyecto P51 · valoración con DCF y comparables ==
+fundamentales: 50 filas · 10 empresas · 5 ejercicios
+OK    datos: 50 filas · 10 empresas · 5 ejercicios
+supuestos EMP-A: crecimiento 5.6% · margen EBIT 15.0% · coste deuda 3.5%
+OK    crecimiento histórico de EMP-A: 0.0563
+OK    margen EBIT de EMP-A: 0.1500
+OK    los supuestos que no están en el CSV están declarados (tipos, prima, beta, g y caja)
+WACC EMP-A: Ke 8.0% · Kd 3.5% · peso equity 75.0% · WACC 6.66%
+OK    WACC recalculado: 0.066554
+OK    WACC base: 6.6554%
+OK    la ponderación suma 1 y Ke = tasa libre de riesgo + beta × prima = 8,0 %
+FCF: 2026 268.8 M€ ... 2030 334.6 M€
+OK    FCF: 5 ejercicios proyectados
+OK    FCF = NOPAT + depreciación − capex − ΔWC
+OK    capex = depreciación: supuesto declarado de reposición
+OK    FCF 2026 268.78 M€ · 2030 334.61 M€
+WACC EMP-A: Ke 8.0% · Kd 3.5% · peso equity 75.0% · WACC 6.66%
+DCF: EV 6548 M€ · equity 5601 M€ · 25.46 €/acción · terminal 81.1%
+OK    el valor explícito descuenta los cinco flujos
+OK    EV = valor explícito + valor terminal descontado
+OK    equity = EV − deuda (+ caja declarada 0)
+OK    valor por acción: 25.4587 €
+OK    el valor terminal pesa 81.1%: se declara, no se esconde
+comparables: EMP-G a 7.6x · implícito 12.87 €/acción (1 comparable)
+OK    comparable del sector energia: ['EMP-G']
+OK    múltiplo EV/EBITDA: 7.5801x
+OK    valor implícito: 12.8734 €/acción
+OK    el comparable da menos que el DCF: la brecha se declara en el informe
+FCF: 2026 268.8 M€ ... 2030 334.6 M€
+WACC EMP-A: Ke 8.0% · Kd 3.5% · peso equity 75.0% · WACC 6.66%
+DCF: EV 6785 M€ · equity 5838 M€ · 26.54 €/acción · terminal 81.3%
+DCF: EV 8363 M€ · equity 7416 M€ · 33.71 €/acción · terminal 84.8%
+DCF: EV 11129 M€ · equity 10182 M€ · 46.28 €/acción · terminal 88.6%
+DCF: EV 5566 M€ · equity 4619 M€ · 20.99 €/acción · terminal 77.8%
+DCF: EV 6548 M€ · equity 5601 M€ · 25.46 €/acción · terminal 81.1%
+DCF: EV 8068 M€ · equity 7120 M€ · 32.37 €/acción · terminal 84.7%
+DCF: EV 4714 M€ · equity 3767 M€ · 17.12 €/acción · terminal 74.5%
+DCF: EV 5376 M€ · equity 4428 M€ · 20.13 €/acción · terminal 77.6%
+DCF: EV 6322 M€ · equity 5375 M€ · 24.43 €/acción · terminal 81.0%
+sensibilidad: 9 combinaciones · rango 17.12–46.28 €/acción
+OK    sensibilidad: 9 combinaciones
+OK    más WACC implica menos valor por acción
+OK    más crecimiento terminal implica más valor por acción
+OK    rango objetivo: 17.12–46.28 €/acción
+OK    el informe nombra FRED y marca los supuestos
+OK    el rango se presenta como horquilla y sin consejo
+OK    el informe declara el contraste real y su límite
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 29
+RESULTADO: VERDE — todas las comprobaciones pasan

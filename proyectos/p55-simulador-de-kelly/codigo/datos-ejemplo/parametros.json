@@ -1,0 +1,12 @@
+{
+  "semilla": 20261110,
+  "apuestas": 10000,
+  "replicas": 100,
+  "prob_cara": 0.55,
+  "pago": 1.0,
+  "fracciones": [0.05, 0.2, 0.6],
+  "banca_inicial": 1000.0,
+  "umbral_ruina": 0.01,
+  "muestra": 1000,
+  "puntos_trayectoria": 100
+}

@@ -1,0 +1,22 @@
+# Stack de ejemplo para la auditoría: es INSEGURO a propósito.
+# No levantes este compose en una máquina con datos reales: sirve para que
+# auditar.py tenga evidencias que auditar sin tocar tus servicios.
+services:
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"                       # publicada al host: la base no debería estarlo
+    environment:
+      POSTGRES_PASSWORD: "ejemplo-no-es-un-secreto"   # secreto en claro en el compose
+  web:
+    image: ghcr.io/ejemplo/web:1.4.0
+    environment:
+      DATABASE_URL: "postgresql://postgres:ejemplo-no-es-un-secreto@db:5432/app"
+    # sin USER: el proceso corre como root
+  monitor:
+    image: louislam/uptime-kuma:1

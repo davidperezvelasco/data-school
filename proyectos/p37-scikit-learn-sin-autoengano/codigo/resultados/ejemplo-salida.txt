@@ -1,0 +1,53 @@
+OK   · el CSV tiene las 5 columnas esperadas en orden
+OK   · el CSV tiene 200 filas (tiene 200)
+OK   · los 200 ids de cliente son únicos
+OK   · el CSV tiene 94 bajas de 200 (47 %)
+OK   · el CSV no tiene celdas vacías
+OK   · antigüedad entre 1 y 48 meses
+OK   · uso mensual entre 4 y 42 sesiones
+OK   · reclamaciones entre 0 y 3
+OK   · pipeline.py sale con 0; salió 0
+OK   · la partición es 140 entrenamiento / 60 prueba
+OK   · se ha escrito resultados/metricas-por-pliegue.csv
+OK   · se ha escrito resultados/holdout.json
+OK   · se ha escrito resultados/predicciones.csv
+OK   · se ha escrito resultados/umbral.csv
+OK   · la tabla de pliegues trae pliegue, accuracy, precision, recall, f1 y roc_auc
+OK   · la tabla tiene 5 pliegues, una media y una desviación
+OK   · las dos últimas filas son media y desviación
+OK   · la media de accuracy está bien calculada
+OK   · la desviación de accuracy está bien calculada
+OK   · la media de precision está bien calculada
+OK   · la desviación de precision está bien calculada
+OK   · la media de recall está bien calculada
+OK   · la desviación de recall está bien calculada
+OK   · la media de f1 está bien calculada
+OK   · la desviación de f1 está bien calculada
+OK   · la media de roc_auc está bien calculada
+OK   · la desviación de roc_auc está bien calculada
+OK   · los 5 pliegues tienen ROC-AUC por encima del azar (≥ 0,5)
+OK   · el holdout usa 140 para entrenar y 60 para medir
+OK   · la matriz de confusión del holdout suma las 60 filas de prueba
+OK   · la línea base de clase mayoritaria ronda el 53 % (106/200 sin baja)
+OK   · el modelo supera la exactitud de la línea base
+OK   · el holdout tiene AUC por encima del azar y detecta alguna baja
+OK   · los predictores son antigüedad, uso y reclamaciones (el id queda fuera)
+OK   · el pipeline tiene imputación, escalado y modelo en el mismo objeto
+OK   · la media del escalador coincide con la del entrenamiento reconstruido
+OK   · la media del escalador no es la del dataset completo (no vio el test)
+OK   · el informe declara las dos comprobaciones de la prueba sin fuga
+OK   · predicciones.csv tiene id, probabilidad, predicción y etiqueta
+OK   · hay 60 predicciones, una por fila del holdout
+OK   · todas las probabilidades están entre 0 y 1
+OK   · todas las predicciones son el corte en 0,5 de su probabilidad
+OK   · las predicciones corresponden a los ids del holdout reconstruido
+OK   · umbral.csv trae precisión, recall, f1, fp y fn
+OK   · el barrido tiene al menos tres umbrales
+OK   · el recall no sube al subir el umbral (barrido coherente)
+OK   · la segunda ejecución del pipeline sale con 0
+OK   · la segunda ejecución deja metricas-por-pliegue.csv idéntico (semilla fija)
+OK   · la segunda ejecución deja holdout.json idéntico (semilla fija)
+OK   · la segunda ejecución deja predicciones.csv idéntico (semilla fija)
+OK   · la segunda ejecución deja umbral.csv idéntico (semilla fija)
+
+RESULTADO: VERDE — 51 comprobaciones pasan

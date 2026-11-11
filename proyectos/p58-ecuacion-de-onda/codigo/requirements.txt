@@ -1,0 +1,6 @@
+# P58 · Ecuación de onda
+# NumPy hace las operaciones de rejilla del esquema de diferencias finitas; el resto es biblioteca estándar.
+numpy>=1.26,<3
+# matplotlib es opcional: solo se necesita para `python onda.py --figura`.
+# Descomenta esta línea si quieres guardar la figura.
+# matplotlib>=3.8

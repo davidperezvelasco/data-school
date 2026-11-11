@@ -1,0 +1,104 @@
+{
+  "dataset": "transacciones-fraude (muestra de práctica)",
+  "columnas": [
+    "id",
+    "importe_eur",
+    "hora",
+    "canal",
+    "pais",
+    "dispositivo",
+    "intentos_24h",
+    "antiguedad_dias",
+    "fraude"
+  ],
+  "reglas": [
+    {
+      "columna": "id",
+      "tipo": "texto",
+      "obligatorio": true,
+      "patron": "^T\\d{5}$",
+      "motivo": "el id identifica la transacción y sigue el formato T + 5 dígitos"
+    },
+    {
+      "columna": "importe_eur",
+      "tipo": "decimal",
+      "obligatorio": true,
+      "min_exclusivo": 0.0,
+      "max": 900.0,
+      "motivo": "un pago no puede ser negativo ni superar los 900 € del dominio del generador"
+    },
+    {
+      "columna": "hora",
+      "tipo": "entero",
+      "obligatorio": true,
+      "min": 0,
+      "max": 23,
+      "motivo": "la hora es la del día, de 0 a 23"
+    },
+    {
+      "columna": "canal",
+      "tipo": "texto",
+      "obligatorio": true,
+      "enum": [
+        "web",
+        "app",
+        "tienda"
+      ],
+      "motivo": "solo existen tres canales de pago en el catálogo"
+    },
+    {
+      "columna": "pais",
+      "tipo": "texto",
+      "obligatorio": true,
+      "enum": [
+        "ES",
+        "FR",
+        "PT",
+        "MA"
+      ],
+      "motivo": "el generador solo emite cuatro países"
+    },
+    {
+      "columna": "dispositivo",
+      "tipo": "texto",
+      "obligatorio": true,
+      "enum": [
+        "movil",
+        "escritorio"
+      ],
+      "motivo": "solo se registran dos tipos de dispositivo"
+    },
+    {
+      "columna": "intentos_24h",
+      "tipo": "entero",
+      "obligatorio": true,
+      "min": 1,
+      "max": 8,
+      "motivo": "el dominio declara entre 1 y 8 intentos en 24 h"
+    },
+    {
+      "columna": "antiguedad_dias",
+      "tipo": "entero",
+      "obligatorio": true,
+      "min": 1,
+      "max": 1180,
+      "motivo": "una cuenta no puede tener antigüedad negativa ni superar el máximo del dominio"
+    },
+    {
+      "columna": "fraude",
+      "tipo": "entero",
+      "obligatorio": true,
+      "enum": [
+        0,
+        1
+      ],
+      "motivo": "la etiqueta es binaria: 0 no fraude, 1 fraude"
+    }
+  ],
+  "regla_cruzada": {
+    "regla": "id_repetido",
+    "columna": "id",
+    "motivo": "el id es la clave de la transacción y no puede repetirse"
+  },
+  "nota": "los límites son reglas declaradas, no el mínimo y el máximo observados"
+}

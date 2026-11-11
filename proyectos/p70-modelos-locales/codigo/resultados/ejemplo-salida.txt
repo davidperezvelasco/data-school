@@ -1,0 +1,35 @@
+OK   · la ficha es del modelo SmolLM2-135M-Instruct
+OK   · la licencia del modelo es apache-2.0
+OK   · el modelo no está restringido (gated=false)
+OK   · la ficha declara 134.515.008 parámetros
+OK   · la ficha declara que el modelo es de inglés
+OK   · hay 6 prompts fijos con id único
+OK   · medir.py --simulado sale con 0; salió 0
+OK   · la salida anuncia 18 filas (6 prompts × 3 repeticiones)
+OK   · se ha escrito resultados/medidas.csv
+OK   · se ha escrito resultados/resumen.json
+OK   · el CSV tiene las diez columnas del contrato
+OK   · el CSV tiene 18 filas (tiene 18)
+OK   · hay 6 filas marcadas como calentamiento (la primera de cada prompt)
+OK   · hay 12 medidas útiles para el resumen
+OK   · todos los TTFT y tokens/s son positivos
+OK   · el caudal simulado está en un rango razonable (0–100 tokens/s)
+OK   · la memoria simulada ronda los 271 MB del modelo
+OK   · todas las filas son del modo simulado y del modelo declarado
+OK   · el p50 del resumen coincide con el recalculado desde el CSV
+OK   · el p95 del resumen coincide con el recalculado desde el CSV
+OK   · p50 ≤ p95 en el resumen
+OK   · la mediana de tokens/s coincide con la recalculada
+OK   · el resumen declara 12 medidas útiles y el calentamiento descartado
+OK   · la memoria mediana está en el entorno de los 271 MB
+OK   · el resumen cita la licencia del modelo
+OK   · la segunda ejecución del modo simulado sale con 0
+OK   · dos ejecuciones con la misma semilla producen el mismo CSV
+OK   · comparar.py sale con 0; salió 0
+OK   · la comparación declara que los modelos son distintos
+OK   · la comparación tiene dos filas (local y remoto)
+OK   · la comparación distingue local y remoto
+OK   · el remoto deja la memoria sin dato (no se puede medir desde aquí)
+OK   · medir.py ofrece los modos --simulado y --ollama
+
+RESULTADO: VERDE — 33 comprobaciones pasan

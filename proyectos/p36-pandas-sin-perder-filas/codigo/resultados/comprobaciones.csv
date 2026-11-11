@@ -1,0 +1,24 @@
+comprobacion,resultado
+origen: 180 filas × 4 columnas,OK
+origen: 0 nulos en las 4 columnas,OK
+origen: 180 fechas únicas,OK
+"limpieza: 180 -> 180 filas, 0 rechazos",OK
+tipo fecha: datetime64[us],OK
+tipo unidades: Int64,OK
+tipo ingresos: float64,OK
+"grano: 180 días y {'centro': 60, 'norte': 60, 'sur': 60}",OK
+por tienda: 3 filas,OK
+unidades totales: 14295,OK
+ingresos totales: 192292.08 EUR,OK
+centro: 4892 unidades y 65279.56 EUR,OK
+meses: 6,OK
+"junio: 29 días, incompleto=True",OK
+"febrero: 28 días, incompleto=False",OK
+"vista y copia: original intacto=True, copia modificada=True",OK
+fixture sucio: 9 -> 3 válidas y 6 rechazadas,OK
+fixture sucio válido: 212 unidades y 2907.00 EUR,OK
+"fixture sucio: motivos {'unidades_nulas_o_no_numericas': 2, 'ingresos_nulos_o_no_numericos': 1, 'fecha_invalida': 1, 'tienda_nula': 1, 'duplicado': 1}",OK
+el CSV original conserva su sha256,OK
+"salidas: ventas-limpio 180 filas, por-tienda 3 y cuarentena 6",OK
+repetición: mismas 180 filas y mismo total,OK
+limpiar.py no hace peticiones de red,OK

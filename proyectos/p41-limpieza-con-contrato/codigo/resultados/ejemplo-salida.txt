@@ -1,0 +1,37 @@
+OK   · la muestra tiene las 9 columnas del contrato en orden
+OK   · la muestra tiene 300 filas (tiene 300)
+OK   · los 300 ids de la muestra son únicos
+OK   · todos los ids de la muestra siguen el formato T + 5 dígitos
+OK   · la muestra conserva 9 fraudes de las 300 filas
+OK   · la muestra no tiene celdas vacías
+OK   · el contrato documenta las 9 columnas con una regla cada una
+OK   · cada regla del contrato lleva su motivo escrito
+OK   · el máximo de importe es una regla declarada (900 €)
+OK   · la muestra respeta el máximo declarado de importe
+OK   · el máximo del contrato no es el máximo observado en la muestra
+OK   · un importe de 950 € se rechaza por la regla
+OK   · 899,95 € (máximo medido) se acepta
+OK   · la muestra limpia sale con 0; salió 0
+OK   · la limpieza de la muestra anuncia 300 válidas y 0 rechazadas
+OK   · las válidas conservan las 9 columnas originales
+OK   · la muestra deja 300 válidas y 0 rechazadas
+OK   · el recuento de la muestra cuadra (300 = 300 + 0)
+OK   · la segunda ejecución deja validas.csv idéntico (idempotente)
+OK   · la segunda ejecución deja cuarentena.csv idéntico (idempotente)
+OK   · la segunda ejecución deja recuentos.csv idéntico (idempotente)
+OK   · el fixture sucio sale con 1; salió 1
+OK   · el fixture sucio deja 8 válidas y 4 rechazadas
+OK   · la tabla válida del fixture tiene 8 filas
+OK   · la cuarentena del fixture tiene 4 filas
+OK   · el recuento del fixture cuadra (12 = 8 + 4)
+OK   · la cuarentena registra las cuatro reglas: importe, hora, canal e id repetido
+OK   · la cuarentena guarda el importe negativo -25.00 tal cual
+OK   · la cuarentena guarda la hora 25 tal cual
+OK   · la cuarentena guarda el canal fax tal cual
+OK   · la cuarentena guarda el id repetido T00003
+OK   · cada rechazo lleva su motivo escrito
+OK   · las 8 filas válidas del fixture son las originales sin mutar
+OK   · la tabla válida no contiene ids repetidos
+OK   · las filas con defectos no están en la tabla válida
+
+RESULTADO: VERDE — 35 comprobaciones pasan

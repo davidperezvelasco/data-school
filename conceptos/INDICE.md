@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-11-04
 
-**Total:** 459 conceptos repartidos en 13 fases (f00–f12).
+**Total:** 464 conceptos repartidos en 13 fases (f00–f12).
 
 **Procedencia:** contenido propio del proyecto Data School, escrito en el portal vivo y
 importado el 2026-11-04. La fuente se ha leído en modo solo lectura; en esta carpeta no se
@@ -107,7 +107,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `tests-no-parametricos` | Tests no paramétricos | intermedio | `ds`, `core` | Mann-Whitney, Wilcoxon, Kruskal-Wallis y Kolmogorov-Smirnov: contrastar sin suponer una forma concreta para la… |
 | `test-t` | Test t | intermedio | `ds`, `core` | Comparar una media con un valor de referencia o dos medias entre sí, eligiendo bien la variante y respetando los… |
 
-## f03 — Python, SQL y herramientas (42 conceptos)
+## f03 — Python, SQL y herramientas (43 conceptos)
 
 | id | título | nivel | rutas | resumen |
 | --- | --- | --- | --- | --- |
@@ -132,6 +132,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `pandas-fundamentos` | Pandas: fundamentos | básico | `core`, `ds`, `de` | Un DataFrame es una tabla de columnas con tipo propio y un índice compartido; entender qué devuelve cada corchete… |
 | `perfilado-de-datos` | Perfilado y EDA automático | intermedio | `de`, `ds` | Describir una tabla desconocida con números -tipo real, nulos, cardinalidad, rangos y valores frecuentes- antes de… |
 | `polars` | Polars | intermedio | `de`, `ds` | API de expresiones, plan perezoso y ejecución en paralelo sobre memoria de Arrow: la alternativa a Pandas cuando la… |
+| `rate-limit-y-cache-de-api` | Rate limit y caché de API | intermedio | `de`, `ds` | Respetar el límite de una API y cachear sus respuestas: token bucket para repartir las peticiones, backoff con jitter… |
 | `reformar-tablas-ancho-y-largo` | Reformar tablas: ancho y largo | intermedio | `core`, `ds`, `de` | melt, pivot y stack cambian de sitio la información sin sumar nada; es el paso obligatorio para convertir doce… |
 | `regex-y-limpieza-de-texto` | Expresiones regulares | intermedio | `de`, `ds` | Patrones para validar, extraer y sustituir texto; por qué casi siempre «funciona», dónde está la trampa del anclaje y… |
 | `scraping-etico` | Web scraping responsable | intermedio | `de`, `ds` | Antes de rascar una web hay que leer robots.txt, limitar el ritmo, cachear lo descargado y comprobar si existe una API… |
@@ -154,7 +155,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `visualizacion-estadistica` | Visualización estadística | intermedio | `ds`, `core` | Boxplots, violines, densidades y matrices de correlación: cómo enseñar una distribución entera en vez de un solo… |
 | `visualizacion-matplotlib` | Visualización con Matplotlib | básico | `core`, `ds`, `de` | Figuras, ejes, escalas y anotaciones con Matplotlib, y las decisiones de ejes que hacen que un gráfico mienta sin… |
 
-## f04 — Ingeniería de datos (61 conceptos)
+## f04 — Ingeniería de datos (62 conceptos)
 
 | id | título | nivel | rutas | resumen |
 | --- | --- | --- | --- | --- |
@@ -209,6 +210,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `parquet-avro-orc` | Parquet, Avro y ORC | intermedio | `de`, `ds` | Columnar frente a orientado a fila: por qué Parquet lee solo lo que necesitas, dónde encaja Avro y qué aporta ORC, con… |
 | `particionado-y-clustering` | Particionado y clustering | avanzado | `de` | Cortar la tabla por fecha o región para que cada consulta lea solo su trozo, elegir la cardinalidad correcta y ordenar… |
 | `problema-de-ficheros-pequenos` | El problema de los ficheros pequeños | avanzado | `de` | Miles de ficheros diminutos hunden un lago porque listar cuesta más que leer: compactación, tamaño objetivo y por qué… |
+| `protocolos-iot` | Protocolos IoT | intermedio | `de` | Elegir protocolo IoT es elegir el compromiso entre consumo, latencia y garantía de entrega; MQTT, CoAP, AMQP, LoRaWAN… |
 | `reconciliacion-y-pruebas` | Reconciliación y pruebas de datos | intermedio | `de` | Cuadrar el origen con el destino, escribir pruebas que fallen solas y guardar los recuentos para saber si el dato de… |
 | `registro-de-esquemas` | Registro de esquemas | avanzado | `de` | El contrato que productores y consumidores comparten en streaming, y por qué añadir un campo sin valor por defecto… |
 | `registros-rechazados-y-cuarentena` | Registros rechazados, cuarentena y parada del pipeline | avanzado | `de` | Qué hacer con la fila que no cumple las reglas: apartarla con su motivo, reprocesarla después o parar el lote entero… |
@@ -346,18 +348,21 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `transfer-learning` | Aprendizaje por transferencia | intermedio | `ds` | Reutilizar un modelo ya entrenado en otra tarea y adaptarlo a la tuya con pocas etiquetas, en vez de empezar de cero… |
 | `transformers` | Transformers | experto | `ds` | Autoatención multi-cabeza, sin recurrencia y en paralelo: el bloque que compone casi todos los modelos de lenguaje… |
 
-## f08 — LLMs e IA generativa (22 conceptos)
+## f08 — LLMs e IA generativa (25 conceptos)
 
 | id | título | nivel | rutas | resumen |
 | --- | --- | --- | --- | --- |
 | `agentes-y-herramientas` | Agentes y uso de herramientas | avanzado | `ds` | Un modelo que decide qué herramienta llamar, con qué argumentos y cuándo parar: cómo se cierra el bucle, qué se guarda… |
 | `alucinaciones-y-limites` | Alucinaciones y límites | intermedio | `ds` | Por qué un modelo inventa datos con total seguridad, cómo se detecta una respuesta sin apoyo en las fuentes y qué… |
 | `bases-de-datos-vectoriales` | Bases de datos vectoriales | avanzado | `ds`, `de` | Índices para buscar el vecino más cercano entre millones de vectores: qué hacen HNSW e IVF, qué recall sacrifican y… |
+| `benchmark-de-modelos-locales` | Benchmark de modelos locales | avanzado | `ds`, `de` | Medir un modelo servido en local es un protocolo, no un número: TTFT, tokens por segundo, memoria, percentiles e… |
 | `chunking-y-embeddings` | Troceado y embeddings | avanzado | `ds` | Como se corta el texto antes de vectorizarlo: tamaño de fragmento, solapamiento y por qué la frontera elegida decide… |
 | `como-funciona-un-llm` | Cómo funciona un LLM | intermedio | `ds` | Un LLM solo predice el siguiente token; todo lo demas (chat, código, resumenes) es repetir esa predicción dentro de… |
 | `coste-y-latencia` | Coste y latencia | intermedio | `ds`, `de` | El presupuesto de una consulta se decide con tres números (tokens de entrada, de salida y aciertos de caché) y la… |
+| `deteccion-de-texto-ia` | Detección de texto generado por IA | avanzado | `ds` | Un detector de texto de IA es un clasificador con dos errores caros y sin separación limpia; se mide con matriz de… |
 | `economia-de-la-inferencia-propia` | Economía de la inferencia propia | avanzado | `ds`, `de` | Pagar por token o alquilar la GPU son dos estructuras de coste distintas, y quien decide no es el precio de la hora… |
 | `evaluacion-de-llms` | Evaluación de LLMs | avanzado | `ds` | Como se mide si un sistema con modelos de lenguaje funciona: conjuntos de prueba propios, métricas automáticas, jueces… |
+| `evaluacion-de-rag` | Evaluación de RAG | avanzado | `ds` | Medir un RAG son dos evaluaciones: si el recuperador trae el fragmento correcto (precision@k, recall@k, MRR) y si el… |
 | `fine-tuning-vs-rag` | Ajuste fino frente a RAG | avanzado | `ds` | RAG cambia lo que el modelo lee; el ajuste fino cambia cómo se comporta. Casi siempre se empieza por RAG, y aquí se… |
 | `instruccion-y-alineamiento` | Instrucción y alineamiento | avanzado | `ds` | Como se pasa de un modelo que solo continua texto a un asistente que obedece: ajuste sobre instrucciones, modelos de… |
 | `mcp-y-servidores-de-herramientas` | MCP y servidores de herramientas | avanzado | `ds`, `alg` | El protocolo que convierte cada herramienta en un servidor reutilizable: un solo cliente habla con todos los… |

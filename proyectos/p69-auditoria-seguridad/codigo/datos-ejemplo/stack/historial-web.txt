@@ -1,0 +1,4 @@
+STEP 1: FROM node:20-alpine
+STEP 2: ARG DB_PASSWORD=ejemplo-no-es-un-secreto
+STEP 3: COPY . /app
+STEP 4: CMD ["node", "server.js"]

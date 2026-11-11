@@ -1,0 +1,32 @@
+== Puerta del proyecto P40 · A/B test completo ==
+usuarios: 500 · organico 238 · pago 197 · referido 65
+OK    500 usuarios únicos, una fila por usuario
+OK    reparto por canal: {'organico': 238, 'pago': 197, 'referido': 65}
+OK    compras por usuario: 74
+hipótesis congelada: organico > pago en compra por usuario (α 0.05, potencia 0.80)
+OK    hipótesis congelada: variantes, métrica, dirección, α y potencia
+OK    la regla de parada está escrita antes del test
+reparto: organico 238 (53 compras) · pago 197 (9 compras)
+OK    las dos variantes del test suman 435 usuarios (238 + 197)
+OK    variante A: 238 usuarios · 53 compras
+OK    variante B: 197 usuarios · 9 compras
+OK    tamaño necesario: 831 por variante
+OK    efecto mínimo detectable con la muestra real: 9.43%
+OK    efecto observado: 17.7004%
+OK    estadístico z: 5.2565
+OK    p-valor z: 1.47e-07
+OK    intervalo de Newcombe: 11.51% a 23.79%
+OK    el efecto cae dentro de su intervalo
+OK    p-valor exacto de Fisher: 6.81e-08
+OK    Wilson de A: 0.174–0.280
+decisión: se rechaza H0 · p ajustado (3 comparaciones) 2.0e-07
+OK    decisión: se rechaza H0 con α = 0,05
+OK    p ajustado por 3 comparaciones: 2.04e-07
+OK    el informe congela la hipótesis y declara que no hubo asignación aleatoria
+OK    el informe trae el intervalo, la decisión y el límite
+OK    el informe cita el p-valor del contraste
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 24
+RESULTADO: VERDE — todas las comprobaciones pasan

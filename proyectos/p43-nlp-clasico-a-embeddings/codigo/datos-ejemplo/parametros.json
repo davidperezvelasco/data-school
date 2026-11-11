@@ -1,0 +1,8 @@
+{
+  "semilla": 20261109,
+  "test_frac": 0.3,
+  "min_df": 1,
+  "dim_embeddings": 64,
+  "modelo_embeddings": "hash-64 local",
+  "semilla_embeddings": 7
+}

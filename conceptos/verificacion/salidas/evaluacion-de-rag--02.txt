@@ -1,0 +1,4 @@
+sistema A: fidelidad 0.80 (8/10) · respuestas correctas 0.50
+sistema B: fidelidad 0.73 (8/11) · respuestas correctas 1.00
+
+A gana en fidelidad; B gana en respuestas correctas: ninguno gana en las dos.

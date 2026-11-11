@@ -1,0 +1,9 @@
+prevalencia  P(IA|marcado)  P(humano|no marcado)
+        1%          0.14                1.00
+        5%          0.46                0.99
+       10%          0.64                0.98
+       25%          0.84                0.93
+       50%          0.94                0.83
+      100%          1.00                0.00
+
+al 5 % de prevalencia, de 1.000 textos se marcan 88 y 48 son humanos

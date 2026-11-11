@@ -1,0 +1,6 @@
+corpus: 29 textos · humanos 15 · ia 14
+humano  repeticion media 0.38 · rafaga media 0.47 · puntuacion media 0.45
+ia      repeticion media 0.61 · rafaga media 0.27 · puntuacion media 0.67
+umbral 0.40: VP 13 FP 8 FN 1 VN  7 · precision 0.62 · recall 0.93 · F1 0.74
+umbral 0.50: VP 12 FP 5 FN 2 VN 10 · precision 0.71 · recall 0.86 · F1 0.77
+umbral 0.57: VP 12 FP 3 FN 2 VN 12 · precision 0.80 · recall 0.86 · F1 0.83

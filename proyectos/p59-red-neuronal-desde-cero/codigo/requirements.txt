@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# numpy: matrices, sigmoide-equivalente, softmax y diferencias centrales (licencia BSD-3-Clause).
+numpy>=1.26
+# pandas: lectura del CSV de píxeles y salida de resultados (licencia BSD-3-Clause).
+pandas>=2.2

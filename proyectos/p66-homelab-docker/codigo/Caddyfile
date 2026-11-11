@@ -1,0 +1,15 @@
+﻿{
+	# Certificados locales: no son públicos, sirven para demostrar TLS en la máquina.
+	local_certs
+}
+
+# Entrada HTTP para probar rápido (solo en localhost).
+http://localhost {
+	reverse_proxy web:8000
+}
+
+# Entrada HTTPS con certificado local. En un servidor real esto sería un dominio público.
+https://tablon.localhost:8443 {
+	tls internal
+	reverse_proxy web:8000
+}

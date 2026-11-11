@@ -1,0 +1,39 @@
+== Puerta del proyecto P50 · modelo financiero de 3 estados ==
+fundamentales: 50 filas · 10 empresas · 5 ejercicios
+OK    datos: 50 filas · 10 empresas · 5 ejercicios
+identidades: beneficio 0.0 M€ · impuestos 0.1 M€ · patrimonio 0.0 M€
+OK    clave (empresa, ejercicio) única
+OK    cinco ejercicios por empresa: [5]
+OK    beneficio = EBITDA − dep − intereses − impuestos: error 0.00 M€
+OK    impuestos al 25 % del resultado positivo: error 0.10 M€
+OK    patrimonio = anterior + beneficio: error 0.00 M€
+OK    no hay impuestos negativos
+OK    las acciones no cambian dentro de una empresa
+balance: activo no corriente derivado positivo · mínimo 529.2 M€
+OK    activo no corriente derivado positivo en las 50 filas
+OK    ANC mínimo derivado: 529.2 M€
+OK    el balance histórico cuadra por la identidad derivada
+supuestos EMP-A: crecimiento 5.6% · margen 21.0% · coste deuda 3.5%
+OK    supuestos EMP-A: crecimiento 0.0563 · margen 0.2100 · coste 0.0350
+OK    los supuestos que no están en el CSV están declarados (caja, dividendos, deuda, impuestos)
+estados: 5 ejercicios · cuadre máximo 0.0000 M€ · caja final 1425.0 M€
+OK    estados: 5 ejercicios proyectados
+OK    activo = pasivo + patrimonio en cada ejercicio (cuadre máx 0.00e+00)
+OK    el flujo de caja sale de beneficio y depreciación
+OK    la caja proyectada no es negativa
+OK    2030 base: beneficio 326.39 · caja 1425.05 · patrimonio 3565.29
+supuestos EMP-A: crecimiento 5.6% · margen 21.0% · coste deuda 3.5%
+estados: 5 ejercicios · cuadre máximo 0.0000 M€ · caja final 1425.0 M€
+estados: 5 ejercicios · cuadre máximo 0.0000 M€ · caja final 894.8 M€
+escenarios: base beneficio acumulado 1454 M€ · adverso 891 M€ · diferencia -564 M€
+OK    escenarios: 4 métricas comparadas
+OK    el escenario adverso empeora beneficio, caja y patrimonio
+OK    beneficio acumulado base: 1454.49 M€
+OK    el adverso aplica los tres shocks declarados: crecimiento 0, margen −3 pp y deuda +150 pb
+OK    precio por acción dentro del rango del CSV (4,52–32,55 €)
+OK    el informe marca los supuestos y declara el límite de los datos
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 26
+RESULTADO: VERDE — todas las comprobaciones pasan

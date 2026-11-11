@@ -1,0 +1,3 @@
+# Python 3.10 o superior.
+# pandas: lectura del CSV y tabla de usuarios por cohorte (licencia BSD-3-Clause).
+pandas>=2.2

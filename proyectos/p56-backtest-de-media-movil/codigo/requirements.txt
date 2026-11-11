@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: serie por empresa, ventanas y salidas (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: raíz de 252, desviación y comprobaciones vectorizadas (licencia BSD-3-Clause).
+numpy>=1.26

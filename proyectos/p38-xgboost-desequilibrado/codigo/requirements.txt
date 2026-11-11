@@ -1,0 +1,7 @@
+# P38 · XGBoost con clases desequilibradas. Probado con Python 3.12.10, numpy 2.5.2, pandas 3.0.6,
+# scikit-learn 1.9.1 y xgboost 3.4.1.
+# Licencias: numpy, pandas y scikit-learn BSD-3-Clause; xgboost Apache-2.0.
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+xgboost>=2.0

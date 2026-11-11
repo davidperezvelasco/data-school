@@ -1,0 +1,13 @@
+{
+  "modelo": "smollm2:135m",
+  "modo": "simulado",
+  "prompts": 6,
+  "repeticiones": 3,
+  "calentamiento_descartado": true,
+  "medidas_utiles": 12,
+  "ttft_p50_ms": 212.91,
+  "ttft_p95_ms": 231.46,
+  "tokens_s_mediana": 36.62,
+  "memoria_mb_mediana": 270.4,
+  "licencia_modelo": "apache-2.0"
+}

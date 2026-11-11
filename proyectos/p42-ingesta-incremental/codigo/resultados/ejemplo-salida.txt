@@ -1,0 +1,30 @@
+== Puerta del proyecto P42 · ingesta incremental idempotente ==
+OK    snapshot: 400 filas · 12 columnas
+OK    snapshot: 20 carreras y 20 pilotos
+OK    snapshot: clave (carrera, piloto) única en las 400 filas
+OK    snapshot: 20 lotes de carreras, uno por carrera
+OK    carga 1: páginas 4 · nuevas 400 · hechas 400 · cuarentena 0
+OK    bruto: 20 entradas en el manifiesto
+OK    bruto inmutable: r07-e14a0b692485.json coincide con su sha256
+OK    hecho: 400 filas y clave única
+OK    auditoría: 20 carreras, todas ok
+OK    carga 2: nuevas 0 · saltadas 20 · hechas 400
+OK    bruto: sigue con 20 entradas, sin duplicar
+OK    auditoría 2: las 20 carreras se saltan
+OK    huecos: 40 + 40 + 20 filas nuevas y 1 saltada
+OK    huecos: 100 filas y carreras ['r01', 'r02', 'r03', 'r04', 'r05']
+OK    429: el tercer intento devuelve el payload
+OK    429: intentos ['error_429', 'error_429', 'ok']
+OK    429: esperas declaradas [1, 2]
+OK    esquema roto: 1 en cuarentena y 400 filas
+OK    esquema roto: motivo y payload original guardados
+OK    esquema roto: r21 no entra en la marca de agua
+OK    tipo malo: 400 filas y 2 entradas de cuarentena
+OK    tipo malo: el motivo del lote está registrado
+OK    openf1 sin red: {'sesiones': 1, 'pilotos': 20, 'posiciones': 3, 'circuito': 'Sakhir'}
+OK    sin red: requests.get nunca se llama al verificar
+OK    staging: fila buena tipada a int/float
+OK    staging: fila sin piloto rechazada por ['piloto_obligatorio']
+
+comprobaciones: 26
+RESULTADO: VERDE — todas las comprobaciones pasan

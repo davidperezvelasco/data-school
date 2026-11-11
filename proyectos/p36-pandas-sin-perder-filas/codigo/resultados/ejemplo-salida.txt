@@ -1,0 +1,39 @@
+== Puerta del proyecto P36 · pandas sin perder filas ==
+cargar: 180 filas × 4 columnas, todas como texto
+OK    origen: 180 filas × 4 columnas
+OK    origen: 0 nulos en las 4 columnas
+OK    origen: 180 fechas únicas
+limpiar: 180 entrada · 180 válidas · 0 rechazadas
+OK    limpieza: 180 -> 180 filas, 0 rechazos
+OK    tipo fecha: datetime64[us]
+OK    tipo unidades: Int64
+OK    tipo ingresos: float64
+grano: 180 días únicos · 3 tiendas · {'centro': 60, 'norte': 60, 'sur': 60} filas por tienda
+OK    grano: 180 días y {'centro': 60, 'norte': 60, 'sur': 60}
+agregar: 3 tiendas · 14295 unidades · 192292.08 EUR
+OK    por tienda: 3 filas
+OK    unidades totales: 14295
+OK    ingresos totales: 192292.08 EUR
+OK    centro: 4892 unidades y 65279.56 EUR
+meses: 6 · junio con 29 días (incompleto)
+OK    meses: 6
+OK    junio: 29 días, incompleto=True
+OK    febrero: 28 días, incompleto=False
+vista: original sin cambios · copia: solo cambia la copia
+OK    vista y copia: original intacto=True, copia modificada=True
+cargar: 9 filas × 4 columnas, todas como texto
+limpiar: 9 entrada · 3 válidas · 6 rechazadas (duplicado 1, fecha_invalida 1, ingresos_nulos_o_no_numericos 1, tienda_nula 1, unidades_nulas_o_no_numericas 2)
+OK    fixture sucio: 9 -> 3 válidas y 6 rechazadas
+OK    fixture sucio válido: 212 unidades y 2907.00 EUR
+OK    fixture sucio: motivos {'unidades_nulas_o_no_numericas': 2, 'ingresos_nulos_o_no_numericos': 1, 'fecha_invalida': 1, 'tienda_nula': 1, 'duplicado': 1}
+OK    el CSV original conserva su sha256
+cargar: 9 filas × 4 columnas, todas como texto
+limpiar: 9 entrada · 3 válidas · 6 rechazadas (duplicado 1, fecha_invalida 1, ingresos_nulos_o_no_numericos 1, tienda_nula 1, unidades_nulas_o_no_numericas 2)
+OK    salidas: ventas-limpio 180 filas, por-tienda 3 y cuarentena 6
+cargar: 180 filas × 4 columnas, todas como texto
+limpiar: 180 entrada · 180 válidas · 0 rechazadas
+OK    repetición: mismas 180 filas y mismo total
+OK    limpiar.py no hace peticiones de red
+
+comprobaciones: 23
+RESULTADO: VERDE — todas las comprobaciones pasan

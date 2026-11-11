@@ -1,0 +1,5 @@
+# P61 · Datos desbalanceados. Probado con Python 3.12.10, numpy 2.5.2, pandas 3.0.6 y scikit-learn 1.9.1.
+# Licencias: numpy BSD-3-Clause, pandas BSD-3-Clause, scikit-learn BSD-3-Clause.
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3

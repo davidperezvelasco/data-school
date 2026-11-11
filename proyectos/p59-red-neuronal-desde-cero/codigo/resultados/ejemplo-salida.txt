@@ -1,0 +1,41 @@
+== Puerta del proyecto P59 · red neuronal desde cero ==
+digitos: 1200 filas · 66 columnas · 120 por clase · píxeles 0–255
+validación: 10 clases · ids únicos True · media 74.3
+OK    datos: 1200 filas · 66 columnas
+OK    120 imágenes por dígito: {0: 120, 1: 120, 2: 120, 3: 120, 4: 120, 5: 120, 6: 120, 7: 120, 8: 120, 9: 120}
+OK    ids únicos y píxeles 0–255 (media 74.35)
+partición: 900 train · 300 test · 30 por clase en test
+OK    partición: 900 train · 300 test
+OK    30 imágenes de cada clase en test: [np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30), np.int64(30)]
+OK    train y test no comparten índices
+red: W1 (64, 16) · W2 (16, 10) · 1210 parámetros
+OK    arquitectura 64–16–10
+OK    parámetros totales: 1210
+OK    el forward encadena X·W1+b1, ReLU, A1·W2+b2 y softmax
+OK    las probabilidades de cada fila suman 1 y son finitas
+OK    las formas del gradiente coinciden con los pesos
+gradiente: 6 parámetros · error relativo máximo 4.68e-09 · tolerancia 1e-05
+OK    se comprueban 6 parámetros frente a los numéricos
+OK    error relativo máximo del gradiente: 4.68e-09 < 1e-05
+OK    el epsilon de las diferencias centrales está declarado (1e-4)
+entreno: pérdida 2.68 → 0.21 · acierto test 0.60
+OK    pérdida de train: 2.68 → 0.21
+OK    pérdida de test: 2.73 → 1.26
+OK    acierto: train 96.78% · test 59.67% (el hueco se declara)
+evaluación: acierto train 0.97 · test 0.60 · matriz 10×10 con 300
+OK    matriz 10×10 con 300 casos
+OK    precisión por clase con su n
+OK    la clase 9 acierta 8 de 30 (se declara la confusión)
+paisaje: rejilla 15×15 · pérdida 0.21 a 0.24 alrededor de W1[0,0] y W2[0,0]
+OK    paisaje: 225 puntos (15×15)
+OK    la rejilla mueve dos pesos con el resto fijos
+OK    el centro del paisaje es la pérdida del punto entrenado
+OK    el informe declara arquitectura y tolerancia del gradiente
+OK    el informe declara los casi duplicados y el límite de generalización
+OK    el informe publica el acierto de test junto al de train
+OK    NumPy puro: sin torch, keras ni tensorflow
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 29
+RESULTADO: VERDE — todas las comprobaciones pasan

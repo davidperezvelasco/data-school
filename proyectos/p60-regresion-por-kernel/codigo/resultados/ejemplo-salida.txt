@@ -1,0 +1,34 @@
+== Puerta del proyecto P60 · regresión por kernel ==
+ventas: 180 filas · 4 columnas · 180 días
+validación: 180 días consecutivos 2026-01-01 a 2026-06-29 · unidades 49–121 · junio 29 días
+OK    datos: 180 filas · 4 columnas · 180 días
+OK    180 días consecutivos de 2026-01-01 a 2026-06-29, sin nulos
+OK    tiendas en rotación: {'centro': 60, 'norte': 60, 'sur': 60}
+OK    rangos y totales: (49, 121) unidades · 192292.08 €
+OK    junio está incompleto (29 días) y se declara
+partición: 150 train (2026-01-01 a 2026-05-30) · 30 validación (2026-05-31 a 2026-06-29)
+OK    partición: 150 días de entrenamiento y 30 de validación
+OK    el corte es temporal: train hasta 2026-05-30, validación desde 2026-05-31
+OK    los días de la semana están calculados (0–6)
+OK    la predicción con h=7 es la media ponderada gaussiana normalizada
+OK    con h muy pequeño la estimación es el vecino más cercano
+barrido: h=21 RMSE validación 16.69 · base 17.23 · puntos efectivos 27.5
+OK    barrido: 7 anchos de banda a ambos lados de 7
+OK    RMSE de referencia trivial: 17.2337
+OK    h pequeño: RMSE de train 2.42 y de validación 38.29 (el ruido no generaliza)
+OK    el RMSE de train sube con h y el de validación baja: el compromiso se ve en la tabla
+OK    elegido por validación: h=21
+OK    RMSE de validación del elegido: 16.6886
+OK    el kernel supera al modelo trivial en validación
+sesgo-varianza: h=0.5 varianza 162.6 · h=21 varianza 8.6
+OK    7 anchos con 30 réplicas de bootstrap
+OK    la varianza baja al crecer h (162.62 → 8.62)
+OK    error² de validación = varianza + sesgo² (descomposición declarada)
+OK    ningún sesgo cuadrado negativo tras el recorte
+OK    el informe declara diaria, junio incompleto e ingresos derivada
+OK    el informe declara el ancho elegido, la extrapolación y el límite
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 25
+RESULTADO: VERDE — todas las comprobaciones pasan

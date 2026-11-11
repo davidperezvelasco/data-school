@@ -2,13 +2,13 @@
 
 **Fecha:** 2026-11-04
 
-**Total:** 459 conceptos repartidos en 13 fases (f00–f12).
+**Total:** 464 conceptos repartidos en 13 fases (f00–f12).
 
-**Qué es este documento.** El orden recomendado para leer los conceptos de cada fase, calculado a partir del campo `prerequisitos` del frontmatter de los 459 `.md`. No es una regla ni un requisito: es una recomendación derivada de los prerequisitos. Si un concepto se entiende sin haber leído los anteriores (o si ya los sabes), puedes leerlo antes; el orden solo evita empezar por el tejado.
+**Qué es este documento.** El orden recomendado para leer los conceptos de cada fase, calculado a partir del campo `prerequisitos` del frontmatter de los 464 `.md`. No es una regla ni un requisito: es una recomendación derivada de los prerequisitos. Si un concepto se entiende sin haber leído los anteriores (o si ya los sabes), puedes leerlo antes; el orden solo evita empezar por el tejado.
 
 ## Cómo se ha calculado
 
-1. Se lee el frontmatter (`id`, `titulo`, `fase`, `prerequisitos`) de los 459 `.md`; `prerequisitos` es una lista de `id` de otros conceptos.
+1. Se lee el frontmatter (`id`, `titulo`, `fase`, `prerequisitos`) de los 464 `.md`; `prerequisitos` es una lista de `id` de otros conceptos.
 2. Dentro de cada fase se construyen las aristas `prerequisito → concepto` usando **solo** prerequisitos que pertenecen a la misma fase.
 3. Se aplica el **orden topológico de Kahn**: en cada paso se elige el concepto sin prerequisitos pendientes cuyo `id` es alfabéticamente menor (desempate determinista). El mismo conjunto de entrada produce siempre el mismo orden.
 4. Los prerequisitos que están en **otra fase** no bloquean el orden dentro de la fase: se anotan como *prerequisitos externos* en la última columna, para que sepas qué conviene llevar leído de antes.
@@ -16,9 +16,9 @@
 
 ## Comprobaciones
 
-- Filas por fase: f00=14, f01=41, f02=26, f03=42, f04=61, f05=29, f06=49, f07=33, f08=22, f09=61, f10=32, f11=34, f12=15; suma **459**.
+- Filas por fase: f00=14, f01=41, f02=26, f03=43, f04=62, f05=29, f06=49, f07=33, f08=25, f09=61, f10=32, f11=34, f12=15; suma **464**.
 - Conceptos sin prerequisitos dentro de su fase (puntos de entrada): **66**.
-- Conceptos con prerequisitos de otra fase: **229** (394 referencias externas en total).
+- Conceptos con prerequisitos de otra fase: **232** (398 referencias externas en total).
 - `id` de prerrequisito que no existe como concepto: **0**.
 - Ciclos detectados: **0**.
 
@@ -29,17 +29,17 @@
 | f00 | Aprender a aprender | 14 | 2 | 0 | 0 |
 | f01 | Fundamentos matemáticos | 41 | 6 | 9 | 2 |
 | f02 | Inferencia y estadística | 26 | 1 | 20 | 11 |
-| f03 | Python, SQL y herramientas | 42 | 1 | 2 | 4 |
-| f04 | Ingeniería de datos | 61 | 6 | 33 | 22 |
+| f03 | Python, SQL y herramientas | 43 | 1 | 2 | 4 |
+| f04 | Ingeniería de datos | 62 | 6 | 33 | 22 |
 | f05 | Exploración y series temporales | 29 | 9 | 21 | 26 |
 | f06 | Machine learning clásico | 49 | 11 | 28 | 33 |
 | f07 | Deep learning | 33 | 3 | 28 | 27 |
-| f08 | LLMs e IA generativa | 22 | 2 | 14 | 16 |
+| f08 | LLMs e IA generativa | 25 | 2 | 17 | 19 |
 | f09 | Finanzas cuantitativas | 61 | 11 | 37 | 38 |
 | f10 | Algoritmos y estructuras | 32 | 3 | 8 | 11 |
 | f11 | Ingeniería de software | 34 | 6 | 21 | 20 |
 | f12 | Comunicación y carrera | 15 | 5 | 8 | 13 |
-| **Total** | **13 fases** | **459** | **66** | **229** | — |
+| **Total** | **13 fases** | **464** | **66** | **232** | — |
 
 ---
 
@@ -151,7 +151,7 @@
 | 25 | `pruebas-de-equivalencia-y-no-inferioridad` | Pruebas de equivalencia y no inferioridad | `contraste-de-hipotesis`, `errores-tipo-i-ii-y-potencia`, `intervalos-de-confianza`, `tamano-muestral`, `test-t` | — |
 | 26 | `tests-no-parametricos` | Tests no paramétricos | `anova`, `contraste-de-hipotesis`, `test-t` | `medidas-de-centralidad` (f01) |
 
-## f03 — Python, SQL y herramientas (42 conceptos)
+## f03 — Python, SQL y herramientas (43 conceptos)
 
 **Puntos de entrada (sin prerequisitos dentro de la fase):** `entorno-python`.
 
@@ -176,33 +176,34 @@
 | 15 | `pandas-fundamentos` | Pandas: fundamentos | `numpy-fundamentos`, `tipos-y-estructuras-python` | — |
 | 16 | `arrow-y-formatos-columnares` | Arrow y formatos columnares | `numpy-fundamentos`, `pandas-fundamentos` | — |
 | 17 | `datos-que-no-caben-en-memoria` | Datos que no caben en memoria | `arrow-y-formatos-columnares`, `ficheros-y-encoding`, `pandas-fundamentos` | — |
-| 18 | `regex-y-limpieza-de-texto` | Expresiones regulares | `ficheros-y-encoding`, `tipos-y-estructuras-python` | — |
-| 19 | `scraping-etico` | Web scraping responsable | `apis-y-peticiones-http`, `regex-y-limpieza-de-texto` | — |
-| 20 | `scripts-ejecutables-y-argumentos` | Scripts ejecutables y argumentos | `entorno-python`, `funciones-y-modulos` | — |
-| 21 | `sql-select-y-filtros` | SQL: consultas y filtros | `ficheros-y-encoding`, `tipos-y-estructuras-python` | — |
-| 22 | `sql-agregaciones-y-group-by` | SQL: agregaciones y GROUP BY | `sql-select-y-filtros` | — |
-| 23 | `calidad-de-datos` | Calidad de datos | `pandas-fundamentos`, `sql-agregaciones-y-group-by` | — |
-| 24 | `perfilado-de-datos` | Perfilado y EDA automático | `calidad-de-datos`, `pandas-fundamentos` | — |
-| 25 | `sql-joins` | SQL: uniones | `sql-select-y-filtros` | — |
-| 26 | `pandas-agrupaciones-y-joins` | Pandas: agrupaciones y uniones | `pandas-fundamentos`, `sql-agregaciones-y-group-by`, `sql-joins` | — |
-| 27 | `polars` | Polars | `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
-| 28 | `reformar-tablas-ancho-y-largo` | Reformar tablas: ancho y largo | `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
-| 29 | `series-temporales-en-pandas` | Series temporales en Pandas | `fechas-y-horas`, `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
-| 30 | `sql-indices-y-planes` | SQL: índices y planes | `sql-joins`, `sql-select-y-filtros` | — |
-| 31 | `sql-modelado-y-normalizacion` | SQL: modelado y normalización | `sql-agregaciones-y-group-by`, `sql-joins` | — |
-| 32 | `sql-subconsultas-y-cte` | SQL: subconsultas y CTE | `sql-agregaciones-y-group-by`, `sql-select-y-filtros` | — |
-| 33 | `sql-ventanas` | SQL: funciones de ventana | `sql-agregaciones-y-group-by`, `sql-subconsultas-y-cte` | — |
-| 34 | `terminal-y-shell` | Terminal y shell | `entorno-python`, `ficheros-y-encoding` | — |
-| 35 | `testing-con-pytest` | Tests con pytest | `entorno-python`, `pandas-fundamentos`, `tipos-y-estructuras-python` | — |
-| 36 | `tipado-y-linters` | Tipado y linters | `entorno-python`, `testing-con-pytest`, `tipos-y-estructuras-python` | — |
-| 37 | `transacciones-y-bloqueos` | Transacciones, aislamiento y bloqueos | `sql-modelado-y-normalizacion`, `sql-select-y-filtros` | — |
-| 38 | `vectorizacion` | Vectorización | `numpy-broadcasting`, `numpy-fundamentos` | — |
-| 39 | `vistas-y-copias` | Vistas, copias y aliasing | `numpy-fundamentos`, `tipos-y-estructuras-python` | — |
-| 40 | `clases-y-objetos` | Clases y objetos | `tipos-y-estructuras-python`, `vistas-y-copias` | — |
-| 41 | `visualizacion-matplotlib` | Visualización con Matplotlib | `numpy-fundamentos`, `pandas-fundamentos` | — |
-| 42 | `visualizacion-estadistica` | Visualización estadística | `visualizacion-matplotlib` | `cuantiles-y-percentiles` (f01), `medidas-de-centralidad` (f01), `medidas-de-dispersion` (f01) |
+| 18 | `rate-limit-y-cache-de-api` | Rate limit y caché de API | `apis-y-peticiones-http` | — |
+| 19 | `regex-y-limpieza-de-texto` | Expresiones regulares | `ficheros-y-encoding`, `tipos-y-estructuras-python` | — |
+| 20 | `scraping-etico` | Web scraping responsable | `apis-y-peticiones-http`, `regex-y-limpieza-de-texto` | — |
+| 21 | `scripts-ejecutables-y-argumentos` | Scripts ejecutables y argumentos | `entorno-python`, `funciones-y-modulos` | — |
+| 22 | `sql-select-y-filtros` | SQL: consultas y filtros | `ficheros-y-encoding`, `tipos-y-estructuras-python` | — |
+| 23 | `sql-agregaciones-y-group-by` | SQL: agregaciones y GROUP BY | `sql-select-y-filtros` | — |
+| 24 | `calidad-de-datos` | Calidad de datos | `pandas-fundamentos`, `sql-agregaciones-y-group-by` | — |
+| 25 | `perfilado-de-datos` | Perfilado y EDA automático | `calidad-de-datos`, `pandas-fundamentos` | — |
+| 26 | `sql-joins` | SQL: uniones | `sql-select-y-filtros` | — |
+| 27 | `pandas-agrupaciones-y-joins` | Pandas: agrupaciones y uniones | `pandas-fundamentos`, `sql-agregaciones-y-group-by`, `sql-joins` | — |
+| 28 | `polars` | Polars | `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
+| 29 | `reformar-tablas-ancho-y-largo` | Reformar tablas: ancho y largo | `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
+| 30 | `series-temporales-en-pandas` | Series temporales en Pandas | `fechas-y-horas`, `pandas-agrupaciones-y-joins`, `pandas-fundamentos` | — |
+| 31 | `sql-indices-y-planes` | SQL: índices y planes | `sql-joins`, `sql-select-y-filtros` | — |
+| 32 | `sql-modelado-y-normalizacion` | SQL: modelado y normalización | `sql-agregaciones-y-group-by`, `sql-joins` | — |
+| 33 | `sql-subconsultas-y-cte` | SQL: subconsultas y CTE | `sql-agregaciones-y-group-by`, `sql-select-y-filtros` | — |
+| 34 | `sql-ventanas` | SQL: funciones de ventana | `sql-agregaciones-y-group-by`, `sql-subconsultas-y-cte` | — |
+| 35 | `terminal-y-shell` | Terminal y shell | `entorno-python`, `ficheros-y-encoding` | — |
+| 36 | `testing-con-pytest` | Tests con pytest | `entorno-python`, `pandas-fundamentos`, `tipos-y-estructuras-python` | — |
+| 37 | `tipado-y-linters` | Tipado y linters | `entorno-python`, `testing-con-pytest`, `tipos-y-estructuras-python` | — |
+| 38 | `transacciones-y-bloqueos` | Transacciones, aislamiento y bloqueos | `sql-modelado-y-normalizacion`, `sql-select-y-filtros` | — |
+| 39 | `vectorizacion` | Vectorización | `numpy-broadcasting`, `numpy-fundamentos` | — |
+| 40 | `vistas-y-copias` | Vistas, copias y aliasing | `numpy-fundamentos`, `tipos-y-estructuras-python` | — |
+| 41 | `clases-y-objetos` | Clases y objetos | `tipos-y-estructuras-python`, `vistas-y-copias` | — |
+| 42 | `visualizacion-matplotlib` | Visualización con Matplotlib | `numpy-fundamentos`, `pandas-fundamentos` | — |
+| 43 | `visualizacion-estadistica` | Visualización estadística | `visualizacion-matplotlib` | `cuantiles-y-percentiles` (f01), `medidas-de-centralidad` (f01), `medidas-de-dispersion` (f01) |
 
-## f04 — Ingeniería de datos (61 conceptos)
+## f04 — Ingeniería de datos (62 conceptos)
 
 **Puntos de entrada (sin prerequisitos dentro de la fase):** `ciclo-de-vida-del-dato`, `compresion-y-codificacion`, `feature-store`, `mlops-y-cicd-de-modelos`, `normalizacion-vs-desnormalizacion`, `parquet-avro-orc`.
 
@@ -269,8 +270,9 @@
 | 57 | `spark-particiones-y-shuffle` | Spark: particiones y shuffle | `parquet-avro-orc`, `particionado-y-clustering`, `spark-fundamentos` | — |
 | 58 | `spark-joins-y-skew` | Spark: uniones y asimetría | `spark-fundamentos`, `spark-particiones-y-shuffle` | `sql-joins` (f03) |
 | 59 | `streaming-tiempo-real` | Streaming: ventanas y marcas de agua | `batch-vs-streaming`, `ingesta-incremental-y-cdc`, `kafka-y-colas` | — |
-| 60 | `ventanas-y-watermarks` | Ventanas y marcas de agua | `ingesta-incremental-y-cdc`, `kafka-y-colas`, `streaming-tiempo-real` | — |
-| 61 | `flink-y-procesamiento-de-eventos` | Flink y procesamiento de eventos | `streaming-tiempo-real`, `ventanas-y-watermarks` | — |
+| 60 | `protocolos-iot` | Protocolos IoT | `kafka-y-colas`, `streaming-tiempo-real` | — |
+| 61 | `ventanas-y-watermarks` | Ventanas y marcas de agua | `ingesta-incremental-y-cdc`, `kafka-y-colas`, `streaming-tiempo-real` | — |
+| 62 | `flink-y-procesamiento-de-eventos` | Flink y procesamiento de eventos | `streaming-tiempo-real`, `ventanas-y-watermarks` | — |
 
 ## f05 — Exploración y series temporales (29 conceptos)
 
@@ -410,11 +412,11 @@
 | 32 | `fine-tuning-y-lora` | Ajuste fino y LoRA | `optimizadores`, `tasas-de-aprendizaje-y-schedulers`, `transfer-learning` | `operaciones-matriciales` (f01) |
 | 33 | `transformers` | Transformers | `atencion`, `embeddings`, `normalizacion-por-lotes`, `retropropagacion`, `tokenizacion` | — |
 
-## f08 — LLMs e IA generativa (22 conceptos)
+## f08 — LLMs e IA generativa (25 conceptos)
 
 **Puntos de entrada (sin prerequisitos dentro de la fase):** `bases-de-datos-vectoriales`, `como-funciona-un-llm`.
 
-**Prerequisitos externos:** 14 conceptos dependen de 16 conceptos de otras fases; no bloquean el orden y se anotan en la última columna.
+**Prerequisitos externos:** 17 conceptos dependen de 19 conceptos de otras fases; no bloquean el orden y se anotan en la última columna.
 
 | orden | id | título | prerequisitos (en la fase) | prerequisitos externos |
 | ---: | --- | --- | --- | --- |
@@ -430,16 +432,19 @@
 | 10 | `economia-de-la-inferencia-propia` | Economía de la inferencia propia | `como-funciona-un-llm`, `coste-y-latencia` | `cuantizacion-y-destilacion` (f07) |
 | 11 | `modelos-multimodales` | Modelos multimodales | `como-funciona-un-llm`, `ventanas-de-contexto` | `embeddings` (f07) |
 | 12 | `motores-de-inferencia-para-llms` | Servir un LLM en abierto: motores y cuantización | `como-funciona-un-llm`, `coste-y-latencia`, `economia-de-la-inferencia-propia` | — |
-| 13 | `observabilidad-de-llms` | Observabilidad de una aplicación con LLM | `coste-y-latencia`, `evaluacion-de-llms`, `structured-output` | — |
-| 14 | `privacidad-y-datos-en-llms` | Privacidad de datos en LLMs | `bases-de-datos-vectoriales`, `coste-y-latencia` | — |
-| 15 | `rag-arquitectura` | RAG: arquitectura | `como-funciona-un-llm`, `ventanas-de-contexto` | — |
-| 16 | `agentes-y-herramientas` | Agentes y uso de herramientas | `como-funciona-un-llm`, `prompting`, `rag-arquitectura`, `structured-output` | — |
-| 17 | `alucinaciones-y-limites` | Alucinaciones y límites | `como-funciona-un-llm`, `prompting`, `rag-arquitectura`, `ventanas-de-contexto` | — |
-| 18 | `chunking-y-embeddings` | Troceado y embeddings | `rag-arquitectura` | `embeddings` (f07), `norma-y-distancias` (f01), `producto-punto-y-similitud` (f01), `tokenizacion` (f07) |
-| 19 | `fine-tuning-vs-rag` | Ajuste fino frente a RAG | `alucinaciones-y-limites`, `prompting`, `rag-arquitectura` | `fine-tuning-y-lora` (f07) |
-| 20 | `mcp-y-servidores-de-herramientas` | MCP y servidores de herramientas | `agentes-y-herramientas`, `structured-output` | — |
-| 21 | `reranking` | Reordenación | `bases-de-datos-vectoriales`, `chunking-y-embeddings`, `rag-arquitectura` | `embeddings` (f07), `metricas-de-ranking` (f06) |
-| 22 | `seguridad-y-prompt-injection` | Seguridad e inyección de prompts | `agentes-y-herramientas`, `como-funciona-un-llm`, `prompting` | — |
+| 13 | `benchmark-de-modelos-locales` | Benchmark de modelos locales | `coste-y-latencia`, `motores-de-inferencia-para-llms` | `bootstrap` (f02), `cuantiles-y-percentiles` (f01) |
+| 14 | `observabilidad-de-llms` | Observabilidad de una aplicación con LLM | `coste-y-latencia`, `evaluacion-de-llms`, `structured-output` | — |
+| 15 | `privacidad-y-datos-en-llms` | Privacidad de datos en LLMs | `bases-de-datos-vectoriales`, `coste-y-latencia` | — |
+| 16 | `rag-arquitectura` | RAG: arquitectura | `como-funciona-un-llm`, `ventanas-de-contexto` | — |
+| 17 | `agentes-y-herramientas` | Agentes y uso de herramientas | `como-funciona-un-llm`, `prompting`, `rag-arquitectura`, `structured-output` | — |
+| 18 | `alucinaciones-y-limites` | Alucinaciones y límites | `como-funciona-un-llm`, `prompting`, `rag-arquitectura`, `ventanas-de-contexto` | — |
+| 19 | `chunking-y-embeddings` | Troceado y embeddings | `rag-arquitectura` | `embeddings` (f07), `norma-y-distancias` (f01), `producto-punto-y-similitud` (f01), `tokenizacion` (f07) |
+| 20 | `deteccion-de-texto-ia` | Detección de texto generado por IA | `alucinaciones-y-limites`, `evaluacion-de-llms` | `matriz-de-confusion` (f06) |
+| 21 | `fine-tuning-vs-rag` | Ajuste fino frente a RAG | `alucinaciones-y-limites`, `prompting`, `rag-arquitectura` | `fine-tuning-y-lora` (f07) |
+| 22 | `mcp-y-servidores-de-herramientas` | MCP y servidores de herramientas | `agentes-y-herramientas`, `structured-output` | — |
+| 23 | `reranking` | Reordenación | `bases-de-datos-vectoriales`, `chunking-y-embeddings`, `rag-arquitectura` | `embeddings` (f07), `metricas-de-ranking` (f06) |
+| 24 | `evaluacion-de-rag` | Evaluación de RAG | `evaluacion-de-llms`, `rag-arquitectura`, `reranking` | `metricas-de-ranking` (f06) |
+| 25 | `seguridad-y-prompt-injection` | Seguridad e inyección de prompts | `agentes-y-herramientas`, `como-funciona-un-llm`, `prompting` | — |
 
 ## f09 — Finanzas cuantitativas (61 conceptos)
 

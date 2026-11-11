@@ -1,0 +1,75 @@
+{
+  "modelo": "all-MiniLM-L6-v2",
+  "licencia": "apache-2.0",
+  "dim": 16,
+  "capturado": "2026-11-07",
+  "nota": "Respuesta simulada y truncada a 16 dimensiones para el ejemplo: no se ha descargado nada del Hub. Los vectores son ilustrativos y reproducibles con la semilla del adaptador.",
+  "textos": [
+    {
+      "id": "R0001",
+      "texto": "el aparato es muy cómodo de usar. Lo recomiendo sin dudar.",
+      "vector": [
+        0.0,
+        0.0,
+        -0.377964,
+        0.0,
+        -0.377964,
+        0.0,
+        0.0,
+        -0.377964,
+        0.0,
+        0.0,
+        0.377964,
+        -0.377964,
+        0.0,
+        0.0,
+        -0.377964,
+        0.377964
+      ]
+    },
+    {
+      "id": "R0124",
+      "texto": "el paquete me ahorró una tarde entera. La verdad, repetiré la compra.",
+      "vector": [
+        0.0,
+        0.0,
+        -0.288675,
+        0.288675,
+        -0.288675,
+        -0.288675,
+        -0.288675,
+        0.0,
+        0.0,
+        0.57735,
+        0.0,
+        0.288675,
+        -0.288675,
+        0.0,
+        -0.288675,
+        0.0
+      ]
+    },
+    {
+      "id": "R0457",
+      "texto": "el aparato esperaba algo más. No está mal, pero tampoco destaca.",
+      "vector": [
+        -0.258199,
+        0.258199,
+        -0.258199,
+        0.0,
+        0.258199,
+        -0.516398,
+        0.0,
+        0.0,
+        -0.258199,
+        0.258199,
+        -0.516398,
+        -0.258199,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

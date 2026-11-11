@@ -1,0 +1,23 @@
+== Puerta del proyecto P54 · simulador de dados ==
+OK    parámetros: 6 caras · 100000 tiradas · semilla 20261109
+OK    muestra: 1000 tiradas en datos-ejemplo/tiradas-muestra.csv y coinciden con la semilla
+dado: 6 caras · valor esperado 3.5 · 100000 tiradas · semilla 20261109
+media observada: 3.49621 · diferencia -0.00379 · error estandar teorico 0.005401
+dentro de 2 errores estandar: si (|diferencia| = 0.003790)
+tabla por n: n=10: 4.10000 · n=100: 3.40000 · n=1000: 3.56700 · n=10000: 3.50150 · n=100000: 3.49621
+histograma por cara: [16722, 16557, 16822, 16702, 16671, 16526] (suma 100000)
+convergencia: error estandar 0.054006 a n=1000 y 0.005401 a n=100000
+OK    media frente a 3,5: |-0.00379| = 0.70 errores estándar (<= 3)
+OK    histograma: 6 caras y suma 100000 = 100000 tiradas
+OK    histograma: la cara menos frecuente sale 16526 veces y la más frecuente 16822 (sin caras vacías ni dobladas)
+OK    tabla por n: [10, 100, 1000, 10000, 100000]
+OK    tabla por n: el error estándar baja en cada fila
+OK    tabla por n: a n=100000 la diferencia es -0.00379 (< 0,02)
+OK    convergencia: la desviación de la media cae por 9.05 al pasar de n=1000 a n=100000 (teórico 10)
+OK    reproducibilidad: la misma semilla repite exactamente las primeras 1000 tiradas
+OK    otra semilla: las primeras 1000 tiradas cambian (el experimento depende de la semilla)
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 13
+RESULTADO: VERDE — todas las comprobaciones pasan

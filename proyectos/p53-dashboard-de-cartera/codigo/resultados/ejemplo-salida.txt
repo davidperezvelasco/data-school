@@ -1,0 +1,37 @@
+== Puerta del proyecto P53 · dashboard de cartera ==
+panel: 360 filas · 60 meses · 6 activos
+matriz: 60 meses × 6 activos · 0 huecos
+OK    panel: 360 filas · 60 meses · 6 activos
+OK    claves (mes, activo) únicas y sin huecos
+OK    activos: ['accion-a', 'accion-b', 'accion-c', 'accion-d', 'accion-e', 'indice']
+OK    todos los retornos están en tanto por uno dentro de [−1, 1]
+riqueza: índice 0.935 · media de las 5 acciones 0.982
+OK    índice: riqueza final 0.935217
+OK    la riqueza final es prod(1 + retorno)
+OK    el retorno total se compone (producto), no se suma
+pesos: 5 activos · suma 1.0000
+OK    la suma de pesos es 1.0000
+OK    los cinco pesos son equiponderados (0,2 cada uno)
+OK    la cartera es la media ponderada de los retornos
+OK    cartera: -0.89% anual · volatilidad 8.38%
+OK    drawdown máximo sobre la riqueza: 19.18%
+OK    Sharpe con tasa 0 % declarada: -0.11
+OK    la tasa libre de riesgo del Sharpe está declarada (0 %)
+benchmark: cartera -0.9% vs índice -1.3% · beta 0.02 · alfa mensual -0.04%
+OK    índice: -1.33% anual · volatilidad 6.66%
+OK    beta frente al índice: 0.0164
+OK    alfa mensual: -0.0441%
+OK    cartera e índice se comparan con los mismos 60 meses
+aportación: accion-e lidera con 0.019 · correlación con el índice 0.04
+OK    aportación: 5 activos
+OK    más aporta accion-e: 0.0186
+OK    las correlaciones con el índice están en [−1, 1]
+OK    el panel tiene asignación, riesgo, aportación, lectura y límite
+OK    el panel enseña la suma de pesos y el drawdown de la cartera
+OK    el panel no se presenta como recomendación
+OK    la lectura declara el límite y el beta bajo
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 27
+RESULTADO: VERDE — todas las comprobaciones pasan

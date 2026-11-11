@@ -1,0 +1,3 @@
+# P36 · limpieza y agregación con pandas. Probado con Python 3.12.10 y pandas 3.0.6.
+# pandas (licencia BSD-3-Clause) lee el CSV, convierte tipos y agrupa; el resto es biblioteca estándar.
+pandas>=2.0

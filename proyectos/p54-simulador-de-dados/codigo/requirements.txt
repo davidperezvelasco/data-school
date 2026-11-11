@@ -1,0 +1,6 @@
+# P54 · Simulador de dados
+# NumPy genera las tiradas y calcula las medias acumuladas; el resto es biblioteca estándar.
+numpy>=1.26,<3
+# matplotlib es opcional: solo se necesita para `python simulador.py --figura`.
+# Descomenta esta línea si quieres guardar las figuras.
+# matplotlib>=3.8

@@ -1,0 +1,5 @@
+# Este proyecto no tiene dependencias de Python en el host: todo corre en contenedores.
+# - db:    postgres:16-alpine (imagen oficial, licencia PostgreSQL)
+# - web:   python:3.12-slim + psycopg[binary] (LGPL con excepciones; ver README)
+# - proxy: caddy:2-alpine (Apache-2.0)
+# El verificador usa PyYAML si esta disponible; si no, hace una comprobacion de texto.

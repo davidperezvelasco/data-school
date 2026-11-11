@@ -1,0 +1,27 @@
+== Puerta del proyecto P55 · Kelly: 5 %, 20 % y 60 % de la banca ==
+OK    parámetros: 100 replicas de 10000 apuestas · p(gana)=0.55 · semilla 20261110
+OK    fraccion de Kelly: 10.00 % de la banca
+OK    crecimiento teorico: g(5 %)=+0.003753 · g(20 %)=-0.000138 · g(60 %)=-0.153829
+OK    crecimiento teorico: el 5 % crece más que el 20 % y el 60 % pierde (no es más apuesta, más crecimiento)
+moneda: p(gana)=0.55 · pago 1:1 · banca inicial 1000 · 100 replicas de 10000 apuestas · semilla 20261110
+kelly: fraccion optima 10.00 % de la banca
+fraccion 5 %: crecimiento/apuesta +0.003788 · banca final mediana 2.815e+19 · ruina 0.0 % · peor caida 96.1 %
+fraccion 20 %: crecimiento/apuesta +0.000006 · banca final mediana 1.043e+03 · ruina 85.0 % · peor caida 100.0 %
+fraccion 60 %: crecimiento/apuesta -0.153338 · banca final mediana 0.000e+00 · ruina 100.0 % · peor caida 100.0 %
+crecimiento teorico: g(5 %)=+0.003753 · g(20 %)=-0.000138 · g(60 %)=-0.153829
+OK    ruina: el 60 % arruina 100.0 % frente a 85.0 % del 20 %
+OK    ruina: la fracción del 60 % arruina al menos 9 de cada 10 réplicas (100.0 %)
+OK    crecimiento: +0.00379 > +0.00001 > -0.15334 por apuesta
+OK    crecimiento: lo medido coincide con el g(f) calculado antes de simular (tolerancia 0,003 por apuesta)
+OK    banca final mediana: 5 % > 1.000, 20 % > 1 y 60 % por debajo de 1
+OK    secuencia compartida: matriz gana de forma (100, 10000)
+OK    secuencia compartida: proporcion de caras 0.5504 (declarada 0.55)
+OK    secuencia compartida: la banca final de la replica 0 se reconstruye a mano en las tres fracciones
+OK    reproducibilidad: la misma semilla repite la secuencia de caras
+OK    reproducibilidad: las tres trayectorias se repiten exactamente
+OK    muestra: 1000 apuestas en datos-ejemplo/moneda-muestra.csv y coinciden con la semilla
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 17
+RESULTADO: VERDE — todas las comprobaciones pasan

@@ -1,0 +1,2 @@
+precio,strike,plazo_anyos,tasa,volatilidad_diaria,volatilidad_anual,tipo,semilla,caminos,precio_bs,precio_mc,error_estandar,diferencia
+93.81,95.00,0.246575,0.0200,0.011643,0.222440,call,20261112,1000000,3.796263,3.792085,0.006206,-0.004179

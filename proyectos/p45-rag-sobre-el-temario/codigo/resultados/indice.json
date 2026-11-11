@@ -1,0 +1,1091 @@
+{
+  "criterio": {
+    "unidad": "documento",
+    "max_palabras": 80,
+    "solapamiento": 0,
+    "por_que": "documentos de 23-74 palabras: un fragmento por documento conserva el contexto y no corta frases"
+  },
+  "vocabulario": 897,
+  "fragmentos": [
+    {
+      "fragmento_id": "FDOC001",
+      "documento": "DOC001",
+      "tema": "datos",
+      "titulo": "Un pipeline idempotente",
+      "nivel": "básico",
+      "texto": "Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC002",
+      "documento": "DOC002",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "básico",
+      "texto": "Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC003",
+      "documento": "DOC003",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "básico",
+      "texto": "Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas.",
+      "palabras": 48
+    },
+    {
+      "fragmento_id": "FDOC004",
+      "documento": "DOC004",
+      "tema": "datos",
+      "titulo": "Contratos de esquema",
+      "nivel": "básico",
+      "texto": "Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos. El backfill de un mes debe poder lanzarse sin tocar los datos de los meses siguientes. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC005",
+      "documento": "DOC005",
+      "tema": "datos",
+      "titulo": "Particionado de tablas",
+      "nivel": "básico",
+      "texto": "Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas.",
+      "palabras": 32
+    },
+    {
+      "fragmento_id": "FDOC006",
+      "documento": "DOC006",
+      "tema": "datos",
+      "titulo": "Contratos de esquema",
+      "nivel": "básico",
+      "texto": "Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas.",
+      "palabras": 32
+    },
+    {
+      "fragmento_id": "FDOC007",
+      "documento": "DOC007",
+      "tema": "datos",
+      "titulo": "Backfill sin sorpresas",
+      "nivel": "básico",
+      "texto": "La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles. Un proceso idempotente se puede repetir sin duplicar filas; eso salva los reintentos de madrugada. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC008",
+      "documento": "DOC008",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "intermedio",
+      "texto": "Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos. Particionar por fecha reduce el coste de las consultas, pero obliga a mantener el catálogo al día. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día.",
+      "palabras": 53
+    },
+    {
+      "fragmento_id": "FDOC009",
+      "documento": "DOC009",
+      "tema": "datos",
+      "titulo": "Particionado de tablas",
+      "nivel": "intermedio",
+      "texto": "Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "palabras": 35
+    },
+    {
+      "fragmento_id": "FDOC010",
+      "documento": "DOC010",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "intermedio",
+      "texto": "Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas. Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre. El backfill de un mes debe poder lanzarse sin tocar los datos de los meses siguientes.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC011",
+      "documento": "DOC011",
+      "tema": "datos",
+      "titulo": "Backfill sin sorpresas",
+      "nivel": "intermedio",
+      "texto": "Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre. Particionar por fecha reduce el coste de las consultas, pero obliga a mantener el catálogo al día. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC012",
+      "documento": "DOC012",
+      "tema": "datos",
+      "titulo": "Particionado de tablas",
+      "nivel": "intermedio",
+      "texto": "Particionar por fecha reduce el coste de las consultas, pero obliga a mantener el catálogo al día. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "palabras": 48
+    },
+    {
+      "fragmento_id": "FDOC013",
+      "documento": "DOC013",
+      "tema": "datos",
+      "titulo": "Backfill sin sorpresas",
+      "nivel": "intermedio",
+      "texto": "La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles. Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre.",
+      "palabras": 30
+    },
+    {
+      "fragmento_id": "FDOC014",
+      "documento": "DOC014",
+      "tema": "datos",
+      "titulo": "Contratos de esquema",
+      "nivel": "intermedio",
+      "texto": "La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles. Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos. Particionar por fecha reduce el coste de las consultas, pero obliga a mantener el catálogo al día.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC015",
+      "documento": "DOC015",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "avanzado",
+      "texto": "Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas.",
+      "palabras": 48
+    },
+    {
+      "fragmento_id": "FDOC016",
+      "documento": "DOC016",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "avanzado",
+      "texto": "Un proceso idempotente se puede repetir sin duplicar filas; eso salva los reintentos de madrugada. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "palabras": 31
+    },
+    {
+      "fragmento_id": "FDOC017",
+      "documento": "DOC017",
+      "tema": "datos",
+      "titulo": "Calidad de datos",
+      "nivel": "avanzado",
+      "texto": "Un proceso idempotente se puede repetir sin duplicar filas; eso salva los reintentos de madrugada. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día.",
+      "palabras": 34
+    },
+    {
+      "fragmento_id": "FDOC018",
+      "documento": "DOC018",
+      "tema": "datos",
+      "titulo": "Contratos de esquema",
+      "nivel": "avanzado",
+      "texto": "Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. Un proceso idempotente se puede repetir sin duplicar filas; eso salva los reintentos de madrugada.",
+      "palabras": 34
+    },
+    {
+      "fragmento_id": "FDOC019",
+      "documento": "DOC019",
+      "tema": "datos",
+      "titulo": "Backfill sin sorpresas",
+      "nivel": "avanzado",
+      "texto": "El backfill de un mes debe poder lanzarse sin tocar los datos de los meses siguientes. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles. Un contrato de esquema fija los tipos y las columnas obligatorias antes de que lleguen los datos.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC020",
+      "documento": "DOC020",
+      "tema": "datos",
+      "titulo": "Un pipeline idempotente",
+      "nivel": "avanzado",
+      "texto": "Los nulos se cuentan, se clasifican y se documentan, no se rellenan por costumbre. Un proceso idempotente se puede repetir sin duplicar filas; eso salva los reintentos de madrugada. Particionar por fecha reduce el coste de las consultas, pero obliga a mantener el catálogo al día.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC021",
+      "documento": "DOC021",
+      "tema": "f1",
+      "titulo": "Estrategia de neumáticos",
+      "nivel": "básico",
+      "texto": "El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. En mojado la trazada cambia y el piloto levanta el pie antes de la curva para no bloquear las ruedas. La estrategia a una parada gana carreras con asfalto frío y neumáticos que aguantan.",
+      "palabras": 74
+    },
+    {
+      "fragmento_id": "FDOC022",
+      "documento": "DOC022",
+      "tema": "f1",
+      "titulo": "La ventana de parada",
+      "nivel": "básico",
+      "texto": "El compuesto blando da una vuelta más rápida, pero se degrada antes en las curvas lentas. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 34
+    },
+    {
+      "fragmento_id": "FDOC023",
+      "documento": "DOC023",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "básico",
+      "texto": "La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado.",
+      "palabras": 35
+    },
+    {
+      "fragmento_id": "FDOC024",
+      "documento": "DOC024",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "básico",
+      "texto": "La telemetría muestra la velocidad, el freno y el acelerador en cada metro del circuito. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC025",
+      "documento": "DOC025",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "básico",
+      "texto": "La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. El subviraje aparece cuando el coche no gira lo suficiente; el sobreviraje, cuando gira de más. Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado.",
+      "palabras": 51
+    },
+    {
+      "fragmento_id": "FDOC026",
+      "documento": "DOC026",
+      "tema": "f1",
+      "titulo": "La ventana de parada",
+      "nivel": "básico",
+      "texto": "Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado. La estrategia a una parada gana carreras con asfalto frío y neumáticos que aguantan. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC027",
+      "documento": "DOC027",
+      "tema": "f1",
+      "titulo": "Estrategia de neumáticos",
+      "nivel": "básico",
+      "texto": "En mojado la trazada cambia y el piloto levanta el pie antes de la curva para no bloquear las ruedas. Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado.",
+      "palabras": 37
+    },
+    {
+      "fragmento_id": "FDOC028",
+      "documento": "DOC028",
+      "tema": "f1",
+      "titulo": "Clasificación bajo la lluvia",
+      "nivel": "intermedio",
+      "texto": "Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 35
+    },
+    {
+      "fragmento_id": "FDOC029",
+      "documento": "DOC029",
+      "tema": "f1",
+      "titulo": "Clasificación bajo la lluvia",
+      "nivel": "intermedio",
+      "texto": "El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo. En mojado la trazada cambia y el piloto levanta el pie antes de la curva para no bloquear las ruedas. El subviraje aparece cuando el coche no gira lo suficiente; el sobreviraje, cuando gira de más.",
+      "palabras": 58
+    },
+    {
+      "fragmento_id": "FDOC030",
+      "documento": "DOC030",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "intermedio",
+      "texto": "El subviraje aparece cuando el coche no gira lo suficiente; el sobreviraje, cuando gira de más. El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo.",
+      "palabras": 38
+    },
+    {
+      "fragmento_id": "FDOC031",
+      "documento": "DOC031",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "intermedio",
+      "texto": "La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo.",
+      "palabras": 40
+    },
+    {
+      "fragmento_id": "FDOC032",
+      "documento": "DOC032",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "intermedio",
+      "texto": "El subviraje aparece cuando el coche no gira lo suficiente; el sobreviraje, cuando gira de más. El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo. El compuesto blando da una vuelta más rápida, pero se degrada antes en las curvas lentas.",
+      "palabras": 54
+    },
+    {
+      "fragmento_id": "FDOC033",
+      "documento": "DOC033",
+      "tema": "f1",
+      "titulo": "La ventana de parada",
+      "nivel": "intermedio",
+      "texto": "Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 35
+    },
+    {
+      "fragmento_id": "FDOC034",
+      "documento": "DOC034",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "intermedio",
+      "texto": "La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. En mojado la trazada cambia y el piloto levanta el pie antes de la curva para no bloquear las ruedas. El compuesto blando da una vuelta más rápida, pero se degrada antes en las curvas lentas.",
+      "palabras": 54
+    },
+    {
+      "fragmento_id": "FDOC035",
+      "documento": "DOC035",
+      "tema": "f1",
+      "titulo": "Estrategia de neumáticos",
+      "nivel": "avanzado",
+      "texto": "El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. La estrategia a una parada gana carreras con asfalto frío y neumáticos que aguantan.",
+      "palabras": 54
+    },
+    {
+      "fragmento_id": "FDOC036",
+      "documento": "DOC036",
+      "tema": "f1",
+      "titulo": "La ventana de parada",
+      "nivel": "avanzado",
+      "texto": "El subviraje aparece cuando el coche no gira lo suficiente; el sobreviraje, cuando gira de más. La estrategia a una parada gana carreras con asfalto frío y neumáticos que aguantan. Con el coche de seguridad en pista, la parada sale más barata porque el pelotón va agrupado.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC037",
+      "documento": "DOC037",
+      "tema": "f1",
+      "titulo": "La ventana de parada",
+      "nivel": "avanzado",
+      "texto": "En mojado la trazada cambia y el piloto levanta el pie antes de la curva para no bloquear las ruedas. La telemetría muestra la velocidad, el freno y el acelerador en cada metro del circuito. El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo.",
+      "palabras": 57
+    },
+    {
+      "fragmento_id": "FDOC038",
+      "documento": "DOC038",
+      "tema": "f1",
+      "titulo": "Estrategia de neumáticos",
+      "nivel": "avanzado",
+      "texto": "La telemetría muestra la velocidad, el freno y el acelerador en cada metro del circuito. La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC039",
+      "documento": "DOC039",
+      "tema": "f1",
+      "titulo": "El efecto del DRS",
+      "nivel": "avanzado",
+      "texto": "El DRS solo se abre en las zonas marcadas y cuando la distancia al coche de delante es menor de un segundo. La telemetría muestra la velocidad, el freno y el acelerador en cada metro del circuito. El compuesto blando da una vuelta más rápida, pero se degrada antes en las curvas lentas.",
+      "palabras": 53
+    },
+    {
+      "fragmento_id": "FDOC040",
+      "documento": "DOC040",
+      "tema": "f1",
+      "titulo": "Telemetría de una vuelta",
+      "nivel": "avanzado",
+      "texto": "La ventana de parada depende del desgaste y del tráfico; parar en la vuelta equivocada cuesta cinco segundos. El compuesto blando da una vuelta más rápida, pero se degrada antes en las curvas lentas. La telemetría muestra la velocidad, el freno y el acelerador en cada metro del circuito.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC041",
+      "documento": "DOC041",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "básico",
+      "texto": "La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. Las transiciones rápidas aprovechan el desorden del rival tras perder el balón.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC042",
+      "documento": "DOC042",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "básico",
+      "texto": "La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. Un córner bien ensayado tiene más valor que un centro al azar desde la banda. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC043",
+      "documento": "DOC043",
+      "tema": "futbol",
+      "titulo": "Presión alta",
+      "nivel": "básico",
+      "texto": "La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo. Las transiciones rápidas aprovechan el desorden del rival tras perder el balón.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC044",
+      "documento": "DOC044",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "básico",
+      "texto": "Un córner bien ensayado tiene más valor que un centro al azar desde la banda. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. El portero también inicia el juego: su pase largo cambia la altura de la presión.",
+      "palabras": 63
+    },
+    {
+      "fragmento_id": "FDOC045",
+      "documento": "DOC045",
+      "tema": "futbol",
+      "titulo": "Transiciones",
+      "nivel": "básico",
+      "texto": "La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica.",
+      "palabras": 34
+    },
+    {
+      "fragmento_id": "FDOC046",
+      "documento": "DOC046",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "básico",
+      "texto": "El portero también inicia el juego: su pase largo cambia la altura de la presión. Un córner bien ensayado tiene más valor que un centro al azar desde la banda. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo.",
+      "palabras": 63
+    },
+    {
+      "fragmento_id": "FDOC047",
+      "documento": "DOC047",
+      "tema": "futbol",
+      "titulo": "Presión alta",
+      "nivel": "básico",
+      "texto": "La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. Un córner bien ensayado tiene más valor que un centro al azar desde la banda.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC048",
+      "documento": "DOC048",
+      "tema": "futbol",
+      "titulo": "Transiciones",
+      "nivel": "intermedio",
+      "texto": "El portero también inicia el juego: su pase largo cambia la altura de la presión. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC049",
+      "documento": "DOC049",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "intermedio",
+      "texto": "El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. Los datos de carrera no miden la inteligencia táctica; miden cuánto y cómo se corre. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC050",
+      "documento": "DOC050",
+      "tema": "futbol",
+      "titulo": "Presión alta",
+      "nivel": "intermedio",
+      "texto": "El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC051",
+      "documento": "DOC051",
+      "tema": "futbol",
+      "titulo": "xG y calidad de ocasión",
+      "nivel": "intermedio",
+      "texto": "El portero también inicia el juego: su pase largo cambia la altura de la presión. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC052",
+      "documento": "DOC052",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "intermedio",
+      "texto": "Las transiciones rápidas aprovechan el desorden del rival tras perder el balón. Los datos de carrera no miden la inteligencia táctica; miden cuánto y cómo se corre. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC053",
+      "documento": "DOC053",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "intermedio",
+      "texto": "Los datos de carrera no miden la inteligencia táctica; miden cuánto y cómo se corre. Un córner bien ensayado tiene más valor que un centro al azar desde la banda. Las transiciones rápidas aprovechan el desorden del rival tras perder el balón.",
+      "palabras": 42
+    },
+    {
+      "fragmento_id": "FDOC054",
+      "documento": "DOC054",
+      "tema": "futbol",
+      "titulo": "Transiciones",
+      "nivel": "intermedio",
+      "texto": "La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. Las transiciones rápidas aprovechan el desorden del rival tras perder el balón. Un córner bien ensayado tiene más valor que un centro al azar desde la banda.",
+      "palabras": 42
+    },
+    {
+      "fragmento_id": "FDOC055",
+      "documento": "DOC055",
+      "tema": "futbol",
+      "titulo": "Presión alta",
+      "nivel": "avanzado",
+      "texto": "El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC056",
+      "documento": "DOC056",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "avanzado",
+      "texto": "Las transiciones rápidas aprovechan el desorden del rival tras perder el balón. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC057",
+      "documento": "DOC057",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "avanzado",
+      "texto": "El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. El portero también inicia el juego: su pase largo cambia la altura de la presión.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC058",
+      "documento": "DOC058",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "avanzado",
+      "texto": "Las transiciones rápidas aprovechan el desorden del rival tras perder el balón. El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. El xG estima la probabilidad de gol de cada disparo a partir de la distancia y el ángulo.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC059",
+      "documento": "DOC059",
+      "tema": "futbol",
+      "titulo": "Balón parado",
+      "nivel": "avanzado",
+      "texto": "La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica. Un córner bien ensayado tiene más valor que un centro al azar desde la banda. El portero también inicia el juego: su pase largo cambia la altura de la presión.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC060",
+      "documento": "DOC060",
+      "tema": "futbol",
+      "titulo": "El mediocentro",
+      "nivel": "avanzado",
+      "texto": "El mediocentro organiza la salida y equilibra al equipo cuando los laterales suben. La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. Las transiciones rápidas aprovechan el desorden del rival tras perder el balón.",
+      "palabras": 44
+    },
+    {
+      "fragmento_id": "FDOC061",
+      "documento": "DOC061",
+      "tema": "finanzas",
+      "titulo": "El ratio de Sharpe",
+      "nivel": "básico",
+      "texto": "El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia.",
+      "palabras": 47
+    },
+    {
+      "fragmento_id": "FDOC062",
+      "documento": "DOC062",
+      "tema": "finanzas",
+      "titulo": "Rebalanceo trimestral",
+      "nivel": "básico",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal.",
+      "palabras": 32
+    },
+    {
+      "fragmento_id": "FDOC063",
+      "documento": "DOC063",
+      "tema": "finanzas",
+      "titulo": "Costes de transacción",
+      "nivel": "básico",
+      "texto": "El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC064",
+      "documento": "DOC064",
+      "tema": "finanzas",
+      "titulo": "Rebalanceo trimestral",
+      "nivel": "básico",
+      "texto": "El valor en riesgo resume la pérdida esperada en un horizonte y un nivel de confianza. Diversificar reduce el riesgo específico, pero no el riesgo de mercado. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo. Rebalancear la cartera cada trimestre mantiene los pesos objetivo y obliga a vender lo que ha subido.",
+      "palabras": 61
+    },
+    {
+      "fragmento_id": "FDOC065",
+      "documento": "DOC065",
+      "tema": "finanzas",
+      "titulo": "Riesgo de cartera",
+      "nivel": "básico",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El valor en riesgo resume la pérdida esperada en un horizonte y un nivel de confianza. Diversificar reduce el riesgo específico, pero no el riesgo de mercado.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC066",
+      "documento": "DOC066",
+      "tema": "finanzas",
+      "titulo": "Diversificación",
+      "nivel": "básico",
+      "texto": "Diversificar reduce el riesgo específico, pero no el riesgo de mercado. Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC067",
+      "documento": "DOC067",
+      "tema": "finanzas",
+      "titulo": "Diversificación",
+      "nivel": "básico",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC068",
+      "documento": "DOC068",
+      "tema": "finanzas",
+      "titulo": "Costes de transacción",
+      "nivel": "intermedio",
+      "texto": "Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal. Diversificar reduce el riesgo específico, pero no el riesgo de mercado. El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida.",
+      "palabras": 40
+    },
+    {
+      "fragmento_id": "FDOC069",
+      "documento": "DOC069",
+      "tema": "finanzas",
+      "titulo": "Diversificación",
+      "nivel": "intermedio",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC070",
+      "documento": "DOC070",
+      "tema": "finanzas",
+      "titulo": "Rebalanceo trimestral",
+      "nivel": "intermedio",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC071",
+      "documento": "DOC071",
+      "tema": "finanzas",
+      "titulo": "Riesgo de cartera",
+      "nivel": "intermedio",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia. El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida.",
+      "palabras": 46
+    },
+    {
+      "fragmento_id": "FDOC072",
+      "documento": "DOC072",
+      "tema": "finanzas",
+      "titulo": "Riesgo de cartera",
+      "nivel": "intermedio",
+      "texto": "Rebalancear la cartera cada trimestre mantiene los pesos objetivo y obliga a vender lo que ha subido. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC073",
+      "documento": "DOC073",
+      "tema": "finanzas",
+      "titulo": "El ratio de Sharpe",
+      "nivel": "intermedio",
+      "texto": "La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia. El valor en riesgo resume la pérdida esperada en un horizonte y un nivel de confianza. Diversificar reduce el riesgo específico, pero no el riesgo de mercado.",
+      "palabras": 61
+    },
+    {
+      "fragmento_id": "FDOC074",
+      "documento": "DOC074",
+      "tema": "finanzas",
+      "titulo": "Rebalanceo trimestral",
+      "nivel": "intermedio",
+      "texto": "Diversificar reduce el riesgo específico, pero no el riesgo de mercado. El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida. Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal.",
+      "palabras": 56
+    },
+    {
+      "fragmento_id": "FDOC075",
+      "documento": "DOC075",
+      "tema": "finanzas",
+      "titulo": "Riesgo de cartera",
+      "nivel": "avanzado",
+      "texto": "Una cartera con beta alta amplifica los movimientos del índice, tanto para bien como para mal. El ratio de Sharpe divide el exceso de rentabilidad entre la volatilidad asumida.",
+      "palabras": 29
+    },
+    {
+      "fragmento_id": "FDOC076",
+      "documento": "DOC076",
+      "tema": "finanzas",
+      "titulo": "Riesgo de cartera",
+      "nivel": "avanzado",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El valor en riesgo resume la pérdida esperada en un horizonte y un nivel de confianza. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC077",
+      "documento": "DOC077",
+      "tema": "finanzas",
+      "titulo": "Costes de transacción",
+      "nivel": "avanzado",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. Diversificar reduce el riesgo específico, pero no el riesgo de mercado. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia.",
+      "palabras": 44
+    },
+    {
+      "fragmento_id": "FDOC078",
+      "documento": "DOC078",
+      "tema": "finanzas",
+      "titulo": "El ratio de Sharpe",
+      "nivel": "avanzado",
+      "texto": "El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia. Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El valor en riesgo resume la pérdida esperada en un horizonte y un nivel de confianza.",
+      "palabras": 49
+    },
+    {
+      "fragmento_id": "FDOC079",
+      "documento": "DOC079",
+      "tema": "finanzas",
+      "titulo": "Diversificación",
+      "nivel": "avanzado",
+      "texto": "Rebalancear la cartera cada trimestre mantiene los pesos objetivo y obliga a vender lo que ha subido. La correlación entre activos cambia en las crisis: lo que era diversificación se vuelve un solo riesgo.",
+      "palabras": 34
+    },
+    {
+      "fragmento_id": "FDOC080",
+      "documento": "DOC080",
+      "tema": "finanzas",
+      "titulo": "Diversificación",
+      "nivel": "avanzado",
+      "texto": "Un drawdown del 30 % exige un 43 % de subida para recuperar el nivel anterior. El coste de ejecución se come buena parte de la ventaja de una estrategia de alta frecuencia.",
+      "palabras": 33
+    },
+    {
+      "fragmento_id": "FDOC081",
+      "documento": "DOC081",
+      "tema": "energia",
+      "titulo": "Eólica y huecos de generación",
+      "nivel": "básico",
+      "texto": "Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. La red necesita reservas de potencia para mantener la frecuencia estable. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 41
+    },
+    {
+      "fragmento_id": "FDOC082",
+      "documento": "DOC082",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "básico",
+      "texto": "La demanda industrial se puede desplazar para evitar las horas más caras del día. Un contrato de precio fijo traslada el riesgo del mercado al comercializador. La generación solar hunde el precio al mediodía y desaparece al ponerse el sol.",
+      "palabras": 40
+    },
+    {
+      "fragmento_id": "FDOC083",
+      "documento": "DOC083",
+      "tema": "energia",
+      "titulo": "Almacenamiento en baterías",
+      "nivel": "básico",
+      "texto": "La generación solar hunde el precio al mediodía y desaparece al ponerse el sol. Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo.",
+      "palabras": 31
+    },
+    {
+      "fragmento_id": "FDOC084",
+      "documento": "DOC084",
+      "tema": "energia",
+      "titulo": "Precio horario de la luz",
+      "nivel": "básico",
+      "texto": "La red necesita reservas de potencia para mantener la frecuencia estable. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 23
+    },
+    {
+      "fragmento_id": "FDOC085",
+      "documento": "DOC085",
+      "tema": "energia",
+      "titulo": "Red y demanda",
+      "nivel": "básico",
+      "texto": "El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. La demanda industrial se puede desplazar para evitar las horas más caras del día. Un contrato de precio fijo traslada el riesgo del mercado al comercializador.",
+      "palabras": 45
+    },
+    {
+      "fragmento_id": "FDOC086",
+      "documento": "DOC086",
+      "tema": "energia",
+      "titulo": "Red y demanda",
+      "nivel": "básico",
+      "texto": "El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. La demanda industrial se puede desplazar para evitar las horas más caras del día. Un contrato de precio fijo traslada el riesgo del mercado al comercializador. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 57
+    },
+    {
+      "fragmento_id": "FDOC087",
+      "documento": "DOC087",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "básico",
+      "texto": "La red necesita reservas de potencia para mantener la frecuencia estable. Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 40
+    },
+    {
+      "fragmento_id": "FDOC088",
+      "documento": "DOC088",
+      "tema": "energia",
+      "titulo": "Precio horario de la luz",
+      "nivel": "intermedio",
+      "texto": "Un contrato de precio fijo traslada el riesgo del mercado al comercializador. Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 41
+    },
+    {
+      "fragmento_id": "FDOC089",
+      "documento": "DOC089",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "intermedio",
+      "texto": "La demanda industrial se puede desplazar para evitar las horas más caras del día. El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo.",
+      "palabras": 50
+    },
+    {
+      "fragmento_id": "FDOC090",
+      "documento": "DOC090",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "intermedio",
+      "texto": "Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. Un contrato de precio fijo traslada el riesgo del mercado al comercializador.",
+      "palabras": 29
+    },
+    {
+      "fragmento_id": "FDOC091",
+      "documento": "DOC091",
+      "tema": "energia",
+      "titulo": "Almacenamiento en baterías",
+      "nivel": "intermedio",
+      "texto": "Los ciclos combinados de gas cubren los huecos que dejan las renovables. La red necesita reservas de potencia para mantener la frecuencia estable. Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 53
+    },
+    {
+      "fragmento_id": "FDOC092",
+      "documento": "DOC092",
+      "tema": "energia",
+      "titulo": "Precio horario de la luz",
+      "nivel": "intermedio",
+      "texto": "Los ciclos combinados de gas cubren los huecos que dejan las renovables. La red necesita reservas de potencia para mantener la frecuencia estable. La generación solar hunde el precio al mediodía y desaparece al ponerse el sol.",
+      "palabras": 37
+    },
+    {
+      "fragmento_id": "FDOC093",
+      "documento": "DOC093",
+      "tema": "energia",
+      "titulo": "Red y demanda",
+      "nivel": "intermedio",
+      "texto": "El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Un contrato de precio fijo traslada el riesgo del mercado al comercializador. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC094",
+      "documento": "DOC094",
+      "tema": "energia",
+      "titulo": "Precio horario de la luz",
+      "nivel": "intermedio",
+      "texto": "La red necesita reservas de potencia para mantener la frecuencia estable. La generación solar hunde el precio al mediodía y desaparece al ponerse el sol. El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 56
+    },
+    {
+      "fragmento_id": "FDOC095",
+      "documento": "DOC095",
+      "tema": "energia",
+      "titulo": "Almacenamiento en baterías",
+      "nivel": "avanzado",
+      "texto": "El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Los ciclos combinados de gas cubren los huecos que dejan las renovables.",
+      "palabras": 31
+    },
+    {
+      "fragmento_id": "FDOC096",
+      "documento": "DOC096",
+      "tema": "energia",
+      "titulo": "Almacenamiento en baterías",
+      "nivel": "avanzado",
+      "texto": "Los ciclos combinados de gas cubren los huecos que dejan las renovables. La generación solar hunde el precio al mediodía y desaparece al ponerse el sol. Un contrato de precio fijo traslada el riesgo del mercado al comercializador. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 51
+    },
+    {
+      "fragmento_id": "FDOC097",
+      "documento": "DOC097",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "avanzado",
+      "texto": "La demanda industrial se puede desplazar para evitar las horas más caras del día. Un contrato de precio fijo traslada el riesgo del mercado al comercializador. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 39
+    },
+    {
+      "fragmento_id": "FDOC098",
+      "documento": "DOC098",
+      "tema": "energia",
+      "titulo": "Generación solar",
+      "nivel": "avanzado",
+      "texto": "Las baterías desplazan energía de las horas baratas a las caras, pero pierden eficiencia en cada ciclo. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 30
+    },
+    {
+      "fragmento_id": "FDOC099",
+      "documento": "DOC099",
+      "tema": "energia",
+      "titulo": "Red y demanda",
+      "nivel": "avanzado",
+      "texto": "Un contrato de precio fijo traslada el riesgo del mercado al comercializador. La eólica depende del viento: su producción puede caer a cero durante días.",
+      "palabras": 25
+    },
+    {
+      "fragmento_id": "FDOC100",
+      "documento": "DOC100",
+      "tema": "energia",
+      "titulo": "Red y demanda",
+      "nivel": "avanzado",
+      "texto": "La eólica depende del viento: su producción puede caer a cero durante días. El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Los ciclos combinados de gas cubren los huecos que dejan las renovables. La demanda industrial se puede desplazar para evitar las horas más caras del día.",
+      "palabras": 58
+    },
+    {
+      "fragmento_id": "FDOC101",
+      "documento": "DOC101",
+      "tema": "salud",
+      "titulo": "Ensayos clínicos",
+      "nivel": "básico",
+      "texto": "Un cribado en población de riesgo bajo genera muchos falsos positivos. La sensibilidad mide cuántos enfermos detecta la prueba; la especificidad, cuántos sanos descarta.",
+      "palabras": 24
+    },
+    {
+      "fragmento_id": "FDOC102",
+      "documento": "DOC102",
+      "tema": "salud",
+      "titulo": "Sensibilidad del test",
+      "nivel": "básico",
+      "texto": "El enmascaramiento evita que el observador sesgue la medición del resultado. Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control.",
+      "palabras": 23
+    },
+    {
+      "fragmento_id": "FDOC103",
+      "documento": "DOC103",
+      "tema": "salud",
+      "titulo": "Fármacos y adherencia",
+      "nivel": "básico",
+      "texto": "Un registro de pacientes sirve para seguir la evolución real fuera del ensayo. La dosis se ajusta por peso, función renal y edad; no es igual para todos. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado.",
+      "palabras": 42
+    },
+    {
+      "fragmento_id": "FDOC104",
+      "documento": "DOC104",
+      "tema": "salud",
+      "titulo": "Ensayos clínicos",
+      "nivel": "básico",
+      "texto": "La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios. La dosis se ajusta por peso, función renal y edad; no es igual para todos. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado.",
+      "palabras": 43
+    },
+    {
+      "fragmento_id": "FDOC105",
+      "documento": "DOC105",
+      "tema": "salud",
+      "titulo": "Sensibilidad del test",
+      "nivel": "básico",
+      "texto": "El enmascaramiento evita que el observador sesgue la medición del resultado. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios. Un cribado en población de riesgo bajo genera muchos falsos positivos.",
+      "palabras": 36
+    },
+    {
+      "fragmento_id": "FDOC106",
+      "documento": "DOC106",
+      "tema": "salud",
+      "titulo": "Fármacos y adherencia",
+      "nivel": "básico",
+      "texto": "Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. La dosis se ajusta por peso, función renal y edad; no es igual para todos.",
+      "palabras": 41
+    },
+    {
+      "fragmento_id": "FDOC107",
+      "documento": "DOC107",
+      "tema": "salud",
+      "titulo": "Ensayos clínicos",
+      "nivel": "básico",
+      "texto": "El enmascaramiento evita que el observador sesgue la medición del resultado. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios. La sensibilidad mide cuántos enfermos detecta la prueba; la especificidad, cuántos sanos descarta.",
+      "palabras": 38
+    },
+    {
+      "fragmento_id": "FDOC108",
+      "documento": "DOC108",
+      "tema": "salud",
+      "titulo": "Sensibilidad del test",
+      "nivel": "intermedio",
+      "texto": "Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado.",
+      "palabras": 26
+    },
+    {
+      "fragmento_id": "FDOC109",
+      "documento": "DOC109",
+      "tema": "salud",
+      "titulo": "Fármacos y adherencia",
+      "nivel": "intermedio",
+      "texto": "Un registro de pacientes sirve para seguir la evolución real fuera del ensayo. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. El enmascaramiento evita que el observador sesgue la medición del resultado. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios.",
+      "palabras": 52
+    },
+    {
+      "fragmento_id": "FDOC110",
+      "documento": "DOC110",
+      "tema": "salud",
+      "titulo": "Fármacos y adherencia",
+      "nivel": "intermedio",
+      "texto": "La sensibilidad mide cuántos enfermos detecta la prueba; la especificidad, cuántos sanos descarta. La dosis se ajusta por peso, función renal y edad; no es igual para todos. El enmascaramiento evita que el observador sesgue la medición del resultado. Un registro de pacientes sirve para seguir la evolución real fuera del ensayo.",
+      "palabras": 52
+    },
+    {
+      "fragmento_id": "FDOC111",
+      "documento": "DOC111",
+      "tema": "salud",
+      "titulo": "Epidemiología básica",
+      "nivel": "intermedio",
+      "texto": "La dosis se ajusta por peso, función renal y edad; no es igual para todos. La sensibilidad mide cuántos enfermos detecta la prueba; la especificidad, cuántos sanos descarta. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios.",
+      "palabras": 56
+    },
+    {
+      "fragmento_id": "FDOC112",
+      "documento": "DOC112",
+      "tema": "salud",
+      "titulo": "Ensayos clínicos",
+      "nivel": "intermedio",
+      "texto": "El enmascaramiento evita que el observador sesgue la medición del resultado. Un registro de pacientes sirve para seguir la evolución real fuera del ensayo. Un cribado en población de riesgo bajo genera muchos falsos positivos.",
+      "palabras": 35
+    },
+    {
+      "fragmento_id": "FDOC113",
+      "documento": "DOC113",
+      "tema": "salud",
+      "titulo": "Epidemiología básica",
+      "nivel": "intermedio",
+      "texto": "La dosis se ajusta por peso, función renal y edad; no es igual para todos. Un registro de pacientes sirve para seguir la evolución real fuera del ensayo.",
+      "palabras": 28
+    },
+    {
+      "fragmento_id": "FDOC114",
+      "documento": "DOC114",
+      "tema": "salud",
+      "titulo": "Sensibilidad del test",
+      "nivel": "intermedio",
+      "texto": "Un cribado en población de riesgo bajo genera muchos falsos positivos. Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado.",
+      "palabras": 37
+    },
+    {
+      "fragmento_id": "FDOC115",
+      "documento": "DOC115",
+      "tema": "salud",
+      "titulo": "Fármacos y adherencia",
+      "nivel": "avanzado",
+      "texto": "La dosis se ajusta por peso, función renal y edad; no es igual para todos. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control.",
+      "palabras": 55
+    },
+    {
+      "fragmento_id": "FDOC116",
+      "documento": "DOC116",
+      "tema": "salud",
+      "titulo": "Sensibilidad del test",
+      "nivel": "avanzado",
+      "texto": "La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. Un cribado en población de riesgo bajo genera muchos falsos positivos. La sensibilidad mide cuántos enfermos detecta la prueba; la especificidad, cuántos sanos descarta.",
+      "palabras": 38
+    },
+    {
+      "fragmento_id": "FDOC117",
+      "documento": "DOC117",
+      "tema": "salud",
+      "titulo": "Registro de pacientes",
+      "nivel": "avanzado",
+      "texto": "El enmascaramiento evita que el observador sesgue la medición del resultado. La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control.",
+      "palabras": 37
+    },
+    {
+      "fragmento_id": "FDOC118",
+      "documento": "DOC118",
+      "tema": "salud",
+      "titulo": "Ensayos clínicos",
+      "nivel": "avanzado",
+      "texto": "Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control. Un cribado en población de riesgo bajo genera muchos falsos positivos.",
+      "palabras": 23
+    },
+    {
+      "fragmento_id": "FDOC119",
+      "documento": "DOC119",
+      "tema": "salud",
+      "titulo": "Registro de pacientes",
+      "nivel": "avanzado",
+      "texto": "La incidencia cuenta casos nuevos; la prevalencia, todos los casos en un momento dado. Un registro de pacientes sirve para seguir la evolución real fuera del ensayo. La adherencia al tratamiento cae cuando la pauta es complicada o tiene efectos secundarios. El enmascaramiento evita que el observador sesgue la medición del resultado.",
+      "palabras": 52
+    },
+    {
+      "fragmento_id": "FDOC120",
+      "documento": "DOC120",
+      "tema": "salud",
+      "titulo": "Epidemiología básica",
+      "nivel": "avanzado",
+      "texto": "La dosis se ajusta por peso, función renal y edad; no es igual para todos. Un ensayo clínico aleatorizado compara el tratamiento con un grupo de control. El enmascaramiento evita que el observador sesgue la medición del resultado.",
+      "palabras": 38
+    }
+  ]
+}

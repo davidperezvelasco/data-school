@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "required": ["respuesta", "herramientas_usadas", "citas"],
+  "additionalProperties": false,
+  "properties": {
+    "respuesta": {"type": "string", "minLength": 10},
+    "herramientas_usadas": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "citas": {"type": "array", "items": {"type": "string"}}
+  }
+}

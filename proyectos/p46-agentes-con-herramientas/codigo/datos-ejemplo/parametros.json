@@ -1,0 +1,6 @@
+{
+  "semilla": 20261113,
+  "max_pasos": 6,
+  "top_k": 3,
+  "umbral_similitud": 0.05
+}

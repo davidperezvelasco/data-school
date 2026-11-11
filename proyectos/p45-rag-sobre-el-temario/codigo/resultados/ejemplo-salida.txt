@@ -1,0 +1,37 @@
+== Puerta del proyecto P45 · RAG sobre el temario (corpus sintetico) ==
+OK    parámetros: top_k 3 · umbral 0.05 · fragmento <= 80 palabras
+OK    corpus: 120 filas · 5 columnas · 120 ids unicos
+OK    temas: datos 20 · energia 20 · f1 20 · finanzas 20 · futbol 20 · salud 20
+OK    niveles: avanzado 36 · básico 42 · intermedio 42
+OK    únicos y tamaño: 30 títulos, 115 textos, 23-74 palabras
+OK    troceado: 120 fragmentos · uno por documento · solapamiento 0 · máximo 80 palabras
+OK    troceado: ningún fragmento supera el máximo y ninguno está vacío (no se cortan frases a la mitad)
+OK    índice: 120 fragmentos con documento, tema y vector tf-idf (897 términos de vocabulario)
+OK    índice: reproducible (reconstruirlo devuelve los mismos vectores)
+corpus: 120 filas · 5 columnas · ids unicos 120
+temas: datos 20 · energia 20 · f1 20 · finanzas 20 · futbol 20 · salud 20
+niveles: avanzado 36 · básico 42 · intermedio 42
+titulos unicos 30 · textos unicos 115 · palabras 23-74
+troceado: 1 fragmento por documento · maximo 80 palabras · solapamiento 0 · 120 fragmentos
+indice: 120 fragmentos · vocabulario 897 terminos · vectores tf-idf locales
+bateria: 9 contestables y 3 sin respuesta · aciertos 9/9 · no contestables 3/3 · citas correctas 9
+  ¿cómo se cuentan los nulos y se avisa de la calidad de los datos? -> DOC002 (similitud 0.225)
+  ¿qué fija un contrato de esquema con los tipos y las columnas obligatorias? -> DOC005 (similitud 0.493)
+  ¿cómo funciona la estrategia de neumáticos y el DRS en la F1? -> DOC035 (similitud 0.194)
+  ¿qué es la presión alta y el xG en el fútbol? -> DOC055 (similitud 0.254)
+OK    batería: 9 preguntas contestables y 3 sin respuesta en el corpus
+OK    aciertos: 9/9 preguntas contestables citan el tema esperado y la palabra clave
+OK    no contestables: 3/3 responden «no está en el corpus»
+OK    falsos «no sé»: 0 (ninguna pregunta contestable se queda sin respuesta)
+OK    citas: las 9 citas apuntan a documentos que están en el índice
+OK    respuestas: cada una cita su documento y contiene la palabra clave esperada
+OK    evaluación: recuentos recalculados (9/9 y 3/3)
+OK    batería completa: 12 preguntas con tema y palabra clave declarados en datos-ejemplo/preguntas.json
+OK    adaptador: all-MiniLM-L6-v2 · apache-2.0 · 16 dimensiones · 3 documentos
+OK    adaptador: vector de 16 dimensiones y determinista para los documentos del fixture
+OK    adaptador: un texto sin fixture lanza ErrorDeFixture (no inventa vectores sin red)
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 22
+RESULTADO: VERDE — todas las comprobaciones pasan

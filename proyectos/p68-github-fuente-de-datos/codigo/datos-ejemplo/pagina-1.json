@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "full_name": "ejemplo/alfa",
+    "html_url": "https://github.com/ejemplo/alfa",
+    "description": "Utilidades de línea de comandos.",
+    "license": {"key": "mit", "name": "MIT License", "spdx_id": "MIT"},
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 120,
+    "pushed_at": "2026-10-01T10:00:00Z",
+    "language": "Python"
+  },
+  {
+    "id": 2,
+    "full_name": "ejemplo/beta",
+    "html_url": "https://github.com/ejemplo/beta",
+    "description": "Servicio de ejemplo en Go.",
+    "license": {"key": "apache-2.0", "name": "Apache License 2.0", "spdx_id": "Apache-2.0"},
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 80,
+    "pushed_at": "2026-09-01T10:00:00Z",
+    "language": "Go"
+  },
+  {
+    "id": 3,
+    "full_name": "ejemplo/gamma",
+    "html_url": "https://github.com/ejemplo/gamma",
+    "description": "Prototipo sin licencia declarada.",
+    "license": null,
+    "archived": false,
+    "fork": false,
+    "stargazers_count": 5,
+    "pushed_at": "2026-08-01T10:00:00Z",
+    "language": "Python"
+  }
+]

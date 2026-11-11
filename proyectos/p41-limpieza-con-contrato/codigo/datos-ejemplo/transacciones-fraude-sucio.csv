@@ -1,0 +1,13 @@
+id,importe_eur,hora,canal,pais,dispositivo,intentos_24h,antiguedad_dias,fraude
+T00001,82.22,8,app,FR,escritorio,1,63,0
+T00002,316.53,9,tienda,FR,movil,3,780,0
+T00003,289.38,18,web,ES,movil,1,350,0
+T00004,68.86,3,web,ES,movil,3,490,0
+T00005,329.29,6,app,PT,escritorio,1,142,0
+T00006,5.68,20,web,ES,escritorio,3,1129,0
+T00007,216.13,5,app,FR,escritorio,1,1072,0
+T00008,154.39,2,tienda,FR,escritorio,1,688,0
+T00009,-25.00,10,app,MA,escritorio,1,601,0
+T00010,86.13,25,web,PT,movil,7,112,0
+T00011,498.34,7,fax,FR,movil,2,163,0
+T00003,289.38,18,web,ES,movil,1,350,0

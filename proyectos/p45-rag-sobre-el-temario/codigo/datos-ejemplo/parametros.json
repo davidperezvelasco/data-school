@@ -1,0 +1,6 @@
+{
+  "semilla": 20261113,
+  "top_k": 3,
+  "max_palabras_fragmento": 80,
+  "umbral_similitud": 0.05
+}

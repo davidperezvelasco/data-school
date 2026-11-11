@@ -1,0 +1,38 @@
+{
+  "consulta": "bpe tokenizacion atencion perplejidad",
+  "capturado": "2026-11-07",
+  "licencia_metadatos": "CC0-1.0",
+  "nota": "Metadatos capturados en forma de la API de arXiv y congelados como fixture. No se redistribuye ningun e-print: solo titulo, autores y anio.",
+  "papers": [
+    {
+      "id": "1508.07909",
+      "titulo": "Neural Machine Translation of Rare Words with Subword Units",
+      "autores": [
+        "Sennrich",
+        "Haddow",
+        "Birch"
+      ],
+      "anio": 2016
+    },
+    {
+      "id": "1706.03762",
+      "titulo": "Attention Is All You Need",
+      "autores": [
+        "Vaswani",
+        "Shazeer",
+        "Parmar"
+      ],
+      "anio": 2017
+    },
+    {
+      "id": "jmlr-2003",
+      "titulo": "A Neural Probabilistic Language Model",
+      "autores": [
+        "Bengio",
+        "Ducharme",
+        "Vincent"
+      ],
+      "anio": 2003
+    }
+  ]
+}

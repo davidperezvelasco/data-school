@@ -1,0 +1,77 @@
+{
+  "nota": "Bateria escrita antes de mirar resultados: 9 preguntas con respuesta en el corpus y 3 que no estan, con el tema esperado y una palabra clave que debe aparecer en el fragmento citado.",
+  "preguntas": [
+    {
+      "pregunta": "¿cómo se cuentan los nulos y se avisa de la calidad de los datos?",
+      "contestable": true,
+      "tema_esperado": "datos",
+      "palabra_clave": "nulos"
+    },
+    {
+      "pregunta": "¿qué fija un contrato de esquema con los tipos y las columnas obligatorias?",
+      "contestable": true,
+      "tema_esperado": "datos",
+      "palabra_clave": "contrato"
+    },
+    {
+      "pregunta": "¿cómo funciona la estrategia de neumáticos y el DRS en la F1?",
+      "contestable": true,
+      "tema_esperado": "f1",
+      "palabra_clave": "neumáticos"
+    },
+    {
+      "pregunta": "¿qué es la presión alta y el xG en el fútbol?",
+      "contestable": true,
+      "tema_esperado": "futbol",
+      "palabra_clave": "presión"
+    },
+    {
+      "pregunta": "¿qué mide el ratio de Sharpe y la volatilidad de una cartera?",
+      "contestable": true,
+      "tema_esperado": "finanzas",
+      "palabra_clave": "sharpe"
+    },
+    {
+      "pregunta": "¿qué es un drawdown del 30 % y cuánto hay que subir para recuperar el nivel anterior?",
+      "contestable": true,
+      "tema_esperado": "finanzas",
+      "palabra_clave": "drawdown"
+    },
+    {
+      "pregunta": "¿cómo desplazan la energía las baterías y qué pasa con la generación solar?",
+      "contestable": true,
+      "tema_esperado": "energia",
+      "palabra_clave": "baterías"
+    },
+    {
+      "pregunta": "¿qué mide la sensibilidad de un test y cómo evita el enmascaramiento el sesgo del observador?",
+      "contestable": true,
+      "tema_esperado": "salud",
+      "palabra_clave": "sensibilidad"
+    },
+    {
+      "pregunta": "¿qué es un pipeline idempotente y cómo se evita el backfill sin sorpresas?",
+      "contestable": true,
+      "tema_esperado": "datos",
+      "palabra_clave": "idempotente"
+    },
+    {
+      "pregunta": "¿cuál es la capital de Francia?",
+      "contestable": false,
+      "tema_esperado": null,
+      "palabra_clave": null
+    },
+    {
+      "pregunta": "¿quién escribió el Quijote?",
+      "contestable": false,
+      "tema_esperado": null,
+      "palabra_clave": null
+    },
+    {
+      "pregunta": "¿qué tipo de interés fijó el BCE en 2024?",
+      "contestable": false,
+      "tema_esperado": null,
+      "palabra_clave": null
+    }
+  ]
+}

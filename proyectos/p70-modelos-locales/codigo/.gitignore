@@ -1,0 +1,4 @@
+# Artefactos de Python y de la verificación que no van al repositorio
+__pycache__/
+*.pyc
+resultados/verificacion/

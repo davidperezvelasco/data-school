@@ -1,0 +1,7 @@
+CoAP: 18 bytes · version 1 · tipo CON · tkl 2
+  codigo 1 (GET) · message id 0x1234 · token aabb
+  opciones [(11, 'sensor'), (11, 'temp')] · ruta /sensor/temp
+  consumidos 18 de 18 bytes
+
+overhead de cabecera: CoAP 18 bytes · PUBLISH MQTT 26 bytes · payload LoRaWAN maximo ~51 bytes
+carga de 4 bytes: cabe en LoRaWAN EU868

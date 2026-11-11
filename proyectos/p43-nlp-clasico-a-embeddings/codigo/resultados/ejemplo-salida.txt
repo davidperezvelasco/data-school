@@ -1,0 +1,32 @@
+== Puerta del proyecto P43 · NLP clasico: de bolsa de palabras a embeddings ==
+OK    parámetros: semilla 20261109 · test 0.30 · embeddings 64 dimensiones
+OK    corpus: 600 filas · 5 columnas · 600 ids unicos
+OK    etiquetas: negativa 188 · neutra 171 · positiva 241
+OK    canales: app 195 · tienda 199 · web 206
+OK    longitudes: 8-14 palabras y longitud_palabras cuadra con el texto
+OK    auditoría: 367 textos únicos (233 repetidos) · 177 primeras frases únicas · 110 palabras tal cual
+OK    partición: train 418 filas · test 182 filas · textos compartidos 0
+OK    reproducibilidad: la misma semilla devuelve la misma partición
+corpus: 600 filas · 5 columnas · ids unicos 600
+etiquetas: negativa 188 · neutra 171 · positiva 241 · linea base 0.451 (positiva)
+canales: app 195 · tienda 199 · web 206
+textos unicos: 367 (233 repetidos) · primeras frases unicas 177 · vocabulario 110 (tal cual) / 107 limpio
+longitudes: 8-14 palabras · media 11.6
+particion: train 418 filas · test 182 filas · textos compartidos 0
+tfidf: vocabulario 107 terminos · acierto 1.000 · macro F1 1.000
+embeddings: dimension 64 (hash-64 local) · acierto 0.951 · macro F1 0.957
+linea base: acierto 0.451 (clase mayoritaria positiva)
+OK    tfidf: acierto 1.000 > línea base 0.451
+OK    embeddings: acierto 0.951 > línea base 0.451
+OK    aciertos: los dos modelos quedan por encima de los umbrales declarados (0,90 y 0,80)
+OK    línea base: 0.451 calculada sobre el test con la clase mayoritaria (positiva)
+OK    métricas TF-IDF: recalculadas desde las predicciones y matriz que suma 182 = 182 del test
+OK    métricas embeddings: recalculadas desde las predicciones y matriz que suma 182 = 182 del test
+OK    adaptador: all-MiniLM-L6-v2 · apache-2.0 · 16 dimensiones · 3 textos
+OK    adaptador: vector de 16 dimensiones y determinista para los textos del fixture
+OK    adaptador: un texto sin fixture lanza ErrorDeFixture (no inventa vectores sin red)
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 19
+RESULTADO: VERDE — todas las comprobaciones pasan

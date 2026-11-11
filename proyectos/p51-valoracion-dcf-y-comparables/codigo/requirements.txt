@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: panel de ejercicios, filtros por sector y salida a CSV (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: descuento vectorizado, potencias y valor terminal (licencia BSD-3-Clause).
+numpy>=1.26

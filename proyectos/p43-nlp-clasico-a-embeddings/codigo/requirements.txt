@@ -1,0 +1,3 @@
+# P43 · NLP clásico: de bolsa de palabras a embeddings
+# No hay dependencias externas: el proyecto usa solo la biblioteca estándar de Python 3.10+.
+# El modo con modelo descargado del Hub queda documentado en el README, pero no se ejecuta aquí.

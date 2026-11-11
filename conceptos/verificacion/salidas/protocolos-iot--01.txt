@@ -1,0 +1,12 @@
+CONNECT: 23 bytes
+  tipo 1 (1 = CONNECT) · flags 0000 · remaining length 21
+  protocolo MQTT nivel 4 · clean session True · keepalive 30 s
+  client id sensor-17 · consumidos 23 de 23 bytes
+
+QoS  paquetes  bytes por 1.000  garantia
+0    1           60,000         como mucho una vez
+1    2           66,000         al menos una vez
+2    4           74,000         exactamente una vez
+temperatura de un invernadero        -> QoS 0
+orden de cerrar una valvula          -> QoS 2
+lectura de un contador cada minuto   -> QoS 1

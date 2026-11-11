@@ -2,7 +2,7 @@
 
 Muestra de cómo queda una alta con [`PLANTILLA-RESUMEN.md`](PLANTILLA-RESUMEN.md): diez fuentes del
 catálogo, elegidas para cubrir las tres clases de licencia y los cuatro tramos. Los datos de
-licencia, coste y estado son los de [`FUENTES.md`](FUENTES.md) (comprobados el 2026-11-04). Los
+licencia, coste y estado son los de [`FUENTES.md`](FUENTES.md) (comprobados el 2026-11-05). Los
 resúmenes son propios y **no reproducen** los textos de las fuentes.
 
 ---
@@ -18,7 +18,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   orden. Tampoco es un curso de herramientas de datos modernas.
 - **Licencia:** CC BY-NC-SA 4.0 (reutilizable con atribución, no comercial, compartir igual).
 - **Coste:** gratis. **Idioma:** inglés (algunos materiales traducidos).
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es la fuente abierta con más cobertura de fundamentos y su licencia permite
   citar y adaptar material con atribución.
 - **Resumen (dos frases):** Materiales universitarios del MIT liberados en abierto para estudiar
@@ -38,7 +38,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   cuentas y créditos que cada uno tenga.
 - **Licencia:** sin licencia explícita en el repositorio; se enlaza y se resume, no se copia.
 - **Coste:** gratis. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es el recurso gratuito que más se acerca a una ruta completa de DE con
   proyecto final y deberes corregidos.
 - **Resumen (dos frases):** Curso gratuito que recorre el oficio de ingeniero de datos de principio
@@ -58,7 +58,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   herramienta, no un curso.
 - **Licencia:** Apache-2.0 (reutilizable con atribución).
 - **Coste:** gratis. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** la orquestación es una pieza central de DE y esta es su fuente primaria.
 - **Resumen (dos frases):** Referencia oficial de Airflow para escribir, programar y operar DAG.
   Es el manual al que se vuelve cuando el pipeline ya existe y hay que depurarlo.
@@ -77,7 +77,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   un complemento, no el objetivo.
 - **Licencia:** sin licencia explícita; PDF para lectura, sin redistribuir.
 - **Coste:** gratis en PDF (impresión de pago). **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es la teoría que los cursos prácticos dan por supuesta, explicada con casos.
 - **Resumen (dos frases):** Manual de estadística y ML clásico con el que se entiende qué hay
   detrás de un modelo y cómo se valida. Es la base del tramo DS, no un curso de herramientas.
@@ -95,7 +95,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   no sustituyen a un proyecto propio.
 - **Licencia:** contenido © Kaggle: solo enlace y resumen; los datasets son aparte.
 - **Coste:** gratis con cuenta. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es la práctica rápida que complementa la teoría de ISLR y da una señal de
   progreso verificable.
 - **Resumen (dos frases):** Micro-cursos con cuaderno y certificado para practicar pandas, SQL y ML
@@ -115,7 +115,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   deep learning; muchos cursos cortos son de duración limitada.
 - **Licencia:** contenido © DeepLearning.AI: solo enlace y resumen.
 - **Coste:** mixto y avisado (cursos cortos gratis por tiempo limitado; especializaciones de pago).
-- **Idioma:** inglés. **Estado y fecha:** viva · 2026-11-04.
+- **Idioma:** inglés. **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es la vía más directa de «sé usar modelos» a «sé construir con modelos» sin
   empezar por un máster.
 - **Resumen (dos frases):** Cursos cortos y especializaciones para construir aplicaciones de IA
@@ -135,7 +135,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   abajo» deja huecos teóricos que hay que rellenar aparte.
 - **Licencia:** código GPL-3.0; la prosa del libro no permite redistribución.
 - **Coste:** gratis. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es la alternativa práctica a DeepLearning.AI, con más código y menos clases
   cortas.
 - **Resumen (dos frases):** Curso de deep learning que empieza entrenando modelos y explica la
@@ -155,7 +155,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   numpy, pandas y sus propias documentaciones).
 - **Licencia:** PSF-2.0 (reutilizable con atribución; los ejemplos también en Zero-Clause BSD).
 - **Coste:** gratis. **Idioma:** inglés, con traducción parcial al español.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** no hay sustituto para la fuente primaria del lenguaje; es la que se consulta
   todos los días.
 - **Resumen (dos frases):** Documentación oficial de Python: sintaxis, biblioteca estándar y
@@ -175,7 +175,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   producción; el enfoque es local y de un solo proceso.
 - **Licencia:** MIT (reutilizable con atribución).
 - **Coste:** gratis. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** cubre el hueco entre «un CSV» y «un motor SQL» sin infraestructura, y su
   licencia permite citar ejemplos.
 - **Resumen (dos frases):** Referencia de DuckDB para hacer SQL analítico sobre ficheros locales sin
@@ -195,7 +195,7 @@ resúmenes son propios y **no reproducen** los textos de las fuentes.
   el uso comercial.
 - **Licencia:** solo uso personal y no comercial (términos del propio sitio).
 - **Coste:** gratis. **Idioma:** inglés.
-- **Estado y fecha:** viva · 2026-11-04.
+- **Estado y fecha:** viva · 2026-11-05.
 - **Por qué entra:** es un caso real, grande y conocido para practicar SQL, con la restricción de
   licencia bien visible.
 - **Resumen (dos frases):** Datos de cine y series de IMDb para practicar consultas y uniones sobre

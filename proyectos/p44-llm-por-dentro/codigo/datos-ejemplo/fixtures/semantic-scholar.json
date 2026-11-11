@@ -1,0 +1,23 @@
+{
+  "consulta": "citas bpe atencion perplejidad",
+  "capturado": "2026-11-07",
+  "licencia_datos": "CC-BY-NC-4.0",
+  "nota": "Recuentos de citas simulados para el ejercicio: no son una consulta real a la API. La licencia por registro de Semantic Scholar se respeta y se atribuye la fuente.",
+  "papers": [
+    {
+      "id": "1508.07909",
+      "citas": 4120,
+      "venue": "ACL"
+    },
+    {
+      "id": "1706.03762",
+      "citas": 118000,
+      "venue": "NeurIPS"
+    },
+    {
+      "id": "jmlr-2003",
+      "citas": 9800,
+      "venue": "JMLR"
+    }
+  ]
+}

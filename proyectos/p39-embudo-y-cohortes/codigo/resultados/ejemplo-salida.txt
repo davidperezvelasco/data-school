@@ -1,0 +1,39 @@
+== Puerta del proyecto P39 · embudo y cohortes ==
+eventos: 2000 filas · 6 columnas · 500 usuarios · 4 eventos por usuario
+validación: 0 claves duplicadas · visita 851 · registro 462 · compra 74
+OK    datos: 2000 filas · 6 columnas · 500 usuarios
+OK    4 eventos por usuario: {4: 500}
+OK    la clave (usuario_id, fecha) es única
+OK    eventos: {'visita': 851, 'registro': 462, 'abandono': 322, 'activacion': 291, 'compra': 74}
+OK    eventos por canal: {'organico': 952, 'pago': 788, 'referido': 260}
+OK    calendario: 32 días · 2026-01-02 a 2026-02-02
+usuarios: 500 filas · 74 compras · 148 pro · canal 238/197/65
+OK    tabla de usuarios: 500 filas, una por usuario
+OK    compras por usuario: 74
+OK    usuarios pro: 148
+OK    usuarios por canal: {'organico': 238, 'pago': 197, 'referido': 65}
+embudo: visita 500 · registro 462 · activacion 291 · compra 74 (14.8%)
+OK    embudo: {'visita': 500, 'registro': 462, 'activacion': 291, 'compra': 74}
+OK    conversión final: 14.8%
+OK    la tasa de cada paso usa el paso anterior como denominador
+canal organico: 238 → 220 → 156 → 53 (22.3%)
+canal pago: 197 → 179 → 90 → 9 (4.6%)
+canal referido: 65 → 63 → 45 → 12 (18.5%)
+OK    las tres cohortes suman 500 usuarios
+OK    embudo por canal: 238/220/156/53 · 197/179/90/9 · 65/63/45/12
+OK    conversión por cohorte: orgánico 22,3 % · pago 4,6 %
+cohortes: semanas 1 y 2 · n 151 y 349
+OK    dos cohortes de semana (1 y 2)
+OK    tamaños de cohorte: [151, 349]
+OK    las compras de las cohortes suman 74
+OK    la tasa de compra de cada cohorte usa su n como denominador
+lectura: el paso crítico es activacion en 3 cohortes
+OK    paso crítico: activacion
+OK    crítico en cada cohorte: {'organico': 'activacion', 'pago': 'activacion', 'referido': 'activacion'}
+OK    el panel declara el denominador, la foto de cohortes y que `abandono` no es una baja
+OK    el panel declara el límite de los datos
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 26
+RESULTADO: VERDE — todas las comprobaciones pasan

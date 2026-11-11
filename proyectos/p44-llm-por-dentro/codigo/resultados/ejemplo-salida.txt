@@ -1,0 +1,33 @@
+== Puerta del proyecto P44 · LLM por dentro: BPE, atencion y generacion ==
+OK    parámetros: semilla 20261109 · BPE 300 símbolos · contextos (1, 2)
+OK    corpus: 600 filas · 5 columnas · 367 textos únicos
+corpus: 600 filas · 5 columnas · textos unicos 367
+particion: train 418 filas · test 182 filas · textos compartidos 0
+bpe: 300 simbolos · 265 fusiones · test reconstruido 182/182 textos
+bpe: 1.23 tokens por palabra (media en train)
+atencion: 8 consultas · suma de pesos min 1.000000000000 max 1.000000000000
+perplejidad (test): contexto 1 = 124.184 · contexto 2 = 5.915
+generacion (semilla 11): , lvió el tiempo. envestáimer brorraempo. algqni aquí. y unmete.
+OK    partición: train y test sin textos compartidos · test 182 textos
+OK    reproducibilidad: la misma semilla devuelve la misma partición
+OK    BPE: reentrenado solo con el train y 265 fusiones idénticas
+OK    BPE: 300 símbolos = 34 caracteres + cierre + 265 fusiones
+OK    reconstrucción: 182/182 textos de test vuelven idénticos
+OK    tokens por palabra: 1.23 de media medidos en el train
+OK    atención: matriz 8×8 para una secuencia de 8 tokens
+OK    atención: las 8 filas suman 1 (tolerancia 1e-12) y no hay pesos negativos
+OK    atención: determinista con la misma secuencia y la misma semilla
+OK    perplejidad: contexto 1 = 124.184 · contexto 2 = 5.915
+OK    perplejidad: el contexto 2 (5.915) mejora al contexto 1 (124.184)
+OK    perplejidad: recalculada sobre las secuencias de test, no sobre el train
+OK    perplejidad: las secuencias evaluadas son exactamente los textos de test
+OK    generación: 20 tokens del vocabulario (semilla 11)
+OK    generación: la misma semilla reproduce la misma secuencia
+OK    arXiv: 3 papers con metadatos CC0-1.0 · 1508.07909, 1706.03762, jmlr-2003
+OK    Semantic Scholar: 3 registros con citas y licencia CC-BY-NC-4.0
+OK    adaptadores: un id fuera del fixture lanza ErrorDeFixture (no inventa metadatos)
+OK    el código del proyecto no hace peticiones de red
+OK    el código del proyecto no contiene claves ni cabeceras de autorización
+
+comprobaciones: 22
+RESULTADO: VERDE — todas las comprobaciones pasan

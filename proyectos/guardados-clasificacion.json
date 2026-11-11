@@ -1,0 +1,3432 @@
+[
+  {
+    "i": 0,
+    "plataforma": "instagram",
+    "titulo": "Esto pronto será el estándar en equity research #parati #viral #trend #fyp",
+    "url": "https://www.instagram.com/reel/DcL4yjRTNV0/",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: análisis de valoraciones con datos SEC",
+    "nota": "Titular de equity research; sin técnica"
+  },
+  {
+    "i": 1,
+    "plataforma": "instagram",
+    "titulo": "Mejora así tu currículum #parati #viral #trend #fyp",
+    "url": "https://www.instagram.com/reel/DcjGthOzi8R/",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "carrera: consejo de CV",
+    "nota": "No es dato/IA/software"
+  },
+  {
+    "i": 2,
+    "plataforma": "instagram",
+    "titulo": "La gestión cuantitativa de portafolios va mucho más allá de repartir el capital entre diferentes activos. Los modelos analizan variables como retornos esperados, volatilidad, correlaciones, liquidez…",
+    "url": "https://www.instagram.com/reel/DczS0dyjq2t/",
+    "bucket": "concepto",
+    "tema": "quant",
+    "destino": "f09/construccion-de-carteras",
+    "nota": "Gestión cuantitativa de carteras: retornos, volatilidad, correlaciones"
+  },
+  {
+    "i": 3,
+    "plataforma": "instagram",
+    "titulo": "the NFL offered $25,000 for the best predictive model so obviously i had to see what i could build 🤓 how would you approach this? 👀",
+    "url": "https://www.instagram.com/reel/DdXUfRphDhp/",
+    "bucket": "idea-suelta",
+    "tema": "datos",
+    "destino": "candidato: competición de predicción con datos deportivos",
+    "nota": "Concurso tipo hackathon; sin pasos"
+  },
+  {
+    "i": 4,
+    "plataforma": "instagram",
+    "titulo": "Build these 15 projects to make the upgrade from Software Engineer to AI Engineer: 1️⃣ Model regression detection system 2️⃣ LLM cost autopilot 3️⃣ Failure forensics tool for AI pipelines 4️⃣ Self-he…",
+    "url": "https://www.instagram.com/reel/DdXYblNPosL/",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: 15 ideas de AI engineer; roza P69",
+    "nota": "Lista de ideas, no un entregable"
+  },
+  {
+    "i": 5,
+    "plataforma": "instagram",
+    "titulo": "1. Stock Market Analysis 📈 Analyze a company or a group of stocks using historical price and financial data. You can include: * Stock price & return analysis * Volatility analysis * Moving averages *…",
+    "url": "https://www.instagram.com/reel/DdbKNcRgAJN/",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: análisis bursátil con precios-accion y cartera-acciones",
+    "nota": "Los CSV locales ya existen en datasets/"
+  },
+  {
+    "i": 6,
+    "plataforma": "instagram",
+    "titulo": "Having a fancy finance degree means nothing if you cannot actually open Excel and build a model from scratch. Recruiters in investment banking, private equity, and equity research do not care about y…",
+    "url": "https://www.instagram.com/reel/Dejv35FhOgW/",
+    "bucket": "no-aplica",
+    "tema": "quant",
+    "destino": "carrera financiera (Excel, banca)",
+    "nota": "No es dato/IA/software"
+  },
+  {
+    "i": 7,
+    "plataforma": "instagram",
+    "titulo": "Comment “Python” to get all 5 resources. If you want to learn Python for machine learning, you don’t need to spend months watching random tutorials. You need to understand the tools you’ll actually u…",
+    "url": "https://www.instagram.com/reel/De6yAf7t7Z8/",
+    "bucket": "no-aplica",
+    "tema": "datos",
+    "destino": "promoción: pide comentario a cambio de recursos",
+    "nota": "Sin recursos enlazados"
+  },
+  {
+    "i": 8,
+    "plataforma": "instagram",
+    "titulo": "Get learning guys",
+    "url": "https://www.instagram.com/reel/DfSGafIg-KG/",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "frase motivacional",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 9,
+    "plataforma": "instagram",
+    "titulo": "Probability Distribution #statistics #math",
+    "url": "https://www.instagram.com/reel/DfOWeOtP1I5/",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f01/distribuciones-continuas",
+    "nota": "Distribuciones de probabilidad; también f01/distribuciones-discretas"
+  },
+  {
+    "i": 10,
+    "plataforma": "instagram",
+    "titulo": "Claude Code Subagents: A Smarter Way to Build with AI Discover how to build a powerful AI coding workflow using Claude Code, multiple AI models, and parallel subagents. In this workflow: - Opus 5.5 –…",
+    "url": "https://www.instagram.com/reel/DfPfyqZEx-L/",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/agentes-y-herramientas",
+    "nota": "Varios subagentes de Claude Code en paralelo"
+  },
+  {
+    "i": 11,
+    "plataforma": "instagram",
+    "titulo": "↓ 3 space machine learning projects built on real NASA data 1️⃣ Exoplanet Finder When a planet crosses in front of its star, the star’s light drops by a tiny amount. A 1D CNN reads NASA Kepler light…",
+    "url": "https://www.instagram.com/reel/DfSpwy0NEE0/",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: proyectos con datos abiertos de la NASA (Kepler)",
+    "nota": "Ideas con datos públicos"
+  },
+  {
+    "i": 12,
+    "plataforma": "instagram",
+    "titulo": "Una cadena de Markov es el modelo más sencillo de algo que cambia con el tiempo: el estado de mañana solo depende del de hoy. Y con una idea tan simple se responden preguntas que parecen difíciles, c…",
+    "url": "https://www.instagram.com/p/DfW3-LwjVqx/",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f01/cadenas-de-markov",
+    "nota": "Cadena de Markov explicada en dos minutos"
+  },
+  {
+    "i": 13,
+    "plataforma": "instagram",
+    "titulo": "Ever wondered which are the top GitHub repos of 2026? Wellll….we all love recreating software, learning about how tech is made and also breaking into tech with AI this year! #github",
+    "url": "https://www.instagram.com/reel/DfU0kNxoLR0/",
+    "bucket": "fuente",
+    "tema": "github",
+    "destino": "presentación: lista de repos top 2026",
+    "nota": "Curaduría en vídeo; no aporta enlaces"
+  },
+  {
+    "i": 14,
+    "plataforma": "instagram",
+    "titulo": "#CourseraPartner 6 weeks, 6 certificates before 2027! 🎀💻 Your roadmap to machine learning, starting with data analytics, Python, and statistics, all the way to building your first ML models. I’m usin…",
+    "url": "https://www.instagram.com/reel/DfVQ1rVAgPB/",
+    "bucket": "fuente",
+    "tema": "datos",
+    "destino": "presentación: roadmap de 6 certificaciones Coursera",
+    "nota": "Coursera ya está en fuentes/FUENTES.md"
+  },
+  {
+    "i": 15,
+    "plataforma": "instagram",
+    "titulo": "3 AI projects that put you ahead of 99% of CS students 📌 1. Chat with your own documents (RAG) Upload PDFs or notes and ask questions about them. Embeddings, vector search and an LLM API in one small…",
+    "url": "https://www.instagram.com/reel/DfVVk_2xvXf/",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: chat con documentos (RAG)",
+    "nota": "Ya cubierto por f08/rag-arquitectura y f08/chunking-y-embeddings"
+  },
+  {
+    "i": 16,
+    "plataforma": "instagram",
+    "titulo": "I struggled with learning data science and machine learning until I found these three video courses. 1️⃣ ISL Python, Stanford. Based on An Introduction to Statistical Learning, it explains the statis…",
+    "url": "https://www.instagram.com/reel/DfVhvwUPTTN/",
+    "bucket": "fuente",
+    "tema": "datos",
+    "destino": "presentación: 3 cursos (ISL Python de Stanford)",
+    "nota": "ISLR ya está en fuentes/FUENTES.md"
+  },
+  {
+    "i": 17,
+    "plataforma": "instagram",
+    "titulo": "🚀 BECOME AN AI ENGINEER BY 2027 — YOUR 8-WEEK ROADMAP Want to enter AI Engineering in 2027? Stop jumping between random tutorials. Start building real AI applications. You have 8 weeks to build a str…",
+    "url": "https://www.instagram.com/reel/DfXYgElvYGD/",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: roadmap de 8 semanas de AI engineer",
+    "nota": "Itinerario sin enlaces"
+  },
+  {
+    "i": 18,
+    "plataforma": "instagram",
+    "titulo": "3 ML projects you can build in a weekend instead of doomscrolling 📌 1. Traffic forecaster Predict traffic speeds across a city’s highways 15 to 60 minutes ahead, using data from hundreds of real road…",
+    "url": "https://www.instagram.com/reel/DfXzev5xE7w/",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: pronóstico de tráfico con sensores públicos",
+    "nota": "Idea de fin de semana"
+  },
+  {
+    "i": 19,
+    "plataforma": "instagram",
+    "titulo": "If I wanted to build a machine learning project using Spotify data, here are the projects I’d consider building ⬇️ 1) Hit Song Prediction Use the Spotify Tracks dataset on Kaggle (114,000 songs). Use…",
+    "url": "https://www.instagram.com/reel/DfYU4k-zFiz/",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: proyectos con Spotify Tracks (Kaggle)",
+    "nota": "Dataset con licencia por ficha"
+  },
+  {
+    "i": 20,
+    "plataforma": "instagram",
+    "titulo": "🚀 AGENTIC AI IS CHANGING THE FUTURE OF DATA ENGINEERING! 🤖 Want to build AI agents that don",
+    "url": "https://www.instagram.com/reel/DfYY7WSJPG_/",
+    "bucket": "idea-suelta",
+    "tema": "de",
+    "destino": "idea: agentes de IA en data engineering",
+    "nota": "Titular sin técnica concreta"
+  },
+  {
+    "i": 21,
+    "plataforma": "tiktok",
+    "titulo": "🎨 Repositorio oficial de Hallmark: https://github.com/nutlope/hallmark Cómo instalar la skill 1️⃣ Abre Claude Code. 2️⃣",
+    "url": "https://www.tiktok.com/@david_ai_pro/video/7670221813464730903",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Hallmark (nutlope/hallmark); repositorio ya en Inforepositorios",
+    "nota": "Skill de diseño para Claude Code"
+  },
+  {
+    "i": 22,
+    "plataforma": "tiktok",
+    "titulo": "⚽️ Position-Specific Passing Drill for Central Midfielders — Part 2/2 Designed by Michael Valkanis & Iacopo La Rocca for",
+    "url": "https://www.tiktok.com/@m777ax/video/7673043940462857492",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de fútbol",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 23,
+    "plataforma": "tiktok",
+    "titulo": "Claude tiene un punto ciego enorme que casi nadie habla. No puede leer las plataformas donde de verdad está la informaci",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7677188112660925718",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "idea: dar acceso a redes a un modelo",
+    "nota": "Sin herramienta concreta en el texto"
+  },
+  {
+    "i": 24,
+    "plataforma": "tiktok",
+    "titulo": "sígueme para más contenido!📈 #ia #vibecoding #automaten",
+    "url": "https://www.tiktok.com/@_automaten/video/7691816987474808097",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 25,
+    "plataforma": "tiktok",
+    "titulo": "Repositorio: https://github.com/CERT-Polska/Artemis #seguridadweb #johnnyfinchdev #desarrolloweb",
+    "url": "https://www.tiktok.com/@johnnyfinchdev/video/7590393079450864928",
+    "bucket": "herramienta",
+    "tema": "seguridad",
+    "destino": "Artemis (CERT-Polska)",
+    "nota": "Suite de pentest y bug bounty"
+  },
+  {
+    "i": 26,
+    "plataforma": "tiktok",
+    "titulo": "🚨 Muchos Data Scientists se equivocan aquí Siguen persiguiendo la última moda en IA… pero el dinero se mueve en otro sit",
+    "url": "https://www.tiktok.com/@datascience4business/video/7594923687791430944",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "negocio con datos",
+    "nota": "Consejo comercial sin técnica"
+  },
+  {
+    "i": 27,
+    "plataforma": "tiktok",
+    "titulo": "#Google #antigravity más Google #Stitch para crear páginas increíbles",
+    "url": "https://www.tiktok.com/@fedeferes/video/7608373645102026002",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Google Antigravity y Stitch",
+    "nota": "IDE y UI con IA para crear webs"
+  },
+  {
+    "i": 28,
+    "plataforma": "tiktok",
+    "titulo": "Acabo de crear mi primera app móvil sin experiencia previa y te voy a enseñar cómo lo he hecho paso a paso. La app se ll",
+    "url": "https://www.tiktok.com/@acadeller/video/7610515632248966422",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "tutorial de una app móvil",
+    "nota": "App de consumo, no datos"
+  },
+  {
+    "i": 29,
+    "plataforma": "tiktok",
+    "titulo": "¡Acaba de salir React Doctor! Una herramienta que detecta anti patrones en tu app de React: ✓ useEffect innecesarios ✓ E",
+    "url": "https://www.tiktok.com/@midudev/video/7611597851742735638",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "React Doctor (CLI y agente)",
+    "nota": "Detector de antipatrones de React"
+  },
+  {
+    "i": 30,
+    "plataforma": "tiktok",
+    "titulo": "Este es mi stack favorito para diseñar webs 🦸‍♂️ Hero sections → Supahero 📌 Navbars → Navbar Gallery 🧱 Bento grids → Ben",
+    "url": "https://www.tiktok.com/@tarredev/video/7612712147306532099",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "curaduría de sitios de diseño web",
+    "nota": "Diseño visual, sin datos"
+  },
+  {
+    "i": 31,
+    "plataforma": "tiktok",
+    "titulo": "EverShop: eCommerce Open Source con React y TypeScript 🤯 #ecommerce #typescript #react #developer #shopify",
+    "url": "https://www.tiktok.com/@javiniguezoficial/video/7613005625844337922",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "ecommerce de código abierto (EverShop)",
+    "nota": "Ecommerce; fuera del alcance de datos/IA"
+  },
+  {
+    "i": 32,
+    "plataforma": "tiktok",
+    "titulo": "Necesitas instalar estas herramientas en tú terminal de comandos 👨‍💻 Para ver más contenido como este, síguenos: @acadel",
+    "url": "https://www.tiktok.com/@acadeller/video/7615315886349503766",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "utilidades de terminal",
+    "nota": "CLI de apoyo (sin nombres en la captura)"
+  },
+  {
+    "i": 33,
+    "plataforma": "tiktok",
+    "titulo": "Claude Code gratis, sin límites y sin depender de nadie ⚡️ En el vídeo te enseño cómo hacerlo paso a paso usando Ollama",
+    "url": "https://www.tiktok.com/@alejavirivera/video/7619632315232161057",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Ollama + Claude Code en local",
+    "nota": "Modelo local; pieza de P69"
+  },
+  {
+    "i": 34,
+    "plataforma": "tiktok",
+    "titulo": "Solo es copiar un linkkkkk #dropshipping #shopify #ecom #aidropshipping #ecommerce",
+    "url": "https://www.tiktok.com/@andres.drops/video/7622495775951457544",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "dropshipping",
+    "nota": "Negocio de ecommerce"
+  },
+  {
+    "i": 35,
+    "plataforma": "tiktok",
+    "titulo": "#IA #claude #tech",
+    "url": "https://www.tiktok.com/@pabloinpublic/video/7623852652413160726",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 36,
+    "plataforma": "tiktok",
+    "titulo": "Hoy instalamos Immich en nuestro homelab, para sincronizar la galería de nuestro móvil y tener un \"Google Photos\" privad",
+    "url": "https://www.tiktok.com/@mrruriver/video/7626410877503180054",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Immich (fotos autohospedadas)",
+    "nota": "Servicio del homelab (pieza de P65)"
+  },
+  {
+    "i": 37,
+    "plataforma": "tiktok",
+    "titulo": "Easy, esta es solo una parte eh🦦#dropshipping #shopify #ecom #aidropshipping #ecommerce",
+    "url": "https://www.tiktok.com/@andres.drops/video/7626592085122043144",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "dropshipping",
+    "nota": "Negocio de ecommerce"
+  },
+  {
+    "i": 38,
+    "plataforma": "tiktok",
+    "titulo": "Asegurar Tu Servidor Parte 3.2 - SSH #Linux #ciberseguridad #infraestructura #devops #sysadmin #cloudflare #infosec #dev",
+    "url": "https://www.tiktok.com/@mabit_it/video/7627203028428295442",
+    "bucket": "herramienta",
+    "tema": "seguridad",
+    "destino": "SSH endurecido (parte 3.2)",
+    "nota": "Endurecer servidor; pieza de P65 y P68"
+  },
+  {
+    "i": 39,
+    "plataforma": "tiktok",
+    "titulo": "🎨📊 Si todas tus presentaciones de NotebookLM se ven iguales, este truco cambia completamente el resultado: puedes crear",
+    "url": "https://www.tiktok.com/@victorcrespovaillo/video/7628259334975245590",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "NotebookLM (presentaciones)",
+    "nota": "Uso divulgativo, no técnico"
+  },
+  {
+    "i": 40,
+    "plataforma": "tiktok",
+    "titulo": "Crea proyectos 33 veces más rápido ‼️ . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7629389015552183574",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "anuncio de crear proyectos con IA",
+    "nota": "Publicidad sin técnica"
+  },
+  {
+    "i": 41,
+    "plataforma": "tiktok",
+    "titulo": "Baje mi plagio 🗿 #turnitin #plagio #universidad #parciales #tesis",
+    "url": "https://www.tiktok.com/@canvas.academic/video/7629433062543199509",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "qué es el plagio",
+    "nota": "No es dato/IA/software"
+  },
+  {
+    "i": 42,
+    "plataforma": "tiktok",
+    "titulo": "A developer put all Spanish laws on GitHub. Every law is a markdown file, every reform is a commit. You can see the exac",
+    "url": "https://www.tiktok.com/@fransotodev/video/7630511271670074646",
+    "bucket": "dataset",
+    "tema": "datos",
+    "destino": "propuesta: repositorio de leyes españolas versionado en GitHub",
+    "nota": "Fuente ideal para P67 (el historial de commits es el dato)"
+  },
+  {
+    "i": 43,
+    "plataforma": "tiktok",
+    "titulo": "Wikipedia ha actualizado su guía para detectar texto de IA (básicamente porque ya no quieren contenido generado con IA a",
+    "url": "https://www.tiktok.com/@avidoos/video/7631151949378866454",
+    "bucket": "concepto",
+    "tema": "ia",
+    "destino": "nuevo:deteccion-de-texto-ia",
+    "nota": "Señales para detectar texto generado por IA"
+  },
+  {
+    "i": 44,
+    "plataforma": "tiktok",
+    "titulo": "Un dev japonés encontró el truco definitivo de Claude Code: una skill que te busca la skill perfecta entre cientos. Le p",
+    "url": "https://www.tiktok.com/@pabloinpublic/video/7631638259235343638",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "vercel-labs/skills; repositorio ya en Inforepositorios",
+    "nota": "Buscador de skills para agentes"
+  },
+  {
+    "i": 45,
+    "plataforma": "tiktok",
+    "titulo": "Instalando #tailscale para conectar a nuestro servidor local de #ia #informatica #software #setup",
+    "url": "https://www.tiktok.com/@zag4r/video/7633801405110799638",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Tailscale",
+    "nota": "Red privada para el homelab (pieza de P65)"
+  },
+  {
+    "i": 46,
+    "plataforma": "tiktok",
+    "titulo": "La tierra de Salamanca a vista de pájaro programa de TVE #salamanca #españa #turismo #viajes #travel #viajesporelmundo #",
+    "url": "https://www.tiktok.com/@tete70209/video/7636377852136426773",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "vídeo de turismo (Salamanca)",
+    "nota": "Viajes"
+  },
+  {
+    "i": 47,
+    "plataforma": "tiktok",
+    "titulo": "Utiliza git de forma gráfica con esto 👀 . . #programacion #javascript #desarrollo #desarrolloweb ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7636433133881003286",
+    "bucket": "herramienta",
+    "tema": "github",
+    "destino": "cliente git gráfico",
+    "nota": "Utilidad de git (sin nombre)"
+  },
+  {
+    "i": 48,
+    "plataforma": "tiktok",
+    "titulo": "Desarrolla aplicaciones responsive 👀 . . #programacion #javascript #desarrollo #desarrolloweb ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7636804824599923970",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "consejo de CSS responsive",
+    "nota": "Diseño web, sin datos"
+  },
+  {
+    "i": 49,
+    "plataforma": "tiktok",
+    "titulo": "Con esto detectas y arreglas errores en tu app de React. Se llama React Doctor y es de código abierto. ¿Y qué hace? Pues",
+    "url": "https://www.tiktok.com/@midudev/video/7638642400310709526",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "React Doctor",
+    "nota": "Duplicado de 29"
+  },
+  {
+    "i": 50,
+    "plataforma": "tiktok",
+    "titulo": "⚠️ Vulnerabilidad Web - Web Cache Deception en menos de 1 minuto ⚠️¿Qué es Web Cache Deception (WCD)? Es una vulnerabili",
+    "url": "https://www.tiktok.com/@n3tsec/video/7638667037308390678",
+    "bucket": "concepto",
+    "tema": "seguridad",
+    "destino": "f11/seguridad-owasp",
+    "nota": "Web Cache Deception: abusar de la caché"
+  },
+  {
+    "i": 51,
+    "plataforma": "tiktok",
+    "titulo": "Docker 101: Tenemos nuestros contenedores y sabemos gestionarlos, pero perdemos su información cuando los reiniciamos. H",
+    "url": "https://www.tiktok.com/@mrruriver/video/7638701098764832002",
+    "bucket": "concepto",
+    "tema": "docker",
+    "destino": "f11/contenedores",
+    "nota": "Volúmenes Docker para persistir datos"
+  },
+  {
+    "i": 52,
+    "plataforma": "tiktok",
+    "titulo": "Claude Code + NotebookLM. Nadie habla de esto y es una locura. NotebookLM funciona como un sistema RAG gratuito pero no",
+    "url": "https://www.tiktok.com/@ben_cord/video/7639694630669307157",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "NotebookLM-Py",
+    "nota": "Puente no oficial a NotebookLM; usar con cautela"
+  },
+  {
+    "i": 53,
+    "plataforma": "tiktok",
+    "titulo": "Nginx Proxy Manager permite gestionar nuestros certificados SSL, solictar nuevos de forma gratuita y renovarlos automáti",
+    "url": "https://www.tiktok.com/@mrruriver/video/7639763651783593238",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Nginx Proxy Manager",
+    "nota": "Proxy inverso y SSL del homelab (P65)"
+  },
+  {
+    "i": 54,
+    "plataforma": "tiktok",
+    "titulo": "🚀 ¿Quieres practicar servicios tipo AWS sin depender de infraestructura real? Estuve probando Floci, un emulador que per",
+    "url": "https://www.tiktok.com/@andercdev/video/7640474246417747221",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Floci, emulador de AWS en local",
+    "nota": "Practicar servicios AWS sin nube"
+  },
+  {
+    "i": 55,
+    "plataforma": "tiktok",
+    "titulo": "La API de WhatsApp open source que tienes que ver 🤯 OpenWA #whatsapp #api #backend #developer #docker",
+    "url": "https://www.tiktok.com/@javiniguezoficial/video/7641194415813315862",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "OpenWA, API de WhatsApp no oficial",
+    "nota": "Software autoalojable"
+  },
+  {
+    "i": 56,
+    "plataforma": "tiktok",
+    "titulo": "Aprende a programar lo que te propongas con este recurso #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7641205104376417558",
+    "bucket": "no-aplica",
+    "tema": "datos",
+    "destino": "promoción: recurso sin enlace",
+    "nota": "Teaser"
+  },
+  {
+    "i": 57,
+    "plataforma": "tiktok",
+    "titulo": "GitHub lanza Spec Kit: el nuevo estándar para programar con IA 🤯 #GitHub #IA #developer #VibeCoding #tech",
+    "url": "https://www.tiktok.com/@javiniguezoficial/video/7642678128938110211",
+    "bucket": "herramienta",
+    "tema": "github",
+    "destino": "GitHub Spec Kit",
+    "nota": "Especificaciones para programar con IA"
+  },
+  {
+    "i": 58,
+    "plataforma": "tiktok",
+    "titulo": "¿Sabías que existe un repositorio llamado “Todo lo que un Programador debería saber”? 👨‍💻📚 Reúne una enorme colección de",
+    "url": "https://www.tiktok.com/@mouredev/video/7642778096621325590",
+    "bucket": "fuente",
+    "tema": "github",
+    "destino": "presentación: repositorio de conocimiento general",
+    "nota": "Curaduría; no es material de datos"
+  },
+  {
+    "i": 59,
+    "plataforma": "tiktok",
+    "titulo": "Crea proyectos 33 veces más rápido ‼️ . . #programacion #javascript #desarrollo #desarrolloweb #ia chatgpt diseño reactj",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7643850689826884886",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "anuncio duplicado de crear proyectos con IA",
+    "nota": "Publicidad sin técnica"
+  },
+  {
+    "i": 60,
+    "plataforma": "tiktok",
+    "titulo": "Dominios gratis de por vida para tus proyectos 🤯 #dominio #cloudflare #developer #startup #tech",
+    "url": "https://www.tiktok.com/@javiniguezoficial/video/7644164654683540758",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "dominios gratis con Cloudflare",
+    "nota": "Truco de hosting"
+  },
+  {
+    "i": 61,
+    "plataforma": "tiktok",
+    "titulo": "Hoy instalamos Homarr, un servicio que nos dará la posibilidad de crear nuestros tableros y dashboards para tener todo m",
+    "url": "https://www.tiktok.com/@mrruriver/video/7644595965504015638",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Homarr (panel de servicios)",
+    "nota": "Dashboard del homelab (P65)"
+  },
+  {
+    "i": 62,
+    "plataforma": "tiktok",
+    "titulo": "🔥 Simulé un problema REAL de Black Friday usando Docker. Un e-commerce empezó a colapsar bajo tráfico masivo: ❌ CPU al 1",
+    "url": "https://www.tiktok.com/@jmartinez.sh/video/7644621646480903445",
+    "bucket": "concepto",
+    "tema": "docker",
+    "destino": "f11/rendimiento-y-perfilado",
+    "nota": "Diagnóstico de saturación con Docker"
+  },
+  {
+    "i": 63,
+    "plataforma": "tiktok",
+    "titulo": "Cómo ver los mapas completos de tus juegos favoritos #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7644819394324909334",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "mapas de videojuegos",
+    "nota": "Juegos, sin datos"
+  },
+  {
+    "i": 64,
+    "plataforma": "tiktok",
+    "titulo": "3 trucos de VSCode que tienes que conoces 👨‍💻 Para ver más contenido como este, síguenos: @acadeller 💡",
+    "url": "https://www.tiktok.com/@acadeller/video/7646120733747285271",
+    "bucket": "herramienta",
+    "tema": "otros",
+    "destino": "trucos de VS Code",
+    "nota": "Atajos de editor"
+  },
+  {
+    "i": 65,
+    "plataforma": "tiktok",
+    "titulo": "Clase sobre Lakehouse, tenes que saber que es para tu próxima entrevista de DE #dataengineer #data #lakehouse #datalake",
+    "url": "https://www.tiktok.com/@lucianoargolo0/video/7646406492232420628",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f04/lakehouse-y-table-formats",
+    "nota": "Qué es un lakehouse (pregunta de entrevista)"
+  },
+  {
+    "i": 66,
+    "plataforma": "tiktok",
+    "titulo": "Replying to @𝓨ᴀᴄᴏ Guárdate el video, porque te hará falta 100%, llevo usándolo así ya 2 meses y voy muy bien, es como te",
+    "url": "https://www.tiktok.com/@emmscode/video/7646408779982064918",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Obsidian + Claude Code",
+    "nota": "Memoria y notas con LLM"
+  },
+  {
+    "i": 67,
+    "plataforma": "tiktok",
+    "titulo": "Tip #1 para hacer mejor tus trabajos con IA",
+    "url": "https://www.tiktok.com/@dr.santi.scagliusi/video/7646891803798523158",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "tip genérico de usar IA",
+    "nota": "Sin técnica"
+  },
+  {
+    "i": 68,
+    "plataforma": "tiktok",
+    "titulo": "Uno de los errores más comunes cuando empezamos a aprender nuevas tecnologías es pasar más tiempo configurando herramien",
+    "url": "https://www.tiktok.com/@jmartinez.sh/video/7647187606777728276",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: plataforma de laboratorios",
+    "nota": "Teaser sin enlace"
+  },
+  {
+    "i": 69,
+    "plataforma": "tiktok",
+    "titulo": "🤖 Sígueme para aprender IA y Big Data aplicada al trabajo. 📲 ¿Conoces a alguien que pierda horas editando vídeos? Envíal",
+    "url": "https://www.tiktok.com/@pablo.maxmaxdata/video/7647765174794915094",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Claude + CapCut para editar vídeo",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 70,
+    "plataforma": "tiktok",
+    "titulo": "Asi usa Uncle Bob la Inteligencia Artificial",
+    "url": "https://www.tiktok.com/@bettatech/video/7648222371517664534",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "opinión sobre IA de Uncle Bob",
+    "nota": "Sin contenido técnico"
+  },
+  {
+    "i": 71,
+    "plataforma": "tiktok",
+    "titulo": "Si estás buscando casas baratas en España, te dejo estas páginas que nadie conoce para encontrar pisos a precios muy baj",
+    "url": "https://www.tiktok.com/@tristanelsubastero/video/7649411905190104352",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Casas baratas y subastas",
+    "nota": "Inmuebles"
+  },
+  {
+    "i": 72,
+    "plataforma": "tiktok",
+    "titulo": "Cómo crear tu primera App/SaaS rentable #ai #saas #founder #ceo #emiliantech",
+    "url": "https://www.tiktok.com/@emilian_tech/video/7649436176964717847",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "crear una app/SaaS rentable",
+    "nota": "Negocio, no técnica"
+  },
+  {
+    "i": 73,
+    "plataforma": "tiktok",
+    "titulo": "Link (o mi GitHub santifs): https://github.com/santifs/thesis-writing-skill",
+    "url": "https://www.tiktok.com/@dr.santi.scagliusi/video/7650260336196504854",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "thesis-writing-skill (repo)",
+    "nota": "Skill de escritura académica"
+  },
+  {
+    "i": 74,
+    "plataforma": "tiktok",
+    "titulo": "Top drill for CB’s replicating real game scenarios 🔥 Header into covering ground quickly into 1v1 defending on goal @cha",
+    "url": "https://www.tiktok.com/@grimaldiball/video/7650460963618950418",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de fútbol (central)",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 75,
+    "plataforma": "tiktok",
+    "titulo": "Sígueme en @jhonmezaaa 👈🏼 para aprender IA y automatización sin tanta vuelta.",
+    "url": "https://www.tiktok.com/@jhonmezaaa/video/7651059138654473492",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo promoción de cuenta",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 76,
+    "plataforma": "tiktok",
+    "titulo": "¿Pagando de más por asistentes de programación? 😱 👉🏻 Una herramienta que se ha vuelto viral en GitHub permite utilizar u",
+    "url": "https://www.tiktok.com/@migue.baena/video/7651946924496456982",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "asistente de código con modelos propios",
+    "nota": "Alternativa a asistentes de pago"
+  },
+  {
+    "i": 77,
+    "plataforma": "tiktok",
+    "titulo": "Bridges & Tunnels! ⚽️🔥 #PhysicalEducation #physed #wannateachpe #PECPD #footballdrills",
+    "url": "https://www.tiktok.com/@wannateachpe/video/7652021577176878358",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de fútbol (educación física)",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 78,
+    "plataforma": "tiktok",
+    "titulo": "Tutorial para estudiar el examen de inglés más facil de españa #ingles #universidad #aptisesol #aptisgeneral #tituloingl",
+    "url": "https://www.tiktok.com/@masteraptisesol/video/7651938353750789398",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "tutorial de examen de inglés",
+    "nota": "No es dato/IA/software"
+  },
+  {
+    "i": 79,
+    "plataforma": "tiktok",
+    "titulo": "Herramientas para monitorizar tus aplicaciones ✌🏻 . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7652386169161878806",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "herramientas de monitorización",
+    "nota": "Observabilidad (sin nombres)"
+  },
+  {
+    "i": 80,
+    "plataforma": "tiktok",
+    "titulo": "How to use Claude code and Obsidian to create an autonomous AI agent. #claudecode #claude #developer",
+    "url": "https://www.tiktok.com/@jaredrhod/video/7652419341723405581",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Claude Code + Obsidian como agente",
+    "nota": "Duplicado conceptual de 66"
+  },
+  {
+    "i": 81,
+    "plataforma": "tiktok",
+    "titulo": "Treino de Pliometria para iniciantes! 🚀✅ Guarda para fazeres! 👇🏻 #treino #futebol #pliometria #ginasio #foco",
+    "url": "https://www.tiktok.com/@goncalo.pereira9/video/7653225587699404065",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "pliometría para fútbol",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 82,
+    "plataforma": "tiktok",
+    "titulo": "Esta extensión convierte cualquier web en un diseño editable en Figma. Se llama HTML to Design y te ahorra reconstruir i",
+    "url": "https://www.tiktok.com/@midudev/video/7654223576056253718",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "HTML to Design (web a Figma)",
+    "nota": "Diseño visual, sin datos"
+  },
+  {
+    "i": 83,
+    "plataforma": "tiktok",
+    "titulo": "One touch, firm long passes and soft lay offs 😮‍💨 | Top passing pattern improving ball speed and weight of touch in larg",
+    "url": "https://www.tiktok.com/@grimaldiball/video/7654908104668138759",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "patrón de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 84,
+    "plataforma": "tiktok",
+    "titulo": "Una sola palabra tiró todo mi stack de Docker 💀 latest Loki saltó a v3 sin avisar y rompió toda la compatibilidad. Regla",
+    "url": "https://www.tiktok.com/@jemjaf/video/7654944327939984648",
+    "bucket": "concepto",
+    "tema": "docker",
+    "destino": "f11/contenedores",
+    "nota": "Fijar la versión exacta de la imagen en Docker Compose"
+  },
+  {
+    "i": 85,
+    "plataforma": "tiktok",
+    "titulo": "🔥 SpectKit de Github. Si vale, no ha salido hace poco, pero esta tomando mucha relevancia entre los vibecoders",
+    "url": "https://www.tiktok.com/@angelapa_ia/video/7655047965194702102",
+    "bucket": "herramienta",
+    "tema": "github",
+    "destino": "GitHub Spec Kit",
+    "nota": "Duplicado de 57"
+  },
+  {
+    "i": 86,
+    "plataforma": "tiktok",
+    "titulo": "Deja de utilizar Prettier y ESLint ‼️ . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7657608656925560086",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "alternativa a Prettier y ESLint",
+    "nota": "Formato y lint (sin nombre)"
+  },
+  {
+    "i": 87,
+    "plataforma": "tiktok",
+    "titulo": "Día 1 CI/CD, “repositorio” y te envío el flujo. #devops #dev #k8s #linux #argocd",
+    "url": "https://www.tiktok.com/@jmartinez.sh/video/7657635945843379476",
+    "bucket": "fuente",
+    "tema": "de",
+    "destino": "serie de CI/CD (día 1)",
+    "nota": "Vídeo formativo; ya cubierto por f11/ci-cd"
+  },
+  {
+    "i": 88,
+    "plataforma": "tiktok",
+    "titulo": "ChatGPT + Claude + Higgsfield = Resultados 🤑 #dropshipping #claude #ecommerce #ecommercetips #viral",
+    "url": "https://www.tiktok.com/@ecomgold7/video/7657659534302776608",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "dropshipping",
+    "nota": "Negocio de ecommerce"
+  },
+  {
+    "i": 89,
+    "plataforma": "tiktok",
+    "titulo": "Orjinal ATA TOHUMU ✅ 2026 hasat ✅ Büyük başak yüksek verim ✅ Ön sipariş başlamıştır ✅ #atatohumu #atatohumubuğday #atato",
+    "url": "https://www.tiktok.com/@ocakbeytarim/video/7658896060965719314",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "semillas de trigo",
+    "nota": "Agricultura"
+  },
+  {
+    "i": 90,
+    "plataforma": "tiktok",
+    "titulo": "Todavía me cuesta creer que este flujo funcione tan bien. Hermes aprende a utilizar Torlink, busca el contenido que le p",
+    "url": "https://www.tiktok.com/@miguel.britoia/video/7659028416783518998",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Hermes + Torlink (agentes para multimedia)",
+    "nota": "Orquestación de herramientas locales"
+  },
+  {
+    "i": 91,
+    "plataforma": "tiktok",
+    "titulo": "Soluciones simples a problemas complejos #politica #españa #economia #finanzas #vivienda",
+    "url": "https://www.tiktok.com/@marcossalinero/video/7659114950991809814",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "opinión política y vivienda",
+    "nota": "Política"
+  },
+  {
+    "i": 92,
+    "plataforma": "tiktok",
+    "titulo": "Si tu factura de Claude Code es más baja que la mía, no es porque escribas mejores prompts. Es porque tienes algo delant",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7659446525189360919",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Headroom (filtrar contexto)",
+    "nota": "Reducir coste de tokens; relacionado con P69"
+  },
+  {
+    "i": 93,
+    "plataforma": "tiktok",
+    "titulo": "Acaban de liberar un CRM open source que es el clon de Salesforce. Eso significa que puedes tener tu propio CRM con las",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7659817384219364630",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "CRM de código abierto",
+    "nota": "Software autoalojable"
+  },
+  {
+    "i": 94,
+    "plataforma": "tiktok",
+    "titulo": "Enlace en la descripción ⬅️ // ig: areafutmadrid ✅ // #futbol⚽ #jugadoresdefutbol #offseason #altorendimiento #pliometrí",
+    "url": "https://www.tiktok.com/@areafutmadrid/video/7659821711944191254",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "pliometría y fuerza",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 95,
+    "plataforma": "tiktok",
+    "titulo": "Simple 🤷‍♂️",
+    "url": "https://www.tiktok.com/@mikestrives/video/7659832477107637536",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "sin contenido",
+    "nota": "Sin información"
+  },
+  {
+    "i": 96,
+    "plataforma": "tiktok",
+    "titulo": "cuidado con este repositorio si utilizas Claude!! ⚠️⚠️ . . . #claude #claudecode #vibecoding #programacion #inteligencia",
+    "url": "https://www.tiktok.com/@donwebcloud/video/7659922420492520712",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/seguridad-y-prompt-injection",
+    "nota": "Aviso: repositorios con prompts maliciosos"
+  },
+  {
+    "i": 97,
+    "plataforma": "tiktok",
+    "titulo": "Crossing & finishing drills #football #soccer #remix",
+    "url": "https://www.tiktok.com/@442ri/video/7660129711649000722",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicios de centros y remate",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 98,
+    "plataforma": "tiktok",
+    "titulo": "Three RAG projects you can build in a few hours that actually look great on your resume 👇 1️⃣ Hybrid-search RAG with cit",
+    "url": "https://www.tiktok.com/@bashifuirkashi/video/7660987674660048141",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: RAG con búsqueda híbrida y citas",
+    "nota": "RAG ya cubierto por f08/rag-arquitectura y f08/reranking"
+  },
+  {
+    "i": 99,
+    "plataforma": "tiktok",
+    "titulo": "⚽️ One transition isn’t enough… so why not add another at Brisbane Roar FC ⚫️🟠 This drill designed by Michael Valkanis s",
+    "url": "https://www.tiktok.com/@m777ax/video/7661223485544615188",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de transiciones",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 100,
+    "plataforma": "tiktok",
+    "titulo": "What happens when a million users hit your app at once? System Design 101 explains the architecture behind the world's b",
+    "url": "https://www.tiktok.com/@fork_cast/video/7661687666437655822",
+    "bucket": "fuente",
+    "tema": "de",
+    "destino": "presentación: System Design 101 (repo)",
+    "nota": "Arquitectura de sistemas; material formativo"
+  },
+  {
+    "i": 101,
+    "plataforma": "tiktok",
+    "titulo": "Another simple yet effective login animation #programming #uianimation #css #html #javascript",
+    "url": "https://www.tiktok.com/@code_candy/video/7662161881750113538",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "animación de login con CSS",
+    "nota": "Frontend decorativo"
+  },
+  {
+    "i": 102,
+    "plataforma": "tiktok",
+    "titulo": "Hoy te cuento las tres formas en las que puedes exponer los servicios o webs de tu homelab a internet, ya tengas IP fija",
+    "url": "https://www.tiktok.com/@mrruriver/video/7662414701690686742",
+    "bucket": "concepto",
+    "tema": "servidores",
+    "destino": "nuevo:exponer-un-homelab",
+    "nota": "Tres vías para publicar servicios del homelab"
+  },
+  {
+    "i": 103,
+    "plataforma": "tiktok",
+    "titulo": "5 courses that helped me go from Software Engineer to Ai Engineer: 1. https://huggingface.co/learn/llm-course/chapter1/1",
+    "url": "https://www.tiktok.com/@bashifuirkashi/video/7662472059456359694",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: 5 cursos de AI engineering",
+    "nota": "Fuentes ya en el catálogo (Hugging Face, DeepLearning.AI)"
+  },
+  {
+    "i": 104,
+    "plataforma": "tiktok",
+    "titulo": "🚀 Si querés aprender Kubernetes de verdad, dejá de mirar únicamente cursos. Los proyectos reales son los que te enseñan",
+    "url": "https://www.tiktok.com/@jmartinez.sh/video/7662793599960059157",
+    "bucket": "fuente",
+    "tema": "de",
+    "destino": "presentación: 5 repos para aprender Kubernetes",
+    "nota": "Repos formativos; k8s ya en f04/kubernetes-basico"
+  },
+  {
+    "i": 105,
+    "plataforma": "tiktok",
+    "titulo": "Aprende a como crear un perfil profesional de GitHub 🐙 Para ver más contenido como este, síguenos: @acadeller 💡",
+    "url": "https://www.tiktok.com/@acadeller/video/7662825746636885270",
+    "bucket": "fuente",
+    "tema": "github",
+    "destino": "presentación: perfil profesional de GitHub",
+    "nota": "Ya cubierto por f12/portfolio-y-proyectos"
+  },
+  {
+    "i": 106,
+    "plataforma": "tiktok",
+    "titulo": "/handoff + /teach is awesome for learning while coding",
+    "url": "https://www.tiktok.com/@mattpocockuk/video/7663095465860238624",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "atajo de editor (/handoff + /teach)",
+    "nota": "Truco sin explicación"
+  },
+  {
+    "i": 107,
+    "plataforma": "tiktok",
+    "titulo": "they still didn’t win 🫠🫠🫠",
+    "url": "https://www.tiktok.com/@brentfordfc/video/7663812656482077974",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "resultado de fútbol",
+    "nota": "Deporte"
+  },
+  {
+    "i": 108,
+    "plataforma": "tiktok",
+    "titulo": "Librería para animaciones de carga 👀 . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7663888836094594326",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "librería de animaciones de carga",
+    "nota": "Frontend decorativo"
+  },
+  {
+    "i": 109,
+    "plataforma": "tiktok",
+    "titulo": "#dataanalysis #datascience #powerbi #microsoftexcel #dataengineer",
+    "url": "https://www.tiktok.com/@graxianodata/video/7664369691233750274",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 110,
+    "plataforma": "tiktok",
+    "titulo": "Si estás estudiando Linux, Kubernetes o querés meterte en el mundo DevOps, esta página te puede ahorrar muchísimo tiempo",
+    "url": "https://www.tiktok.com/@jmartinez.sh/video/7664642408142916885",
+    "bucket": "fuente",
+    "tema": "servidores",
+    "destino": "presentación: roadmap de certificaciones Linux/K8s/DevOps",
+    "nota": "Itinerario de certificaciones"
+  },
+  {
+    "i": 111,
+    "plataforma": "tiktok",
+    "titulo": "Lento y explosivo no son lo mismo — y esa diferencia se entrena. Sesión completa: de la activación isométrica a la trans",
+    "url": "https://www.tiktok.com/@byigvalero/video/7664661639458753814",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "sesión de fuerza y velocidad",
+    "nota": "Entrenamiento físico"
+  },
+  {
+    "i": 112,
+    "plataforma": "tiktok",
+    "titulo": "(sin título en la captura)",
+    "url": "https://www.tiktok.com/@joan.barenghi/video/7664759479975693589",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "falta de información",
+    "nota": "Captura sin título ni descripción: no hay nada que clasificar"
+  },
+  {
+    "i": 113,
+    "plataforma": "tiktok",
+    "titulo": "⚽️Passing without pressure is easy. Passing under pressure is hard. Passing under pressure in a team competition where t",
+    "url": "https://www.tiktok.com/@pedmencoach/video/7665695574959705376",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "pases bajo presión",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 114,
+    "plataforma": "tiktok",
+    "titulo": "Este recurso es oro puro para aprender una profesión en data 🔥 #programming #programacion #dataengineer #datascience",
+    "url": "https://www.tiktok.com/@r2d2.coder/video/7665775590116527382",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: recurso de data sin enlace",
+    "nota": "Teaser"
+  },
+  {
+    "i": 115,
+    "plataforma": "tiktok",
+    "titulo": "Mi IA se arregló un bug de producción sola. Diagnóstico, fix, validación de otro rol y push — cero intervención mía 🤖 #c",
+    "url": "https://www.tiktok.com/@enriquerubioia/video/7666060870262295830",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "agente que arregla bugs en producción",
+    "nota": "Automatización de desarrollo"
+  },
+  {
+    "i": 116,
+    "plataforma": "tiktok",
+    "titulo": "Mi respuesta: para el proyecto que llevo desarrollando, quería entender de verdad qué le estaba pidiendo a la base de da",
+    "url": "https://www.tiktok.com/@codeafterdark.dev/video/7666263076353723655",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f03/sql-indices-y-planes",
+    "nota": "SQL puro frente a ORM: entender el plan"
+  },
+  {
+    "i": 117,
+    "plataforma": "tiktok",
+    "titulo": "Noticias IA-mativas para este verano #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7667112653197954307",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "noticias de IA",
+    "nota": "Sin técnica"
+  },
+  {
+    "i": 118,
+    "plataforma": "tiktok",
+    "titulo": "🔥 New Pre-Season Practice: Press to Regain Rondos! Organisation: 🔵 This high intensity rondo takes place in a 15 by 30-y",
+    "url": "https://www.tiktok.com/@touchtightcoaching/video/7667609560408018208",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "rondo de presión",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 119,
+    "plataforma": "tiktok",
+    "titulo": "🚀 Repositorio oficial: https://github.com/obra/superpowers Cómo instalar Superpowers 1. Abre Claude Code. 2. Escribe est",
+    "url": "https://www.tiktok.com/@david_ai_pro/video/7667623249320185110",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Superpowers (skill); repositorio ya en Inforepositorios",
+    "nota": "Plugin de Claude Code"
+  },
+  {
+    "i": 120,
+    "plataforma": "tiktok",
+    "titulo": "Cómo empezar Ecommerce en 2026",
+    "url": "https://www.tiktok.com/@fer.allvarez/video/7667920919578332438",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "empezar un ecommerce",
+    "nota": "Ecommerce"
+  },
+  {
+    "i": 121,
+    "plataforma": "tiktok",
+    "titulo": "¿Quieres un clúster Kubernetes multinodo local en 4 clics? Docker Desktop + Kind lo hacen posible. ¡Aprende o prueba app",
+    "url": "https://www.tiktok.com/@returngis/video/7668705820430847265",
+    "bucket": "concepto",
+    "tema": "docker",
+    "destino": "f04/kubernetes-basico",
+    "nota": "Clúster Kubernetes local con Kind"
+  },
+  {
+    "i": 122,
+    "plataforma": "tiktok",
+    "titulo": "Un chico chino acaba de construir una máquina de hacer vídeos faceless. La llamó Money Printer Turbo. Llegó al top 1",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7669020354991426838",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "máquina de vídeos faceless",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 123,
+    "plataforma": "tiktok",
+    "titulo": "#dataanalysis #datascience #dataengineer #powerbi #data",
+    "url": "https://www.tiktok.com/@graxianodata/video/7669183161900846358",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 124,
+    "plataforma": "tiktok",
+    "titulo": "Cómo crear una Tarea a partir del estudio del juego.",
+    "url": "https://www.tiktok.com/@sergioaraciltactics/video/7669468724264439062",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "tarea de entrenamiento táctico",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 125,
+    "plataforma": "tiktok",
+    "titulo": "Así utilizo la IA en mi trabajo 👀 . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7669826611029544214",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "cómo uso la IA en mi trabajo",
+    "nota": "Sin técnica"
+  },
+  {
+    "i": 126,
+    "plataforma": "tiktok",
+    "titulo": "Enlace en la descripción ⬅️ // ig: areafutmadrid ✅ // #futbol⚽ #jugadoresdefutbol #offseason #altorendimiento #pliometrí",
+    "url": "https://www.tiktok.com/@areafutmadrid/video/7670123984654224643",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "pliometría",
+    "nota": "Duplicado de 94"
+  },
+  {
+    "i": 127,
+    "plataforma": "tiktok",
+    "titulo": "Cuanto gasto al mes en IA para crear mi próxima App #claude #programacion #buildinpublic #shipaton",
+    "url": "https://www.tiktok.com/@victorinpublic/video/7670126300723514646",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "gasto mensual en IA",
+    "nota": "Opinión"
+  },
+  {
+    "i": 128,
+    "plataforma": "tiktok",
+    "titulo": "Combina tu cuenta de Claude con Codex",
+    "url": "https://www.tiktok.com/@sergio__bm/video/7670210977106824470",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "combinar Claude con Codex",
+    "nota": "Uso de dos asistentes"
+  },
+  {
+    "i": 129,
+    "plataforma": "tiktok",
+    "titulo": "En mi perfil tienes la plataforma para aprender profesiones reales de data, gratis y en español 🙌🏻 #programming #program",
+    "url": "https://www.tiktok.com/@r2d2.coder/video/7670241561594072342",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: plataforma de datos",
+    "nota": "Teaser"
+  },
+  {
+    "i": 130,
+    "plataforma": "tiktok",
+    "titulo": "(sin título en la captura)",
+    "url": "https://www.tiktok.com/@skillsanddrills4futbal/video/7670474799390444822",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "fútbol inferido por la cuenta",
+    "nota": "Sin título ni descripción; la cuenta es de entrenamientos"
+  },
+  {
+    "i": 131,
+    "plataforma": "tiktok",
+    "titulo": "5 de estas 7 certificaciones de IA son gratis de verdad. Las otras 2 te las venden como gratis y no lo son. He abierto l",
+    "url": "https://www.tiktok.com/@saul_vicentem/video/7670568306167909634",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: 7 certificaciones de IA (5 gratis)",
+    "nota": "Certificaciones; tipo de contenido de fuentes/"
+  },
+  {
+    "i": 132,
+    "plataforma": "tiktok",
+    "titulo": "#programming #webdevelopment #coding",
+    "url": "https://www.tiktok.com/@ilmah960/video/7670620930753842454",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 133,
+    "plataforma": "tiktok",
+    "titulo": "Vídeo completo 👉 https://youtu.be/oJpNL_p4uuk",
+    "url": "https://www.tiktok.com/@sergioaraciltactics/video/7670940611238776086",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "táctica de fútbol",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 134,
+    "plataforma": "tiktok",
+    "titulo": "Claude + Trendtrack es la combinación que nadie te está contando para hacer PR.",
+    "url": "https://www.tiktok.com/@nikamuleror/video/7671381895325830422",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Claude + Trendtrack para PR",
+    "nota": "Marketing"
+  },
+  {
+    "i": 135,
+    "plataforma": "tiktok",
+    "titulo": "¡Guía para entrevistas técnicas de programación! ✓ Patrones de diseño ✓ Arquitectura de software ✓ Buenas prácticas y Cl",
+    "url": "https://www.tiktok.com/@midudev/video/7671669089886031126",
+    "bucket": "fuente",
+    "tema": "otros",
+    "destino": "presentación: guía de entrevistas técnicas",
+    "nota": "Ya cubierto por f12/entrevistas-de-datos"
+  },
+  {
+    "i": 136,
+    "plataforma": "tiktok",
+    "titulo": "Cámaras de seguridad en casa sin pagar cuota, sin nube y sin regalar tu intimidad. Monta tu propio sistema con este mini",
+    "url": "https://www.tiktok.com/@programarfacil/video/7671722171818954017",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Frigate (NVR con detección)",
+    "nota": "Vigilancia local; pieza de P65 y P68"
+  },
+  {
+    "i": 137,
+    "plataforma": "tiktok",
+    "titulo": "Un agente de código con IA gratis, sin suscripción y sin tarjeta 👇 Se instala con un comando, arranca en tu carpeta y po",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7672664074265791746",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "agente de código gratis con anuncios",
+    "nota": "Modelos de código sin suscripción"
+  },
+  {
+    "i": 138,
+    "plataforma": "tiktok",
+    "titulo": "Los mejores agentes de IA ya no son suficientes. El siguiente salto está en el **Harness Engineering**: construir la inf",
+    "url": "https://www.tiktok.com/@evolve2digital/video/7672731404911873302",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/agentes-y-herramientas",
+    "nota": "Harness engineering: contexto, permisos y validación"
+  },
+  {
+    "i": 139,
+    "plataforma": "tiktok",
+    "titulo": "THIS WEBSITE FULL OF AI TOOLS IS A DAMN INSANITY.🤯 YOU'RE GOING TO WANT TO SAVE THIS TO USE THIS GREAT COLLECTION OF OPE",
+    "url": "https://www.tiktok.com/@lunktech/video/7673158788400057622",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "recopilatorio de herramientas de IA",
+    "nota": "Curaduría de utilidades"
+  },
+  {
+    "i": 140,
+    "plataforma": "tiktok",
+    "titulo": "📱 5 herramientas que uso para crear mi app móvil: 💰 RevenueCat — Suscripciones y paywalls 🗄️ Supabase — Backend y base d",
+    "url": "https://www.tiktok.com/@victorinpublic/video/7673185337702665494",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "stack para una app móvil",
+    "nota": "Herramientas de app de consumo"
+  },
+  {
+    "i": 141,
+    "plataforma": "tiktok",
+    "titulo": "Como uso la IA para programar mas rapido 🚀 Mi setup ahora mismo: ⚡ Herdr para tener varios agentes trabajando a la vez 🧠",
+    "url": "https://www.tiktok.com/@victorinpublic/video/7673532854218788129",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "setup de agentes de código (Herdr, Linear, MCP)",
+    "nota": "Flujo de trabajo con agentes"
+  },
+  {
+    "i": 142,
+    "plataforma": "tiktok",
+    "titulo": "COMO SE REPITE UNA CIUDAD： SALAMANCA [1957] Parte 1 de 2 #FYP #paratiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii #salamanca #españa #",
+    "url": "https://www.tiktok.com/@tete70209/video/7673844481061342472",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "historia de Salamanca",
+    "nota": "Turismo e historia"
+  },
+  {
+    "i": 143,
+    "plataforma": "tiktok",
+    "titulo": "Monta tu propia agencia de IA: agentes con personalidad propia, departamentos y entregables reales (ingeniería, diseño,",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7673989946985762070",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "agencia de IA con agentes",
+    "nota": "Framework de agentes (sin nombre)"
+  },
+  {
+    "i": 144,
+    "plataforma": "tiktok",
+    "titulo": "Un ex-Google creó una skill que lleva tu código del plan a producción él solo: 24 flujos de ingeniería (spec, build, tes",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7673990636013473046",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "skill de 24 flujos de ingeniería",
+    "nota": "De plan a producción"
+  },
+  {
+    "i": 145,
+    "plataforma": "tiktok",
+    "titulo": "Trucazo para acceder a la BIOS de tu PC 😮 #trucos #pctricks #pctips #españa",
+    "url": "https://www.tiktok.com/@aprendiendoatope/video/7672104641265405206",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "truco de BIOS",
+    "nota": "Hardware"
+  },
+  {
+    "i": 146,
+    "plataforma": "tiktok",
+    "titulo": "Alibaba acaba de soltar un sandbox 100% gratis para que tus agentes ejecuten código, naveguen y controlen escritorios si",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7674213293426314518",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "sandbox de agentes (Alibaba)",
+    "nota": "Entorno para ejecutar agentes"
+  },
+  {
+    "i": 147,
+    "plataforma": "tiktok",
+    "titulo": "(sin título en la captura)",
+    "url": "https://www.tiktok.com/@skillsanddrills4futbal/video/7674349083397524758",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "fútbol inferido por la cuenta",
+    "nota": "Sin título ni descripción; la cuenta es de entrenamientos"
+  },
+  {
+    "i": 148,
+    "plataforma": "tiktok",
+    "titulo": "Si tu contenido hecho con IA huele a IA a kilómetros, el problema no es la herramienta, es el buen gusto. Esta skill (70",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7674215048574684438",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "skill de diseño para contenido visual",
+    "nota": "Skill de agente"
+  },
+  {
+    "i": 149,
+    "plataforma": "tiktok",
+    "titulo": "Un pipeline que te saca los Shorts con captions estilo karaoke, descripción y hashtags ya listos. Solo te falta subirlos",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7674215379748834563",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "pipeline de Shorts con subtítulos",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 150,
+    "plataforma": "tiktok",
+    "titulo": "A day in the life of an AI engineer building LLM-powered data pipelines AI engineering can mean moving and transforming",
+    "url": "https://www.tiktok.com/@zazenalex/video/7675086475662445846",
+    "bucket": "fuente",
+    "tema": "de",
+    "destino": "presentación: un día de un AI engineer",
+    "nota": "Divulgación; LLM + pipelines"
+  },
+  {
+    "i": 151,
+    "plataforma": "tiktok",
+    "titulo": "Por cada euro que una empresa gasta en software, gasta 6 en la gente que lo hace funcionar. El dato es de Sequoia Capita",
+    "url": "https://www.tiktok.com/@e_morera/video/7676020257428999446",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "gasto en software frente a personas",
+    "nota": "Opinión de mercado"
+  },
+  {
+    "i": 152,
+    "plataforma": "tiktok",
+    "titulo": "What if you could test your app on millions of different people before a single real user touched it? Imagine testing yo",
+    "url": "https://www.tiktok.com/@github.signals/video/7676047481225907457",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "MatrAI (usuarios simulados)",
+    "nota": "Pruebas con personalidades sintéticas"
+  },
+  {
+    "i": 153,
+    "plataforma": "tiktok",
+    "titulo": "OpenBot acaba de salir y puede cambiar bastante cómo usamos los agentes de IA. La diferencia es que cada bot puede traba",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7676074589453077782",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "OpenBot (agentes con entorno aislado)",
+    "nota": "Agentes de navegador"
+  },
+  {
+    "i": 154,
+    "plataforma": "tiktok",
+    "titulo": "¡Una alternativa de código abierto a Claude Code! Un agente de código de sólo 6MB, así que lo puedes usar en cualquier P",
+    "url": "https://www.tiktok.com/@midudev/video/7676144432814607638",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "agente de código de 6 MB",
+    "nota": "Alternativa ligera a Claude Code"
+  },
+  {
+    "i": 155,
+    "plataforma": "tiktok",
+    "titulo": "Y-Shape Passing Drill | Part 2/3 🔀⚽️ Second progression from Michael Valkanis at Brisbane Roar First Team. 🟠⚫️ Pass forw",
+    "url": "https://www.tiktok.com/@m777ax/video/7676440236229971221",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "patrón de pases en Y",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 156,
+    "plataforma": "tiktok",
+    "titulo": "Hands down the absolute best way to learn AWS right now that I don’t hear anyone else talk about! #aws",
+    "url": "https://www.tiktok.com/@wjpearce_/video/7676535775369907478",
+    "bucket": "fuente",
+    "tema": "servidores",
+    "destino": "presentación: aprender AWS",
+    "nota": "Recurso de cloud"
+  },
+  {
+    "i": 157,
+    "plataforma": "tiktok",
+    "titulo": "que consideráis que falta? si queréis más partes pedidlo en comentarios #programacion #ia #vibecoding #claude #codigo",
+    "url": "https://www.tiktok.com/@madebyniel/video/7676567887351663894",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "qué falta en vibe coding",
+    "nota": "Opinión"
+  },
+  {
+    "i": 158,
+    "plataforma": "tiktok",
+    "titulo": "This app lets you clone voices, dub videos, and generate audiobooks without sending your audio to the cloud. VoiceStudio",
+    "url": "https://www.tiktok.com/@github.signals/video/7676852531619777808",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "clonar voz y doblar en local",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 159,
+    "plataforma": "tiktok",
+    "titulo": "Mi estación de trabajo en 2026. ¿Cuáles son las herramientas que uso en mi día a día? 💻🛠️ #Dev #AIEngineering",
+    "url": "https://www.tiktok.com/@develatter/video/7677266934727003414",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "estación de trabajo (stack sin nombres)",
+    "nota": "Sin contenido técnico"
+  },
+  {
+    "i": 160,
+    "plataforma": "tiktok",
+    "titulo": "TU PÁGINA CREADA CON IA SE VE BIEN PERO CUANDO LLEGUEN CLIENTES COMENZARÁS A VER LOS FALLOS ❌ ASEGÚRATE DE LANZAR UNA PÁ",
+    "url": "https://www.tiktok.com/@sebas.soto222/video/7677681610711436558",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "lanzar una web hecha con IA",
+    "nota": "Marketing"
+  },
+  {
+    "i": 161,
+    "plataforma": "tiktok",
+    "titulo": "DevOps y SRE: automatizando el futuro con IA. Adiós deuda técnica, hola agilidad. ¡La revolución de la plataforma llegó!",
+    "url": "https://www.tiktok.com/@daveops/video/7677716468661865736",
+    "bucket": "fuente",
+    "tema": "servidores",
+    "destino": "presentación: DevOps y SRE con IA",
+    "nota": "Vídeo formativo; ya cubierto por f11/resiliencia-de-servicios"
+  },
+  {
+    "i": 162,
+    "plataforma": "tiktok",
+    "titulo": "Anyone can do this and I’m helping people get started. Comment 'Clip' below and I'll send you the guide. #clipping #side",
+    "url": "https://www.tiktok.com/@lluis.iaytech/video/7678139890143350049",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "clipping como negocio",
+    "nota": "Autoempleo"
+  },
+  {
+    "i": 163,
+    "plataforma": "tiktok",
+    "titulo": "Omarchy vs Windows/macOS para DevOps: La diferencia es abismal. OMARCHY funciona hasta en laptops viejas. #Omarchy #DevO",
+    "url": "https://www.tiktok.com/@daveops/video/7678459714312670484",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Omarchy (Linux para DevOps)",
+    "nota": "Sistema operativo"
+  },
+  {
+    "i": 164,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #code #programming #coding #tech #ai #website #webdevelopment #software https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7678656962212531464",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "figranium (repositorio)",
+    "nota": "Herramienta de diseño web"
+  },
+  {
+    "i": 165,
+    "plataforma": "tiktok",
+    "titulo": "This Free Open-Source Video Editor Is a CapCut Alternative With No Watermarks WolfCut is a native desktop video editor b",
+    "url": "https://www.tiktok.com/@github.signals/video/7679382624837569812",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "WolfCut (editor de vídeo)",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 166,
+    "plataforma": "tiktok",
+    "titulo": "This Android app does more than play songs—it actively mixes them. Bitchord is an Android app that turns your phone into",
+    "url": "https://www.tiktok.com/@github.signals/video/7679846050093567250",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Bitchord (DJ para Android)",
+    "nota": "App de consumo"
+  },
+  {
+    "i": 167,
+    "plataforma": "tiktok",
+    "titulo": "This IDE Turns All Your AI Terminals Into One Infinite Canvas Forget terminal tabs. 49 Agents IDE replaces your cluttere",
+    "url": "https://www.tiktok.com/@github.signals/video/7680388832361008402",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "49 Agents IDE",
+    "nota": "Terminales de agentes en un lienzo"
+  },
+  {
+    "i": 168,
+    "plataforma": "tiktok",
+    "titulo": "¡AWS tiene certificaciones prácticas GRATIS! Se llaman microcredenciales y están en Español. ✓ No necesitas suscripción",
+    "url": "https://www.tiktok.com/@midudev/video/7680600085868154134",
+    "bucket": "fuente",
+    "tema": "servidores",
+    "destino": "presentación: microcredenciales AWS gratis",
+    "nota": "Certificaciones"
+  },
+  {
+    "i": 169,
+    "plataforma": "tiktok",
+    "titulo": "Publica en varias redes desde un solo panel y responde comentarios sin abrir diez pestañas. PostSyncer centraliza progra",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7679446218858171670",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "PostSyncer (redes sociales)",
+    "nota": "Marketing"
+  },
+  {
+    "i": 170,
+    "plataforma": "tiktok",
+    "titulo": "Certifícate para conseguir chamba #datascience #datascienceeducation #databricks #snowflake Databricks - Snowflake - Dat",
+    "url": "https://www.tiktok.com/@selectdata/video/7680760773181787399",
+    "bucket": "fuente",
+    "tema": "de",
+    "destino": "presentación: certificaciones Databricks y Snowflake",
+    "nota": "Certificaciones"
+  },
+  {
+    "i": 171,
+    "plataforma": "tiktok",
+    "titulo": "Ya no echo tanto en falta claude ni codex #ia #codex #claude #dev #tech",
+    "url": "https://www.tiktok.com/@alfonso.lasa/video/7681004218651528470",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "no echo de menos Claude ni Codex",
+    "nota": "Opinión"
+  },
+  {
+    "i": 172,
+    "plataforma": "tiktok",
+    "titulo": "Tu agente puede generar una app funcional y aun así diseñarla como si fuera de 2015. Appllama Skills le aporta criterio:",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7679444484379135254",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Appllama Skills",
+    "nota": "Criterio de diseño para agentes"
+  },
+  {
+    "i": 173,
+    "plataforma": "tiktok",
+    "titulo": "Mensaje urgente",
+    "url": "https://www.tiktok.com/@anas_tecnologia/video/7681301544540572960",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "mensaje urgente",
+    "nota": "Spam"
+  },
+  {
+    "i": 174,
+    "plataforma": "tiktok",
+    "titulo": "Why use three different music apps when one native player can handle everything? Play Spotify, YouTube Music, and your l",
+    "url": "https://www.tiktok.com/@github.signals/video/7681435252748750096",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "reproductor de música",
+    "nota": "App de consumo"
+  },
+  {
+    "i": 175,
+    "plataforma": "tiktok",
+    "titulo": "📌 Video 39/100 — Git básico para Data Science ¿Qué haces si modificas un análisis, el resultado empeora y necesitas recu",
+    "url": "https://www.tiktok.com/@dataresumen/video/7681521369380621576",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f03/git-para-datos",
+    "nota": "Git básico para data science"
+  },
+  {
+    "i": 176,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #opensource#code#programming#coding#tech#github#software#techtok #viral https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7681653338659736840",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "pdfcn (repositorio)",
+    "nota": "Utilidad de PDF"
+  },
+  {
+    "i": 177,
+    "plataforma": "tiktok",
+    "titulo": "Viernes de Nuri #datascience #nuridatascience #machinelearning #marioruiz",
+    "url": "https://www.tiktok.com/@nuri.datascience/video/7681735282235837704",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Viernes de Nuri",
+    "nota": "Sin contenido técnico"
+  },
+  {
+    "i": 178,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #code #programming #coding #tech #ai #website #webdevelopment #software https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7682014720508923143",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "patchright (automatización de navegador)",
+    "nota": "Automatización web; base para scraping"
+  },
+  {
+    "i": 179,
+    "plataforma": "tiktok",
+    "titulo": "Estas herramientas convierten una web en un archivo DESIGN.md con colores, tipografías, espaciados y reglas visuales. Se",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7682437750766800160",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "herramientas web a DESIGN.md",
+    "nota": "Contexto de diseño para agentes"
+  },
+  {
+    "i": 180,
+    "plataforma": "tiktok",
+    "titulo": "¡Esto es genial! Convierte tu proyecto en un diagrama de arquitectura que da gusto enseñar. Un HTML interactivo con modo",
+    "url": "https://www.tiktok.com/@midudev/video/7682815321408818454",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "diagrama de arquitectura interactivo",
+    "nota": "Documentación de arquitectura"
+  },
+  {
+    "i": 181,
+    "plataforma": "tiktok",
+    "titulo": "Clearcam convierte una cámara compatible en un sistema de vigilancia con IA local. En lugar de guardar horas de movimien",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7683181061349723425",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Clearcam (vigilancia local con IA)",
+    "nota": "Visión artificial local; pieza de P68"
+  },
+  {
+    "i": 182,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #code #programming #coding #tech #ai #website #webdevelopment #software https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7683513158467620114",
+    "bucket": "herramienta",
+    "tema": "web",
+    "destino": "archify (repositorio); ya en Inforepositorios",
+    "nota": "Diagramas de arquitectura"
+  },
+  {
+    "i": 183,
+    "plataforma": "tiktok",
+    "titulo": "Alternativa gratis a Autocad para todos los sistemas #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7683537695813012758",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "alternativa a AutoCAD",
+    "nota": "Cad, fuera de datos/IA"
+  },
+  {
+    "i": 184,
+    "plataforma": "tiktok",
+    "titulo": "Describe an Android bug in plain English, and this AI agent can try to reproduce it on a real phone. Artemis is the mobi",
+    "url": "https://www.tiktok.com/@github.signals/video/7683548026656279815",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Artemis (automatización de Android)",
+    "nota": "Agentes que manejan un móvil"
+  },
+  {
+    "i": 185,
+    "plataforma": "tiktok",
+    "titulo": "VibeUI reúne prompts para construir heros, precios, rejillas, formularios y otras secciones de una interfaz. Eliges la e",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7683570295269018912",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "VibeUI (prompts de interfaz)",
+    "nota": "Diseño visual"
+  },
+  {
+    "i": 186,
+    "plataforma": "tiktok",
+    "titulo": "God’s Eye View blew up and hit Number 1 on GitHub Trending. Two big questions kept coming up: how do I run it if I’m not",
+    "url": "https://www.tiktok.com/@billyfx/video/7683571519200578830",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "God's Eye View (repositorio)",
+    "nota": "Herramienta visualizada en GitHub"
+  },
+  {
+    "i": 187,
+    "plataforma": "tiktok",
+    "titulo": "Qwen 3.8 una IA sin censura.",
+    "url": "https://www.tiktok.com/@jplabs_ai/video/7683612797506309398",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Qwen 3.8 (modelo abierto)",
+    "nota": "Modelo local; pieza de P69"
+  },
+  {
+    "i": 188,
+    "plataforma": "tiktok",
+    "titulo": "Desarrollo con IA - Single Responsibility. Si tu código no tiene límites claros, el agente tampoco los va a respetar. #D",
+    "url": "https://www.tiktok.com/@dacape.dev/video/7683812987450182934",
+    "bucket": "concepto",
+    "tema": "web",
+    "destino": "f11/principios-solid",
+    "nota": "Single Responsibility aplicado a código con IA"
+  },
+  {
+    "i": 189,
+    "plataforma": "tiktok",
+    "titulo": "¿Necesitas descargar un vídeo, audio o imagen pública sin instalar nada y de manera legal 100%? Daun.pw te deja pegar el",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7683875487956946208",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Daun.pw (descargas)",
+    "nota": "Utilidad de consumo"
+  },
+  {
+    "i": 190,
+    "plataforma": "tiktok",
+    "titulo": "Arquitecturas Medallón #databricks #dataengineering #datascientist #dataengineer Data Engineer - Data Science - Data Ana",
+    "url": "https://www.tiktok.com/@selectdata/video/7684108181471005970",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f04/arquitectura-medallion",
+    "nota": "Arquitecturas medallón (bronze/silver/gold)"
+  },
+  {
+    "i": 191,
+    "plataforma": "tiktok",
+    "titulo": "#parati",
+    "url": "https://www.tiktok.com/@dorksearch.pro/video/7684228026065898774",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 192,
+    "plataforma": "tiktok",
+    "titulo": "SnagTime es una alternativa autohospedada a Calendly que puedes personalizar con tu logo, colores y tipos de reunión. El",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7684231658089844000",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "SnagTime (agenda autoalojada)",
+    "nota": "Servicio del homelab (P65)"
+  },
+  {
+    "i": 193,
+    "plataforma": "tiktok",
+    "titulo": "🎓 ¿Te quieres sacar la certificación de Claude? Apunta esta web. Claude Certification Guide es gratis, no necesita regis",
+    "url": "https://www.tiktok.com/@alex.indev/video/7684323925307723030",
+    "bucket": "fuente",
+    "tema": "llm",
+    "destino": "presentación: Claude Certification Guide",
+    "nota": "Guía de certificación"
+  },
+  {
+    "i": 194,
+    "plataforma": "tiktok",
+    "titulo": "En esta segunda parte de la serie vemos Frigate, un NVR que permite gestionar cámaras y detectar objetos como personas o",
+    "url": "https://www.tiktok.com/@danycode0/video/7684459667098963208",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Frigate en Docker (parte 2)",
+    "nota": "Vigilancia local; pieza de P65 y P68"
+  },
+  {
+    "i": 195,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #code #programming #coding #tech #ai #website #webdevelopment #software https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7684611130207030536",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "needle (repositorio)",
+    "nota": "Librería; sin detalle en la captura"
+  },
+  {
+    "i": 196,
+    "plataforma": "tiktok",
+    "titulo": "¿Sabías que un simple error de configuración puede dejar expuestos todos los archivos de un servidor? Hoy analizamos el",
+    "url": "https://www.tiktok.com/@dorksearch.pro/video/7684698649690983702",
+    "bucket": "concepto",
+    "tema": "seguridad",
+    "destino": "nuevo:dorking-y-exposicion-de-ficheros",
+    "nota": "Directory listing y dorking: buscar ficheros expuestos"
+  },
+  {
+    "i": 197,
+    "plataforma": "tiktok",
+    "titulo": "Most “glass” UI is just blur and transparency. This actually bends the pixels behind it. QuickLiquid calculates real opt",
+    "url": "https://www.tiktok.com/@github.signals/video/7684771379656576263",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "QuickLiquid (efecto de cristal)",
+    "nota": "Frontend decorativo"
+  },
+  {
+    "i": 198,
+    "plataforma": "tiktok",
+    "titulo": "Una IA que cabe en 2 GB y puedes tener en tu portátil o en tu móvil, gratis 📱 MiniCPM5 es un modelo abierto de OpenBMB c",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7685437098630991136",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "MiniCPM5 (modelo local de 2.500 M)",
+    "nota": "Modelo pequeño en local; pieza de P69"
+  },
+  {
+    "i": 199,
+    "plataforma": "tiktok",
+    "titulo": "Resolvamos este caso en una cervecería con ciencia de datos #cienciadedatos #datascience #marioruiz #machinelearning",
+    "url": "https://www.tiktok.com/@nuri.datascience/video/7685442454073642248",
+    "bucket": "idea-suelta",
+    "tema": "datos",
+    "destino": "idea: caso de negocio con ciencia de datos",
+    "nota": "Divulgación sin técnica"
+  },
+  {
+    "i": 200,
+    "plataforma": "tiktok",
+    "titulo": "DeepSeek V4.1 Flash: gratis en su chat y a céntimos por API. DeepSeek lanzó V4.1 Flash el 10 de septiembre. Lo puedes us",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7685468069279436065",
+    "bucket": "api",
+    "tema": "llm",
+    "destino": "propuesta: DeepSeek API",
+    "nota": "API de modelos a céntimos por millón de tokens"
+  },
+  {
+    "i": 201,
+    "plataforma": "tiktok",
+    "titulo": "Programa TikTok, Instagram y YouTube desde tu ordenador, sin pagar Buffer ni Metricool. AutoSocial es un proyecto gratui",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7685839417986092321",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "AutoSocial (publicar en redes)",
+    "nota": "Marketing"
+  },
+  {
+    "i": 202,
+    "plataforma": "tiktok",
+    "titulo": "Company refreshed turned into a revenue stream for this org #fyp #tektok #entrepreneur #reselling #pcgaming",
+    "url": "https://www.tiktok.com/@maximumpotential/video/7686097386166340877",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "revender PC gaming",
+    "nota": "Negocio"
+  },
+  {
+    "i": 203,
+    "plataforma": "tiktok",
+    "titulo": "Hola me llamo Rubén y he creado una app para organizar la compra con los productos de 19 supermercados. La puedes descar",
+    "url": "https://www.tiktok.com/@quefalta.app/video/7686149911888268566",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "app de la compra",
+    "nota": "App de consumo"
+  },
+  {
+    "i": 204,
+    "plataforma": "tiktok",
+    "titulo": "¡Convierte tu agente de IA en un auditor de seguridad! Esta skill es la que usa Cloudflare internamente. Lo hace en 6 fa",
+    "url": "https://www.tiktok.com/@midudev/video/7686162431403379990",
+    "bucket": "proyecto",
+    "tema": "seguridad",
+    "destino": "P69",
+    "nota": "Auditoría de seguridad en 6 fases: informe como entregable"
+  },
+  {
+    "i": 205,
+    "plataforma": "tiktok",
+    "titulo": "Este es mi stack de trabajo actual, probablemente cambie en un par de semanas más 😂 #Startup #IA #Tech",
+    "url": "https://www.tiktok.com/@ianlee.js/video/7686249619050859793",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "mi stack de trabajo",
+    "nota": "Stack personal sin nombres"
+  },
+  {
+    "i": 206,
+    "plataforma": "tiktok",
+    "titulo": "The Single Best Way for learning AWS this is year #aws #cybersecurity #linux",
+    "url": "https://www.tiktok.com/@wjpearce_/video/7686443102726262038",
+    "bucket": "fuente",
+    "tema": "servidores",
+    "destino": "presentación: aprender AWS",
+    "nota": "Recurso de cloud"
+  },
+  {
+    "i": 207,
+    "plataforma": "tiktok",
+    "titulo": "Ahora sopla el viento... 🎧 Pájaros de Barro - Manolo García #cars #rayoMcqueen #manologarcia #pajarosdebarro #musicaespa",
+    "url": "https://www.tiktok.com/@tv_nostalgia27/video/7686522908570750230",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "música y coches",
+    "nota": "Música"
+  },
+  {
+    "i": 208,
+    "plataforma": "tiktok",
+    "titulo": "Comenta \"ISO\" y te envío la guía completa por privado 📩👇 Si solo usas los isométricos para calentar o cuando te duele al",
+    "url": "https://www.tiktok.com/@pwr.basket/video/7686540781632490784",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "isométricos de fuerza",
+    "nota": "Entrenamiento físico"
+  },
+  {
+    "i": 209,
+    "plataforma": "tiktok",
+    "titulo": "¿Conocías esta web que tiene un montón de herramientas online gratis? 🤯🛠️ Con 123apps puedes editar vídeos, audios, PDFs",
+    "url": "https://www.tiktok.com/@pagutiles/video/7686543558051908896",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "123apps (herramientas online)",
+    "nota": "Utilidades de consumo"
+  },
+  {
+    "i": 210,
+    "plataforma": "tiktok",
+    "titulo": "Jev Ultrafast clicks through a webpage without generating a single coordinate or selector. Most browser agents screensho",
+    "url": "https://www.tiktok.com/@github.awesome/video/7686688557037128974",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Jev (clic sin coordenadas)",
+    "nota": "Agente de navegador"
+  },
+  {
+    "i": 211,
+    "plataforma": "tiktok",
+    "titulo": "#fyp",
+    "url": "https://www.tiktok.com/@lavirgenmacarena/video/7686823291994082582",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "sin contenido",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 212,
+    "plataforma": "tiktok",
+    "titulo": "Open Source Projects You Should Know #code #programming #coding #tech #ai #website #webdevelopment #software https://git",
+    "url": "https://www.tiktok.com/@howtowebdev/video/7686841699653520648",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "google/artemis (repositorio); ya en Inforepositorios",
+    "nota": "Herramienta de Google"
+  },
+  {
+    "i": 213,
+    "plataforma": "tiktok",
+    "titulo": "En una entrevista para Data Engineer, no me preguntaron teoría de Spark ni definiciones de memoria. Me hicieron una preg",
+    "url": "https://www.tiktok.com/@yomardata/video/7687025335765962005",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f04/spark-particiones-y-shuffle",
+    "nota": "Job de 5 horas con 500 M de filas: diagnosticar Spark"
+  },
+  {
+    "i": 214,
+    "plataforma": "tiktok",
+    "titulo": "🤖 JEV. ¿lo conocías? #jev #trading #ai #artificelintelligence",
+    "url": "https://www.tiktok.com/@franpradasai/video/7687322647646014742",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Jev (decisión rápida)",
+    "nota": "Herramienta de clasificación/puntuación"
+  },
+  {
+    "i": 215,
+    "plataforma": "tiktok",
+    "titulo": "El tío que ayudó a crear ChatGPT se fue de OpenAI hace dos años. Acaba de volver con algo que no es un chatbot. Se llama",
+    "url": "https://www.tiktok.com/@angelapa_ia/video/7687360327679364374",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/coste-y-latencia",
+    "nota": "Decidir en milisegundos y por céntimos"
+  },
+  {
+    "i": 216,
+    "plataforma": "tiktok",
+    "titulo": "¿Tienes un problema con tu coche y no sabes por dónde empezar? 🚗🤯 Con StartMyCar puedes buscar la marca y modelo de tu c",
+    "url": "https://www.tiktok.com/@pagutiles/video/7687677916519419169",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "app para el coche",
+    "nota": "Coches"
+  },
+  {
+    "i": 217,
+    "plataforma": "tiktok",
+    "titulo": "This Gym Tracker Literally Cannot Connect to the Internet GymMane is an Android fitness tracker that physically cannot c",
+    "url": "https://www.tiktok.com/@github.signals/video/7687775415087205650",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "app de gimnasio",
+    "nota": "Fitness"
+  },
+  {
+    "i": 218,
+    "plataforma": "tiktok",
+    "titulo": "Adicto a los agentes de IA? Mira esto #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7688053772248976662",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "recursos sobre agentes de IA",
+    "nota": "Sin detalle"
+  },
+  {
+    "i": 219,
+    "plataforma": "tiktok",
+    "titulo": "Llevas años pagando una suscripción para que tus grabaciones de pantalla tengan zoom en los clics. Recordly hace eso gra",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7688096971441114390",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Recordly (grabación de pantalla)",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 220,
+    "plataforma": "tiktok",
+    "titulo": "Google acaba de publicar sus propios manuales internos. Gratis. Para que tu agente deje de adivinar. Se llama Google Age",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7688220530389880086",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Google Agent Skills",
+    "nota": "Más de 100 skills para agentes"
+  },
+  {
+    "i": 221,
+    "plataforma": "tiktok",
+    "titulo": "Hablemos del CONTRASTE FRANCÉS 🇫🇷 Si quieres ganar potencia en tus piernas, este método puede impulsarte (nunca mejor di",
+    "url": "https://www.tiktok.com/@trainologym/video/7688246522579881248",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "contraste francés (entrenamiento)",
+    "nota": "Entrenamiento físico"
+  },
+  {
+    "i": 222,
+    "plataforma": "tiktok",
+    "titulo": "240 mil estrellas en GitHub. Diez meses de trabajo. Una sola persona. Se llama ECC y es gratis. 63 agentes de IA, 249 sk",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7688267580313767190",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "ECC (63 agentes y 249 skills)",
+    "nota": "Framework de agentes"
+  },
+  {
+    "i": 223,
+    "plataforma": "tiktok",
+    "titulo": "Solar Powered Chiller Freezes Water in SECONDS! You can watch the full video on our YouTube channel Water temperature dr",
+    "url": "https://www.tiktok.com/@thecrazychannelyt/video/7688431650610367777",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "enfriador solar",
+    "nota": "Gadget"
+  },
+  {
+    "i": 224,
+    "plataforma": "tiktok",
+    "titulo": "Día 1/100 #100DML . . . A partir de hoy, voy a dedicar 1 hora al día durante los próximos 100 días a aprender Machine Le",
+    "url": "https://www.tiktok.com/@jyts__/video/7688434934125546774",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f00/medir-tu-progreso",
+    "nota": "Reto público de 100 días de ML"
+  },
+  {
+    "i": 225,
+    "plataforma": "tiktok",
+    "titulo": "Cómo utilizar la inteligencia artificial de forma totalmente gratuita para labores de ciberseguridad y hacking ético. #h",
+    "url": "https://www.tiktok.com/@elpinguinodemario/video/7688792052288539926",
+    "bucket": "herramienta",
+    "tema": "seguridad",
+    "destino": "IA para ciberseguridad y hacking ético",
+    "nota": "Herramientas de seguridad"
+  },
+  {
+    "i": 226,
+    "plataforma": "tiktok",
+    "titulo": "PASSING PATTERN 2️⃣ | SET & PLAY THROUGH ⚽️ Progression from yesterday’s set & play around pattern. This time: ➡️ Pass i",
+    "url": "https://www.tiktok.com/@m777ax/video/7689351068081245460",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "patrón de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 227,
+    "plataforma": "tiktok",
+    "titulo": "#programacion #informatica #ingenieria #tecnologia #software",
+    "url": "https://www.tiktok.com/@elprompttok/video/7689467473363471638",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 228,
+    "plataforma": "tiktok",
+    "titulo": "Sígueme y Guárdalo para recordarlo 🤝",
+    "url": "https://www.tiktok.com/@juanking_salesexpert/video/7689487241437007126",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo promoción de ventas",
+    "nota": "Marketing"
+  },
+  {
+    "i": 229,
+    "plataforma": "tiktok",
+    "titulo": "Cinco proyectos open source que puedes evaluar como alternativas a herramientas de pago: DocuSeal para firmas, Chatwoot",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7689804996627549472",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "5 alternativas open source (Metabase, Chatwoot...)",
+    "nota": "Metabase aporta BI; el resto es software de negocio"
+  },
+  {
+    "i": 230,
+    "plataforma": "tiktok",
+    "titulo": "🤖 3 RAG PROJECTS YOU CAN BUILD Want to learn Retrieval-Augmented Generation (RAG) by actually building something? Don’t",
+    "url": "https://www.tiktok.com/@datascibykashi/video/7690589993626078484",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: 3 proyectos de RAG",
+    "nota": "RAG ya cubierto por f08"
+  },
+  {
+    "i": 231,
+    "plataforma": "tiktok",
+    "titulo": "🛡️ **He Creado Mi Propio EDR** ¿Y si en lugar de utilizar un EDR ya existente creamos uno desde cero? En este vídeo te e",
+    "url": "https://www.tiktok.com/@hacking__community/video/7687956527549926678",
+    "bucket": "idea-suelta",
+    "tema": "seguridad",
+    "destino": "candidato: construir un EDR propio",
+    "nota": "Proyecto de seguridad que no encaja en P68 (auditoría)"
+  },
+  {
+    "i": 232,
+    "plataforma": "tiktok",
+    "titulo": "Reemplacé Docker Desktop por LazyDocker: más liviano, mismas funciones, todo con shortcuts desde la terminal. #LazyDocke",
+    "url": "https://www.tiktok.com/@vtsecurity/video/7690957293906660614",
+    "bucket": "herramienta",
+    "tema": "docker",
+    "destino": "LazyDocker",
+    "nota": "Cliente de Docker para terminal; pieza de P65"
+  },
+  {
+    "i": 233,
+    "plataforma": "tiktok",
+    "titulo": "The 1-2 is the trigger 👀 One touch, all the way round the triangle. Would your team keep it clean for 5 minutes? #footba",
+    "url": "https://www.tiktok.com/@teloframe/video/7692077877382139156",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 234,
+    "plataforma": "tiktok",
+    "titulo": "Always-free cloud tiers in 2026, and what each one gives you. 💪 Oracle Cloud Arm: 4 cores, 24 GB RAM 🖥 GCP e2-micro: 1 V",
+    "url": "https://www.tiktok.com/@heydevjob/video/7692091253906754829",
+    "bucket": "concepto",
+    "tema": "servidores",
+    "destino": "f04/nubes-y-servicios-gestionados",
+    "nota": "Capas gratuitas de Oracle, GCP, AWS y Cloudflare"
+  },
+  {
+    "i": 235,
+    "plataforma": "tiktok",
+    "titulo": "PASSING DRILL #2 Players: 6-8 is ideal Key moments: 1️⃣ One-touch play to keep the tempo up 2️⃣ Open body shape to see b",
+    "url": "https://www.tiktok.com/@burdovilya/video/7692102138142461206",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 236,
+    "plataforma": "tiktok",
+    "titulo": "Hola, me llamo Aarón y he creado una calculadora para hacer dietas con cualquier alimento que te apetezca comer. Espero",
+    "url": "https://www.tiktok.com/@aaronfdezc/video/7692843588392062241",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "app de dietas",
+    "nota": "App de consumo"
+  },
+  {
+    "i": 237,
+    "plataforma": "tiktok",
+    "titulo": "Un ingeniero de Vercel ha construido la skill más útil que he visto, y casi nadie la está usando. Lo que hace es buscar",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7693144855836396822",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "bancos de datos de skills (Vercel)",
+    "nota": "Buscador de skills para agentes"
+  },
+  {
+    "i": 238,
+    "plataforma": "tiktok",
+    "titulo": "Coméntame SCROLL y te paso el enlace directo para instalar la skill en tu Claude Code Esto es lo que hace que una web pa",
+    "url": "https://www.tiktok.com/@gabrielautomatiza/video/7693205401126325526",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "skill de efecto scroll",
+    "nota": "Frontend decorativo"
+  },
+  {
+    "i": 239,
+    "plataforma": "tiktok",
+    "titulo": "¿Cuánta estadística necesitas realmente para trabajar como científico de datos? #machinelearning #cienciadedatos #datasc",
+    "url": "https://www.tiktok.com/@nuri.datascience/video/7693233614510771474",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f12/especializacion-y-carrera",
+    "nota": "Cuánta estadística hace falta de verdad"
+  },
+  {
+    "i": 240,
+    "plataforma": "tiktok",
+    "titulo": "Todos los productos de Adobe reimplementados desde cero, gratuitos y de código abierto... Alguien los está reimplentando",
+    "url": "https://www.tiktok.com/@midudev/video/7693607312363113750",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "alternativas a Adobe",
+    "nota": "Software creativo"
+  },
+  {
+    "i": 241,
+    "plataforma": "tiktok",
+    "titulo": "🚀 5 MACHINE LEARNING PROJECTS YOU CAN BUILD IN 1 WEEK You don’t need 3 months to build your next ML project. Pick one pr",
+    "url": "https://www.tiktok.com/@datascibykashi/video/7693819487715429653",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: proyectos ML de fin de semana (churn)",
+    "nota": "churn ya tiene CSV local clientes-churn"
+  },
+  {
+    "i": 242,
+    "plataforma": "tiktok",
+    "titulo": "(sin título en la captura)",
+    "url": "https://www.tiktok.com/@skillsanddrills4futbal/video/7693992893387656470",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "fútbol inferido por la cuenta",
+    "nota": "Sin título ni descripción; la cuenta es de entrenamientos"
+  },
+  {
+    "i": 243,
+    "plataforma": "tiktok",
+    "titulo": "Le hicieron ingeniería inversa a Adobe y esto pasó... #inteligenciaartificial #ia #fyp #chatgpt",
+    "url": "https://www.tiktok.com/@roconeo/video/7694004208328101141",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "ingeniería inversa a Adobe",
+    "nota": "Software creativo"
+  },
+  {
+    "i": 244,
+    "plataforma": "tiktok",
+    "titulo": "El tío que ganó el hackathon de Anthropic montó el producto entero en 8 horas sin escribir una sola línea de código. Y a",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7694258152430193942",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: caso de un hackathon con Claude Code",
+    "nota": "Guía de proceso"
+  },
+  {
+    "i": 245,
+    "plataforma": "tiktok",
+    "titulo": "El hype de la IA nos hace mirar siempre a la feature equivocada. CloudWatch Omni no destaca por su bot para hacer consul",
+    "url": "https://www.tiktok.com/@cb4shh/video/7694312870636506390",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "CloudWatch Omni",
+    "nota": "Observabilidad de AWS"
+  },
+  {
+    "i": 246,
+    "plataforma": "tiktok",
+    "titulo": "⚽️👇 Practice Breakdown This technical practice takes place in a 12x25m area and combines sharp one-touch passing with ag",
+    "url": "https://www.tiktok.com/@thecoachesviews/video/7694346301311356181",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "práctica de fútbol",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 247,
+    "plataforma": "tiktok",
+    "titulo": "alternativa gratuita a typeform📈 #ia #vibecoding",
+    "url": "https://www.tiktok.com/@_automaten/video/7694411105002671392",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "alternativa a Typeform",
+    "nota": "Formularios; fuera de datos/IA"
+  },
+  {
+    "i": 248,
+    "plataforma": "tiktok",
+    "titulo": "PASSING PATTERN 1️⃣ ⚽️ A simple sequence built around set passes and vertical play. ➡️ Play into N8 ➡️ Set ➡️ Play throu",
+    "url": "https://www.tiktok.com/@m777ax/video/7694567688818937108",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "patrón de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 249,
+    "plataforma": "tiktok",
+    "titulo": "Ya puedes tener Opus Clip sin pagarlo, con un repositorio open source. Se llama Supo Clip y coge un vídeo largo y lo cor",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7694629182394862870",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Supo Clip (cortar vídeos)",
+    "nota": "Producción de contenido"
+  },
+  {
+    "i": 250,
+    "plataforma": "tiktok",
+    "titulo": "7 apps GRATIS que quieren plantar cara a Adobe 👀🔥 PhotoCraft, VectorCraft, FilmCraft, LightCraft… alternativas a Photosh",
+    "url": "https://www.tiktok.com/@jorgeizquierdo.tech/video/7694700539036126486",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "7 apps frente a Adobe",
+    "nota": "Software creativo"
+  },
+  {
+    "i": 251,
+    "plataforma": "tiktok",
+    "titulo": "Lo he vuelto a hacer 🤹🏻‍♂️ He cogido todos los partidos de La Liga desde 2022 y sus cuotas históricas. He entrenado dos",
+    "url": "https://www.tiktok.com/@jyts__/video/7694758278999362838",
+    "bucket": "idea-suelta",
+    "tema": "futbol",
+    "destino": "candidato: predicción de La Liga con XGBoost y cuotas",
+    "nota": "Datos: partidos y cuotas históricas (licencia por confirmar)"
+  },
+  {
+    "i": 252,
+    "plataforma": "tiktok",
+    "titulo": "Alguien subió a GitHub un repo que convierte HTML en video 🤯 Se llama HyperFrames 👇 1) claude plugin marketplace add hey",
+    "url": "https://www.tiktok.com/@iadeguardia/video/7695023499861069064",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "HyperFrames (HTML a vídeo); ya en Inforepositorios",
+    "nota": "Plugin de vídeo"
+  },
+  {
+    "i": 253,
+    "plataforma": "tiktok",
+    "titulo": "Han Clonado el Office con IA y es GRATIS ✅ #ia #ofgice #opensource",
+    "url": "https://www.tiktok.com/@gc_tech8/video/7695487308467834134",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "clon de Office",
+    "nota": "Productividad"
+  },
+  {
+    "i": 254,
+    "plataforma": "tiktok",
+    "titulo": "CADCraft , lo que me gusta es que pueden modificarlo con IA según sus necesidades, y eata diaeñado para hacer el control",
+    "url": "https://www.tiktok.com/@luis.cardenas.c/video/7695584084017351943",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "CADCraft (CAD con IA)",
+    "nota": "Cad"
+  },
+  {
+    "i": 255,
+    "plataforma": "tiktok",
+    "titulo": "they’re not really the same thing but like kind of",
+    "url": "https://www.tiktok.com/@sebsinsf/video/7695607770833308959",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "sin contenido",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 256,
+    "plataforma": "tiktok",
+    "titulo": "🚀 3 MACHINE LEARNING PROJECTS YOU CAN BUILD IN ONE WEEKEND No months of preparation. No complicated research papers. Pic",
+    "url": "https://www.tiktok.com/@datascibykashi/video/7695738308424420660",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: 3 proyectos ML de fin de semana",
+    "nota": "Duplicado temático de 241"
+  },
+  {
+    "i": 257,
+    "plataforma": "tiktok",
+    "titulo": "Descubre qué IA elegir según tu propósito #python #programacion #javascript #tech #tecnologia",
+    "url": "https://www.tiktok.com/@linkfydev/video/7695811866043387158",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "qué IA elegir según propósito",
+    "nota": "Comparativa de modelos"
+  },
+  {
+    "i": 258,
+    "plataforma": "tiktok",
+    "titulo": "En mi perfil tienes la plataforma para aprender profesiones de datos gratis y en español 🔥",
+    "url": "https://www.tiktok.com/@r2d2.coder/video/7695827783720652054",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: plataforma de datos",
+    "nota": "Teaser"
+  },
+  {
+    "i": 259,
+    "plataforma": "tiktok",
+    "titulo": "No te pongas a construir tu app con IA hasta que no tengas estos seis documentos. El primero es el PRD, el documento de",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7696013259664608534",
+    "bucket": "concepto",
+    "tema": "ia",
+    "destino": "f12/documentacion-tecnica",
+    "nota": "PRD y cinco documentos antes de construir"
+  },
+  {
+    "i": 260,
+    "plataforma": "tiktok",
+    "titulo": "Un fundador en solitario de Kazajistán acaba de convertirse en la peor pesadilla de las empresas de IA. Ha creado una he",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7696067131116457238",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "entrenar y servir un modelo en un portátil con GPU de 4 GB",
+    "nota": "Modelo local; pieza de P69"
+  },
+  {
+    "i": 261,
+    "plataforma": "tiktok",
+    "titulo": "De un .git expuesto a todo el código fuente. Un .git accesible desde el navegador no es “un archivo suelto”: es el proye",
+    "url": "https://www.tiktok.com/@s4vitaar/video/7696079329746537731",
+    "bucket": "concepto",
+    "tema": "seguridad",
+    "destino": "f11/secretos-y-configuracion",
+    "nota": "Un .git expuesto filtra todo el código"
+  },
+  {
+    "i": 262,
+    "plataforma": "tiktok",
+    "titulo": "Crea proyectos 33 veces más rápido ‼️ . . #programacion #javascript #desarrollo #desarrolloweb #ia",
+    "url": "https://www.tiktok.com/@elrincondeldev/video/7696155401133231382",
+    "bucket": "no-aplica",
+    "tema": "web",
+    "destino": "anuncio de crear proyectos con IA",
+    "nota": "Publicidad sin técnica"
+  },
+  {
+    "i": 263,
+    "plataforma": "tiktok",
+    "titulo": "¿Cuál es el PEOR y cuál el MEJOR WAF para tu arquitectura cloud? Pongo a prueba AWS WAF, Azure, Cloudflare e Imperva en",
+    "url": "https://www.tiktok.com/@cb4shh/video/7696217855096032535",
+    "bucket": "concepto",
+    "tema": "seguridad",
+    "destino": "f11/seguridad-owasp",
+    "nota": "Comparativa de WAF (tier list)"
+  },
+  {
+    "i": 264,
+    "plataforma": "tiktok",
+    "titulo": "Esta salida de balón te hará romper la presión del rival. Es sencilla de realizar y tu 1433 será invencible.#fútbol #ent",
+    "url": "https://www.tiktok.com/@futbolsecrets/video/7696391278476447008",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "salida de balón",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 265,
+    "plataforma": "tiktok",
+    "titulo": "Muchos alumnos vienen con esos mismos pasos y se preguntan porque no consiguieron resultados antes… No es que sea fácil,",
+    "url": "https://www.tiktok.com/@lucianoargolo0/video/7696504845070552328",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: bootcamp de data engineer",
+    "nota": "Teaser comercial"
+  },
+  {
+    "i": 266,
+    "plataforma": "tiktok",
+    "titulo": "Bases de datos vectoriales en 2:37 🧭 No buscan palabras iguales: buscan significados cercanos. Embeddings, similitud cos",
+    "url": "https://www.tiktok.com/@jaimejjat/video/7696671525306387732",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/bases-de-datos-vectoriales",
+    "nota": "Bases vectoriales, embeddings, HNSW y RAG"
+  },
+  {
+    "i": 267,
+    "plataforma": "tiktok",
+    "titulo": "¿Por qué las apps que hace todo el mundo con Claude Code parecen costar 10.000 euros y la tuya parece del 2006? Porque t",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7696855710671424790",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "5 herramientas de diseño para agentes",
+    "nota": "Skills de interfaz"
+  },
+  {
+    "i": 268,
+    "plataforma": "tiktok",
+    "titulo": "os presento el Catastro del Marqués de la Ensenada 🤸🏻 para encontrar vuestro pueblo: (es necesario que el marquesito lo",
+    "url": "https://www.tiktok.com/@el.chiguito/video/7696918340211690774",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Catastro histórico",
+    "nota": "Genealogía"
+  },
+  {
+    "i": 269,
+    "plataforma": "tiktok",
+    "titulo": "¿Un HomeLab completo en la palma de la mano? 🤯 He probado durante 28 días el GEEKOM A5 con Proxmox, Home Assistant y var",
+    "url": "https://www.tiktok.com/@unlocoysutecnologia/video/7696934676119735574",
+    "bucket": "proyecto",
+    "tema": "docker",
+    "destino": "P66",
+    "nota": "Homelab completo con Proxmox probado 28 días"
+  },
+  {
+    "i": 270,
+    "plataforma": "tiktok",
+    "titulo": "Respuesta a @carloszamora182 #datascience #cienciadedatos #marioruiz #machinelearning",
+    "url": "https://www.tiktok.com/@nuri.datascience/video/7697312971810213127",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "respuesta a un seguidor",
+    "nota": "Sin contenido técnico"
+  },
+  {
+    "i": 271,
+    "plataforma": "tiktok",
+    "titulo": "#dataanalysis #dataengineer #dev #developer",
+    "url": "https://www.tiktok.com/@graxianodata/video/7697556307691179286",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 272,
+    "plataforma": "tiktok",
+    "titulo": "¿Cómo consiguió PewDiePie una IA que nunca se niega a nada? Presentó Ajax, su propio modelo corriendo en su ordenador, y",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7698340021761510658",
+    "bucket": "concepto",
+    "tema": "llm",
+    "destino": "f08/instruccion-y-alineamiento",
+    "nota": "Abliteración: quitar los rechazos de un modelo"
+  },
+  {
+    "i": 273,
+    "plataforma": "tiktok",
+    "titulo": "Go, una opción fuerte de lenguaje para el backend en esta era de la ia ia",
+    "url": "https://www.tiktok.com/@fazttech/video/7698584275855215873",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "opinión sobre Go",
+    "nota": "Sin técnica"
+  },
+  {
+    "i": 274,
+    "plataforma": "tiktok",
+    "titulo": "Acaban de hacerle ingeniería inversa a SemRush y lo hicieron pen Source #ia #inteligenciaartificial #chatgpt #seo #fyp",
+    "url": "https://www.tiktok.com/@roconeo/video/7698723759762476340",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "ingeniería inversa a SemRush",
+    "nota": "SEO; fuera de datos/IA"
+  },
+  {
+    "i": 275,
+    "plataforma": "tiktok",
+    "titulo": "🏠💻 ¿Cómo tengo montado mi HomeLab? 🚀 Te enseño la arquitectura de mi laboratorio: Kubernetes ☸️, Raspberry Pi 🍓, VPS con",
+    "url": "https://www.tiktok.com/@drouiz3/video/7698853956281224470",
+    "bucket": "proyecto",
+    "tema": "docker",
+    "destino": "P66",
+    "nota": "Arquitectura de homelab: K8s, Raspberry, VPS, Nginx y NetBird"
+  },
+  {
+    "i": 276,
+    "plataforma": "tiktok",
+    "titulo": "¿Se ha vuelto la gente loca? Así es como hackean su TV con inteligencia artificial 🤖 y la razón? Pues tiene mucho sentid",
+    "url": "https://www.tiktok.com/@gc_tech8/video/7698878576212397334",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "hackear la TV con IA",
+    "nota": "Gadget"
+  },
+  {
+    "i": 277,
+    "plataforma": "tiktok",
+    "titulo": "Hay una base de datos que maneja transacciones y análisis en el mismo sistema, diseñada para trabajar con agentes de IA.",
+    "url": "https://www.tiktok.com/@dataconpedro2/video/7699317603986115847",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f04/oltp-vs-olap",
+    "nota": "Base de datos que hace transacciones y analítica (HTAP)"
+  },
+  {
+    "i": 278,
+    "plataforma": "tiktok",
+    "titulo": "Deberías dejar que tu IA se ponga a hacer scroll. Y lo digo en serio. Tenía unos 70 reels guardados. Trucos, flujos de t",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7699353040427568406",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "idea: usar un LLM para triar guardados",
+    "nota": "Sin técnica; inspira este informe"
+  },
+  {
+    "i": 279,
+    "plataforma": "tiktok",
+    "titulo": "Alguien acaba de liberar una forma de probar tu lanzamiento con miles de usuarios falsos, y ya lleva 75.000 estrellas en",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7699824537180867862",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "MiroFish (usuarios simulados)",
+    "nota": "Pruebas con usuarios sintéticos"
+  },
+  {
+    "i": 280,
+    "plataforma": "tiktok",
+    "titulo": "En mi perfil tienes la plataforma para aprender profesiones de datos gratis y en español 🔥 Si quieres más contenido así",
+    "url": "https://www.tiktok.com/@r2d2.coder/video/7699942834878647574",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: plataforma de datos",
+    "nota": "Teaser"
+  },
+  {
+    "i": 281,
+    "plataforma": "tiktok",
+    "titulo": "#dataanalysis #dataengineer #dev #developer #datascience",
+    "url": "https://www.tiktok.com/@graxianodata/video/7699972523227647234",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 282,
+    "plataforma": "tiktok",
+    "titulo": "Tutorial: 🤖 CÓMO ENCONTRAR CLIENTES INFINITOS CON CLAUDE Y LA INTELIGENCIA ARTIFICIAL. ¿Te imaginas tener una IA trabaja",
+    "url": "https://www.tiktok.com/@ia_hipster/video/7700930204788641056",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "encontrar clientes con IA",
+    "nota": "Marketing"
+  },
+  {
+    "i": 283,
+    "plataforma": "tiktok",
+    "titulo": "¿Cómo consigo datos si no tengo proveedores? FBref es pública y exporta a Excel. Power BI se instala en tres minutos y l",
+    "url": "https://www.tiktok.com/@objetivoanalist/video/7701024535121857824",
+    "bucket": "dataset",
+    "tema": "futbol",
+    "destino": "propuesta: FBref, export a Excel; revisar términos",
+    "nota": "Datos de fútbol públicos, licencia por confirmar"
+  },
+  {
+    "i": 284,
+    "plataforma": "tiktok",
+    "titulo": "En mi perfil tienes la plataforma para aprender profesiones de datos en español y gratis 🔥",
+    "url": "https://www.tiktok.com/@r2d2.coder/video/7701045375104290070",
+    "bucket": "no-aplica",
+    "tema": "de",
+    "destino": "promoción: plataforma de datos",
+    "nota": "Teaser"
+  },
+  {
+    "i": 285,
+    "plataforma": "tiktok",
+    "titulo": "\"Explicame tu pipeline end-to-end.\" El 80% se traba porque arranca por las herramientas en vez del flujo. Un pipeline ti",
+    "url": "https://www.tiktok.com/@lucianoargolo0/video/7701085891485306118",
+    "bucket": "concepto",
+    "tema": "de",
+    "destino": "f04/etl-vs-elt",
+    "nota": "Pipeline end-to-end en 5 pasos"
+  },
+  {
+    "i": 286,
+    "plataforma": "tiktok",
+    "titulo": "Coque cuando se separa de la linea: #laqueseavecina #lqsa #lqsavideos #coque #higsfieldgenjutsu",
+    "url": "https://www.tiktok.com/@bywekker/video/7701487285392461078",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "serie de televisión",
+    "nota": "Serie"
+  },
+  {
+    "i": 287,
+    "plataforma": "tiktok",
+    "titulo": "La presidencia se decide en la cancha. #laqueseavecina #lqsa #antoniorecio #lqsavideos #humor",
+    "url": "https://www.tiktok.com/@bywekker/video/7701487928140205334",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "serie de televisión",
+    "nota": "Serie"
+  },
+  {
+    "i": 288,
+    "plataforma": "tiktok",
+    "titulo": "Un proyecto de Data Science contado como si durase un solo día. Por la mañana, la empresa te plantea un problema, y ante",
+    "url": "https://www.tiktok.com/@jyts__/video/7701663070581509398",
+    "bucket": "idea-suelta",
+    "tema": "datos",
+    "destino": "idea: proyecto de data science contado en un día",
+    "nota": "Enfoque de trabajo, sin técnica"
+  },
+  {
+    "i": 289,
+    "plataforma": "tiktok",
+    "titulo": "Technical passing drill: in, lay-off, up to the second middle player, set into the run, diagonal switch. Then the same p",
+    "url": "https://www.tiktok.com/@teloframe/video/7701772267700768020",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de pases",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 290,
+    "plataforma": "tiktok",
+    "titulo": "⚽️ How to create sessions with thedrillsapp.com 📹 800+ Training Videos ✅ Build Sessions ✅ Add to Calendar ✅ Print to PDF",
+    "url": "https://www.tiktok.com/@thedrillsapp/video/7701779048413809952",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "app de entrenamientos",
+    "nota": "App de fútbol, no datos"
+  },
+  {
+    "i": 291,
+    "plataforma": "tiktok",
+    "titulo": "Your second brain, powered by AI. Every day, we consume information, take notes, and discover new ideas. But most of tha",
+    "url": "https://www.tiktok.com/@metakaihos/video/7702123514697960737",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "Neomas (segundo cerebro)",
+    "nota": "Notas con IA"
+  },
+  {
+    "i": 292,
+    "plataforma": "tiktok",
+    "titulo": "Designing Machine Learning Systems - Chip Huyen #machinelearning #mlops #chiphuyen #librosrecomendaos📚 os📚 #ChipHuyen",
+    "url": "https://www.tiktok.com/@biblioklept_ar/video/7702127805315829014",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: libro Designing Machine Learning Systems",
+    "nota": "Libro de MLOps; material formativo"
+  },
+  {
+    "i": 293,
+    "plataforma": "tiktok",
+    "titulo": "El bootstrap no te da más datos. Te enseña cuánto puedes fiarte de los que ya tienes. Imagina que tu jefe te da los dato",
+    "url": "https://www.tiktok.com/@jyts__/video/7702194588982758659",
+    "bucket": "concepto",
+    "tema": "datos",
+    "destino": "f02/bootstrap",
+    "nota": "Bootstrap: cuánto fiarse de la muestra"
+  },
+  {
+    "i": 294,
+    "plataforma": "tiktok",
+    "titulo": "Watch the red marker 🔺 the 3rd man run Up, set back, diagonal, across, through. The wide player is gone before the ball",
+    "url": "https://www.tiktok.com/@teloframe/video/7702379086945013013",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "third man run",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 295,
+    "plataforma": "tiktok",
+    "titulo": "Cerebro Digital: el proyecto para digitalizar todo el conocimiento de una empresa sin que los datos salgan de su ordenad",
+    "url": "https://www.tiktok.com/@evolve2digital/video/7702482576120007968",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: RAG local para el conocimiento de una empresa",
+    "nota": "On-prem; cubierto por f08/rag-arquitectura"
+  },
+  {
+    "i": 296,
+    "plataforma": "tiktok",
+    "titulo": "Overlap run passing drill👀 Both ends, two balls, one rhythm. #footballdrills #soccerdrills #passingdrill #footballtiktok",
+    "url": "https://www.tiktok.com/@teloframe/video/7702766971179240756",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "overlap run",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 297,
+    "plataforma": "tiktok",
+    "titulo": "⚽️ One-touch technical passing drill from PSV #football #soccer #soccercoaching #footballtactics #soccertraining",
+    "url": "https://www.tiktok.com/@drawtactics.com/video/7702779849982627094",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "pases de un toque",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 298,
+    "plataforma": "tiktok",
+    "titulo": "Respuesta a @suministrosrojas tailscale como con #tailscale #netbird #vpn #homelab #tech",
+    "url": "https://www.tiktok.com/@drouiz3/video/7702932130359168289",
+    "bucket": "herramienta",
+    "tema": "servidores",
+    "destino": "Tailscale frente a NetBird (VPN)",
+    "nota": "Redes privadas; pieza de P65"
+  },
+  {
+    "i": 299,
+    "plataforma": "tiktok",
+    "titulo": "He creado una página para opositores. Herramientas y prompts, todo gratis. Todo enfocado al opositor. Siempre gratis. ht",
+    "url": "https://www.tiktok.com/@parrilla_opos/video/7702969468472855810",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "página para opositores",
+    "nota": "Oposiciones"
+  },
+  {
+    "i": 300,
+    "plataforma": "tiktok",
+    "titulo": "Una IA como ChatGPT, gratis y en tu ordenador, que sigue contestando con el wifi apagado. Se llama Jan y es de código ab",
+    "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7703172512590482720",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "Jan (ChatGPT local con Gemma)",
+    "nota": "LLM local; pieza de P69"
+  },
+  {
+    "i": 301,
+    "plataforma": "tiktok",
+    "titulo": "🤖 3 MACHINE LEARNING VIDEOS TO WATCH INSTEAD OF DOOMSCROLLING! 📱 You open YouTube to watch one video. Somehow, 45 minute",
+    "url": "https://www.tiktok.com/@datascibykashi/video/7703250515722947860",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: 3 vídeos de machine learning",
+    "nota": "Recomendación de vídeos"
+  },
+  {
+    "i": 302,
+    "plataforma": "tiktok",
+    "titulo": "Un fundador en solitario de Kazajistán acaba de convertirse en la peor pesadilla de las empresas de IA. Ha creado una he",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7703450491467861270",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "entrenar un modelo en un portátil",
+    "nota": "Duplicado de 260"
+  },
+  {
+    "i": 303,
+    "plataforma": "tiktok",
+    "titulo": "Programar con IA y metodología: mis ingenieros me decían una semana para algo que yo hacía en una tarde con Prism, y mej",
+    "url": "https://www.tiktok.com/@digitalsapiensos/video/7703489349626645793",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "programar con IA y metodología",
+    "nota": "Opinión de proceso"
+  },
+  {
+    "i": 304,
+    "plataforma": "tiktok",
+    "titulo": "#programacion #informatica #ingenieria #software #techgirl",
+    "url": "https://www.tiktok.com/@elprompttok/video/7703586076782316832",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "solo hashtags",
+    "nota": "Sin contenido"
+  },
+  {
+    "i": 305,
+    "plataforma": "tiktok",
+    "titulo": "Parte 2 construyendo mi propio “banco” con inteligencia artificial 👨‍💻 Para conectar Revolut sin guardar mi usuario ni m",
+    "url": "https://www.tiktok.com/@alexcarnero.ia/video/7703651849882127649",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: conectar el banco con Open Banking y un backend",
+    "nota": "Datos vía Enable Banking (licencia por confirmar)"
+  },
+  {
+    "i": 306,
+    "plataforma": "tiktok",
+    "titulo": "⚽ BREAK OUT | POSSESSION & TRANSITIONS A great practice for developing quick transitions, moving the ball fast, and recy",
+    "url": "https://www.tiktok.com/@footamentals/video/7703708363699408161",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "break out de posesión",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 307,
+    "plataforma": "tiktok",
+    "titulo": "¿Por qué las apps que hace todo el mundo con Claude Code parecen costar 10.000 euros y la tuya parece construida en 2006",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7703821490881449238",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "5 herramientas de diseño para agentes",
+    "nota": "Duplicado de 267"
+  },
+  {
+    "i": 308,
+    "plataforma": "tiktok",
+    "titulo": "FIREWORKS OF FINISHING 🎆⚽️ A finishing drill inspired by Pep Lijnders at Liverpool! Three attacking players complete sev",
+    "url": "https://www.tiktok.com/@m777ax/video/7703867373861834005",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "ejercicio de finalización",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 309,
+    "plataforma": "tiktok",
+    "titulo": "Respuesta a @kstfa4como Montar tú VPN en la nube con una Raspberry cloudflare #raspberry #cloudflare #seguridad #homelab",
+    "url": "https://www.tiktok.com/@drouiz3/video/7703982517786889505",
+    "bucket": "concepto",
+    "tema": "servidores",
+    "destino": "nuevo:redes-privadas-y-vpn",
+    "nota": "VPN con Raspberry Pi y Cloudflare"
+  },
+  {
+    "i": 310,
+    "plataforma": "tiktok",
+    "titulo": "This video is for developers or software engineers who have been laid off or are worried about getting laid off because",
+    "url": "https://www.tiktok.com/@zazenalex/video/7704001242598608150",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "promoción: habilidades frente a la IA",
+    "nota": "Sin recurso"
+  },
+  {
+    "i": 311,
+    "plataforma": "tiktok",
+    "titulo": "Diamond passing pattern with a 1-2 round the mannequin. Both ends at once, 8 players. Rotate line > middle > wide > far",
+    "url": "https://www.tiktok.com/@teloframe/video/7704264853942226177",
+    "bucket": "no-aplica",
+    "tema": "futbol",
+    "destino": "patrón de pases en diamante",
+    "nota": "Entrenamiento deportivo"
+  },
+  {
+    "i": 312,
+    "plataforma": "tiktok",
+    "titulo": "Access over 80 top AI models for free with NVIDIA’s new platform—no API fees needed! Instantly generate API keys for pop",
+    "url": "https://www.tiktok.com/@bobbby.rn/video/7704319429428972832",
+    "bucket": "api",
+    "tema": "llm",
+    "destino": "propuesta: NVIDIA NIM",
+    "nota": "80 modelos con API gratuita de NVIDIA"
+  },
+  {
+    "i": 313,
+    "plataforma": "tiktok",
+    "titulo": "Mi modelo tenía buena accuracy. Sus probabilidades eran mentira. Esto es lo que aprendí sobre calibración durante mi doc",
+    "url": "https://www.tiktok.com/@jyts__/video/7704398639078198550",
+    "bucket": "concepto",
+    "tema": "ia",
+    "destino": "f06/calibracion",
+    "nota": "Calibración de probabilidades"
+  },
+  {
+    "i": 314,
+    "plataforma": "tiktok",
+    "titulo": "La universidad de Stanford ha publicado su curso completo para crear tus propios modelos de IA. ✓ 18 vídeos con audio en",
+    "url": "https://www.tiktok.com/@midudev/video/7704417191021645078",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: curso de Stanford para crear modelos",
+    "nota": "Curso con vídeos en español"
+  },
+  {
+    "i": 315,
+    "plataforma": "youtube",
+    "titulo": "15 ways to use AI that will change your life in 2027",
+    "url": "https://www.youtube.com/watch?v=1tzz17YDtz8",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: 15 formas de usar IA en 2027",
+    "nota": "Divulgación"
+  },
+  {
+    "i": 316,
+    "plataforma": "youtube",
+    "titulo": "Every IoT protocol you need to know",
+    "url": "https://www.youtube.com/watch?v=4WkxAmFNMrI",
+    "bucket": "concepto",
+    "tema": "servidores",
+    "destino": "nuevo:protocolos-iot",
+    "nota": "Protocolos de IoT que conviene conocer"
+  },
+  {
+    "i": 317,
+    "plataforma": "youtube",
+    "titulo": "How To Use DeepSeek + REA To Clone Anything (90% Cheaper)",
+    "url": "https://www.youtube.com/watch?v=Cg14VfhbnPs",
+    "bucket": "herramienta",
+    "tema": "ia",
+    "destino": "DeepSeek + REA para clonar",
+    "nota": "Flujo con modelos; herramienta"
+  },
+  {
+    "i": 318,
+    "plataforma": "youtube",
+    "titulo": "cómo veo pelis que no están en plataformas",
+    "url": "https://www.youtube.com/watch?v=FZO9cHw-Mb0",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "ver películas fuera de plataformas",
+    "nota": "Ocio"
+  },
+  {
+    "i": 319,
+    "plataforma": "youtube",
+    "titulo": "Give me 31 minutes, I will make PyTorch click forever",
+    "url": "https://www.youtube.com/watch?v=K1ksiPHfgVs",
+    "bucket": "concepto",
+    "tema": "ia",
+    "destino": "f07/pytorch-fundamentos",
+    "nota": "PyTorch en 31 minutos"
+  },
+  {
+    "i": 320,
+    "plataforma": "youtube",
+    "titulo": "The Fastest-Rising Repo on GitHub Is a Little Scary REA",
+    "url": "https://www.youtube.com/watch?v=OMobTlfjb8s",
+    "bucket": "herramienta",
+    "tema": "github",
+    "destino": "repositorio más rápido de GitHub",
+    "nota": "Repositorio/promoción de agente"
+  },
+  {
+    "i": 321,
+    "plataforma": "youtube",
+    "titulo": "My DIY NETFLIX now downloads movies ALL BY ITSELF!!!",
+    "url": "https://www.youtube.com/watch?v=QgL3TmuAy-M",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "Netflix casero que descarga películas",
+    "nota": "Ocio"
+  },
+  {
+    "i": 322,
+    "plataforma": "youtube",
+    "titulo": "GitHub Repositories That Get You Hired 🧑‍💻",
+    "url": "https://www.youtube.com/watch?v=d0scFBpBpB4",
+    "bucket": "fuente",
+    "tema": "github",
+    "destino": "presentación: repositorios que te contratan",
+    "nota": "Curaduría para portafolio"
+  },
+  {
+    "i": 323,
+    "plataforma": "youtube",
+    "titulo": "🚀 14 Aplicaciones Docker que Puedes Instalar en Tu Propio Servidor",
+    "url": "https://www.youtube.com/watch?v=lRtugzugiCk",
+    "bucket": "fuente",
+    "tema": "docker",
+    "destino": "presentación: 14 aplicaciones Docker para tu servidor",
+    "nota": "Alimenta P65 (servicios del homelab)"
+  },
+  {
+    "i": 324,
+    "plataforma": "youtube",
+    "titulo": "The Complete Python Course For Beginners",
+    "url": "https://www.youtube.com/watch?v=sxTmJE4k0ho",
+    "bucket": "fuente",
+    "tema": "datos",
+    "destino": "presentación: curso completo de Python",
+    "nota": "Curso para fundamentos"
+  },
+  {
+    "i": 325,
+    "plataforma": "instagram",
+    "titulo": "🚀 FREE 12-WEEK AI ENGINEER ROADMAP | 2026 Want to become an AI Engineer? Save this. 👇 No expensive bootcamp needed—just a structured plan, free resources, and consistent building. 📚 12 WEEKS, 12 BUIL…",
+    "url": "https://www.instagram.com/reel/DeS86CXTBua/",
+    "bucket": "fuente",
+    "tema": "ia",
+    "destino": "presentación: roadmap de 12 semanas de AI Engineer (recursos y 12 builds)",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 326,
+    "plataforma": "instagram",
+    "titulo": "En banca el modelo es la parte fácil. Lo que te deja fuera no es no saber XGBoost. Es no saber explicar por qué lo elegiste, qué supuestos rompes y qué significa tu AUC para un director financiero. E…",
+    "url": "https://www.instagram.com/p/DeUeUzwjd4O/",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: explicar un modelo a negocio (supuestos, elección y AUC)",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 327,
+    "plataforma": "instagram",
+    "titulo": "Comenta “repos” y te los mando 🔥 En mi perfil tienes la plataforma para aprender la profesión completa, gratis y en español 🙌🏻",
+    "url": "https://www.instagram.com/p/DehgGMUDH83/",
+    "bucket": "no-aplica",
+    "tema": "datos",
+    "destino": "promoción: pide comentario; no identifica la plataforma",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 328,
+    "plataforma": "instagram",
+    "titulo": "Comment “Project” and I’ll send you all three, each with the research paper, a free dataset and a step-by-step build guide. #machinelearning #ml #datascience #ai #programming",
+    "url": "https://www.instagram.com/reel/DemqJUHNRY0/",
+    "bucket": "idea-suelta",
+    "tema": "ia",
+    "destino": "candidato: 3 proyectos ML con paper, dataset y guía; sin identificar",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 329,
+    "plataforma": "instagram",
+    "titulo": "Comment \"STYLES\" for all 9 repos and prompts. Nine animation styles made with Claude and free GitHub repos, from isometric explainers and paper-cut scenes to 3D charts, physics and a glowing atom.",
+    "url": "https://www.instagram.com/reel/DfX8t_hGfxY/",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: 9 estilos de animación con Claude y repos; sin identificar",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 330,
+    "plataforma": "instagram",
+    "titulo": "Which stock is your favorite and which stock or ETF should we predict next after part 2 ?✌🏻",
+    "url": "https://www.instagram.com/reel/DfZ0FVRIdZ8/",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: predicción de acciones (serie); sin dataset",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 331,
+    "plataforma": "instagram",
+    "titulo": "🚀 Want to Build a Production-Ready RAG Application? Start With the Right Project Structure! Building a RAG (Retrieval-Augmented Generation) application is not just about connecting an LLM with a vect…",
+    "url": "https://www.instagram.com/reel/DfZ6dIHoTwX/",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: estructura de un RAG de producción; solapa P45",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 332,
+    "plataforma": "instagram",
+    "titulo": "👇 Follow & Comment “DEV” and I’ll send over these websites that helped me land my role as a Senior Software Engineer! 👩🏻‍💻 Follow for more tech resources to help you become a software engineer #pytho…",
+    "url": "https://www.instagram.com/reel/Dfa3VKMu7qZ/",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "promoción: lista de webs sin nombrar",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 333,
+    "plataforma": "instagram",
+    "titulo": "Less than 50 working days in 2026 left… use this 45 day learning roadmap to master Ai Engineering before 2027 Comment “LOCK IN” and ill dm you the full guide",
+    "url": "https://www.instagram.com/reel/DfaPnXJzAYK/",
+    "bucket": "fuente",
+    "tema": "datos",
+    "destino": "presentación: roadmap de 45 días de aprendizaje",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 334,
+    "plataforma": "instagram",
+    "titulo": "Empiezo una serie: Abriendo la caja negra. En cada episodio, una técnica para explicar qué hace un modelo y por qué da la predicción que da. Y empiezo por una pregunta básica: de las variables que le…",
+    "url": "https://www.instagram.com/reel/DfabhQ8tSoK/",
+    "bucket": "concepto",
+    "tema": "ia",
+    "destino": "f06/importancia-de-variables",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 335,
+    "plataforma": "tiktok",
+    "titulo": "¡SEGUIRME TODOS EN INSTA @biilalelmourabit ALLI LAS GUIAS LLEGAN AL INSTANTE! TIKTOK ME ESTA LIMITANDO MUCHO ENVIARLAS T",
+    "url": "https://www.tiktok.com/@biilalelmourabit/video/7704356598004665622",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "promoción: pide seguir en Instagram; guías por mensaje",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 336,
+    "plataforma": "tiktok",
+    "titulo": "⚠️ ENTRA AL ENLACE DESDE ORDENADOR ⚠️ https://t.mercor.com/DQcT4 Para outlier buscarlo directamente desde Google , el en",
+    "url": "https://www.tiktok.com/@oliiversanchezzz/video/7704822455281519904",
+    "bucket": "no-aplica",
+    "tema": "otros",
+    "destino": "empleo: Mercor/Outlier con enlace de referido",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 337,
+    "plataforma": "tiktok",
+    "titulo": "Chanfe Data Feed en Databricks #sqltips #sqlserver2019 #DATABRICKS #dataanalytics Data Science - Data Analytics - Data E",
+    "url": "https://www.tiktok.com/@selectdata/video/7704866917173021972",
+    "bucket": "herramienta",
+    "tema": "datos",
+    "destino": "Databricks Data Feed (ingesta); herramienta del ecosistema Databricks",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 338,
+    "plataforma": "tiktok",
+    "titulo": "Un solo desarrollador acaba de publicar gratis lo que podría reemplazar a un equipo de ingeniería entero. 63 agentes de",
+    "url": "https://www.tiktok.com/@revolutia.ai/video/7705035107270151427",
+    "bucket": "herramienta",
+    "tema": "llm",
+    "destino": "ECC (63 agentes, 249 skills); repositorio sin URL en la captura",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 339,
+    "plataforma": "youtube",
+    "titulo": "I Reverse Engineered 3 Polymarket Bots That Made $4.3M",
+    "url": "https://www.youtube.com/watch?v=LgarA3zdif4",
+    "bucket": "idea-suelta",
+    "tema": "quant",
+    "destino": "candidato: bots de Polymarket; sin dataset",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 340,
+    "plataforma": "youtube",
+    "titulo": "5 Github repos that print $$$",
+    "url": "https://www.youtube.com/watch?v=LxHeTQWqDjE",
+    "bucket": "herramienta",
+    "tema": "github",
+    "destino": "5 repos de GitHub; sin identificar",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 341,
+    "plataforma": "youtube",
+    "titulo": "I Built a Self-Improving Software Factory",
+    "url": "https://www.youtube.com/watch?v=aggJvNZxfKA",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: fábrica de software auto-mejorable; solapa P46",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  },
+  {
+    "i": 342,
+    "plataforma": "youtube",
+    "titulo": "How I Built My AI Software Factory (JUST COPY ME)",
+    "url": "https://www.youtube.com/watch?v=b09rcG8yJxk",
+    "bucket": "idea-suelta",
+    "tema": "llm",
+    "destino": "candidato: fábrica de software con IA; solapa P46",
+    "nota": "captura 2026-11-07; descripción en guardados.json"
+  }
+]

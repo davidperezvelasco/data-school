@@ -1,0 +1,38 @@
+== Puerta del proyecto P49 · empresa y sector con ratios ==
+precios: 4000 filas · 8 empresas · 500 sesiones por empresa
+validación: 0 claves duplicadas · 0 violaciones de precio
+OK    datos: 4000 filas · 8 empresas · 500 sesiones
+OK    claves (fecha, empresa) duplicadas: 0
+OK    coherencia de precio: {'apertura_vs_cierre_previo': 0, 'maximo_vs_apertura_cierre': 0, 'minimo_vs_apertura_cierre': 0}
+OK    calendario laborable: [0, 1, 2, 3, 4]
+retornos: EMP-A volatilidad anual 0.13 · retorno anualizado 0.16
+OK    retornos: una fila por cada una de las 8 empresas
+OK    retornos EMP-A: volatilidad 0.1253 · anualizado 0.1628
+OK    volatilidad recalculada EMP-A: 0.125253
+OK    todas las volatilidades son positivas
+medias: EMP-A cierre 56.24 · ma20 55.82 · ma60 56.53 · tendencia bajista
+OK    medias: columnas ma20 y ma60 presentes
+OK    ma20 de EMP-A coincide con la media de las últimas 20 sesiones: 55.8245
+OK    última media de EMP-A: ma20 55.8245 · ma60 56.5312 · bajista
+episodios: caida-corta -0.004 · caida-larga -0.010 · rebote +0.009
+OK    episodios: 24 filas (8 empresas × 3 episodios)
+OK    episodios: medios caida-corta -0.00410 · caida-larga -0.00997 · rebote +0.00896
+OK    las 8 empresas caen en la caída larga y suben en el rebote
+OK    caída corta: 7 de 8 empresas caen · media -0.00410
+sector: energia tiene 2 empresas · EMP-A +34.80% vs sector +9.47%
+OK    sector energia: ['EMP-A', 'EMP-G']
+OK    sectores con una sola empresa: ['consumo', 'industria']
+OK    comparación EMP-A: +0.3480 vs sector +0.0947
+OK    la comparación usa las 500 sesiones de cada empresa
+ratios: 10 empresas desde fundamentales-empresa (ejercicio 2025)
+OK    ratios: las 10 empresas del CSV de fundamentales
+OK    ratios EMP-A: per 11.7267 · deuda/equity 0.4488
+OK    todos los ratios calculados son positivos
+OK    el margen EBITDA está entre 0 y 1 en todas las empresas
+OK    el informe declara la fuente de los ratios y su límite
+OK    el informe separa los ratios de los precios del CSV
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 27
+RESULTADO: VERDE — todas las comprobaciones pasan

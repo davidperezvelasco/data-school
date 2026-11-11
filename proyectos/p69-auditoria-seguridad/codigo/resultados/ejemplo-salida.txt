@@ -1,0 +1,29 @@
+OK   · auditar.py sale con 1 (graves); salió 1
+OK   · la salida del auditor explica que hay hallazgos graves
+OK   · se ha escrito resultados/hallazgos.json
+OK   · el informe trae alcance, inventario, cabeceras, tls, hallazgos y resumen
+OK   · el alcance declara auditoría local, sin red y sin terceros
+OK   · el inventario tiene 4 servicios (tiene 4)
+OK   · el inventario nombra proxy, db, web y monitor
+OK   · cada servicio del inventario declara su imagen
+OK   · resumen 5 altas / 6 medias / 11 totales; salió {'alta': 5, 'media': 6, 'baja': 0, 'total': 11}
+OK   · hay 11 hallazgos en el informe
+OK   · están las siete categorías: puertos, cabeceras, tls, secretos, historial, usuario y permisos
+OK   · todas las severidades son alta, media o baja
+OK   · cada hallazgo trae título, evidencia y recomendación
+OK   · hay 5 hallazgos de severidad alta
+OK   · detecta el puerto 5432 publicado en el host
+OK   · detecta el secreto en claro POSTGRES_PASSWORD del compose
+OK   · detecta las credenciales embebidas en la URL de conexión
+OK   · detecta el secreto en el historial de la imagen (ARG)
+OK   · marca el contenedor web como root y con severidad alta
+OK   · marca el proxy root con severidad media
+OK   · detecta las cabeceras de seguridad ausentes
+OK   · detecta la fuga de versión del servidor
+OK   · detecta el protocolo TLS obsoleto
+OK   · detecta los permisos 644 del .env
+OK   · el informe no repite el valor del secreto (redactado)
+OK   · dos ejecuciones producen los mismos hallazgos (determinista)
+OK   · dos ejecuciones producen el mismo resumen
+
+RESULTADO: VERDE — 27 comprobaciones pasan

@@ -1,0 +1,29 @@
+== Puerta del proyecto P56 · backtest de media móvil ==
+precios: 4000 filas · 8 empresas · 500 sesiones
+validación: 0 claves duplicadas · 0 violaciones de precio
+OK    datos: 4000 filas · 8 empresas · 500 sesiones
+OK    clave única y precios coherentes: 0 violaciones
+señal: 20/60 sesiones · EMP-A 10 cambios de posición
+OK    las posiciones son binarias: [np.int64(0), np.int64(1)]
+OK    la posición del retorno de t es la señal de t−1 (sin ver el cierre de t)
+OK    cambios de posición de EMP-A: 10
+OK    coste = (0.10% + 0.05%) × |Δposición| en cada fila
+EMP-A: bruto +19.4% · neto +17.6% · coste 1.50% · Sharpe 0.71
+OK    EMP-A: bruto +19.43% · neto +17.64% · coste 1.50%
+OK    en las 8 empresas el neto es menor que el bruto
+OK    Sharpe EMP-A: 0.7053 con tasa 2.0%
+OK    tasa libre de riesgo y convención de anualización declaradas
+lookahead: 0 señales con datos futuros (176 comprobaciones)
+OK    señales con datos futuros: 0
+OK    comprobaciones de lookahead: 176
+episodios: caida-larga -2.6% · caida-corta -1.8% · rebote +12.4%
+OK    episodios: {'caida-larga': -0.026343486983917322, 'caida-corta': -0.01767842350447084, 'rebote': 0.12399488141433793}
+OK    la caída larga pierde y el rebote gana: el tramo es común
+OK    el informe declara comisión, slippage y tasa libre de riesgo
+OK    el informe enseña el 0 de lookahead y el límite de la muestra
+OK    el informe separa el CSV sintético del dato real de Alpha Vantage
+OK    offline: sin peticiones de red
+OK    offline: sin claves ni cabeceras
+
+comprobaciones: 19
+RESULTADO: VERDE — todas las comprobaciones pasan

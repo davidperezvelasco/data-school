@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: panel largo, pivote a matriz ancha y tablas de salida (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: raíz de 12, covarianza, varianza y correlaciones (licencia BSD-3-Clause).
+numpy>=1.26

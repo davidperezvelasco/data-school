@@ -1,0 +1,26 @@
+{
+  "descripcion": "Respuestas de ejemplo de GitHub REST guardadas para ejecutar la ingesta sin red. Reproducen lo que devuelve /orgs/{org}/repos: la lista de repositorios, el ETag y el Link de paginación.",
+  "fecha": "2026-11-06",
+  "limite": 60,
+  "url_inicial": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=1",
+  "paginas": {
+    "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=1": {
+      "fichero": "pagina-1.json",
+      "etag": "\"p1-v1\"",
+      "siguiente": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=2",
+      "ultima": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=3"
+    },
+    "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=2": {
+      "fichero": "pagina-2.json",
+      "etag": "\"p2-v1\"",
+      "siguiente": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=3",
+      "ultima": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=3",
+      "limite_simulado": {"estado": 429, "retry_after": 2}
+    },
+    "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=3": {
+      "fichero": "pagina-3.json",
+      "etag": "\"p3-v1\"",
+      "ultima": "https://api.github.com/orgs/ejemplo/repos?per_page=100&page=3"
+    }
+  }
+}

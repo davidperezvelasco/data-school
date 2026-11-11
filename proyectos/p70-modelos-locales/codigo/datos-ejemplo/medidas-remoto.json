@@ -1,0 +1,15 @@
+{
+  "modelo": "remoto-demo-7b",
+  "proveedor": "proveedor-demo",
+  "fecha": "2026-11-06",
+  "nota": "Latencias de EJEMPLO para la comparación offline. No son medidas reales ni de un proveedor concreto: se usan para que comparar.py funcione sin clave y sin red.",
+  "latencia_red_ms": 35.0,
+  "muestras": [
+    {"prompt_id": "P01", "ttft_ms": 412.0, "tokens": 24, "tokens_s": 41.2, "memoria_mb": null},
+    {"prompt_id": "P02", "ttft_ms": 438.0, "tokens": 26, "tokens_s": 39.8, "memoria_mb": null},
+    {"prompt_id": "P03", "ttft_ms": 401.0, "tokens": 25, "tokens_s": 42.4, "memoria_mb": null},
+    {"prompt_id": "P04", "ttft_ms": 425.0, "tokens": 24, "tokens_s": 40.1, "memoria_mb": null},
+    {"prompt_id": "P05", "ttft_ms": 447.0, "tokens": 27, "tokens_s": 38.9, "memoria_mb": null},
+    {"prompt_id": "P06", "ttft_ms": 419.0, "tokens": 26, "tokens_s": 40.7, "memoria_mb": null}
+  ]
+}

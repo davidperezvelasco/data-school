@@ -1,0 +1,3 @@
+# P46 · Orquestación de agentes con herramientas
+# No hay dependencias externas: el proyecto usa solo la biblioteca estándar de Python 3.10+.
+# El LLM se sustituye por un adaptador simulado que lee un fixture; no hay red ni claves.

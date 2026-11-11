@@ -1,0 +1,5 @@
+# Python 3.10 o superior.
+# pandas: lectura, agrupación y series temporales (licencia BSD-3-Clause).
+pandas>=2.2
+# numpy: logaritmos, desviación típica y raíz cuadrada anualizada (licencia BSD-3-Clause).
+numpy>=1.26

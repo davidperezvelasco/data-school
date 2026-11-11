@@ -1,0 +1,4 @@
+modelo,acierto,macro_precision,macro_recall,macro_f1
+tfidf,1.000000,1.000000,1.000000,1.000000
+embeddings,0.950549,0.967033,0.952381,0.957018
+linea_base,0.450549,,,

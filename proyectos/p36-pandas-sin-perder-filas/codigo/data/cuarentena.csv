@@ -1,0 +1,7 @@
+fecha_dt,tienda,unidades_num,ingresos_num,motivo
+2026-01-02,norte,,1108.74,unidades_nulas_o_no_numericas
+2026-01-03,sur,87,,ingresos_nulos_o_no_numericos
+2026-01-04,centro,,900.0,unidades_nulas_o_no_numericas
+,sur,80,1000.0,fecha_invalida
+2026-01-07,,90,1200.0,tienda_nula
+2026-01-05,norte,74,1108.74,duplicado

@@ -1,0 +1,100 @@
+{
+  "tfidf": {
+    "acierto": 1.0,
+    "macro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "por_clase": {
+      "negativa": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 63
+      },
+      "neutra": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 37
+      },
+      "positiva": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 82
+      }
+    },
+    "matriz": [
+      [
+        63,
+        0,
+        0
+      ],
+      [
+        0,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        82
+      ]
+    ]
+  },
+  "embeddings": {
+    "acierto": 0.9505494505494505,
+    "macro": {
+      "precision": 0.967032967032967,
+      "recall": 0.9523809523809524,
+      "f1": 0.9570179338965467
+    },
+    "por_clase": {
+      "negativa": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.923076923076923,
+        "soporte": 63
+      },
+      "neutra": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "soporte": 37
+      },
+      "positiva": {
+        "precision": 0.9010989010989011,
+        "recall": 1.0,
+        "f1": 0.9479768786127168,
+        "soporte": 82
+      }
+    },
+    "matriz": [
+      [
+        54,
+        0,
+        9
+      ],
+      [
+        0,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        82
+      ]
+    ]
+  },
+  "linea_base": {
+    "acierto": 0.45054945054945056,
+    "clase_mayoritaria": "positiva"
+  },
+  "particion": {
+    "train": 418,
+    "test": 182
+  }
+}

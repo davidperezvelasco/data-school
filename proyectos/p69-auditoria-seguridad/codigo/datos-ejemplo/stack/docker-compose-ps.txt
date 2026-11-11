@@ -1,0 +1,4 @@
+proxy|caddy:2-alpine|running|0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp
+db|postgres:16-alpine|running|0.0.0.0:5432->5432/tcp
+web|ghcr.io/ejemplo/web:1.4.0|running|
+monitor|louislam/uptime-kuma:1|running|

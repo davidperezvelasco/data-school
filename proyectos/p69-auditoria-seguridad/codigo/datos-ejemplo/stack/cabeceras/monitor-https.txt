@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: Caddy
+Date: Thu, 06 Nov 2026 16:40:15 GMT
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'
+Permissions-Policy: geolocation=()
+Content-Length: 1204

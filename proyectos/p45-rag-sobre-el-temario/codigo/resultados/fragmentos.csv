@@ -1,0 +1,121 @@
+fragmento,documento,tema,titulo,nivel,palabras
+FDOC001,DOC001,datos,Un pipeline idempotente,básico,50
+FDOC002,DOC002,datos,Calidad de datos,básico,33
+FDOC003,DOC003,datos,Calidad de datos,básico,48
+FDOC004,DOC004,datos,Contratos de esquema,básico,49
+FDOC005,DOC005,datos,Particionado de tablas,básico,32
+FDOC006,DOC006,datos,Contratos de esquema,básico,32
+FDOC007,DOC007,datos,Backfill sin sorpresas,básico,50
+FDOC008,DOC008,datos,Calidad de datos,intermedio,53
+FDOC009,DOC009,datos,Particionado de tablas,intermedio,35
+FDOC010,DOC010,datos,Calidad de datos,intermedio,45
+FDOC011,DOC011,datos,Backfill sin sorpresas,intermedio,46
+FDOC012,DOC012,datos,Particionado de tablas,intermedio,48
+FDOC013,DOC013,datos,Backfill sin sorpresas,intermedio,30
+FDOC014,DOC014,datos,Contratos de esquema,intermedio,50
+FDOC015,DOC015,datos,Calidad de datos,avanzado,48
+FDOC016,DOC016,datos,Calidad de datos,avanzado,31
+FDOC017,DOC017,datos,Calidad de datos,avanzado,34
+FDOC018,DOC018,datos,Contratos de esquema,avanzado,34
+FDOC019,DOC019,datos,Backfill sin sorpresas,avanzado,49
+FDOC020,DOC020,datos,Un pipeline idempotente,avanzado,46
+FDOC021,DOC021,f1,Estrategia de neumáticos,básico,74
+FDOC022,DOC022,f1,La ventana de parada,básico,34
+FDOC023,DOC023,f1,Telemetría de una vuelta,básico,35
+FDOC024,DOC024,f1,Telemetría de una vuelta,básico,33
+FDOC025,DOC025,f1,Telemetría de una vuelta,básico,51
+FDOC026,DOC026,f1,La ventana de parada,básico,49
+FDOC027,DOC027,f1,Estrategia de neumáticos,básico,37
+FDOC028,DOC028,f1,Clasificación bajo la lluvia,intermedio,35
+FDOC029,DOC029,f1,Clasificación bajo la lluvia,intermedio,58
+FDOC030,DOC030,f1,Telemetría de una vuelta,intermedio,38
+FDOC031,DOC031,f1,Telemetría de una vuelta,intermedio,40
+FDOC032,DOC032,f1,Telemetría de una vuelta,intermedio,54
+FDOC033,DOC033,f1,La ventana de parada,intermedio,35
+FDOC034,DOC034,f1,Telemetría de una vuelta,intermedio,54
+FDOC035,DOC035,f1,Estrategia de neumáticos,avanzado,54
+FDOC036,DOC036,f1,La ventana de parada,avanzado,47
+FDOC037,DOC037,f1,La ventana de parada,avanzado,57
+FDOC038,DOC038,f1,Estrategia de neumáticos,avanzado,33
+FDOC039,DOC039,f1,El efecto del DRS,avanzado,53
+FDOC040,DOC040,f1,Telemetría de una vuelta,avanzado,49
+FDOC041,DOC041,futbol,El mediocentro,básico,46
+FDOC042,DOC042,futbol,El mediocentro,básico,47
+FDOC043,DOC043,futbol,Presión alta,básico,45
+FDOC044,DOC044,futbol,El mediocentro,básico,63
+FDOC045,DOC045,futbol,Transiciones,básico,34
+FDOC046,DOC046,futbol,El mediocentro,básico,63
+FDOC047,DOC047,futbol,Presión alta,básico,43
+FDOC048,DOC048,futbol,Transiciones,intermedio,47
+FDOC049,DOC049,futbol,El mediocentro,intermedio,47
+FDOC050,DOC050,futbol,Presión alta,intermedio,46
+FDOC051,DOC051,futbol,xG y calidad de ocasión,intermedio,33
+FDOC052,DOC052,futbol,El mediocentro,intermedio,45
+FDOC053,DOC053,futbol,El mediocentro,intermedio,42
+FDOC054,DOC054,futbol,Transiciones,intermedio,42
+FDOC055,DOC055,futbol,Presión alta,avanzado,50
+FDOC056,DOC056,futbol,El mediocentro,avanzado,45
+FDOC057,DOC057,futbol,El mediocentro,avanzado,47
+FDOC058,DOC058,futbol,El mediocentro,avanzado,43
+FDOC059,DOC059,futbol,Balón parado,avanzado,45
+FDOC060,DOC060,futbol,El mediocentro,avanzado,44
+FDOC061,DOC061,finanzas,El ratio de Sharpe,básico,47
+FDOC062,DOC062,finanzas,Rebalanceo trimestral,básico,32
+FDOC063,DOC063,finanzas,Costes de transacción,básico,46
+FDOC064,DOC064,finanzas,Rebalanceo trimestral,básico,61
+FDOC065,DOC065,finanzas,Riesgo de cartera,básico,43
+FDOC066,DOC066,finanzas,Diversificación,básico,43
+FDOC067,DOC067,finanzas,Diversificación,básico,33
+FDOC068,DOC068,finanzas,Costes de transacción,intermedio,40
+FDOC069,DOC069,finanzas,Diversificación,intermedio,49
+FDOC070,DOC070,finanzas,Rebalanceo trimestral,intermedio,33
+FDOC071,DOC071,finanzas,Riesgo de cartera,intermedio,46
+FDOC072,DOC072,finanzas,Riesgo de cartera,intermedio,50
+FDOC073,DOC073,finanzas,El ratio de Sharpe,intermedio,61
+FDOC074,DOC074,finanzas,Rebalanceo trimestral,intermedio,56
+FDOC075,DOC075,finanzas,Riesgo de cartera,avanzado,29
+FDOC076,DOC076,finanzas,Riesgo de cartera,avanzado,49
+FDOC077,DOC077,finanzas,Costes de transacción,avanzado,44
+FDOC078,DOC078,finanzas,El ratio de Sharpe,avanzado,49
+FDOC079,DOC079,finanzas,Diversificación,avanzado,34
+FDOC080,DOC080,finanzas,Diversificación,avanzado,33
+FDOC081,DOC081,energia,Eólica y huecos de generación,básico,41
+FDOC082,DOC082,energia,Generación solar,básico,40
+FDOC083,DOC083,energia,Almacenamiento en baterías,básico,31
+FDOC084,DOC084,energia,Precio horario de la luz,básico,23
+FDOC085,DOC085,energia,Red y demanda,básico,45
+FDOC086,DOC086,energia,Red y demanda,básico,57
+FDOC087,DOC087,energia,Generación solar,básico,40
+FDOC088,DOC088,energia,Precio horario de la luz,intermedio,41
+FDOC089,DOC089,energia,Generación solar,intermedio,50
+FDOC090,DOC090,energia,Generación solar,intermedio,29
+FDOC091,DOC091,energia,Almacenamiento en baterías,intermedio,53
+FDOC092,DOC092,energia,Precio horario de la luz,intermedio,37
+FDOC093,DOC093,energia,Red y demanda,intermedio,43
+FDOC094,DOC094,energia,Precio horario de la luz,intermedio,56
+FDOC095,DOC095,energia,Almacenamiento en baterías,avanzado,31
+FDOC096,DOC096,energia,Almacenamiento en baterías,avanzado,51
+FDOC097,DOC097,energia,Generación solar,avanzado,39
+FDOC098,DOC098,energia,Generación solar,avanzado,30
+FDOC099,DOC099,energia,Red y demanda,avanzado,25
+FDOC100,DOC100,energia,Red y demanda,avanzado,58
+FDOC101,DOC101,salud,Ensayos clínicos,básico,24
+FDOC102,DOC102,salud,Sensibilidad del test,básico,23
+FDOC103,DOC103,salud,Fármacos y adherencia,básico,42
+FDOC104,DOC104,salud,Ensayos clínicos,básico,43
+FDOC105,DOC105,salud,Sensibilidad del test,básico,36
+FDOC106,DOC106,salud,Fármacos y adherencia,básico,41
+FDOC107,DOC107,salud,Ensayos clínicos,básico,38
+FDOC108,DOC108,salud,Sensibilidad del test,intermedio,26
+FDOC109,DOC109,salud,Fármacos y adherencia,intermedio,52
+FDOC110,DOC110,salud,Fármacos y adherencia,intermedio,52
+FDOC111,DOC111,salud,Epidemiología básica,intermedio,56
+FDOC112,DOC112,salud,Ensayos clínicos,intermedio,35
+FDOC113,DOC113,salud,Epidemiología básica,intermedio,28
+FDOC114,DOC114,salud,Sensibilidad del test,intermedio,37
+FDOC115,DOC115,salud,Fármacos y adherencia,avanzado,55
+FDOC116,DOC116,salud,Sensibilidad del test,avanzado,38
+FDOC117,DOC117,salud,Registro de pacientes,avanzado,37
+FDOC118,DOC118,salud,Ensayos clínicos,avanzado,23
+FDOC119,DOC119,salud,Registro de pacientes,avanzado,52
+FDOC120,DOC120,salud,Epidemiología básica,avanzado,38

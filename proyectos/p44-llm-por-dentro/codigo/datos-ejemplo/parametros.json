@@ -1,0 +1,10 @@
+{
+  "semilla": 20261109,
+  "test_frac": 0.3,
+  "vocab_bpe": 300,
+  "dim_embeddings": 32,
+  "contextos": [1, 2],
+  "generacion_tokens": 20,
+  "semilla_generacion": 11,
+  "suavizado": 0.1
+}

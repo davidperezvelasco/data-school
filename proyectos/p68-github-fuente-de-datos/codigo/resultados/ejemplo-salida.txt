@@ -1,0 +1,24 @@
+== Puerta del proyecto P68 · GitHub como fuente de datos ==
+OK    datos-ejemplo: 3 páginas y fecha 2026-11-06
+OK    datos-ejemplo: repositorios por página [3, 3, 2]
+  límite 429 en https://api.github.com/orgs/ejemplo/repos?per_page=100&page=2 -> espera 2 s
+OK    primera pasada: peticiones 4 con estados [200, 429, 200, 200]
+OK    el 429 espera lo que dice Retry-After: [2] s
+OK    paginación: 3 páginas y 8 repositorios brutos
+OK    deduplicación: 7 repositorios únicos de 8 brutos
+OK    el duplicado se resuelve con la foto más reciente: 2026-10-30T10:00:00Z
+OK    catálogo: ids ['1', '2', '5']
+OK    catálogo: licencias ['MIT', 'Apache-2.0', 'MIT']
+OK    excluidos: motivos ['archivado', 'fork', 'licencia no permitida: GPL-3.0', 'sin licencia']
+OK    catálogo + excluidos = únicos: 3 + 4 = 7
+OK    snapshot: 3 páginas y 8 filas
+OK    caché: 3 entradas con ETag y cuerpo
+OK    segunda pasada con caché: peticiones 3 con estados [304, 304, 304]
+OK    segunda pasada: el catálogo sale idéntico al de la primera
+OK    cuota.csv: 3 peticiones, estados ['304', '304', '304']
+OK    la verificación usa el transporte local (sin red)
+OK    ingesta.py no contiene claves ni tokens literales
+OK    los datos de ejemplo no contienen tokens
+
+comprobaciones: 19
+RESULTADO: VERDE — todas las comprobaciones pasan

@@ -1,0 +1,75 @@
+{
+  "modelo": "all-MiniLM-L6-v2",
+  "licencia": "apache-2.0",
+  "dim": 16,
+  "capturado": "2026-11-07",
+  "nota": "Respuesta simulada y truncada a 16 dimensiones: no se ha descargado nada del Hub. Los vectores son ilustrativos y reproducibles.",
+  "documentos": [
+    {
+      "id": "DOC001",
+      "texto": "Un buen perfilado detecta valores fuera de rango y categorías escritas de tres maneras distintas. Si el número de filas baja un 20 %, el panel de calidad tiene que avisar el mismo día. La tabla de hechos guarda medidas, y las dimensiones guardan el contexto que las hace legibles.",
+      "vector": [
+        0.082761,
+        0.0,
+        -0.165521,
+        0.0,
+        -0.165521,
+        -0.165521,
+        0.082761,
+        0.0,
+        -0.082761,
+        -0.165521,
+        -0.082761,
+        -0.082761,
+        0.0,
+        0.0,
+        -0.910366,
+        -0.165521
+      ]
+    },
+    {
+      "id": "DOC045",
+      "texto": "La presión alta recupera el balón cerca del área rival, pero deja espacios a la espalda de la defensa. La posesión sin profundidad no gana partidos; hace falta llegar al área con ventaja numérica.",
+      "vector": [
+        0.262613,
+        0.393919,
+        -0.393919,
+        -0.131306,
+        0.0,
+        -0.393919,
+        0.131306,
+        -0.131306,
+        0.0,
+        -0.131306,
+        -0.262613,
+        0.393919,
+        0.0,
+        -0.393919,
+        0.131306,
+        0.0
+      ]
+    },
+    {
+      "id": "DOC100",
+      "texto": "La eólica depende del viento: su producción puede caer a cero durante días. El precio horario del mercado mayorista sube en los picos de demanda de la mañana y de la noche. Los ciclos combinados de gas cubren los huecos que dejan las renovables. La demanda industrial se puede desplazar para evitar las horas más caras del día.",
+      "vector": [
+        0.0,
+        -0.165521,
+        -0.496564,
+        0.0,
+        0.0,
+        0.0,
+        -0.082761,
+        0.248282,
+        0.331042,
+        -0.082761,
+        -0.248282,
+        0.0,
+        -0.082761,
+        -0.165521,
+        -0.662085,
+        0.082761
+      ]
+    }
+  ]
+}

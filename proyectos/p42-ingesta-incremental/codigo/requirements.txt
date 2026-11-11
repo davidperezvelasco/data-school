@@ -1,0 +1,3 @@
+# P42 · ingesta incremental de F1. Probado con Python 3.12.10 y requests 2.34.2.
+# requests (licencia Apache-2.0) solo se usa en el modo con red de OpenF1; la verificación es offline.
+requests>=2.28
