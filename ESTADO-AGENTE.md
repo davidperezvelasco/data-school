@@ -1,11 +1,36 @@
 titulo: Data School — la casa del contenido de datos e IA
-resumen: El portal sirve ya 45 paquetes descargables: a los 43 anteriores se suman P18 (fuga de datos y partición por carrera; 42 comprobaciones) y P20 (modelo en estrella; 49), elegidos por un ranking de los 12 proyectos sin paquete con cuatro criterios y cuatro escenarios de pesos. La puerta de descargas recorre los 45 ZIP y sus verificadores desde el ZIP extraído: 498 comprobaciones en verde. Además, el portal estrena inventario medido de sus 33 pantallas con 10 problemas de interfaz y un plan de despliegue estático gratuito; nada de eso toca contenido.
+resumen: El portal ya cumple el contrato tipográfico y las tres pantallas de la tanda: H1 de 34 px a 390 (29,8 antes), jerarquía real en el índice (63 H3 y un H2 de sección, antes ninguna), lectura de 69 caracteres a 1280 en las tres (el índice estaba en 58), los 27 encabezados sin ancla del sistema a 0, los 5 bloques de código que desbordaban con aviso «desliza →» y foco de teclado, la tabla de 9 columnas apilada a 390 y P20 sin repetir pregunta ni datos. Puertas: build 0; npm test 142/0; tipografía 64/64; usabilidad 133/133; espaciado 21/21; estados 37/37 (nueva); diseño 0 errores. Publicado en https://erdeivih.github.io/data-school-site/ (HTTP 200, deploy=success, 7/7 ficheros byte a byte) y la puerta de tipografía contra la URL: 64/64.
 estado: en-curso
-tarea: paquetes P18/P20 construidos, verificados y copiados al portal; portal regenerado con 45 paquetes; diagnóstico de interfaz y plan de despliegue entregados desde el portal
+tarea: sistema tipográfico y tres pantallas medidas (portada, índice de 63 proyectos y P20), medición antes/después, puertas y UI-REPORT
 nivel: 1
-siguiente: el siguiente par por valor es P29 (streaming, ventanas y marcas de agua) y P13 (hipótesis y control del compuesto), según el ranking del informe
-bloqueado: alta de P66–P70 en el portal (otra sesión) y datos legales del titular solo antes de publicar
-fecha: 2026-11-09
+siguiente: las objeciones de la revisión de ojos frescos que quedan fuera de esta tanda (ids internos, índice sin paginar, andamiaje, modelo de producto, dos buscadores) y medir el tema oscuro
+bloqueado: nada; la publicación está hecha y verificada
+fecha: 2026-11-13
+
+## Interfaz: tipografía y tres pantallas (2026-11-13)
+
+Entrega completa en esta misma carpeta: [`INFORMES/UI-REPORT.md`](INFORMES/UI-REPORT.md),
+[`INFORMES/medicion.json`](INFORMES/medicion.json) (dos pasadas, 10 filas comparadas) y
+`INFORMES/capturas/` (40 PNG: 10 pantallas × 2 anchos × antes/después). El código vive en
+`ProyectoServidor\aprender` (commit `25ff188`, build publicado `2abace2`).
+
+**Números antes → después:** H1 a 390 29,8 → **34 px** (1280: 43,5 igual); índice con **H2 24,7 y 63 H3
+19** (antes no había ninguno); caracteres por línea a 1280: índice **58 → 69**, portada 72 → 69, P20
+72 → 69, artículo 72 → 69 (banda 66–72); `pre` que desbordan a 390 y llevan indicador: artículo 2/0 →
+**2/2**, ficha ancha 3/0 → **3/3**; encabezados sin `id`: 3+13+4+7 = 27 → **0**; P20 5.544 → **5.142 px**
+(5544 px medidos antes) al no repetir la pregunta; portada 2.282 → 2.149; índice 17.153 → 16.635.
+
+**Puertas con salida real:** `npm run build` 0; `npm test` 142 comprobaciones/0 fallos; `test:tipografia`
+**64/64**; `test:usabilidad` **133/133**; `test:interfaz` **21/21**; `test:estados` **37/37** (nueva);
+`npx @enmera/ai-design-check` **0 errores**; slop sin hallazgos nuevos. Publicación: HTTP 200,
+`deploy=success`, 7/7 ficheros publicados coinciden byte a byte con el build local y la puerta de
+tipografía contra la URL da 64/64.
+
+**Ojos frescos:** fase 1 en `INFORMES/revision-ojos-frescos-2026-11-13.md` §1–§5 (revisor externo, con
+las capturas del antes); fase 2 en §7 de ese mismo informe (esta sesión, sin subagentes ni lector de
+imágenes: página servida, texto visible, geometría, foco y contraste; limitación declarada). Quedan
+abiertas, fuera del encargo: ids internos en la ficha, índice sin paginar, andamiaje `Hoy:`/`(plantilla)`,
+doble modelo de producto y dos buscadores.
 
 ## Lo añadido en esta sesión
 

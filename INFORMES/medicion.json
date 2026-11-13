@@ -1,0 +1,5468 @@
+{
+  "proyecto": "data-school",
+  "fecha": "2026-11-13",
+  "que_mide": "escala H1/H2/H3, caracteres por línea, tablas que desbordan a 390, bloques de código con indicador, anclas sin id y desbordamiento de página; sobre la página renderizada",
+  "medidor": "F:/Proyectos/ProyectoServidor/aprender/scripts/medida-tipografia.mjs (lo usan la puerta y el medidor)",
+  "comandos": {
+    "antes": "npm run measure:tipografia -- --prefijo antes",
+    "despues": "npm run measure:tipografia -- --prefijo despues"
+  },
+  "pasadas": {
+    "antes": {
+      "fecha": "2026-11-13T13:38:34.734Z",
+      "prefijo": "antes",
+      "url": "http://127.0.0.1:54793",
+      "resumen": [
+        {
+          "pantalla": "Portada",
+          "ancho": 390,
+          "ruta": "#/",
+          "h1": 29.8,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 42,
+          "mediana": 33,
+          "max": 39,
+          "tablas": 0,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 3,
+          "anclas": 6,
+          "paginaDesborda": false,
+          "alto": 3395,
+          "eyebrow": true
+        },
+        {
+          "pantalla": "Portada",
+          "ancho": 1280,
+          "ruta": "#/",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 72,
+          "mediana": 56,
+          "max": 78,
+          "tablas": 0,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 3,
+          "anclas": 6,
+          "paginaDesborda": false,
+          "alto": 2282,
+          "eyebrow": true
+        },
+        {
+          "pantalla": "Índice de paquetes",
+          "ancho": 390,
+          "ruta": "#/proyectos",
+          "h1": 29.8,
+          "h2": null,
+          "h3": null,
+          "capacidad": 42,
+          "mediana": 40,
+          "max": 41,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 1,
+          "paginaDesborda": false,
+          "alto": 20392,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Índice de paquetes",
+          "ancho": 1280,
+          "ruta": "#/proyectos",
+          "h1": 43.5,
+          "h2": null,
+          "h3": null,
+          "capacidad": 58,
+          "mediana": 55,
+          "max": 57,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 1,
+          "paginaDesborda": false,
+          "alto": 17153,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha P20",
+          "ancho": 390,
+          "ruta": "#/proyectos/P20",
+          "h1": 29.8,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 50,
+          "mediana": 45,
+          "max": 56,
+          "tablas": 3,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 13,
+          "anclas": 15,
+          "paginaDesborda": false,
+          "alto": 6845,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha P20",
+          "ancho": 1280,
+          "ruta": "#/proyectos/P20",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 72,
+          "mediana": 61,
+          "max": 73,
+          "tablas": 3,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 13,
+          "anclas": 15,
+          "paginaDesborda": false,
+          "alto": 5544,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Artículo",
+          "ancho": 390,
+          "ruta": "#/c/varianza-y-desviacion",
+          "h1": 29.8,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 47,
+          "mediana": 43,
+          "max": 52,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 4,
+          "preDesbordan": 2,
+          "preConIndicador": 0,
+          "anclasSinId": 4,
+          "anclas": 12,
+          "paginaDesborda": false,
+          "alto": 18948,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Artículo",
+          "ancho": 1280,
+          "ruta": "#/c/varianza-y-desviacion",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 72,
+          "mediana": 60,
+          "max": 72,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 4,
+          "preDesbordan": 2,
+          "preConIndicador": 0,
+          "anclasSinId": 4,
+          "anclas": 12,
+          "paginaDesborda": false,
+          "alto": 11829,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 390,
+          "ruta": "#/ficha-ejemplo",
+          "h1": 29.8,
+          "h2": 24.7,
+          "h3": null,
+          "capacidad": 44,
+          "mediana": 45,
+          "max": 51,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 3,
+          "preDesbordan": 3,
+          "preConIndicador": 0,
+          "anclasSinId": 7,
+          "anclas": 8,
+          "paginaDesborda": false,
+          "alto": 4979,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 1280,
+          "ruta": "#/ficha-ejemplo",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": null,
+          "capacidad": 72,
+          "mediana": 67,
+          "max": 80,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 3,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 7,
+          "anclas": 8,
+          "paginaDesborda": false,
+          "alto": 3685,
+          "eyebrow": false
+        }
+      ],
+      "pantallas": [
+        {
+          "ruta": "#/",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 3395,
+            "h1Arriba": 147,
+            "primerParrafoArriba": 84,
+            "eyebrow": true,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Aprende datos e IA con el código a la vista",
+                "tam": 29.8,
+                "altoLinea": 34.2,
+                "familia": "Georgia",
+                "id": "portada-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "¿Es para ti?",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "portada-paraquien-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Empiezo de cero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Ya trabajo con datos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Quiero portfolio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Últimos paquetes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ultimos-paquetes"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              29.8
+            ],
+            "h2": [
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 2,
+            "lineas": 10,
+            "mediana": 33,
+            "p90": 39,
+            "max": 39,
+            "capacidad": 42,
+            "parrafoMayor": "Ver los 63 paquetes y sus fichas · Índice de aprendizaje: orden, tiemp",
+            "muestra": [
+              15,
+              24,
+              30,
+              32,
+              33,
+              33,
+              35,
+              35,
+              35,
+              39
+            ]
+          },
+          "tablas": [],
+          "codigos": [],
+          "anclas": {
+            "total": 6,
+            "sinId": 3,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "portada-titulo",
+              "portada-paraquien-titulo",
+              "ultimos-paquetes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Portada",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-antes-portada-390.png",
+          "capturaPrimera": "capturas/ui-antes-portada-390-primera.png"
+        },
+        {
+          "ruta": "#/",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 2282,
+            "h1Arriba": 143,
+            "primerParrafoArriba": 106,
+            "eyebrow": true,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Aprende datos e IA con el código a la vista",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "portada-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "¿Es para ti?",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "portada-paraquien-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Empiezo de cero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Ya trabajo con datos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Quiero portfolio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Últimos paquetes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ultimos-paquetes"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 2,
+            "lineas": 5,
+            "mediana": 56,
+            "p90": 78,
+            "max": 78,
+            "capacidad": 72,
+            "parrafoMayor": "Un temario abierto para aprender haciendo: 459 fichas con el código ej",
+            "muestra": [
+              45,
+              55,
+              56,
+              74,
+              78
+            ]
+          },
+          "tablas": [],
+          "codigos": [],
+          "anclas": {
+            "total": 6,
+            "sinId": 3,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "portada-titulo",
+              "portada-paraquien-titulo",
+              "ultimos-paquetes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Portada",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-antes-portada-1280.png",
+          "capturaPrimera": "capturas/ui-antes-portada-1280-primera.png"
+        },
+        {
+          "ruta": "#/proyectos",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 20392,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 169,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Proyectos",
+                "tam": 29.8,
+                "altoLinea": 34.2,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              29.8
+            ],
+            "h2": [],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 1,
+            "lineas": 4,
+            "mediana": 40,
+            "p90": 41,
+            "max": 41,
+            "capacidad": 42,
+            "parrafoMayor": "Cada proyecto trae sus datos, sus hitos, su rúbrica y una entrega de r",
+            "muestra": [
+              39,
+              39,
+              40,
+              41
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Código comentado, datos de ejemplo y verificador",
+              "columnas": 3,
+              "filas": 63,
+              "anchoCaja": 366,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 1,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [],
+            "ids": []
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Índice de paquetes",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-antes-proyectos-390.png",
+          "capturaPrimera": "capturas/ui-antes-proyectos-390-primera.png"
+        },
+        {
+          "ruta": "#/proyectos",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 17153,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 207,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Proyectos",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 1,
+            "lineas": 3,
+            "mediana": 55,
+            "p90": 57,
+            "max": 57,
+            "capacidad": 58,
+            "parrafoMayor": "Cada proyecto trae sus datos, sus hitos, su rúbrica y una entrega de r",
+            "muestra": [
+              54,
+              55,
+              57
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Código comentado, datos de ejemplo y verificador",
+              "columnas": 3,
+              "filas": 63,
+              "anchoCaja": 858,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 1,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [],
+            "ids": []
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Índice de paquetes",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-antes-proyectos-1280.png",
+          "capturaPrimera": "capturas/ui-antes-proyectos-1280-primera.png"
+        },
+        {
+          "ruta": "#/proyectos/P20",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 6845,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 200,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 29.8,
+                "altoLinea": 34.2,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Diagrama del modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Ruta de aprendizaje",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyecto-ruta-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Herramientas",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuente de datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Qué comprueba el verificador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Lo que hay que aprender",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Plan de 3 fases",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Hitos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Rúbrica y comparación",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Qué mejora al corregirla",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              29.8
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 3,
+            "lineas": 11,
+            "mediana": 45,
+            "p90": 56,
+            "max": 56,
+            "capacidad": 50,
+            "parrafoMayor": "Datos liberados para investigación y análisis de fútbol con atribución",
+            "muestra": [
+              32,
+              36,
+              37,
+              37,
+              42,
+              45,
+              48,
+              48,
+              51,
+              56,
+              56
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras líneas de la salida real del paquete",
+              "columnas": 0,
+              "filas": 3,
+              "anchoCaja": 330,
+              "anchoTabla": 330,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Puntos calculados desde el hecho (top 5 y colista)",
+              "columnas": 2,
+              "filas": 6,
+              "anchoCaja": 332,
+              "anchoTabla": 332,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Rúbrica: 4 criterios",
+              "columnas": 4,
+              "filas": 4,
+              "anchoCaja": 390,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 15,
+            "sinId": 13,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "proyecto-ruta-titulo"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha P20",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-antes-p20-390.png",
+          "capturaPrimera": "capturas/ui-antes-p20-390-primera.png"
+        },
+        {
+          "ruta": "#/proyectos/P20",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 5544,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 203,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Diagrama del modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Ruta de aprendizaje",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyecto-ruta-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Herramientas",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuente de datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h3",
+                "texto": "Qué comprueba el verificador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Lo que hay que aprender",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Plan de 3 fases",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Hitos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Rúbrica y comparación",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Qué mejora al corregirla",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 3,
+            "lineas": 7,
+            "mediana": 61,
+            "p90": 73,
+            "max": 73,
+            "capacidad": 72,
+            "parrafoMayor": "Convertir una tabla de partidos en un hecho por partido con dimensione",
+            "muestra": [
+              56,
+              57,
+              58,
+              61,
+              67,
+              71,
+              73
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras líneas de la salida real del paquete",
+              "columnas": 0,
+              "filas": 3,
+              "anchoCaja": 822,
+              "anchoTabla": 822,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Puntos calculados desde el hecho (top 5 y colista)",
+              "columnas": 2,
+              "filas": 6,
+              "anchoCaja": 824,
+              "anchoTabla": 824,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Rúbrica: 4 criterios",
+              "columnas": 4,
+              "filas": 4,
+              "anchoCaja": 960,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 15,
+            "sinId": 13,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "proyecto-ruta-titulo"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha P20",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-antes-p20-1280.png",
+          "capturaPrimera": "capturas/ui-antes-p20-1280-primera.png"
+        },
+        {
+          "ruta": "#/c/varianza-y-desviacion",
+          "titulo": "Varianza y desviación típica — Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 18948,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 209,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Varianza y desviación típica",
+                "tam": 29.8,
+                "altoLinea": 34.2,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "En una frase",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "en-una-frase"
+              },
+              {
+                "tag": "h2",
+                "texto": "La idea",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "la-idea"
+              },
+              {
+                "tag": "h2",
+                "texto": "Definición formal",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "definicion-formal"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ejemplo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ejemplo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Código",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "codigo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Errores típicos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "errores-tipicos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Problema",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Comprueba que lo sabes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "comprueba-que-lo-sabes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuentes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Relacionados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Z-score y estandarización",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              29.8
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 17,
+            "lineas": 103,
+            "mediana": 43,
+            "p90": 49,
+            "max": 52,
+            "capacidad": 47,
+            "parrafoMayor": "Esta ficha usa vocabulario de Valor esperado, Medidas de dispersión, q",
+            "muestra": [
+              2,
+              2,
+              2,
+              3,
+              6,
+              7,
+              7,
+              9,
+              11,
+              16,
+              16,
+              16
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "",
+              "columnas": 4,
+              "filas": 8,
+              "anchoCaja": 327,
+              "anchoTabla": 327,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 364,
+              "anchoContenido": 731,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 364,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "E[X^2]       = 15.1667"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 818,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 364,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "media          = 1.7033 m"
+            }
+          ],
+          "anclas": {
+            "total": 12,
+            "sinId": 4,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "en-una-frase",
+              "la-idea",
+              "definicion-formal",
+              "ejemplo",
+              "codigo",
+              "errores-tipicos",
+              "comprueba-que-lo-sabes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Artículo",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-antes-articulo-390.png",
+          "capturaPrimera": "capturas/ui-antes-articulo-390-primera.png"
+        },
+        {
+          "ruta": "#/c/varianza-y-desviacion",
+          "titulo": "Varianza y desviación típica — Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 11829,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 212,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Varianza y desviación típica",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "En una frase",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "en-una-frase"
+              },
+              {
+                "tag": "h2",
+                "texto": "La idea",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "la-idea"
+              },
+              {
+                "tag": "h2",
+                "texto": "Definición formal",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "definicion-formal"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ejemplo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ejemplo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Código",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "codigo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Errores típicos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "errores-tipicos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Problema",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Comprueba que lo sabes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "comprueba-que-lo-sabes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuentes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Relacionados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "Z-score y estandarización",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 17,
+            "lineas": 72,
+            "mediana": 60,
+            "p90": 71,
+            "max": 72,
+            "capacidad": 72,
+            "parrafoMayor": "Cuanto se aleja una variable de su media, por qué se mide en unidades ",
+            "muestra": [
+              2,
+              2,
+              6,
+              6,
+              9,
+              11,
+              11,
+              16,
+              22,
+              22,
+              22,
+              23
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "",
+              "columnas": 4,
+              "filas": 8,
+              "anchoCaja": 540,
+              "anchoTabla": 540,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 577,
+              "anchoContenido": 731,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 577,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "E[X^2]       = 15.1667"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 818,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 577,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "media          = 1.7033 m"
+            }
+          ],
+          "anclas": {
+            "total": 12,
+            "sinId": 4,
+            "duplicados": [],
+            "margenes": [
+              0
+            ],
+            "ids": [
+              "en-una-frase",
+              "la-idea",
+              "definicion-formal",
+              "ejemplo",
+              "codigo",
+              "errores-tipicos",
+              "comprueba-que-lo-sabes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Artículo",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-antes-articulo-1280.png",
+          "capturaPrimera": "capturas/ui-antes-articulo-1280-primera.png"
+        },
+        {
+          "ruta": "#/ficha-ejemplo",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 4979,
+            "h1Arriba": 150,
+            "primerParrafoArriba": 123,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 29.8,
+                "altoLinea": 34.2,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "1 · Problema",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "2 · Datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "3 · Método",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "4 · Resultados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "5 · Código comentado",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "6 · Descarga",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "7 · Cómo reutilizar esta ficha",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              29.8
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 6,
+            "lineas": 28,
+            "mediana": 45,
+            "p90": 50,
+            "max": 51,
+            "capacidad": 44,
+            "parrafoMayor": "Problema, datos, método, resultados, código comentado y descarga en un",
+            "muestra": [
+              17,
+              20,
+              22,
+              22,
+              24,
+              35,
+              39,
+              41,
+              42,
+              42,
+              43,
+              43
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras 5 filas del CSV (copia literal del catálogo)",
+              "columnas": 9,
+              "filas": 5,
+              "anchoCaja": 366,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 366,
+              "anchoContenido": 498,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "amarillas = b0 + b1 · tiros_totales + b2 · desequi"
+            },
+            {
+              "ancho": 366,
+              "anchoContenido": 836,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "def variables(filas):"
+            },
+            {
+              "ancho": 366,
+              "anchoContenido": 423,
+              "desborda": true,
+              "indicador": false,
+              "ejemplo": "cd P69-codigo"
+            }
+          ],
+          "anclas": {
+            "total": 8,
+            "sinId": 7,
+            "duplicados": [],
+            "margenes": [],
+            "ids": []
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-antes-tabla-ancha-390.png",
+          "capturaPrimera": "capturas/ui-antes-tabla-ancha-390-primera.png"
+        },
+        {
+          "ruta": "#/ficha-ejemplo",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 3685,
+            "h1Arriba": 172,
+            "primerParrafoArriba": 145,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "1 · Problema",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "2 · Datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "3 · Método",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "4 · Resultados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "5 · Código comentado",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "6 · Descarga",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              },
+              {
+                "tag": "h2",
+                "texto": "7 · Cómo reutilizar esta ficha",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": ""
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 6,
+            "lineas": 18,
+            "mediana": 67,
+            "p90": 77,
+            "max": 80,
+            "capacidad": 72,
+            "parrafoMayor": "Problema, datos, método, resultados, código comentado y descarga en un",
+            "muestra": [
+              20,
+              22,
+              25,
+              43,
+              45,
+              59,
+              63,
+              64,
+              65,
+              67,
+              68,
+              69
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras 5 filas del CSV (copia literal del catálogo)",
+              "columnas": 9,
+              "filas": 5,
+              "anchoCaja": 858,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 858,
+              "anchoContenido": 858,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "amarillas = b0 + b1 · tiros_totales + b2 · desequi"
+            },
+            {
+              "ancho": 858,
+              "anchoContenido": 858,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "def variables(filas):"
+            },
+            {
+              "ancho": 858,
+              "anchoContenido": 858,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "cd P69-codigo"
+            }
+          ],
+          "anclas": {
+            "total": 8,
+            "sinId": 7,
+            "duplicados": [],
+            "margenes": [],
+            "ids": []
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-antes-tabla-ancha-1280.png",
+          "capturaPrimera": "capturas/ui-antes-tabla-ancha-1280-primera.png"
+        }
+      ]
+    },
+    "despues": {
+      "fecha": "2026-11-13T14:10:05.201Z",
+      "prefijo": "despues",
+      "url": "http://127.0.0.1:45103",
+      "resumen": [
+        {
+          "pantalla": "Portada",
+          "ancho": 390,
+          "ruta": "#/",
+          "h1": 34,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 42,
+          "mediana": 35,
+          "max": 41,
+          "tablas": 0,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 6,
+          "paginaDesborda": false,
+          "alto": 3260,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Portada",
+          "ancho": 1280,
+          "ruta": "#/",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 69,
+          "mediana": 68,
+          "max": 74,
+          "tablas": 0,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 6,
+          "paginaDesborda": false,
+          "alto": 2149,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Índice de paquetes",
+          "ancho": 390,
+          "ruta": "#/proyectos",
+          "h1": 34,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 44,
+          "mediana": 41,
+          "max": 44,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 65,
+          "paginaDesborda": false,
+          "alto": 20095,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Índice de paquetes",
+          "ancho": 1280,
+          "ruta": "#/proyectos",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 69,
+          "mediana": 69,
+          "max": 69,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 65,
+          "paginaDesborda": false,
+          "alto": 16635,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha P20",
+          "ancho": 390,
+          "ruta": "#/proyectos/P20",
+          "h1": 34,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 50,
+          "mediana": 48,
+          "max": 56,
+          "tablas": 3,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 15,
+          "paginaDesborda": false,
+          "alto": 6331,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha P20",
+          "ancho": 1280,
+          "ruta": "#/proyectos/P20",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 69,
+          "mediana": 73,
+          "max": 77,
+          "tablas": 3,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 0,
+          "preDesbordan": 0,
+          "preConIndicador": 0,
+          "anclasSinId": 0,
+          "anclas": 15,
+          "paginaDesborda": false,
+          "alto": 5142,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Artículo",
+          "ancho": 390,
+          "ruta": "#/c/varianza-y-desviacion",
+          "h1": 34,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 47,
+          "mediana": 43,
+          "max": 52,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 4,
+          "preDesbordan": 2,
+          "preConIndicador": 2,
+          "anclasSinId": 0,
+          "anclas": 12,
+          "paginaDesborda": false,
+          "alto": 18958,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Artículo",
+          "ancho": 1280,
+          "ruta": "#/c/varianza-y-desviacion",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": 19,
+          "capacidad": 69,
+          "mediana": 65,
+          "max": 79,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 4,
+          "preDesbordan": 2,
+          "preConIndicador": 2,
+          "anclasSinId": 0,
+          "anclas": 12,
+          "paginaDesborda": false,
+          "alto": 11754,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 390,
+          "ruta": "#/ficha-ejemplo",
+          "h1": 34,
+          "h2": 24.7,
+          "h3": null,
+          "capacidad": 44,
+          "mediana": 45,
+          "max": 51,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 1,
+          "pre": 3,
+          "preDesbordan": 3,
+          "preConIndicador": 3,
+          "anclasSinId": 0,
+          "anclas": 8,
+          "paginaDesborda": false,
+          "alto": 6118,
+          "eyebrow": false
+        },
+        {
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 1280,
+          "ruta": "#/ficha-ejemplo",
+          "h1": 43.5,
+          "h2": 24.7,
+          "h3": null,
+          "capacidad": 69,
+          "mediana": 75,
+          "max": 82,
+          "tablas": 1,
+          "tablasDesbordan": 0,
+          "tablasApiladas": 0,
+          "pre": 3,
+          "preDesbordan": 1,
+          "preConIndicador": 1,
+          "anclasSinId": 0,
+          "anclas": 8,
+          "paginaDesborda": false,
+          "alto": 3852,
+          "eyebrow": false
+        }
+      ],
+      "pantallas": [
+        {
+          "ruta": "#/",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 3260,
+            "h1Arriba": 84,
+            "primerParrafoArriba": 213,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Aprende datos e IA con el código a la vista",
+                "tam": 34,
+                "altoLinea": 39.1,
+                "familia": "Georgia",
+                "id": "portada-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "¿Es para ti?",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "portada-paraquien-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Empiezo de cero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "empiezo-de-cero"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ya trabajo con datos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ya-trabajo-con-datos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Quiero portfolio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "quiero-portfolio"
+              },
+              {
+                "tag": "h2",
+                "texto": "Últimos paquetes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ultimos-paquetes"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              34
+            ],
+            "h2": [
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 2,
+            "lineas": 10,
+            "mediana": 35,
+            "p90": 41,
+            "max": 41,
+            "capacidad": 42,
+            "parrafoMayor": "Ver los 63 paquetes y sus fichas · Índice de aprendizaje: orden, tiemp",
+            "muestra": [
+              15,
+              24,
+              30,
+              33,
+              33,
+              35,
+              35,
+              38,
+              39,
+              41
+            ]
+          },
+          "tablas": [],
+          "codigos": [],
+          "anclas": {
+            "total": 6,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "portada-titulo",
+              "portada-paraquien-titulo",
+              "empiezo-de-cero",
+              "ya-trabajo-con-datos",
+              "quiero-portfolio",
+              "ultimos-paquetes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Portada",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-despues-portada-390.png",
+          "capturaPrimera": "capturas/ui-despues-portada-390-primera.png"
+        },
+        {
+          "ruta": "#/",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 2149,
+            "h1Arriba": 106,
+            "primerParrafoArriba": 218,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Aprende datos e IA con el código a la vista",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "portada-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "¿Es para ti?",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "portada-paraquien-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Empiezo de cero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "empiezo-de-cero"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ya trabajo con datos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ya-trabajo-con-datos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Quiero portfolio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "quiero-portfolio"
+              },
+              {
+                "tag": "h2",
+                "texto": "Últimos paquetes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ultimos-paquetes"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 2,
+            "lineas": 4,
+            "mediana": 68,
+            "p90": 74,
+            "max": 74,
+            "capacidad": 69,
+            "parrafoMayor": "Un temario abierto para aprender haciendo: 459 fichas con el código ej",
+            "muestra": [
+              57,
+              65,
+              68,
+              74
+            ]
+          },
+          "tablas": [],
+          "codigos": [],
+          "anclas": {
+            "total": 6,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "portada-titulo",
+              "portada-paraquien-titulo",
+              "empiezo-de-cero",
+              "ya-trabajo-con-datos",
+              "quiero-portfolio",
+              "ultimos-paquetes"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Portada",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-despues-portada-1280.png",
+          "capturaPrimera": "capturas/ui-despues-portada-1280-primera.png"
+        },
+        {
+          "ruta": "#/proyectos",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 20095,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 170,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Proyectos",
+                "tam": 34,
+                "altoLinea": 39.1,
+                "familia": "Georgia",
+                "id": "proyectos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Catálogo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyectos-catalogo-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Limpiar y unir la telemetría de una carrera",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "limpiar-y-unir-la-telemetria-de-una-carrera"
+              },
+              {
+                "tag": "h3",
+                "texto": "Un panel de carrera con una sola pregunta",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "un-panel-de-carrera-con-una-sola-pregunta"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Le costó la carrera la parada?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "le-costo-la-carrera-la-parada"
+              },
+              {
+                "tag": "h3",
+                "texto": "El riesgo de una cartera, medido",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "el-riesgo-de-una-cartera-medido"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Batir al índice o asumir más riesgo?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "batir-al-indice-o-asumir-mas-riesgo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Un memo de inversión con supuestos y sensibilidad",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "un-memo-de-inversion-con-supuestos-y-sensibilidad"
+              },
+              {
+                "tag": "h3",
+                "texto": "Del API de F1 a un lago, sin romper nada",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "del-api-de-f1-a-un-lago-sin-romper-nada"
+              },
+              {
+                "tag": "h3",
+                "texto": "Predecir la clasificación sin mirar la carrera",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "predecir-la-clasificacion-sin-mirar-la-carrera"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Merece la pena el undercut?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "merece-la-pena-el-undercut"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-ingesta-y-modelo-en-estrella"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: el xG no es el marcador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-el-xg-no-es-el-marcador"
+              },
+              {
+                "tag": "h3",
+                "texto": "Finanzas desde cero: interés, inflación y riesgo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "finanzas-desde-cero-interes-inflacion-y-riesgo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: el modelo de fuerzas de la liga",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-el-modelo-de-fuerzas-de-la-liga"
+              },
+              {
+                "tag": "h3",
+                "texto": "Deporte: un Elo que se valida con la jornada siguiente",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "deporte-un-elo-que-se-valida-con-la-jornada-siguiente"
+              },
+              {
+                "tag": "h3",
+                "texto": "Factores: separar el mercado del estilo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "factores-separar-el-mercado-del-estilo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Precios diarios: volatilidad, saltos y caída máxima",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "precios-diarios-volatilidad-saltos-y-caida-maxima"
+              },
+              {
+                "tag": "h3",
+                "texto": "Energía: de la lectura del sensor a la alerta de deriva",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "energia-de-la-lectura-del-sensor-a-la-alerta-de-deriva"
+              },
+              {
+                "tag": "h3",
+                "texto": "Precios de la luz: estacionalidad, picos y previsión",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "precios-de-la-luz-estacionalidad-picos-y-prevision"
+              },
+              {
+                "tag": "h3",
+                "texto": "Streaming: eventos tardíos, ventanas y marcas de agua",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "streaming-eventos-tardios-ventanas-y-marcas-de-agua"
+              },
+              {
+                "tag": "h3",
+                "texto": "Salud: quién abandona el programa de seguimiento y cuándo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "salud-quien-abandona-el-programa-de-seguimiento-y-cuando"
+              },
+              {
+                "tag": "h3",
+                "texto": "Datos abiertos: contrato, frescura y linaje",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "datos-abiertos-contrato-frescura-y-linaje"
+              },
+              {
+                "tag": "h3",
+                "texto": "NBA: del box score a la eficiencia por posesión",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "nba-del-box-score-a-la-eficiencia-por-posesion"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ciclismo: etapas, perfil y tiempo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ciclismo-etapas-perfil-y-tiempo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tenis: el saque y los puntos que deciden",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tenis-el-saque-y-los-puntos-que-deciden"
+              },
+              {
+                "tag": "h3",
+                "texto": "NumPy de verdad: vectorizar un análisis",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "numpy-de-verdad-vectorizar-un-analisis"
+              },
+              {
+                "tag": "h3",
+                "texto": "Pandas: limpiar y agregar sin perder filas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "pandas-limpiar-y-agregar-sin-perder-filas"
+              },
+              {
+                "tag": "h3",
+                "texto": "scikit-learn: un pipeline que no se autoengaña",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "scikit-learn-un-pipeline-que-no-se-autoengana"
+              },
+              {
+                "tag": "h3",
+                "texto": "XGBoost con clases desequilibradas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "xgboost-con-clases-desequilibradas"
+              },
+              {
+                "tag": "h3",
+                "texto": "Analítica de producto: embudo y cohortes",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analitica-de-producto-embudo-y-cohortes"
+              },
+              {
+                "tag": "h3",
+                "texto": "A/B test de principio a fin",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ab-test-de-principio-a-fin"
+              },
+              {
+                "tag": "h3",
+                "texto": "Limpieza a escala con contrato de calidad",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "limpieza-a-escala-con-contrato-de-calidad"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ingesta incremental idempotente",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ingesta-incremental-idempotente"
+              },
+              {
+                "tag": "h3",
+                "texto": "NLP clásico: de bolsa de palabras a embeddings",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "nlp-clasico-de-bolsa-de-palabras-a-embeddings"
+              },
+              {
+                "tag": "h3",
+                "texto": "LLM por dentro: tokenizador BPE, atención y generación",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "llm-por-dentro-tokenizador-bpe-atencion-y-generacion"
+              },
+              {
+                "tag": "h3",
+                "texto": "RAG sobre el propio temario",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "rag-sobre-el-propio-temario"
+              },
+              {
+                "tag": "h3",
+                "texto": "Orquestación de agentes con herramientas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "orquestacion-de-agentes-con-herramientas"
+              },
+              {
+                "tag": "h3",
+                "texto": "Orquestación de flujos: un DAG con reintentos y auditoría",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "orquestacion-de-flujos-un-dag-con-reintentos-y-auditoria"
+              },
+              {
+                "tag": "h3",
+                "texto": "Análisis de imágenes: dígitos 8×8 con scikit-learn",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analisis-de-imagenes-digitos-88-con-scikit-learn"
+              },
+              {
+                "tag": "h3",
+                "texto": "Análisis de una empresa y su sector, con ratios",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analisis-de-una-empresa-y-su-sector-con-ratios"
+              },
+              {
+                "tag": "h3",
+                "texto": "Modelo financiero de 3 estados con escenarios",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "modelo-financiero-de-3-estados-con-escenarios"
+              },
+              {
+                "tag": "h3",
+                "texto": "Valoración: DCF, comparables y rango objetivo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "valoracion-dcf-comparables-y-rango-objetivo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Riesgo de crédito: ratios, scoring y probabilidad de impago",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "riesgo-de-credito-ratios-scoring-y-probabilidad-de-impago"
+              },
+              {
+                "tag": "h3",
+                "texto": "Dashboard de cartera: asignación, riesgo y benchmark",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "dashboard-de-cartera-asignacion-riesgo-y-benchmark"
+              },
+              {
+                "tag": "h3",
+                "texto": "Simulador de dados: 100.000 tiradas contra el valor esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "simulador-de-dados-100000-tiradas-contra-el-valor-esperado"
+              },
+              {
+                "tag": "h3",
+                "texto": "Kelly: qué pasa apostando 5 %, 20 % y 60 % de la banca",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "kelly-que-pasa-apostando-5-20-y-60-de-la-banca"
+              },
+              {
+                "tag": "h3",
+                "texto": "Backtest de media móvil con costes, Sharpe y lookahead",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "backtest-de-media-movil-con-costes-sharpe-y-lookahead"
+              },
+              {
+                "tag": "h3",
+                "texto": "Opciones: Black-Scholes y un millón de caminos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "opciones-black-scholes-y-un-millon-de-caminos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ecuación de onda: la membrana de un tambor",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ecuacion-de-onda-la-membrana-de-un-tambor"
+              },
+              {
+                "tag": "h3",
+                "texto": "Red neuronal desde cero en NumPy, y su paisaje de pérdida",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "red-neuronal-desde-cero-en-numpy-y-su-paisaje-de-perdida"
+              },
+              {
+                "tag": "h3",
+                "texto": "Regresión por kernel: ancho de banda y compromiso sesgo-varianza",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "regresion-por-kernel-ancho-de-banda-y-compromiso-sesgo-varia"
+              },
+              {
+                "tag": "h3",
+                "texto": "Datos desbalanceados: el umbral es una decisión de negocio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "datos-desbalanceados-el-umbral-es-una-decision-de-negocio"
+              },
+              {
+                "tag": "h3",
+                "texto": "Frenada de dos pilotos en la misma curva",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "frenada-de-dos-pilotos-en-la-misma-curva"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ventana de undercut: pérdida en boxes y degradación",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ventana-de-undercut-perdida-en-boxes-y-degradacion"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: probabilidad de victoria y Monte Carlo del torneo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-probabilidad-de-victoria-y-monte-carlo-del-torneo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Detectar regresiones antes de publicar un modelo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "detectar-regresiones-antes-de-publicar-un-modelo"
+              },
+              {
+                "tag": "h3",
+                "texto": "La factura de la luz: dónde se va el dinero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "la-factura-de-la-luz-donde-se-va-el-dinero"
+              },
+              {
+                "tag": "h3",
+                "texto": "El embudo de activación: dónde se cae el usuario",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "el-embudo-de-activacion-donde-se-cae-el-usuario"
+              },
+              {
+                "tag": "h3",
+                "texto": "Cobertura del precio: un día sin viento",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "cobertura-del-precio-un-dia-sin-viento"
+              },
+              {
+                "tag": "h3",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "amarillas-el-partido-que-se-calienta"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tenis: el saque no lo es todo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tenis-el-saque-no-lo-es-todo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Sensores: la deriva que avisa",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "sensores-la-deriva-que-avisa"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tiendas: ingresos, ticket y dependencia",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tiendas-ingresos-ticket-y-dependencia"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fraude: cuánto cuesta bloquear de más",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "fraude-cuanto-cuesta-bloquear-de-mas"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              34
+            ],
+            "h2": [
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 1,
+            "lineas": 3,
+            "mediana": 41,
+            "p90": 44,
+            "max": 44,
+            "capacidad": 44,
+            "parrafoMayor": "Cada proyecto trae sus datos, sus hitos, su rúbrica y una entrega de r",
+            "muestra": [
+              41,
+              41,
+              44
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Código comentado, datos de ejemplo y verificador",
+              "columnas": 3,
+              "filas": 63,
+              "anchoCaja": 366,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 65,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "proyectos",
+              "proyectos-catalogo-titulo",
+              "limpiar-y-unir-la-telemetria-de-una-carrera",
+              "un-panel-de-carrera-con-una-sola-pregunta",
+              "le-costo-la-carrera-la-parada",
+              "el-riesgo-de-una-cartera-medido",
+              "batir-al-indice-o-asumir-mas-riesgo",
+              "un-memo-de-inversion-con-supuestos-y-sensibilidad",
+              "del-api-de-f1-a-un-lago-sin-romper-nada",
+              "predecir-la-clasificacion-sin-mirar-la-carrera",
+              "merece-la-pena-el-undercut",
+              "futbol-ingesta-y-modelo-en-estrella",
+              "futbol-el-xg-no-es-el-marcador",
+              "finanzas-desde-cero-interes-inflacion-y-riesgo",
+              "futbol-el-modelo-de-fuerzas-de-la-liga",
+              "deporte-un-elo-que-se-valida-con-la-jornada-siguiente",
+              "factores-separar-el-mercado-del-estilo",
+              "precios-diarios-volatilidad-saltos-y-caida-maxima",
+              "energia-de-la-lectura-del-sensor-a-la-alerta-de-deriva",
+              "precios-de-la-luz-estacionalidad-picos-y-prevision",
+              "streaming-eventos-tardios-ventanas-y-marcas-de-agua",
+              "salud-quien-abandona-el-programa-de-seguimiento-y-cuando",
+              "datos-abiertos-contrato-frescura-y-linaje",
+              "nba-del-box-score-a-la-eficiencia-por-posesion",
+              "ciclismo-etapas-perfil-y-tiempo",
+              "tenis-el-saque-y-los-puntos-que-deciden",
+              "numpy-de-verdad-vectorizar-un-analisis",
+              "pandas-limpiar-y-agregar-sin-perder-filas",
+              "scikit-learn-un-pipeline-que-no-se-autoengana",
+              "xgboost-con-clases-desequilibradas",
+              "analitica-de-producto-embudo-y-cohortes",
+              "ab-test-de-principio-a-fin",
+              "limpieza-a-escala-con-contrato-de-calidad",
+              "ingesta-incremental-idempotente",
+              "nlp-clasico-de-bolsa-de-palabras-a-embeddings",
+              "llm-por-dentro-tokenizador-bpe-atencion-y-generacion",
+              "rag-sobre-el-propio-temario",
+              "orquestacion-de-agentes-con-herramientas",
+              "orquestacion-de-flujos-un-dag-con-reintentos-y-auditoria",
+              "analisis-de-imagenes-digitos-88-con-scikit-learn"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Índice de paquetes",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-despues-proyectos-390.png",
+          "capturaPrimera": "capturas/ui-despues-proyectos-390-primera.png"
+        },
+        {
+          "ruta": "#/proyectos",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 16635,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 203,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Proyectos",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "proyectos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Catálogo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyectos-catalogo-titulo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Limpiar y unir la telemetría de una carrera",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "limpiar-y-unir-la-telemetria-de-una-carrera"
+              },
+              {
+                "tag": "h3",
+                "texto": "Un panel de carrera con una sola pregunta",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "un-panel-de-carrera-con-una-sola-pregunta"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Le costó la carrera la parada?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "le-costo-la-carrera-la-parada"
+              },
+              {
+                "tag": "h3",
+                "texto": "El riesgo de una cartera, medido",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "el-riesgo-de-una-cartera-medido"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Batir al índice o asumir más riesgo?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "batir-al-indice-o-asumir-mas-riesgo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Un memo de inversión con supuestos y sensibilidad",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "un-memo-de-inversion-con-supuestos-y-sensibilidad"
+              },
+              {
+                "tag": "h3",
+                "texto": "Del API de F1 a un lago, sin romper nada",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "del-api-de-f1-a-un-lago-sin-romper-nada"
+              },
+              {
+                "tag": "h3",
+                "texto": "Predecir la clasificación sin mirar la carrera",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "predecir-la-clasificacion-sin-mirar-la-carrera"
+              },
+              {
+                "tag": "h3",
+                "texto": "¿Merece la pena el undercut?",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "merece-la-pena-el-undercut"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-ingesta-y-modelo-en-estrella"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: el xG no es el marcador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-el-xg-no-es-el-marcador"
+              },
+              {
+                "tag": "h3",
+                "texto": "Finanzas desde cero: interés, inflación y riesgo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "finanzas-desde-cero-interes-inflacion-y-riesgo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: el modelo de fuerzas de la liga",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-el-modelo-de-fuerzas-de-la-liga"
+              },
+              {
+                "tag": "h3",
+                "texto": "Deporte: un Elo que se valida con la jornada siguiente",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "deporte-un-elo-que-se-valida-con-la-jornada-siguiente"
+              },
+              {
+                "tag": "h3",
+                "texto": "Factores: separar el mercado del estilo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "factores-separar-el-mercado-del-estilo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Precios diarios: volatilidad, saltos y caída máxima",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "precios-diarios-volatilidad-saltos-y-caida-maxima"
+              },
+              {
+                "tag": "h3",
+                "texto": "Energía: de la lectura del sensor a la alerta de deriva",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "energia-de-la-lectura-del-sensor-a-la-alerta-de-deriva"
+              },
+              {
+                "tag": "h3",
+                "texto": "Precios de la luz: estacionalidad, picos y previsión",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "precios-de-la-luz-estacionalidad-picos-y-prevision"
+              },
+              {
+                "tag": "h3",
+                "texto": "Streaming: eventos tardíos, ventanas y marcas de agua",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "streaming-eventos-tardios-ventanas-y-marcas-de-agua"
+              },
+              {
+                "tag": "h3",
+                "texto": "Salud: quién abandona el programa de seguimiento y cuándo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "salud-quien-abandona-el-programa-de-seguimiento-y-cuando"
+              },
+              {
+                "tag": "h3",
+                "texto": "Datos abiertos: contrato, frescura y linaje",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "datos-abiertos-contrato-frescura-y-linaje"
+              },
+              {
+                "tag": "h3",
+                "texto": "NBA: del box score a la eficiencia por posesión",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "nba-del-box-score-a-la-eficiencia-por-posesion"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ciclismo: etapas, perfil y tiempo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ciclismo-etapas-perfil-y-tiempo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tenis: el saque y los puntos que deciden",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tenis-el-saque-y-los-puntos-que-deciden"
+              },
+              {
+                "tag": "h3",
+                "texto": "NumPy de verdad: vectorizar un análisis",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "numpy-de-verdad-vectorizar-un-analisis"
+              },
+              {
+                "tag": "h3",
+                "texto": "Pandas: limpiar y agregar sin perder filas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "pandas-limpiar-y-agregar-sin-perder-filas"
+              },
+              {
+                "tag": "h3",
+                "texto": "scikit-learn: un pipeline que no se autoengaña",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "scikit-learn-un-pipeline-que-no-se-autoengana"
+              },
+              {
+                "tag": "h3",
+                "texto": "XGBoost con clases desequilibradas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "xgboost-con-clases-desequilibradas"
+              },
+              {
+                "tag": "h3",
+                "texto": "Analítica de producto: embudo y cohortes",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analitica-de-producto-embudo-y-cohortes"
+              },
+              {
+                "tag": "h3",
+                "texto": "A/B test de principio a fin",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ab-test-de-principio-a-fin"
+              },
+              {
+                "tag": "h3",
+                "texto": "Limpieza a escala con contrato de calidad",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "limpieza-a-escala-con-contrato-de-calidad"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ingesta incremental idempotente",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ingesta-incremental-idempotente"
+              },
+              {
+                "tag": "h3",
+                "texto": "NLP clásico: de bolsa de palabras a embeddings",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "nlp-clasico-de-bolsa-de-palabras-a-embeddings"
+              },
+              {
+                "tag": "h3",
+                "texto": "LLM por dentro: tokenizador BPE, atención y generación",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "llm-por-dentro-tokenizador-bpe-atencion-y-generacion"
+              },
+              {
+                "tag": "h3",
+                "texto": "RAG sobre el propio temario",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "rag-sobre-el-propio-temario"
+              },
+              {
+                "tag": "h3",
+                "texto": "Orquestación de agentes con herramientas",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "orquestacion-de-agentes-con-herramientas"
+              },
+              {
+                "tag": "h3",
+                "texto": "Orquestación de flujos: un DAG con reintentos y auditoría",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "orquestacion-de-flujos-un-dag-con-reintentos-y-auditoria"
+              },
+              {
+                "tag": "h3",
+                "texto": "Análisis de imágenes: dígitos 8×8 con scikit-learn",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analisis-de-imagenes-digitos-88-con-scikit-learn"
+              },
+              {
+                "tag": "h3",
+                "texto": "Análisis de una empresa y su sector, con ratios",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "analisis-de-una-empresa-y-su-sector-con-ratios"
+              },
+              {
+                "tag": "h3",
+                "texto": "Modelo financiero de 3 estados con escenarios",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "modelo-financiero-de-3-estados-con-escenarios"
+              },
+              {
+                "tag": "h3",
+                "texto": "Valoración: DCF, comparables y rango objetivo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "valoracion-dcf-comparables-y-rango-objetivo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Riesgo de crédito: ratios, scoring y probabilidad de impago",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "riesgo-de-credito-ratios-scoring-y-probabilidad-de-impago"
+              },
+              {
+                "tag": "h3",
+                "texto": "Dashboard de cartera: asignación, riesgo y benchmark",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "dashboard-de-cartera-asignacion-riesgo-y-benchmark"
+              },
+              {
+                "tag": "h3",
+                "texto": "Simulador de dados: 100.000 tiradas contra el valor esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "simulador-de-dados-100000-tiradas-contra-el-valor-esperado"
+              },
+              {
+                "tag": "h3",
+                "texto": "Kelly: qué pasa apostando 5 %, 20 % y 60 % de la banca",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "kelly-que-pasa-apostando-5-20-y-60-de-la-banca"
+              },
+              {
+                "tag": "h3",
+                "texto": "Backtest de media móvil con costes, Sharpe y lookahead",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "backtest-de-media-movil-con-costes-sharpe-y-lookahead"
+              },
+              {
+                "tag": "h3",
+                "texto": "Opciones: Black-Scholes y un millón de caminos",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "opciones-black-scholes-y-un-millon-de-caminos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ecuación de onda: la membrana de un tambor",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ecuacion-de-onda-la-membrana-de-un-tambor"
+              },
+              {
+                "tag": "h3",
+                "texto": "Red neuronal desde cero en NumPy, y su paisaje de pérdida",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "red-neuronal-desde-cero-en-numpy-y-su-paisaje-de-perdida"
+              },
+              {
+                "tag": "h3",
+                "texto": "Regresión por kernel: ancho de banda y compromiso sesgo-varianza",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "regresion-por-kernel-ancho-de-banda-y-compromiso-sesgo-varia"
+              },
+              {
+                "tag": "h3",
+                "texto": "Datos desbalanceados: el umbral es una decisión de negocio",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "datos-desbalanceados-el-umbral-es-una-decision-de-negocio"
+              },
+              {
+                "tag": "h3",
+                "texto": "Frenada de dos pilotos en la misma curva",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "frenada-de-dos-pilotos-en-la-misma-curva"
+              },
+              {
+                "tag": "h3",
+                "texto": "Ventana de undercut: pérdida en boxes y degradación",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "ventana-de-undercut-perdida-en-boxes-y-degradacion"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fútbol: probabilidad de victoria y Monte Carlo del torneo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "futbol-probabilidad-de-victoria-y-monte-carlo-del-torneo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Detectar regresiones antes de publicar un modelo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "detectar-regresiones-antes-de-publicar-un-modelo"
+              },
+              {
+                "tag": "h3",
+                "texto": "La factura de la luz: dónde se va el dinero",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "la-factura-de-la-luz-donde-se-va-el-dinero"
+              },
+              {
+                "tag": "h3",
+                "texto": "El embudo de activación: dónde se cae el usuario",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "el-embudo-de-activacion-donde-se-cae-el-usuario"
+              },
+              {
+                "tag": "h3",
+                "texto": "Cobertura del precio: un día sin viento",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "cobertura-del-precio-un-dia-sin-viento"
+              },
+              {
+                "tag": "h3",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "amarillas-el-partido-que-se-calienta"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tenis: el saque no lo es todo",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tenis-el-saque-no-lo-es-todo"
+              },
+              {
+                "tag": "h3",
+                "texto": "Sensores: la deriva que avisa",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "sensores-la-deriva-que-avisa"
+              },
+              {
+                "tag": "h3",
+                "texto": "Tiendas: ingresos, ticket y dependencia",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "tiendas-ingresos-ticket-y-dependencia"
+              },
+              {
+                "tag": "h3",
+                "texto": "Fraude: cuánto cuesta bloquear de más",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "fraude-cuanto-cuesta-bloquear-de-mas"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 1,
+            "lineas": 2,
+            "mediana": 69,
+            "p90": 69,
+            "max": 69,
+            "capacidad": 69,
+            "parrafoMayor": "Cada proyecto trae sus datos, sus hitos, su rúbrica y una entrega de r",
+            "muestra": [
+              68,
+              69
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Código comentado, datos de ejemplo y verificador",
+              "columnas": 3,
+              "filas": 63,
+              "anchoCaja": 858,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 65,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "proyectos",
+              "proyectos-catalogo-titulo",
+              "limpiar-y-unir-la-telemetria-de-una-carrera",
+              "un-panel-de-carrera-con-una-sola-pregunta",
+              "le-costo-la-carrera-la-parada",
+              "el-riesgo-de-una-cartera-medido",
+              "batir-al-indice-o-asumir-mas-riesgo",
+              "un-memo-de-inversion-con-supuestos-y-sensibilidad",
+              "del-api-de-f1-a-un-lago-sin-romper-nada",
+              "predecir-la-clasificacion-sin-mirar-la-carrera",
+              "merece-la-pena-el-undercut",
+              "futbol-ingesta-y-modelo-en-estrella",
+              "futbol-el-xg-no-es-el-marcador",
+              "finanzas-desde-cero-interes-inflacion-y-riesgo",
+              "futbol-el-modelo-de-fuerzas-de-la-liga",
+              "deporte-un-elo-que-se-valida-con-la-jornada-siguiente",
+              "factores-separar-el-mercado-del-estilo",
+              "precios-diarios-volatilidad-saltos-y-caida-maxima",
+              "energia-de-la-lectura-del-sensor-a-la-alerta-de-deriva",
+              "precios-de-la-luz-estacionalidad-picos-y-prevision",
+              "streaming-eventos-tardios-ventanas-y-marcas-de-agua",
+              "salud-quien-abandona-el-programa-de-seguimiento-y-cuando",
+              "datos-abiertos-contrato-frescura-y-linaje",
+              "nba-del-box-score-a-la-eficiencia-por-posesion",
+              "ciclismo-etapas-perfil-y-tiempo",
+              "tenis-el-saque-y-los-puntos-que-deciden",
+              "numpy-de-verdad-vectorizar-un-analisis",
+              "pandas-limpiar-y-agregar-sin-perder-filas",
+              "scikit-learn-un-pipeline-que-no-se-autoengana",
+              "xgboost-con-clases-desequilibradas",
+              "analitica-de-producto-embudo-y-cohortes",
+              "ab-test-de-principio-a-fin",
+              "limpieza-a-escala-con-contrato-de-calidad",
+              "ingesta-incremental-idempotente",
+              "nlp-clasico-de-bolsa-de-palabras-a-embeddings",
+              "llm-por-dentro-tokenizador-bpe-atencion-y-generacion",
+              "rag-sobre-el-propio-temario",
+              "orquestacion-de-agentes-con-herramientas",
+              "orquestacion-de-flujos-un-dag-con-reintentos-y-auditoria",
+              "analisis-de-imagenes-digitos-88-con-scikit-learn"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Índice de paquetes",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-despues-proyectos-1280.png",
+          "capturaPrimera": "capturas/ui-despues-proyectos-1280-primera.png"
+        },
+        {
+          "ruta": "#/proyectos/P20",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 6331,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 209,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 34,
+                "altoLinea": 39.1,
+                "familia": "Georgia",
+                "id": "futbol-ingesta-y-modelo-en-estrella"
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "pregunta-de-negocio"
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "resultado-esperado"
+              },
+              {
+                "tag": "h3",
+                "texto": "Diagrama del modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "diagrama-del-modelo-en-estrella"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ruta de aprendizaje",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyecto-ruta-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Herramientas",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "herramientas"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuente de datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "fuente-de-datos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Resultado y comprobaciones",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "resultado-y-comprobaciones"
+              },
+              {
+                "tag": "h3",
+                "texto": "Clasificación calculada desde el hecho",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "clasificacion-calculada-desde-el-hecho"
+              },
+              {
+                "tag": "h3",
+                "texto": "Qué comprueba el verificador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "que-comprueba-el-verificador"
+              },
+              {
+                "tag": "h2",
+                "texto": "Lo que hay que aprender",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "lo-que-hay-que-aprender"
+              },
+              {
+                "tag": "h2",
+                "texto": "Plan de 3 fases",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "plan-de-3-fases"
+              },
+              {
+                "tag": "h2",
+                "texto": "Hitos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "hitos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Rúbrica y comparación",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "rubrica-y-comparacion"
+              },
+              {
+                "tag": "h2",
+                "texto": "Qué mejora al corregirla",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "que-mejora-al-corregirla"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              34
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 3,
+            "lineas": 10,
+            "mediana": 48,
+            "p90": 56,
+            "max": 56,
+            "capacidad": 50,
+            "parrafoMayor": "Datos liberados para investigación y análisis de fútbol con atribución",
+            "muestra": [
+              35,
+              40,
+              40,
+              42,
+              45,
+              48,
+              48,
+              51,
+              56,
+              56
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Salida real del paquete",
+              "columnas": 2,
+              "filas": 3,
+              "anchoCaja": 332,
+              "anchoTabla": 332,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Puntos por equipo (top 5 y colista)",
+              "columnas": 2,
+              "filas": 6,
+              "anchoCaja": 366,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Rúbrica: 4 criterios",
+              "columnas": 4,
+              "filas": 4,
+              "anchoCaja": 390,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 15,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "futbol-ingesta-y-modelo-en-estrella",
+              "pregunta-de-negocio",
+              "resultado-esperado",
+              "diagrama-del-modelo-en-estrella",
+              "proyecto-ruta-titulo",
+              "herramientas",
+              "fuente-de-datos",
+              "resultado-y-comprobaciones",
+              "clasificacion-calculada-desde-el-hecho",
+              "que-comprueba-el-verificador",
+              "lo-que-hay-que-aprender",
+              "plan-de-3-fases",
+              "hitos",
+              "rubrica-y-comparacion",
+              "que-mejora-al-corregirla"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha P20",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-despues-p20-390.png",
+          "capturaPrimera": "capturas/ui-despues-p20-390-primera.png"
+        },
+        {
+          "ruta": "#/proyectos/P20",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 5142,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 203,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Fútbol: ingesta y modelo en estrella",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "futbol-ingesta-y-modelo-en-estrella"
+              },
+              {
+                "tag": "h2",
+                "texto": "Pregunta de negocio",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "pregunta-de-negocio"
+              },
+              {
+                "tag": "h3",
+                "texto": "Resultado esperado",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "resultado-esperado"
+              },
+              {
+                "tag": "h3",
+                "texto": "Diagrama del modelo en estrella",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "diagrama-del-modelo-en-estrella"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ruta de aprendizaje",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "proyecto-ruta-titulo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Herramientas",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "herramientas"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuente de datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "fuente-de-datos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Resultado y comprobaciones",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "resultado-y-comprobaciones"
+              },
+              {
+                "tag": "h3",
+                "texto": "Clasificación calculada desde el hecho",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "clasificacion-calculada-desde-el-hecho"
+              },
+              {
+                "tag": "h3",
+                "texto": "Qué comprueba el verificador",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "que-comprueba-el-verificador"
+              },
+              {
+                "tag": "h2",
+                "texto": "Lo que hay que aprender",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "lo-que-hay-que-aprender"
+              },
+              {
+                "tag": "h2",
+                "texto": "Plan de 3 fases",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "plan-de-3-fases"
+              },
+              {
+                "tag": "h2",
+                "texto": "Hitos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "hitos"
+              },
+              {
+                "tag": "h2",
+                "texto": "Rúbrica y comparación",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "rubrica-y-comparacion"
+              },
+              {
+                "tag": "h2",
+                "texto": "Qué mejora al corregirla",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "que-mejora-al-corregirla"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19,
+              19,
+              19,
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 3,
+            "lineas": 7,
+            "mediana": 73,
+            "p90": 77,
+            "max": 77,
+            "capacidad": 69,
+            "parrafoMayor": "Convertir una tabla de partidos en un hecho por partido con dimensione",
+            "muestra": [
+              61,
+              62,
+              62,
+              73,
+              73,
+              76,
+              77
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Salida real del paquete",
+              "columnas": 2,
+              "filas": 3,
+              "anchoCaja": 824,
+              "anchoTabla": 824,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Puntos por equipo (top 5 y colista)",
+              "columnas": 2,
+              "filas": 6,
+              "anchoCaja": 858,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            },
+            {
+              "caption": "Rúbrica: 4 criterios",
+              "columnas": 4,
+              "filas": 4,
+              "anchoCaja": 960,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [],
+          "anclas": {
+            "total": 15,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "futbol-ingesta-y-modelo-en-estrella",
+              "pregunta-de-negocio",
+              "resultado-esperado",
+              "diagrama-del-modelo-en-estrella",
+              "proyecto-ruta-titulo",
+              "herramientas",
+              "fuente-de-datos",
+              "resultado-y-comprobaciones",
+              "clasificacion-calculada-desde-el-hecho",
+              "que-comprueba-el-verificador",
+              "lo-que-hay-que-aprender",
+              "plan-de-3-fases",
+              "hitos",
+              "rubrica-y-comparacion",
+              "que-mejora-al-corregirla"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha P20",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-despues-p20-1280.png",
+          "capturaPrimera": "capturas/ui-despues-p20-1280-primera.png"
+        },
+        {
+          "ruta": "#/c/varianza-y-desviacion",
+          "titulo": "Varianza y desviación típica — Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 18958,
+            "h1Arriba": 123,
+            "primerParrafoArriba": 218,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Varianza y desviación típica",
+                "tam": 34,
+                "altoLinea": 39.1,
+                "familia": "Georgia",
+                "id": "varianza-y-desviacion-tipica"
+              },
+              {
+                "tag": "h2",
+                "texto": "En una frase",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "en-una-frase"
+              },
+              {
+                "tag": "h2",
+                "texto": "La idea",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "la-idea"
+              },
+              {
+                "tag": "h2",
+                "texto": "Definición formal",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "definicion-formal"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ejemplo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ejemplo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Código",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "codigo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Errores típicos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "errores-tipicos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Problema",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "problema"
+              },
+              {
+                "tag": "h2",
+                "texto": "Comprueba que lo sabes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "comprueba-que-lo-sabes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuentes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "fuentes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Relacionados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "relacionados"
+              },
+              {
+                "tag": "h2",
+                "texto": "Z-score y estandarización",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "z-score-y-estandarizacion"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              34
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 17,
+            "lineas": 103,
+            "mediana": 43,
+            "p90": 49,
+            "max": 52,
+            "capacidad": 47,
+            "parrafoMayor": "Esta ficha usa vocabulario de Valor esperado, Medidas de dispersión, q",
+            "muestra": [
+              2,
+              2,
+              2,
+              3,
+              6,
+              7,
+              7,
+              9,
+              11,
+              16,
+              16,
+              16
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "",
+              "columnas": 4,
+              "filas": 8,
+              "anchoCaja": 327,
+              "anchoTabla": 327,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 364,
+              "anchoContenido": 731,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 364,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "E[X^2]       = 15.1667"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 818,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 364,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "media          = 1.7033 m"
+            }
+          ],
+          "anclas": {
+            "total": 12,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "varianza-y-desviacion-tipica",
+              "en-una-frase",
+              "la-idea",
+              "definicion-formal",
+              "ejemplo",
+              "codigo",
+              "errores-tipicos",
+              "problema",
+              "comprueba-que-lo-sabes",
+              "fuentes",
+              "relacionados",
+              "z-score-y-estandarizacion"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Artículo",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-despues-articulo-390.png",
+          "capturaPrimera": "capturas/ui-despues-articulo-390-primera.png"
+        },
+        {
+          "ruta": "#/c/varianza-y-desviacion",
+          "titulo": "Varianza y desviación típica — Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 11754,
+            "h1Arriba": 145,
+            "primerParrafoArriba": 212,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Varianza y desviación típica",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "varianza-y-desviacion-tipica"
+              },
+              {
+                "tag": "h2",
+                "texto": "En una frase",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "en-una-frase"
+              },
+              {
+                "tag": "h2",
+                "texto": "La idea",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "la-idea"
+              },
+              {
+                "tag": "h2",
+                "texto": "Definición formal",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "definicion-formal"
+              },
+              {
+                "tag": "h2",
+                "texto": "Ejemplo",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "ejemplo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Código",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "codigo"
+              },
+              {
+                "tag": "h2",
+                "texto": "Errores típicos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "errores-tipicos"
+              },
+              {
+                "tag": "h3",
+                "texto": "Problema",
+                "tam": 19,
+                "altoLinea": 24.8,
+                "familia": "Georgia",
+                "id": "problema"
+              },
+              {
+                "tag": "h2",
+                "texto": "Comprueba que lo sabes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "comprueba-que-lo-sabes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Fuentes",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "fuentes"
+              },
+              {
+                "tag": "h2",
+                "texto": "Relacionados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "relacionados"
+              },
+              {
+                "tag": "h2",
+                "texto": "Z-score y estandarización",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "z-score-y-estandarizacion"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": [
+              19
+            ]
+          },
+          "medida": {
+            "parrafos": 17,
+            "lineas": 67,
+            "mediana": 65,
+            "p90": 75,
+            "max": 79,
+            "capacidad": 69,
+            "parrafoMayor": "Cuanto se aleja una variable de su media, por qué se mide en unidades ",
+            "muestra": [
+              2,
+              2,
+              6,
+              11,
+              13,
+              15,
+              17,
+              20,
+              22,
+              22,
+              22,
+              25
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "",
+              "columnas": 4,
+              "filas": 8,
+              "anchoCaja": 540,
+              "anchoTabla": 540,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 577,
+              "anchoContenido": 731,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 577,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "E[X^2]       = 15.1667"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 818,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "import numpy as np"
+            },
+            {
+              "ancho": 577,
+              "anchoContenido": 577,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "media          = 1.7033 m"
+            }
+          ],
+          "anclas": {
+            "total": 12,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "varianza-y-desviacion-tipica",
+              "en-una-frase",
+              "la-idea",
+              "definicion-formal",
+              "ejemplo",
+              "codigo",
+              "errores-tipicos",
+              "problema",
+              "comprueba-que-lo-sabes",
+              "fuentes",
+              "relacionados",
+              "z-score-y-estandarizacion"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Artículo",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-despues-articulo-1280.png",
+          "capturaPrimera": "capturas/ui-despues-articulo-1280-primera.png"
+        },
+        {
+          "ruta": "#/ficha-ejemplo",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 390,
+            "innerWidth": 390,
+            "desborda": false,
+            "alto": 6118,
+            "h1Arriba": 150,
+            "primerParrafoArriba": 123,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 34,
+                "altoLinea": 39.1,
+                "familia": "Georgia",
+                "id": "amarillas-el-partido-que-se-calienta"
+              },
+              {
+                "tag": "h2",
+                "texto": "1 · Problema",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "1-problema"
+              },
+              {
+                "tag": "h2",
+                "texto": "2 · Datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "2-datos"
+              },
+              {
+                "tag": "h2",
+                "texto": "3 · Método",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "3-metodo"
+              },
+              {
+                "tag": "h2",
+                "texto": "4 · Resultados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "4-resultados"
+              },
+              {
+                "tag": "h2",
+                "texto": "5 · Código comentado",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "5-codigo-comentado"
+              },
+              {
+                "tag": "h2",
+                "texto": "6 · Descarga",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "6-descarga"
+              },
+              {
+                "tag": "h2",
+                "texto": "7 · Cómo reutilizar esta ficha",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "7-como-reutilizar-esta-ficha"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              34
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 6,
+            "lineas": 28,
+            "mediana": 45,
+            "p90": 50,
+            "max": 51,
+            "capacidad": 44,
+            "parrafoMayor": "Problema, datos, método, resultados, código comentado y descarga en un",
+            "muestra": [
+              17,
+              20,
+              22,
+              22,
+              24,
+              35,
+              39,
+              41,
+              42,
+              42,
+              43,
+              43
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras 5 filas del CSV (copia literal del catálogo)",
+              "columnas": 9,
+              "filas": 5,
+              "anchoCaja": 366,
+              "anchoTabla": 366,
+              "desborda": false,
+              "apilada": true
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 364,
+              "anchoContenido": 522,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "amarillas = b0 + b1 · tiros_totales + b2 · desequi"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 870,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "def variables(filas):"
+            },
+            {
+              "ancho": 364,
+              "anchoContenido": 452,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "cd P69-codigo"
+            }
+          ],
+          "anclas": {
+            "total": 8,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "amarillas-el-partido-que-se-calienta",
+              "1-problema",
+              "2-datos",
+              "3-metodo",
+              "4-resultados",
+              "5-codigo-comentado",
+              "6-descarga",
+              "7-como-reutilizar-esta-ficha"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 390,
+          "errores": [],
+          "captura": "capturas/ui-despues-tabla-ancha-390.png",
+          "capturaPrimera": "capturas/ui-despues-tabla-ancha-390-primera.png"
+        },
+        {
+          "ruta": "#/ficha-ejemplo",
+          "titulo": "Data School",
+          "pagina": {
+            "scrollWidth": 1280,
+            "innerWidth": 1280,
+            "desborda": false,
+            "alto": 3852,
+            "h1Arriba": 172,
+            "primerParrafoArriba": 145,
+            "eyebrow": false,
+            "titulos": [
+              {
+                "tag": "h1",
+                "texto": "Amarillas: el partido que se calienta",
+                "tam": 43.5,
+                "altoLinea": 50,
+                "familia": "Georgia",
+                "id": "amarillas-el-partido-que-se-calienta"
+              },
+              {
+                "tag": "h2",
+                "texto": "1 · Problema",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "1-problema"
+              },
+              {
+                "tag": "h2",
+                "texto": "2 · Datos",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "2-datos"
+              },
+              {
+                "tag": "h2",
+                "texto": "3 · Método",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "3-metodo"
+              },
+              {
+                "tag": "h2",
+                "texto": "4 · Resultados",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "4-resultados"
+              },
+              {
+                "tag": "h2",
+                "texto": "5 · Código comentado",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "5-codigo-comentado"
+              },
+              {
+                "tag": "h2",
+                "texto": "6 · Descarga",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "6-descarga"
+              },
+              {
+                "tag": "h2",
+                "texto": "7 · Cómo reutilizar esta ficha",
+                "tam": 24.7,
+                "altoLinea": 30.8,
+                "familia": "Georgia",
+                "id": "7-como-reutilizar-esta-ficha"
+              }
+            ]
+          },
+          "escala": {
+            "h1": [
+              43.5
+            ],
+            "h2": [
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7,
+              24.7
+            ],
+            "h3": []
+          },
+          "medida": {
+            "parrafos": 6,
+            "lineas": 18,
+            "mediana": 75,
+            "p90": 77,
+            "max": 82,
+            "capacidad": 69,
+            "parrafoMayor": "Problema, datos, método, resultados, código comentado y descarga en un",
+            "muestra": [
+              11,
+              20,
+              22,
+              43,
+              45,
+              63,
+              64,
+              68,
+              72,
+              75,
+              75,
+              75
+            ]
+          },
+          "tablas": [
+            {
+              "caption": "Primeras 5 filas del CSV (copia literal del catálogo)",
+              "columnas": 9,
+              "filas": 5,
+              "anchoCaja": 858,
+              "anchoTabla": 858,
+              "desborda": false,
+              "apilada": false
+            }
+          ],
+          "codigos": [
+            {
+              "ancho": 856,
+              "anchoContenido": 856,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "amarillas = b0 + b1 · tiros_totales + b2 · desequi"
+            },
+            {
+              "ancho": 856,
+              "anchoContenido": 870,
+              "desborda": true,
+              "indicador": true,
+              "ejemplo": "def variables(filas):"
+            },
+            {
+              "ancho": 856,
+              "anchoContenido": 856,
+              "desborda": false,
+              "indicador": false,
+              "ejemplo": "cd P69-codigo"
+            }
+          ],
+          "anclas": {
+            "total": 8,
+            "sinId": 0,
+            "duplicados": [],
+            "margenes": [
+              80
+            ],
+            "ids": [
+              "amarillas-el-partido-que-se-calienta",
+              "1-problema",
+              "2-datos",
+              "3-metodo",
+              "4-resultados",
+              "5-codigo-comentado",
+              "6-descarga",
+              "7-como-reutilizar-esta-ficha"
+            ]
+          },
+          "estados": {
+            "vacio": 0,
+            "error": 0,
+            "cargando": 0
+          },
+          "pantalla": "Ficha con tabla ancha",
+          "ancho": 1280,
+          "errores": [],
+          "captura": "capturas/ui-despues-tabla-ancha-1280.png",
+          "capturaPrimera": "capturas/ui-despues-tabla-ancha-1280-primera.png"
+        }
+      ]
+    }
+  },
+  "comparativa": [
+    {
+      "pantalla": "Portada",
+      "ancho": 390,
+      "h1": [
+        29.8,
+        34
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        42,
+        42
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        3,
+        0
+      ],
+      "alto": [
+        3395,
+        3260
+      ],
+      "eyebrow": [
+        true,
+        false
+      ]
+    },
+    {
+      "pantalla": "Portada",
+      "ancho": 1280,
+      "h1": [
+        43.5,
+        43.5
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        72,
+        69
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        3,
+        0
+      ],
+      "alto": [
+        2282,
+        2149
+      ],
+      "eyebrow": [
+        true,
+        false
+      ]
+    },
+    {
+      "pantalla": "Índice de paquetes",
+      "ancho": 390,
+      "h1": [
+        29.8,
+        34
+      ],
+      "h2": [
+        null,
+        24.7
+      ],
+      "h3": [
+        null,
+        19
+      ],
+      "capacidad": [
+        42,
+        44
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        0,
+        0
+      ],
+      "alto": [
+        20392,
+        20095
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Índice de paquetes",
+      "ancho": 1280,
+      "h1": [
+        43.5,
+        43.5
+      ],
+      "h2": [
+        null,
+        24.7
+      ],
+      "h3": [
+        null,
+        19
+      ],
+      "capacidad": [
+        58,
+        69
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        0,
+        0
+      ],
+      "alto": [
+        17153,
+        16635
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Ficha P20",
+      "ancho": 390,
+      "h1": [
+        29.8,
+        34
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        50,
+        50
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        13,
+        0
+      ],
+      "alto": [
+        6845,
+        6331
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Ficha P20",
+      "ancho": 1280,
+      "h1": [
+        43.5,
+        43.5
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        72,
+        69
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        0
+      ],
+      "preConIndicador": [
+        0,
+        0
+      ],
+      "anclasSinId": [
+        13,
+        0
+      ],
+      "alto": [
+        5544,
+        5142
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Artículo",
+      "ancho": 390,
+      "h1": [
+        29.8,
+        34
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        47,
+        47
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        2,
+        2
+      ],
+      "preConIndicador": [
+        0,
+        2
+      ],
+      "anclasSinId": [
+        4,
+        0
+      ],
+      "alto": [
+        18948,
+        18958
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Artículo",
+      "ancho": 1280,
+      "h1": [
+        43.5,
+        43.5
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        19,
+        19
+      ],
+      "capacidad": [
+        72,
+        69
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        2,
+        2
+      ],
+      "preConIndicador": [
+        0,
+        2
+      ],
+      "anclasSinId": [
+        4,
+        0
+      ],
+      "alto": [
+        11829,
+        11754
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Ficha con tabla ancha",
+      "ancho": 390,
+      "h1": [
+        29.8,
+        34
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        null,
+        null
+      ],
+      "capacidad": [
+        44,
+        44
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        3,
+        3
+      ],
+      "preConIndicador": [
+        0,
+        3
+      ],
+      "anclasSinId": [
+        7,
+        0
+      ],
+      "alto": [
+        4979,
+        6118
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    },
+    {
+      "pantalla": "Ficha con tabla ancha",
+      "ancho": 1280,
+      "h1": [
+        43.5,
+        43.5
+      ],
+      "h2": [
+        24.7,
+        24.7
+      ],
+      "h3": [
+        null,
+        null
+      ],
+      "capacidad": [
+        72,
+        69
+      ],
+      "tablasDesbordan": [
+        0,
+        0
+      ],
+      "preDesbordan": [
+        0,
+        1
+      ],
+      "preConIndicador": [
+        0,
+        1
+      ],
+      "anclasSinId": [
+        7,
+        0
+      ],
+      "alto": [
+        3685,
+        3852
+      ],
+      "eyebrow": [
+        false,
+        false
+      ]
+    }
+  ]
+}

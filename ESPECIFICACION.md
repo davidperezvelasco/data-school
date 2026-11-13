@@ -126,3 +126,28 @@ Data engineer, data scientist y AI comparten la mayor parte de la base. Tres rut
 
 Con esto, la decisión 1 queda cerrada y se desbloquea el modelo de datos. Las otras cuatro decisiones (progreso por recurso/tramo/proyecto, apuntes dentro o fuera, datasets enlazados o locales, catálogo público o privado) se resuelven en la siguiente sesión **con criterio del agente**: recomienda y sigue.
 
+
+## Interfaz — tanda de tipografía y tres pantallas (2026-11-13)
+
+El contrato de interfaz de esta tanda vive en el repositorio de la aplicación:
+`F:\Proyectos\ProyectoServidor\aprender\ESPECIFICACION.md`. Allí están las pantallas, la
+composición de cada una, los estados, los tokens tipográficos y las medidas antes/después. Lo que
+sigue es el resumen que se entrega aquí, junto con `UI-REPORT.md`, `medicion.json` y `capturas/`.
+
+**Las tres pantallas de esta tanda** (no se rediseñan las demás; heredan el sistema):
+
+| Pantalla | Ruta | Estados cubiertos |
+|---|---|---|
+| Portada | `#/` | carga, error de catálogo |
+| Índice de paquetes (63 proyectos) | `#/proyectos` | carga, vacío sin datos, vacío con filtros, error |
+| Ficha P20 | `#/proyectos/P20` | carga, dato ausente (no se inventa), **proyecto inexistente** (nuevo) |
+
+**Sistema tipográfico (medible, no estético):** una escala de cuatro pasos con H1 34 px a 390 y
+43,5 px a 1280; lectura a 66–72 caracteres por línea a 1280; ninguna tabla obliga a desplazarse a
+390 px (las anchas se apilan con el rótulo de su columna); los bloques de código que desbordan
+llevan aviso «desliza →» y se recorren con teclado; todo encabezado tiene ancla estable derivada de
+su texto.
+
+**Fuera de alcance:** el contenido de los paquetes (`proyectos/`, `contenido/`, `datos/`, ZIP de
+`recursos/`), los verificadores, la lógica de progreso/entrega y el cobro. No se añaden
+dependencias.
