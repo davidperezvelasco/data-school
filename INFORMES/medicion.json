@@ -1,17 +1,18 @@
 {
   "proyecto": "data-school",
   "fecha": "2026-11-13",
-  "que_mide": "escala H1/H2/H3, caracteres por línea, tablas que desbordan a 390, bloques de código con indicador, anclas sin id y desbordamiento de página; sobre la página renderizada",
+  "que_mide": "escala H1/H2/H3, caracteres por línea, tablas que desbordan a 390, bloques de código con indicador, anclas sin id, controles tapados y desbordamiento de página; sobre la página renderizada",
   "medidor": "F:/Proyectos/ProyectoServidor/aprender/scripts/medida-tipografia.mjs (lo usan la puerta y el medidor)",
+  "definicion_controles_tapados": "control visible cuyo punto central, tras llevarlo al centro de la ventana con scrollIntoView({behavior:'instant'}), lo ocupa otro elemento; los ocultos a propósito (details cerrados) no entran",
   "comandos": {
-    "antes": "npm run measure:tipografia -- --prefijo antes",
+    "antes": "node scripts/medir-tipografia.mjs --prefijo antes (build de 03a92cc)",
     "despues": "npm run measure:tipografia -- --prefijo despues"
   },
   "pasadas": {
     "antes": {
-      "fecha": "2026-11-13T13:38:34.734Z",
+      "fecha": "2026-11-13T20:47:41.923Z",
       "prefijo": "antes",
-      "url": "http://127.0.0.1:54793",
+      "url": "http://127.0.0.1:3084",
       "resumen": [
         {
           "pantalla": "Portada",
@@ -29,6 +30,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 26,
+            "tapados": 0
+          },
           "anclasSinId": 3,
           "anclas": 6,
           "paginaDesborda": false,
@@ -51,6 +56,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 26,
+            "tapados": 0
+          },
           "anclasSinId": 3,
           "anclas": 6,
           "paginaDesborda": false,
@@ -73,6 +82,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 145,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 1,
           "paginaDesborda": false,
@@ -95,6 +108,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 145,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 1,
           "paginaDesborda": false,
@@ -117,6 +134,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 16,
+            "tapados": 0
+          },
           "anclasSinId": 13,
           "anclas": 15,
           "paginaDesborda": false,
@@ -139,6 +160,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 16,
+            "tapados": 0
+          },
           "anclasSinId": 13,
           "anclas": 15,
           "paginaDesborda": false,
@@ -158,13 +183,17 @@
           "tablas": 1,
           "tablasDesbordan": 0,
           "tablasApiladas": 0,
-          "pre": 4,
+          "pre": 2,
           "preDesbordan": 2,
           "preConIndicador": 0,
+          "controles": {
+            "total": 39,
+            "tapados": 0
+          },
           "anclasSinId": 4,
           "anclas": 12,
           "paginaDesborda": false,
-          "alto": 18948,
+          "alto": 18842,
           "eyebrow": false
         },
         {
@@ -180,13 +209,17 @@
           "tablas": 1,
           "tablasDesbordan": 0,
           "tablasApiladas": 0,
-          "pre": 4,
+          "pre": 2,
           "preDesbordan": 2,
           "preConIndicador": 0,
+          "controles": {
+            "total": 45,
+            "tapados": 0
+          },
           "anclasSinId": 4,
           "anclas": 12,
           "paginaDesborda": false,
-          "alto": 11829,
+          "alto": 11731,
           "eyebrow": false
         },
         {
@@ -205,6 +238,10 @@
           "pre": 3,
           "preDesbordan": 3,
           "preConIndicador": 0,
+          "controles": {
+            "total": 4,
+            "tapados": 0
+          },
           "anclasSinId": 7,
           "anclas": 8,
           "paginaDesborda": false,
@@ -227,6 +264,10 @@
           "pre": 3,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 4,
+            "tapados": 0
+          },
           "anclasSinId": 7,
           "anclas": 8,
           "paginaDesborda": false,
@@ -352,6 +393,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 26,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Portada",
           "ancho": 390,
           "errores": [],
@@ -470,6 +516,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 26,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Portada",
           "ancho": 1280,
           "errores": [],
@@ -544,6 +595,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 145,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Índice de paquetes",
           "ancho": 390,
           "errores": [],
@@ -616,6 +672,11 @@
             "vacio": 0,
             "error": 0,
             "cargando": 0
+          },
+          "controles": {
+            "total": 145,
+            "tapados": 0,
+            "ejemplos": []
           },
           "pantalla": "Índice de paquetes",
           "ancho": 1280,
@@ -848,6 +909,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 16,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha P20",
           "ancho": 390,
           "errores": [],
@@ -1075,6 +1141,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 16,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha P20",
           "ancho": 1280,
           "errores": [],
@@ -1088,7 +1159,7 @@
             "scrollWidth": 390,
             "innerWidth": 390,
             "desborda": false,
-            "alto": 18948,
+            "alto": 18842,
             "h1Arriba": 123,
             "primerParrafoArriba": 209,
             "eyebrow": false,
@@ -1255,24 +1326,10 @@
             },
             {
               "ancho": 364,
-              "anchoContenido": 364,
-              "desborda": false,
-              "indicador": false,
-              "ejemplo": "E[X^2]       = 15.1667"
-            },
-            {
-              "ancho": 364,
               "anchoContenido": 818,
               "desborda": true,
               "indicador": false,
               "ejemplo": "import numpy as np"
-            },
-            {
-              "ancho": 364,
-              "anchoContenido": 364,
-              "desborda": false,
-              "indicador": false,
-              "ejemplo": "media          = 1.7033 m"
             }
           ],
           "anclas": {
@@ -1297,6 +1354,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 39,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Artículo",
           "ancho": 390,
           "errores": [],
@@ -1310,7 +1372,7 @@
             "scrollWidth": 1280,
             "innerWidth": 1280,
             "desborda": false,
-            "alto": 11829,
+            "alto": 11731,
             "h1Arriba": 145,
             "primerParrafoArriba": 212,
             "eyebrow": false,
@@ -1477,24 +1539,10 @@
             },
             {
               "ancho": 577,
-              "anchoContenido": 577,
-              "desborda": false,
-              "indicador": false,
-              "ejemplo": "E[X^2]       = 15.1667"
-            },
-            {
-              "ancho": 577,
               "anchoContenido": 818,
               "desborda": true,
               "indicador": false,
               "ejemplo": "import numpy as np"
-            },
-            {
-              "ancho": 577,
-              "anchoContenido": 577,
-              "desborda": false,
-              "indicador": false,
-              "ejemplo": "media          = 1.7033 m"
             }
           ],
           "anclas": {
@@ -1518,6 +1566,11 @@
             "vacio": 0,
             "error": 0,
             "cargando": 0
+          },
+          "controles": {
+            "total": 45,
+            "tapados": 0,
+            "ejemplos": []
           },
           "pantalla": "Artículo",
           "ancho": 1280,
@@ -1687,6 +1740,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 4,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha con tabla ancha",
           "ancho": 390,
           "errores": [],
@@ -1855,6 +1913,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 4,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha con tabla ancha",
           "ancho": 1280,
           "errores": [],
@@ -1864,9 +1927,9 @@
       ]
     },
     "despues": {
-      "fecha": "2026-11-13T14:10:05.201Z",
+      "fecha": "2026-11-13T20:46:40.527Z",
       "prefijo": "despues",
-      "url": "http://127.0.0.1:45103",
+      "url": "http://127.0.0.1:3452",
       "resumen": [
         {
           "pantalla": "Portada",
@@ -1884,6 +1947,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 26,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 6,
           "paginaDesborda": false,
@@ -1906,6 +1973,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 26,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 6,
           "paginaDesborda": false,
@@ -1928,6 +1999,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 145,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 65,
           "paginaDesborda": false,
@@ -1950,6 +2025,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 145,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 65,
           "paginaDesborda": false,
@@ -1972,6 +2051,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 16,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 15,
           "paginaDesborda": false,
@@ -1994,6 +2077,10 @@
           "pre": 0,
           "preDesbordan": 0,
           "preConIndicador": 0,
+          "controles": {
+            "total": 16,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 15,
           "paginaDesborda": false,
@@ -2016,6 +2103,10 @@
           "pre": 4,
           "preDesbordan": 2,
           "preConIndicador": 2,
+          "controles": {
+            "total": 41,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 12,
           "paginaDesborda": false,
@@ -2038,6 +2129,10 @@
           "pre": 4,
           "preDesbordan": 2,
           "preConIndicador": 2,
+          "controles": {
+            "total": 47,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 12,
           "paginaDesborda": false,
@@ -2060,6 +2155,10 @@
           "pre": 3,
           "preDesbordan": 3,
           "preConIndicador": 3,
+          "controles": {
+            "total": 4,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 8,
           "paginaDesborda": false,
@@ -2082,6 +2181,10 @@
           "pre": 3,
           "preDesbordan": 1,
           "preConIndicador": 1,
+          "controles": {
+            "total": 4,
+            "tapados": 0
+          },
           "anclasSinId": 0,
           "anclas": 8,
           "paginaDesborda": false,
@@ -2210,6 +2313,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 26,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Portada",
           "ancho": 390,
           "errores": [],
@@ -2329,6 +2437,11 @@
             "vacio": 0,
             "error": 0,
             "cargando": 0
+          },
+          "controles": {
+            "total": 26,
+            "tapados": 0,
+            "ejemplos": []
           },
           "pantalla": "Portada",
           "ancho": 1280,
@@ -3024,6 +3137,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 145,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Índice de paquetes",
           "ancho": 390,
           "errores": [],
@@ -3717,6 +3835,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 145,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Índice de paquetes",
           "ancho": 1280,
           "errores": [],
@@ -3961,6 +4084,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 16,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha P20",
           "ancho": 390,
           "errores": [],
@@ -4202,6 +4330,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 16,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha P20",
           "ancho": 1280,
           "errores": [],
@@ -4428,6 +4561,11 @@
             "vacio": 0,
             "error": 0,
             "cargando": 0
+          },
+          "controles": {
+            "total": 41,
+            "tapados": 0,
+            "ejemplos": []
           },
           "pantalla": "Artículo",
           "ancho": 390,
@@ -4656,6 +4794,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 47,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Artículo",
           "ancho": 1280,
           "errores": [],
@@ -4834,6 +4977,11 @@
             "vacio": 0,
             "error": 0,
             "cargando": 0
+          },
+          "controles": {
+            "total": 4,
+            "tapados": 0,
+            "ejemplos": []
           },
           "pantalla": "Ficha con tabla ancha",
           "ancho": 390,
@@ -5014,6 +5162,11 @@
             "error": 0,
             "cargando": 0
           },
+          "controles": {
+            "total": 4,
+            "tapados": 0,
+            "ejemplos": []
+          },
           "pantalla": "Ficha con tabla ancha",
           "ancho": 1280,
           "errores": [],
@@ -5052,6 +5205,20 @@
         0
       ],
       "preConIndicador": [
+        0,
+        0
+      ],
+      "controles": [
+        {
+          "total": 26,
+          "tapados": 0
+        },
+        {
+          "total": 26,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
         0,
         0
       ],
@@ -5099,6 +5266,20 @@
         0,
         0
       ],
+      "controles": [
+        {
+          "total": 26,
+          "tapados": 0
+        },
+        {
+          "total": 26,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
+      ],
       "anclasSinId": [
         3,
         0
@@ -5140,6 +5321,20 @@
         0
       ],
       "preConIndicador": [
+        0,
+        0
+      ],
+      "controles": [
+        {
+          "total": 145,
+          "tapados": 0
+        },
+        {
+          "total": 145,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
         0,
         0
       ],
@@ -5187,6 +5382,20 @@
         0,
         0
       ],
+      "controles": [
+        {
+          "total": 145,
+          "tapados": 0
+        },
+        {
+          "total": 145,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
+      ],
       "anclasSinId": [
         0,
         0
@@ -5228,6 +5437,20 @@
         0
       ],
       "preConIndicador": [
+        0,
+        0
+      ],
+      "controles": [
+        {
+          "total": 16,
+          "tapados": 0
+        },
+        {
+          "total": 16,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
         0,
         0
       ],
@@ -5275,6 +5498,20 @@
         0,
         0
       ],
+      "controles": [
+        {
+          "total": 16,
+          "tapados": 0
+        },
+        {
+          "total": 16,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
+      ],
       "anclasSinId": [
         13,
         0
@@ -5319,12 +5556,26 @@
         0,
         2
       ],
+      "controles": [
+        {
+          "total": 39,
+          "tapados": 0
+        },
+        {
+          "total": 41,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
+      ],
       "anclasSinId": [
         4,
         0
       ],
       "alto": [
-        18948,
+        18842,
         18958
       ],
       "eyebrow": [
@@ -5363,12 +5614,26 @@
         0,
         2
       ],
+      "controles": [
+        {
+          "total": 45,
+          "tapados": 0
+        },
+        {
+          "total": 47,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
+      ],
       "anclasSinId": [
         4,
         0
       ],
       "alto": [
-        11829,
+        11731,
         11754
       ],
       "eyebrow": [
@@ -5406,6 +5671,20 @@
       "preConIndicador": [
         0,
         3
+      ],
+      "controles": [
+        {
+          "total": 4,
+          "tapados": 0
+        },
+        {
+          "total": 4,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
       ],
       "anclasSinId": [
         7,
@@ -5450,6 +5729,20 @@
       "preConIndicador": [
         0,
         1
+      ],
+      "controles": [
+        {
+          "total": 4,
+          "tapados": 0
+        },
+        {
+          "total": 4,
+          "tapados": 0
+        }
+      ],
+      "tapados": [
+        0,
+        0
       ],
       "anclasSinId": [
         7,

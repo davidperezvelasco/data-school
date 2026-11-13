@@ -35,10 +35,17 @@ Medidor: `scripts/medida-tipografia.mjs` sobre la página renderizada (Playwrigh
 | «Eyebrow» en portada | sí | **no** | Texto de andamio (GUIA-UI §1); el H1 ya dice qué es |
 | Alto de página (1280) | 2282 · 17153 · 5544 px | **2149 · 16635 · 5142 px** | Menos relleno; P20 −402 px al no repetir pregunta y datos |
 | Alto de página (390) | 3395 · 20392 · 6845 px | 3260 · 20095 · 6331 px | Íd. |
+| **Controles tapados** (§2.1) | 0 de 26 · 0 de 145 · 0 de 16 | **0 de 26 · 0 de 145 · 0 de 16** | La métrica nueva entra en el medidor y en la puerta; cero en las tres pantallas y también en artículo y tabla ancha |
 
 Medido además en las dos pantallas que **no** se rediseñan: artículo 1280: 69 ch y 2/2 `pre` con
 indicador (antes 0/2); tabla ancha 1280: 69 ch y 1 `pre` con indicador (antes 0). El sistema se
 cumple fuera de las tres pantallas: eso es lo que lo hace sistema.
+
+### 2.1 Controles tapados
+
+Un control (`a`, `button`, `summary`, `input`, `select`, `textarea`, `[role=button]`) cuenta como **tapado** cuando, tras llevarlo al centro de la ventana con `scrollIntoView({ block: "center", behavior: "instant" })`, el punto central de su caja lo ocupa otro elemento (`document.elementFromPoint` no es él ni un descendiente ni un ascendiente suyo). Los controles ocultos a propósito —la tabla de descargas dentro de su `<details>` cerrado— no entran. La medida está en `scripts/medida-tipografia.mjs` y la puerta la exige en las tres pantallas a 390 y 1280 (check `9 · … ningún control tapado`).
+
+**Rojo → verde de la métrica:** la primera versión dio **1 tapado** en portada 390 y la puerta se puso en **69/70**. No era un defecto de la pantalla: `html { scroll-behavior: smooth }` hace que `scrollIntoView` sea asíncrono, así que la caja seguía en su sitio y su centro caía bajo la barra inferior fija. El medidor se corrigió con `behavior: "instant"` y la puerta volvió a verde **70/70**. El falso positivo queda documentado porque es la trampa que tenía la métrica, no un cambio de criterio.
 
 ## 3. Estados (§3 del contrato)
 
@@ -65,12 +72,34 @@ una sola vez).
 | Pruebas base | `npm test` | **142 comprobaciones, 0 fallos**; salida 0 |
 | Layout | `npm run test:interfaz` | **21/21**; VERDE |
 | Recorrido | `npm run test:usabilidad` | **133/133**; VERDE |
-| Tipografía (nueva) | `npm run test:tipografia` | **64/64**; «Tipografía y lectura: puerta en verde» |
+| Tipografía (nueva) | `npm run test:tipografia` | **70/70**; «Tipografía y lectura: puerta en verde». Seis comprobaciones nuevas: ningún control tapado en las tres pantallas a 390 y 1280 |
 | Estados (nueva) | `npm run test:estados` | **37/37**; «Estados, foco y contraste: puerta en verde» |
 | Diseño | `npx @enmera/ai-design-check` | **0 errores**, 322 avisos, 1 nota; salida 0 (`ai-design-check.json` limita el escaneo a `sitio/`, que es la interfaz; contenido y paquetes quedan fuera por §1) |
 | Diseño en navegador | `npx @enmera/ai-design-check scan <url>` | portada **0 errores**; P20 **0 errores**; índice 9 errores de `text-not-covered` que son **falsos positivos** de la tabla plegada por diseño: `details#proyectos-descargas[open=false]` y `table.checkVisibility() = false` (contenido en `content-visibility: hidden` para el buscador del navegador). Sus avisos de contraste (2,2:1 y 1,3:1) no coinciden con la medida real: **6,07:1** (botón activo) y **5,46:1** (rótulos), medidos sobre los colores renderizados |
-| Slop | auditoría `heydamir/unslop` (criterio) | **0 hallazgos nuevos**: el diff no añade degradados, ni emoji, ni mayúsculas decorativas, ni texto de relleno. Preexistentes y fuera de alcance, documentados: la cuadrícula de fondo (2 `linear-gradient`, aviso «grid-line wallpaper») y los símbolos de estado ✓/✕ (no son emoji pictográficos) |
-| Publicación | URL pública | **HTTP 200**; commit publicado `d794b67`, `deploy=success`; **7/7 ficheros byte a byte** con el build local (sha256, incluido `paquetes/P20-codigo.zip`); la puerta de tipografía contra la URL: **64/64**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build` para que el hash publicado sea el del árbol final |
+| Slop (medido) | `_auditar-slop.mjs` sobre 3 pantallas × 2 anchos (checklist `heydamir/unslop`) | **0 degradados, 0 sombras de color/brillos, 0 emoji, 0 signos de exclamación, 0 palabras de reclamo, 0 puntos finales en botones, 0 pesos ≥800, 0 datos falsos**. Preexistentes, documentados: mayúsculas con tracking (4 en índice, 8 en P20), 6 pastillas de metadatos en P20, la retícula de papel (`linear-gradient` en `#app`) y 28 reglas `text-transform: uppercase`. Movimiento: 0 `transition: all`, 0 `hover: scale`, 0 `pulse/ping` |
+| Publicación | URL pública | **HTTP 200**; commit publicado `d794b67`, `deploy=success`; **7/7 ficheros byte a byte** con el build local (sha256, incluido `paquetes/P20-codigo.zip`); la puerta de tipografía contra la URL: **70/70**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build` para que el hash publicado sea el del árbol final |
+
+### 4.1 Puertas de diseño: `ai-design-check` y `unslop`
+
+**`ai-design-check`.** Sobre el código de interfaz (`sitio/`, con `ai-design-check.json`): **0 errores**, 322 avisos, 1 nota. En navegador (`scan`): portada **0 errores**, P20 **0 errores**, índice 9 errores `text-not-covered` que son falsos positivos de la tabla plegada por diseño (`details[open=false]`, `checkVisibility()=false`) y avisos de contraste desmentidos por la medida real (6,07:1 y 5,46:1).
+
+**`unslop` (heydamir/unslop, CC BY 4.0).** No es un CLI de auditoría: es un checklist. Se aplicó el checklist de `references/signs.md` **midiendo** sobre la página renderizada (`_auditar-slop.mjs`, 3 pantallas × 2 anchos) y guardando la instantánea del sitio (`docs/revision-ui/unslop-original.html` y `unslop-live-390|1280.png`, con `scripts/snapshot.mjs` de la skill). Resultado signo a signo:
+
+| Signo (checklist) | Medido después | Veredicto |
+|---|---|---|
+| Degradados púrpura/violeta, texto con degradado, blobs | 0 elementos con `background-image: gradient` visibles en 6 mediciones | pasa (la retícula de papel de `#app` es `linear-gradient` neutro, preexistente, documentado) |
+| Brillos o sombras de color | 0 `box-shadow` no-`inset` en contenido; 1 sombra neutra `rgba(0,0,0,.12)` en una barra | pasa |
+| Bordes neón / muchas tintas | 322 avisos de escala de espaciado de 4 px en el escaneo de código, preexistentes | abierto, fuera de alcance |
+| Titulares a peso 800/900 | **0** elementos con peso ≥800; pesos usados: 400, 600, 700 | pasa |
+| Mayúsculas con tracking ancho | 4 en índice (`Rol:`, `Área:`, `Nivel:`, `Orden:`) y 8 en P20 (pastillas, `rotulo`, `Qué se entrega:`), todas preexistentes | hallazgo abierto (no introducido por la tanda) |
+| Demasiados tamaños en una pantalla | portada 6 y índice 5 tamaños (escala de 4 pasos + cuerpo + nota); P20 10, por componentes heredados (pastillas, diagrama) | parcial: la escala de los tres títulos es única; los tamaños sueltos son de componentes que no se rediseñan |
+| Emoji de interfaz / iconos multicolor | **0** emoji pictográficos; ✓/✕ de estado son glifos de texto | pasa |
+| Copy: hype, exclamaciones, puntos finales, datos falsos | **0** palabras de reclamo, **0** «!», **0** botones con punto final, **0** datos falsos | pasa |
+| Badges `PRO`/`New ✨`, pastillas en todo | 0 badges; 6 pastillas de metadatos en P20 (preexistentes) | abierto, preexistente |
+| Pill/badge encima del titular (landing) | **0**: el «eyebrow» se eliminó en esta tanda | pasa (cerrado aquí) |
+| Movimiento: `transition-all`, `hover:scale`, `pulse` | **0** `transition: all`, **0** `hover: scale`, **0** `pulse/ping` | pasa |
+
+**Lectura honesta:** la tanda no introduce ninguno de los signos ruidosos (degradados, brillos, emoji, reclamos, mayúsculas nuevas, movimiento); los hallazgos que quedan son de componentes heredados y se documentan, no se tocan aquí.
 
 Ajuste de una puerta anterior: `_comprobar-usabilidad.mjs` T14-2 buscaba la pregunta de negocio
 dentro de `#proyecto-p20-caso`. §2.1 la deja solo en `#p20-top`; el criterio no cambia (pregunta y
@@ -101,4 +130,6 @@ npm run test:tipografia && npm run test:estados && npm run test:interfaz && npm 
 npm run measure:tipografia -- --prefijo despues   # -> medicion-despues.json + capturas/ui-despues-*
 PORTAL=https://erdeivih.github.io/data-school-site node _comprobar-tipografia.mjs
 node _verificar-publicacion-2026-11-13.mjs        # hash local vs publicado
+PORTAL=http://127.0.0.1:8788 node _auditar-slop.mjs  # 0 degradados, 0 brillos, 0 emoji, 0 reclamos...
+node _unslop-snapshot.mjs http://127.0.0.1:8788/ docs/revision-ui/unslop-original.html data-school --width 1280 --height 900 --light
 ```
