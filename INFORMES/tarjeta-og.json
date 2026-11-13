@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generador": "scripts/generar-tarjeta-og.mjs",
+  "sha256_generador": "cf4ee9e9dcac11d4ed20582c90a81b4010fc197e21650c3fd6871ae752ee95e8",
+  "salida": "recursos/og/tarjeta-og.png",
+  "sha256_png": "f54359dde2ec55b3e2eae5950cbdd388db3d4dbb5320510172c224926752ec67",
+  "bytes": 52411,
+  "ancho": 1200,
+  "alto": 630,
+  "fecha": "2026-11-13T21:40:54.790Z",
+  "datos": {
+    "fichas": 459,
+    "fases": 13,
+    "proyectos": 63,
+    "paquetes": 63
+  },
+  "nota": "PNG versionado porque los crawlers no renderizan SVG en og:image; --check verifica bytes y generador."
+}

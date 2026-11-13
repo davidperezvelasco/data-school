@@ -76,8 +76,10 @@ una sola vez).
 | Estados (nueva) | `npm run test:estados` | **37/37**; «Estados, foco y contraste: puerta en verde» |
 | Diseño | `npx @enmera/ai-design-check` | **0 errores**, 322 avisos, 1 nota; salida 0 (`ai-design-check.json` limita el escaneo a `sitio/`, que es la interfaz; contenido y paquetes quedan fuera por §1) |
 | Diseño en navegador | `npx @enmera/ai-design-check scan <url>` | portada **0 errores**; P20 **0 errores**; índice 9 errores de `text-not-covered` que son **falsos positivos** de la tabla plegada por diseño: `details#proyectos-descargas[open=false]` y `table.checkVisibility() = false` (contenido en `content-visibility: hidden` para el buscador del navegador). Sus avisos de contraste (2,2:1 y 1,3:1) no coinciden con la medida real: **6,07:1** (botón activo) y **5,46:1** (rótulos), medidos sobre los colores renderizados |
-| Slop (medido) | `_auditar-slop.mjs` sobre 3 pantallas × 2 anchos (checklist `heydamir/unslop`) | **0 degradados, 0 sombras de color/brillos, 0 emoji, 0 signos de exclamación, 0 palabras de reclamo, 0 puntos finales en botones, 0 pesos ≥800, 0 datos falsos**. Preexistentes, documentados: mayúsculas con tracking (4 en índice, 8 en P20), 6 pastillas de metadatos en P20, la retícula de papel (`linear-gradient` en `#app`) y 28 reglas `text-transform: uppercase`. Movimiento: 0 `transition: all`, 0 `hover: scale`, 0 `pulse/ping` |
-| Publicación | URL pública | **HTTP 200**; commit publicado `d794b67`, `deploy=success`; **7/7 ficheros byte a byte** con el build local (sha256, incluido `paquetes/P20-codigo.zip`); la puerta de tipografía contra la URL: **70/70**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build` para que el hash publicado sea el del árbol final |
+| Slop (medido) | `_auditar-slop.mjs` sobre 3 pantallas × 2 anchos (checklist `heydamir/unslop`) | **0 degradados, 0 mayúsculas con tracking, 0 pastillas con caja, 0 sombras de color, 0 emoji, 0 «!», 0 reclamos, 0 puntos finales, 0 pesos ≥800, 0 datos falsos**. Signos cerrados en la segunda ronda (§8); movimiento: 0 `transition: all`, 0 `hover: scale`, 0 `pulse/ping` |
+| Tarjeta OG | `npm run og:check` | **1200×630 · 52.411 B · sha256 f54359dde2ec55b3…**; el PNG publicado es el versionado en `recursos/og/` |
+| Previas | `npm run audit:previas` | **0 SVG anunciadas como previa**; 1 tarjeta PNG absoluta en `index.html` y `todo.html`; 349 SVG de contenido tratadas como «sin previa» |
+| Publicación | URL pública | **HTTP 200**; commit publicado `9aaf75e`, `deploy=success`; **8/8 ficheros byte a byte** con el build local (sha256, incluidos `paquetes/P20-codigo.zip` y `og/tarjeta-og.png`); la puerta de tipografía contra la URL: **70/70**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build`. |
 
 ### 4.1 Puertas de diseño: `ai-design-check` y `unslop`
 
@@ -131,5 +133,61 @@ npm run measure:tipografia -- --prefijo despues   # -> medicion-despues.json + c
 PORTAL=https://erdeivih.github.io/data-school-site node _comprobar-tipografia.mjs
 node _verificar-publicacion-2026-11-13.mjs        # hash local vs publicado
 PORTAL=http://127.0.0.1:8788 node _auditar-slop.mjs  # 0 degradados, 0 brillos, 0 emoji, 0 reclamos...
+npm run og:tarjeta && npm run og:check && npm run audit:previas
 node _unslop-snapshot.mjs http://127.0.0.1:8788/ docs/revision-ui/unslop-original.html data-school --width 1280 --height 900 --light
 ```
+
+## 8. Segunda ronda: cierre de signos y previa social (2026-11-13, tarde)
+
+Las tres cosas que quedaron abiertas en la primera ronda **se cierran, no se justifican**; y el portal
+estrena la previa social que no existía.
+
+### 8.1 Los tres signos, medidos antes y después
+
+Medido con `_auditar-slop.mjs` sobre la página renderizada (3 pantallas × 2 anchos) con la **misma
+definición en las dos pasadas**: el «antes» se reconstruyó del commit `d605f87` en un árbol aparte y
+el «después» es el build publicado. JSON en `unslop-antes-2026-11-13.json` y
+`unslop-despues-2026-11-13.json` de esta carpeta.
+
+| Signo | Antes (portada · índice · P20) | Después | Qué se hizo |
+|---|---|---|---|
+| Degradados (retícula de papel de `#app`) | 1 elemento con 2 `linear-gradient` en las tres pantallas | **0 · 0 · 0** | Fuera la retícula; fondo liso, claro y oscuro |
+| Mayúsculas con tracking | 4 · 8 · 12 | **0 · 0 · 0** | Caja de frase y tracking normal en todo el armazón (`estilo.css`); el HTML ya estaba en caja de frase |
+| Pastillas de P20 | 6 componentes, **5 con caja** (borde + fondo + relleno) | 6 componentes, **0 con caja** | Se conserva la clase y el color semántico (nivel, rol, herramientas); se retira la caja: borde, fondo, radio y relleno a 0, con separador «·» |
+
+Por qué se quitan: los tres son signos del checklist (`Uppercase labels with wide tracking`, `Every
+element a full pill`, `Floating grids behind the hero`) y ninguno informa: los rótulos se leen igual
+en caja de frase, el color semántico de las pastillas sobrevive sin caja y la retícula era decoración.
+
+### 8.2 Previa social: de «sin previa» a una tarjeta PNG versionada
+
+**Antes:** el artefacto **no declaraba ninguna `og:image`** (0 previas). Las únicas imágenes SVG son
+las figuras del temario: **349 referencias SVG** en `todo.html`, que un crawler social no renderiza y
+por tanto cuentan como «sin previa». (El encargo hablaba de 47: la auditoría del artefacto no
+reproduce esa cifra; da 349 referencias y 0 previas declaradas.)
+
+**Después:** una tarjeta PNG de **1200×630** (52.411 B, sha256 `f54359dde2ec55b3…`) generada por
+`scripts/generar-tarjeta-og.mjs` y versionada en `recursos/og/tarjeta-og.png` + `tarjeta-og.json`
+(versión, hash del generador, hash del PNG, datos 459 fichas / 13 fases / 63 proyectos / 63 paquetes).
+`npm run og:check` verifica que el PNG es exactamente el versionado; `generar.mjs` lo copia a
+`web/og/` y declara `og:image`, `og:image:*` y `twitter:image` **con URL absoluta** en `index.html`
+y `todo.html`.
+
+`npm run audit:previas` (2 páginas): 2 previas declaradas por página, **0 SVG anunciadas**, 349 SVG
+de contenido tratadas como «sin previa», tarjeta publicada = versionada. Salida real: «Previas:
+ninguna SVG anunciada como og:image; 1 tarjeta PNG absoluta por página».
+
+### 8.3 Puertas de la segunda ronda (salida real)
+
+| Puerta | Resultado |
+|---|---|
+| `npm test` | **142/0** · exit 0 |
+| `npm run test:tipografia` | **70/70** · local y contra la URL pública |
+| `npm run test:estados` | 37/37 · verde |
+| `npm run test:interfaz` | 21/21 · verde |
+| `npm run test:usabilidad` | 133/133 · verde |
+| `npx @enmera/ai-design-check` | **0 errores** · 322 avisos · 1 nota |
+| `npm run og:check` | tarjeta 1200×630 · 52.411 B · sha256 `f54359dde2ec55b3…` |
+| `npm run audit:previas` | 0 SVG como previa · 1 PNG absoluta por página |
+| `unslop` medido | 0 degradados · 0 mayúsculas con tracking · 0 pastillas con caja · 0 emoji · 0 reclamos · 0 pesos ≥800 |
+| Publicación | commit `9aaf75e` · `deploy=success` · HTTP 200 · **8/8 ficheros byte a byte** (incluye `og/tarjeta-og.png`, servido `image/png`) |

@@ -1,0 +1,56 @@
+{
+  "fecha": "2026-11-13T21:42:27.734Z",
+  "paginas": [
+    {
+      "fichero": "index.html",
+      "previas": [
+        {
+          "propiedad": "og:image",
+          "url": "https://erdeivih.github.io/data-school-site/og/tarjeta-og.png"
+        },
+        {
+          "propiedad": "twitter:image",
+          "url": "https://erdeivih.github.io/data-school-site/og/tarjeta-og.png"
+        }
+      ],
+      "svgContenido": 0,
+      "svgUnicos": 0,
+      "dimensiones": {
+        "og:image:type": "image/png",
+        "og:image:width": "1200",
+        "og:image:height": "630"
+      }
+    },
+    {
+      "fichero": "todo.html",
+      "previas": [
+        {
+          "propiedad": "og:image",
+          "url": "https://erdeivih.github.io/data-school-site/og/tarjeta-og.png"
+        },
+        {
+          "propiedad": "twitter:image",
+          "url": "https://erdeivih.github.io/data-school-site/og/tarjeta-og.png"
+        }
+      ],
+      "svgContenido": 349,
+      "svgUnicos": 349,
+      "dimensiones": {
+        "og:image:type": "image/png",
+        "og:image:width": "1200",
+        "og:image:height": "630"
+      }
+    }
+  ],
+  "svgComoContenido": 349,
+  "fallos": [],
+  "tarjeta": {
+    "publicada": true,
+    "versionada": true,
+    "publicadaBytes": 52411,
+    "sha256": "f54359dde2ec55b3",
+    "sha256Versionada": "f54359dde2ec55b3",
+    "dimensiones": "1200×630",
+    "valida": true
+  }
+}

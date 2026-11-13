@@ -1,0 +1,274 @@
+{
+  "fecha": "2026-11-13T21:45:27.945Z",
+  "url": "http://127.0.0.1:8798",
+  "pantallas": [
+    {
+      "pantalla": "portada",
+      "ancho": 390,
+      "degradados": [],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        18.7,
+        19,
+        20.4,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "6px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "portada",
+      "ancho": 1280,
+      "degradados": [],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        19,
+        20.4,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "6px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "proyectos",
+      "ancho": 390,
+      "degradados": [],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        18.7,
+        19,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "proyectos",
+      "ancho": 1280,
+      "degradados": [],
+      "sombras": [
+        {
+          "tag": "a",
+          "clase": "",
+          "sombra": "rgb(31, 111, 84) 0px -2px 0px 0px inset",
+          "brillo": false
+        }
+      ],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        19,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 390,
+      "degradados": [],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        12,
+        13,
+        14.1,
+        14.9,
+        15.3,
+        17,
+        18.7,
+        19,
+        24,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 6,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 1280,
+      "degradados": [],
+      "sombras": [
+        {
+          "tag": "a",
+          "clase": "",
+          "sombra": "rgb(31, 111, 84) 0px -2px 0px 0px inset",
+          "brillo": false
+        }
+      ],
+      "brillosSinInset": 0,
+      "mayusculas": [],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        12,
+        13,
+        14.1,
+        14.9,
+        15.3,
+        17,
+        19,
+        22.1,
+        24,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 6,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    }
+  ]
+}

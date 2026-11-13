@@ -1,0 +1,606 @@
+{
+  "fecha": "2026-11-13T21:45:09.725Z",
+  "url": "http://127.0.0.1:8797",
+  "pantallas": [
+    {
+      "pantalla": "portada",
+      "ancho": 390,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        18.7,
+        19,
+        20.4,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "6px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "portada",
+      "ancho": 1280,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        19,
+        20.4,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "6px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "proyectos",
+      "ancho": 390,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Rol:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Área:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Nivel:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Orden:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        18.7,
+        19,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "proyectos",
+      "ancho": 1280,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [
+        {
+          "tag": "a",
+          "clase": "",
+          "sombra": "rgb(31, 111, 84) 0px -2px 0px 0px inset",
+          "brillo": false
+        }
+      ],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Rol:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Área:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Nivel:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "proyectos-filtro-rotulo",
+          "texto": "Orden:",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        14.1,
+        14.9,
+        17,
+        19,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px"
+      ],
+      "pastillas": 0,
+      "pastillasConCaja": 0,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 390,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "intermedio",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "Ingeniero de datos",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "strong",
+          "clase": "",
+          "texto": "Qué se entrega:",
+          "tracking": "0.595px"
+        },
+        {
+          "tag": "p",
+          "clase": "rotulo",
+          "texto": "Criterio de terminado",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "python",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "pandas",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "duckdb",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "p",
+          "clase": "rotulo-ejemplo",
+          "texto": "P20 · Caso de BI",
+          "tracking": "0.96px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        12,
+        13,
+        14.1,
+        14.9,
+        15.3,
+        17,
+        18.7,
+        19,
+        24,
+        24.7,
+        34
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "3px"
+      ],
+      "pastillas": 6,
+      "pastillasConCaja": 5,
+      "datosFalsos": 0
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 1280,
+      "degradados": [
+        {
+          "tag": "div",
+          "clase": "",
+          "imagen": "linear-gradient(rgba(27, 26, 23, 0.055) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(27, "
+        }
+      ],
+      "sombras": [
+        {
+          "tag": "a",
+          "clase": "",
+          "sombra": "rgb(31, 111, 84) 0px -2px 0px 0px inset",
+          "brillo": false
+        }
+      ],
+      "brillosSinInset": 0,
+      "mayusculas": [
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "intermedio",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "Ingeniero de datos",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "strong",
+          "clase": "",
+          "texto": "Qué se entrega:",
+          "tracking": "0.595px"
+        },
+        {
+          "tag": "p",
+          "clase": "rotulo",
+          "texto": "Criterio de terminado",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "python",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "pandas",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "span",
+          "clase": "pastilla",
+          "texto": "duckdb",
+          "tracking": "0.8925px"
+        },
+        {
+          "tag": "p",
+          "clase": "rotulo-ejemplo",
+          "texto": "P20 · Caso de BI",
+          "tracking": "0.96px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Estudiar",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Datos y medición",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Sobre",
+          "tracking": "1.19px"
+        },
+        {
+          "tag": "h2",
+          "clase": "",
+          "texto": "Legal",
+          "tracking": "1.19px"
+        }
+      ],
+      "pesosAltos": 0,
+      "tamanosDistintos": [
+        12,
+        13,
+        14.1,
+        14.9,
+        15.3,
+        17,
+        19,
+        22.1,
+        24,
+        24.7,
+        43.5
+      ],
+      "pesosDistintos": [
+        400,
+        600,
+        700
+      ],
+      "emoji": 0,
+      "emojiMuestra": [],
+      "glifos": 1,
+      "glifosMuestra": [
+        "☰"
+      ],
+      "exclamaciones": 0,
+      "hype": [],
+      "puntosFinales": [],
+      "radiosDistintos": [
+        "0px 0px 6px",
+        "2px",
+        "4px",
+        "8px",
+        "3px"
+      ],
+      "pastillas": 6,
+      "pastillasConCaja": 5,
+      "datosFalsos": 0
+    }
+  ]
+}

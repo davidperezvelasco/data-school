@@ -6,7 +6,7 @@
   "definicion_controles_tapados": "control visible cuyo punto central, tras llevarlo al centro de la ventana con scrollIntoView({behavior:'instant'}), lo ocupa otro elemento; los ocultos a propósito (details cerrados) no entran",
   "comandos": {
     "antes": "node scripts/medir-tipografia.mjs --prefijo antes (build de 03a92cc)",
-    "despues": "npm run measure:tipografia -- --prefijo despues"
+    "despues": "npm run measure:tipografia -- --prefijo despues (round 1 y round 2 del 2026-11-13)"
   },
   "pasadas": {
     "antes": {
@@ -1927,9 +1927,9 @@
       ]
     },
     "despues": {
-      "fecha": "2026-11-13T20:46:40.527Z",
+      "fecha": "2026-11-13T21:41:23.764Z",
       "prefijo": "despues",
-      "url": "http://127.0.0.1:3452",
+      "url": "http://127.0.0.1:4412",
       "resumen": [
         {
           "pantalla": "Portada",
@@ -1965,7 +1965,7 @@
           "h2": 24.7,
           "h3": 19,
           "capacidad": 69,
-          "mediana": 68,
+          "mediana": 69,
           "max": 74,
           "tablas": 0,
           "tablasDesbordan": 0,
@@ -2006,7 +2006,7 @@
           "anclasSinId": 0,
           "anclas": 65,
           "paginaDesborda": false,
-          "alto": 20095,
+          "alto": 19822,
           "eyebrow": false
         },
         {
@@ -2032,7 +2032,7 @@
           "anclasSinId": 0,
           "anclas": 65,
           "paginaDesborda": false,
-          "alto": 16635,
+          "alto": 16565,
           "eyebrow": false
         },
         {
@@ -2058,7 +2058,7 @@
           "anclasSinId": 0,
           "anclas": 15,
           "paginaDesborda": false,
-          "alto": 6331,
+          "alto": 6348,
           "eyebrow": false
         },
         {
@@ -2084,7 +2084,7 @@
           "anclasSinId": 0,
           "anclas": 15,
           "paginaDesborda": false,
-          "alto": 5142,
+          "alto": 5133,
           "eyebrow": false
         },
         {
@@ -2403,15 +2403,15 @@
           "medida": {
             "parrafos": 2,
             "lineas": 4,
-            "mediana": 68,
+            "mediana": 69,
             "p90": 74,
             "max": 74,
             "capacidad": 69,
             "parrafoMayor": "Un temario abierto para aprender haciendo: 459 fichas con el código ej",
             "muestra": [
-              57,
               65,
               68,
+              69,
               74
             ]
           },
@@ -2456,7 +2456,7 @@
             "scrollWidth": 390,
             "innerWidth": 390,
             "desborda": false,
-            "alto": 20095,
+            "alto": 19822,
             "h1Arriba": 123,
             "primerParrafoArriba": 170,
             "eyebrow": false,
@@ -3155,7 +3155,7 @@
             "scrollWidth": 1280,
             "innerWidth": 1280,
             "desborda": false,
-            "alto": 16635,
+            "alto": 16565,
             "h1Arriba": 145,
             "primerParrafoArriba": 203,
             "eyebrow": false,
@@ -3853,7 +3853,7 @@
             "scrollWidth": 390,
             "innerWidth": 390,
             "desborda": false,
-            "alto": 6331,
+            "alto": 6348,
             "h1Arriba": 123,
             "primerParrafoArriba": 209,
             "eyebrow": false,
@@ -4012,10 +4012,10 @@
             "capacidad": 50,
             "parrafoMayor": "Datos liberados para investigación y análisis de fútbol con atribución",
             "muestra": [
-              35,
               40,
-              40,
+              41,
               42,
+              43,
               45,
               48,
               48,
@@ -4102,7 +4102,7 @@
             "scrollWidth": 1280,
             "innerWidth": 1280,
             "desborda": false,
-            "alto": 5142,
+            "alto": 5133,
             "h1Arriba": 145,
             "primerParrafoArriba": 203,
             "eyebrow": false,
@@ -4262,8 +4262,8 @@
             "parrafoMayor": "Convertir una tabla de partidos en un hecho por partido con dimensione",
             "muestra": [
               61,
-              62,
-              62,
+              66,
+              69,
               73,
               73,
               76,
@@ -5344,7 +5344,7 @@
       ],
       "alto": [
         20392,
-        20095
+        19822
       ],
       "eyebrow": [
         false,
@@ -5402,7 +5402,7 @@
       ],
       "alto": [
         17153,
-        16635
+        16565
       ],
       "eyebrow": [
         false,
@@ -5460,7 +5460,7 @@
       ],
       "alto": [
         6845,
-        6331
+        6348
       ],
       "eyebrow": [
         false,
@@ -5518,7 +5518,7 @@
       ],
       "alto": [
         5544,
-        5142
+        5133
       ],
       "eyebrow": [
         false,
