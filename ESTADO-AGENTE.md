@@ -12,7 +12,7 @@ fecha: 2026-11-13
 Entrega completa en esta misma carpeta: [`INFORMES/UI-REPORT.md`](INFORMES/UI-REPORT.md),
 [`INFORMES/medicion.json`](INFORMES/medicion.json) (dos pasadas, 10 filas comparadas) y
 `INFORMES/capturas/` (40 PNG: 10 pantallas × 2 anchos × antes/después). El código vive en
-`ProyectoServidor\aprender` (commit `25ff188`, build publicado `2abace2`).
+`ProyectoServidor\aprender` (commit `25ff188`, build publicado `d794b67`).
 
 **Números antes → después:** H1 a 390 29,8 → **34 px** (1280: 43,5 igual); índice con **H2 24,7 y 63 H3
 19** (antes no había ninguno); caracteres por línea a 1280: índice **58 → 69**, portada 72 → 69, P20
