@@ -409,3 +409,27 @@ Y la ficha ya se encuentra: la portada la enlaza desde el paso «Demuestra» («
 principio a fin»), no solo desde el índice de paneles.
 
 **Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
+
+
+### Finanzas con dato real: PVPC de Red Eléctrica (`446a197`)
+
+El proyecto deja de ser un ejercicio sobre datos sintéticos: ahora corre sobre **2.184 precios horarios
+reales del PVPC** (primer trimestre de 2024), descargados de **apidatos.ree.es** en tramos de siete
+días —la API rechaza rangos mayores—, con su fichero de fuente (URL, fecha de consulta, licencia y
+recuento). Los valores no se tocan.
+
+**Cifras reales:** media **112,14** y mediana **109,57** EUR/MWh; hora más barata **4:00 (82,22)** y más
+cara **20:00 (175,31)**; con 270 kWh el coste de energía va de **30,28** a **22,20 EUR** (**26,7 %**); la
+ventana de tres horas empieza a las **3:00** y sale un **25,8 %** por debajo de la media.
+
+**Lo que el dato real obligó a corregir**, y es la parte más valiosa:
+
+1. **Se cae la causa solar.** El CSV de REE trae fecha, hora y precio: **no** hay generación. La ficha
+   afirmaba antes que «el precio se mueve con el sol (−0,79)», que era cierto en el conjunto sintético
+   (construido con ese efecto) y **no se puede afirmar** con este. Ahora se dice que haría falta cruzar
+   con la producción.
+2. **Y la hora barata no es la misma.** En el sintético era a las 13:00; con dato real, a las **4:00**.
+3. **La comparación se queda escrita:** el conjunto de práctica exagera (4,1× entre hora cara y barata,
+   57 % de ahorro) frente al real (2,1×, 26,7 %). Eso también es una lección de portafolio.
+
+**Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
