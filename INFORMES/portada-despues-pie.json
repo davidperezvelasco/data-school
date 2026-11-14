@@ -1,0 +1,74 @@
+[
+ {
+  "ruta": "#/",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/proyectos",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/aprender",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/glosario",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/ejemplo",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/rutas",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/proyectos/P20",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/plan",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ },
+ {
+  "ruta": "#/legal/aviso-lega",
+  "huerfanos": 0,
+  "tapados": 0,
+  "hueco": 22,
+  "gap": 48,
+  "overflowX": false
+ }
+]

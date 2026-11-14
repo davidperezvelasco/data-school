@@ -1,0 +1,35 @@
+{
+ "scrollArriba": {
+  "huerfanos": [
+   {
+    "top": 1865,
+    "bloque": "nota-pie",
+    "textoLinea": "·"
+   }
+  ],
+  "barTop": 790,
+  "total": 21,
+  "tapados": [],
+  "ultimoEnlaceBottom": 3172,
+  "pieBottom": 3196,
+  "altoPagina": 3248,
+  "overflowX": false
+ },
+ "scrollMax": {
+  "scrollY": 2404,
+  "huerfanos": [
+   {
+    "top": -539,
+    "bloque": "nota-pie",
+    "textoLinea": "·"
+   }
+  ],
+  "barTop": 790,
+  "total": 21,
+  "tapados": [],
+  "ultimoEnlaceBottom": 768,
+  "pieBottom": 792,
+  "altoPagina": 3248,
+  "overflowX": false
+ }
+}

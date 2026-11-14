@@ -352,3 +352,54 @@ parche de CSS; quedan medidos para el paso siguiente.
 **Efecto del cambio:** publicado `36b75b0`, **8/8** byte a byte, **HTTP 200**, la escala
 H1 34/43,5 · H2 24,7 · H3 19 px sigue verde en las tres pantallas y los 5 criterios de la portada
 siguen en verde.
+
+
+## 12. Ronda de Codex sobre la portada: separadores, hueco y barra (2026-11-14)
+
+**Aviso de método, incorporado.** La captura `ui-despues-portada-390-primera.png` **no es el
+arranque**: es un viewport ya desplazado (se ve el pie y la barra). Este informe no la usa como
+«primera pantalla». No la he podido juzgar a ojo desde aquí —la herramienta de visión rechaza hacer
+de intermediaria—, así que el arranque se garantiza **por medición**: la captura nueva
+`capturas/ui-portada-390-arranque-despues.png` se toma con `window.scrollY` comprobado a **0**.
+
+### 12.1 Hallazgo 1: separadores huérfanos — aplicado
+
+Medido con la regla «una línea cuyo primer carácter con caja es `·`», sobre 9 rutas a 390×844:
+
+| Ruta | Antes | Después |
+|---|---|---|
+| `#/` | 1 | **0** |
+| `#/rutas` | **13** | **0** |
+| `#/proyectos/P20` | 3 | **0** |
+| `#/proyectos`, `#/aprender`, `#/glosario`, `#/ejemplo`, `#/plan`, `#/legal/aviso-legal` | 0 | 0 |
+| **Total** | **17** | **0** |
+
+El huérfano de la portada era 1, no los dos que citaba la revisión; en cambio `#/rutas` tenía 13 y
+P20 otros 3, que la captura no mostraba. Cero desplazamiento horizontal en las 9 rutas
+(`scrollWidth === innerWidth`). Cambios: las notas con enlaces pasan a **lista vertical sin
+separadores** (`.nota-pie-lista`), y los datos con `·` (píldora del CSV, pasos de ruta, «Fuente de
+datos») a **fila flexible con espacio, sin carácter separador** (`.nota-pie-fila`).
+
+**Fallo propio, corregido:** al pasar la nota de la portada a lista, la sección subió a **777 px** y
+rompió la puerta «≥40 % más corta» (umbral 775,2 px). No se tocó la puerta: se puso `margin: 0` en
+la lista y la sección volvió a **751 px**, con los 5 criterios en verde.
+
+### 12.2 Hallazgos 2 y 3: no reproducen en el build actual
+
+Medido al final del desplazamiento, en las mismas 9 rutas:
+
+| Criterio pedido | Medido | Veredicto |
+|---|---|---|
+| Separación máxima de 48 px entre el bloque y el pie | **48 px** (`#principal` → `#pie`) | **Ya se cumplía** |
+| Todos los enlaces por encima de la barra al final | **0 tapados** de 21; el último termina **22 px** por encima de la barra | **Ya se cumplía** |
+| Hueco de ~170 px | No aparece en ninguna ruta: el hueco real es **22 px** | **No reproducido** |
+
+El «corte» del pie y el hueco grande salen de la captura desplazada, no del build: a mitad de scroll
+la barra fija tapa lo que hay debajo, que es su comportamiento normal, y lo que se mide como hueco
+es la distancia a contenido que quedó fuera de cuadro. El CSS ya reserva
+`calc(52px + env(safe-area-inset-bottom, 0px))` en `body` y la propia barra suma su área segura, que
+es exactamente el remedio que pedía el hallazgo 3.
+
+**Comprobado en la URL publicada:** commit `874705f`, `deploy=success`, HTTP 200, **8/8** ficheros
+byte a byte, escala H1 34/43,5 · H2 24,7 · H3 19 px en las tres pantallas y los 5 criterios de la
+portada en verde tras el cambio.
