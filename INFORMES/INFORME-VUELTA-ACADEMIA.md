@@ -496,3 +496,10 @@ pausa de 200 ms entre peticiones.
 
 **En la ficha:** el proceso pasa a **6 pasos** (incluye bajar la serie) y el aprendizaje suma dos
 lecciones —cómo pagina una API y que «reproducible» se demuestra, no se promete—.
+
+
+### Cierre del proyecto de finanzas con captura (`defc3aa`)
+
+Captura del proyecto en `INFORMES/capturas-proyectos/`: **390 y 1280**, primera pantalla (con
+`scrollY` comprobado a 0) y **ficha completa**. El script `scripts/capturar-proyecto.mjs` repite la
+captura de cualquier proyecto, para que las tres se hagan igual y no a mano.
