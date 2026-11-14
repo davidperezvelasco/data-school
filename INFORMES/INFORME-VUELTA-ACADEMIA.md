@@ -584,3 +584,36 @@ pregunta «¿qué anticipa la baja?»: tasa de baja **47 %**; quien se va usa me
 25,6) y reclama más (**1,9** frente a 1,0); la antigüedad **no** separa (25,0 frente a 25,5). La señal
 es monotónica con las reclamaciones: **0 → 13 %**, 1 → 43 %, 2 → 54 %, **3 → 87 %**. La ficha y el
 panel quedan para la siguiente sesión.
+
+
+## 6 · Abandono de clientes — cerrado (`79255c6`)
+
+**Pregunta:** ¿se puede saber quién se va a dar de baja antes de que se vaya, y basta una regla simple
+para priorizar?
+
+**Datos:** `clientes-churn`, **200 clientes** con antigüedad, uso mensual, reclamaciones y baja;
+sintético del portal con semilla **20261002** y CC0.
+
+**Hallazgo:** tasa de baja **47 %** (94 de 200). Las **reclamaciones** ordenan sin fallar un escalón —
+**0 → 12,8 % · 1 → 42,6 % · 2 → 54 % · 3 → 86,7 %**— y el **uso** también —**0–15 → 63,3 % · 35+ → 28,9 %**—;
+la **antigüedad no separa nada** (42,9 / 58,5 / 39,6 / 46,2: sin orden, ruido).
+
+**La regla simple** («dos o más reclamaciones») marca 93 clientes y acierta 60: **precisión 64,5 %** y
+**recall 63,8 %**. Se presenta como prioridad para llamar, **no como causa**.
+
+**Ficha:** `#/caso/churn` con los seis apartados, 8 barras, CSV y script descargables. Capturas a 390 y
+1280: **24 PNG** en total.
+
+### Estado de los proyectos
+
+| # | Proyecto | Datos | Hallazgo | Commit |
+|---|---|---|---|---|
+| 1 | Finanzas | PVPC de REE, 2.184 h | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | GP España 2024, 1.309 vueltas | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb`/`0922586` |
+| 3 | Fútbol | FACYLF, 162 goles | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | eventos-app, 2.000 eventos | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | 3 tiendas × 6 meses | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | 200 clientes | reclamaciones 0→13 %, 3→87 % · regla 65/64 | `79255c6` |
+
+**Siguiente candidato:** `credito-empresas` (riesgo de impago) o `transacciones-fraude` (detección):
+los dos admiten el mismo esqueleto con una matriz de confusión de verdad.
