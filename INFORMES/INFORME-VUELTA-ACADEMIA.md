@@ -189,3 +189,29 @@ Auditoría final: **513** etiquetas, **3** con término inglés y **las 3 con gl
 Commit `43701aa`.
 
 **Puertas tras cada paso:** 8/8 byte a byte, HTTP 200, tipografía **70/70** y portada **5/5**.
+
+
+## Tres pasos, cuarta vuelta (2026-11-14) — lo que faltaba dentro
+
+Los tres criterios ya estaban en verde; esta vuelta cerró lo que quedaba **dentro** de cada uno.
+
+**1 · Buscador** (`d651b58`). Elegir un resultado con `ArrowDown` + `Enter` dejaba el foco en el
+campo: con teclado o lector de pantalla se seguía «en la página anterior». Ahora, al cambiar de ruta,
+el foco va a `#principal` con `preventScroll`. Medido a 390: `Enter` → `#/c/pandas-agrupaciones-y-join`
+y `document.activeElement` es `#principal`; el estado vacío sigue igual.
+
+**2 · Portada por niveles** (`b3a625c`). Se añade **«Continúa donde lo dejaste»**: lee el `ts` que ya
+guarda el progreso y ofrece el último tema con actividad. Sin historial no se pinta. Medido:
+ausente en navegador limpio, presente con «Pandas: fundamentos» al inyectar actividad, 0 desborde.
+
+**3 · Pie y anglicismos** (`0390a51`). Diez títulos de contenido más pasan a español con glosa:
+*web scraping*, *clustering*, *streaming*, *gradient boosting*, *embeddings* y *transformers*.
+Auditoría de **459** títulos: **14** con término inglés y **los 14 con glosa**; el único que la regex
+marca como «sin glosa» es «Tokenización», que ya es español. Comprobado en el lateral: los cinco
+títulos muestreados aparecen.
+
+**Aviso para el próximo que toque contenido:** `_olor/corpus-antes/f0x` **no es una copia congelada**,
+son enlaces al directorio `contenido`. Un `git checkout` sobre esa ruta escribe *a través* del enlace
+y revierte los títulos (pasó y está documentado en `f6d89be`).
+
+**Puertas:** 8/8 byte a byte, HTTP 200 y tipografía **70/70** tras cada publicación.
