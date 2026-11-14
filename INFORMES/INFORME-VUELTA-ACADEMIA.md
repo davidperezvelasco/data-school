@@ -750,3 +750,42 @@ CSV y script descargables. Capturas a 390 y 1280: **40 PNG** en total.
 | 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
 | 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
 | 10 | Texto | 100 % de acierto = corpus demasiado fácil (solape 5,1 %) | `b6ee276` |
+
+
+## 11 · Sensores — cerrado (`9c1c41c`)
+
+**Pregunta:** ¿cómo se detecta una avería con sensores y basta un z-score?
+
+**Datos:** `sensores-planta`, **240 horas** con estado **parada 78 · marcha 144 · avería 18**; sintético del
+portal con semilla **20261004** y CC0. Temperatura media 71,44 °C, desviación 6,95.
+
+**Hallazgo — tres detectores, tres respuestas, la misma temperatura:**
+
+| Detector | Marca | Acierta avería | Precisión | Recall |
+|---|---|---|---|---|
+| \|z\| > 3 global | **8** | 8 | 100 % | **44,4 %** |
+| temperatura > 85 °C | **18** | 18 | 100 % | **100 %** |
+| \|z\| > 3 **por estado** | **0** | 0 | — | **0 %** |
+
+El z-score global es preciso y encuentra menos de la mitad de la avería; el umbral físico las encuentra
+todas; y el z-score **por estado** marca cero, porque al tratar la avería como su propia población se
+vuelve «normal». **El detector define el hallazgo.**
+
+**Ficha:** `#/caso/sensores` con los seis apartados, 6 barras, CSV y script descargables. Capturas a 390
+y 1280: **44 PNG** en total.
+
+### Los once proyectos
+
+| # | Proyecto | Hallazgo | Commit |
+|---|---|---|---|
+| 1 | Finanzas | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
+| 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
+| 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
+| 10 | Texto | 100 % de acierto = corpus demasiado fácil | `b6ee276` |
+| 11 | Sensores | 8 / 18 / 0 según el detector | `9c1c41c` |
