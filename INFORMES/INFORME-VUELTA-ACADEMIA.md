@@ -215,3 +215,38 @@ son enlaces al directorio `contenido`. Un `git checkout` sobre esa ruta escribe 
 y revierte los títulos (pasó y está documentado en `f6d89be`).
 
 **Puertas:** 8/8 byte a byte, HTTP 200 y tipografía **70/70** tras cada publicación.
+
+
+## Bloque de práctica y proyectos (2026-11-14)
+
+**1 · Práctica con tests para TAI** (`361567d`). Las dos revisiones están verbatim en
+`REVISION-CLI-TESTS-2026-11-14.md`. Coinciden en lo estructural: **separar entrenamiento, repaso y
+simulacro**; **corregir automáticamente solo lo verificable** y no fingir nota en lo abierto;
+**seguimiento de fallos con denominador** (fallos por bloque sobre el total, no un porcentaje suelto).
+Claude añade dos reglas que se adoptan: **compromiso antes de revelar** (escribir la respuesta, 40
+caracteres, antes de ver la solución) y **calibración visible** (acierto según la seguridad
+declarada). En repetición espaciada: Leitner ya existe; se añade el **tope por fecha de examen**
+(ningún intervalo supera la mitad de los días que faltan). **Descartado:** un banco de 600 preguntas
+de golpe sin revisión; se hará por lotes, como el resto del contenido.
+
+**2 · Proyecto de F1 ejecutado** (`fb245e6`). `scripts/paneles.mjs` lee **1200 filas** de
+`frenadas-f1.csv`, calcula medias por piloto y delta por curva, y escribe los datos del panel; corre
+**después de compilar** (enganchado en `preparar-nube`), así que sobrevive a cada publicación. La
+vista `#/paneles` pinta tres KPIs, doce barras y tres hallazgos, y la ficha del proyecto enlaza el
+panel. Resultado ejecutado: **A 180,4 km/h frente a B 167,4**, freno **45,2 % vs 41,7 %**, ventaja en
+**6 de 6 curvas**, con el `sha256` del CSV en pantalla. Sin una sola cifra escrita a mano.
+
+**3 · Temario por niveles, rehecho** (`416614b`). Ya no es una lista: cada nivel (**81 / 183 / 195 =
+459**) declara cuántos temas ha leído el alumno, con barra `<progress>` y el cuenta por fase; arriba,
+dos entradas honestas a la práctica: **«Repasar lo que fallo»** (`#/repaso`, repetición espaciada) y
+**«Hacer una prueba corta»** (`#/sesion`). El progreso sale del almacén local.
+
+**Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70, portada 5/5 y buscador 3/3. La prueba del
+buscador estrena reintento único (`6753d7b`) para no confundir un CDN lento con una regresión.
+
+### Lo que sigue, por orden
+
+1. **Banco de preguntas TAI por bloques**, con cobertura declarada y preguntas hermanas por epígrafe.
+2. **Paneles de los otros proyectos** (fútbol, app, finanzas) con el mismo patrón: calcular al
+   compilar y pintar sin cifras a mano.
+3. **Simulacro cronometrado** separado del entrenamiento, con resultado por bloque.
