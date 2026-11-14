@@ -881,3 +881,8 @@ F1 recibe el tratamiento completo:
 
 Y en el sitio, la sección **«Proyectos de datos con ficha»** de `#/portfolio` enlaza el de finanzas como
 primero, con dos enlaces (título y «ficha completa»).
+
+
+### Aviso al portfolio: finanzas, con boton propio (56d5c33)
+
+En el indice de portfolio, la seccion «Proyectos de datos con ficha» estrena boton primario «Ver el proyecto de finanzas» (que abre la ficha «La factura de la luz») y secundario al de F1; la lista de los doce queda debajo. Comprobado en la URL publicada: el boton abre la ficha, la seccion tiene 3 enlaces al proyecto y las 12/12 fichas siguen en HTTP 200 (casos-urls.json regenerado).
