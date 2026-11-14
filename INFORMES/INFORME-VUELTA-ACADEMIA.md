@@ -146,3 +146,46 @@ blanco. Medido a 390: «Pandas: fundamentos · 14 nov 2026».
    sinónimos para no perder la búsqueda en inglés.
 2. **Filtro por nivel en el temario** para quien llega sabiendo dónde está.
 3. **Más relaciones tema ↔ proyecto**: donde hoy sale el hueco, es trabajo editorial, no un parche.
+
+
+## Tres pasos verificados (2026-11-14, sesión 3)
+
+Los tres estaban construidos en sesiones anteriores, así que el trabajo fue **medirlos contra la URL
+y arreglar lo que no cumplía**. Lo que no cumplía, y se arregló:
+
+### 1 · Buscador en la navbar
+
+Estado medido: campo en `#barra-superior` en **5 rutas** (`#/`, `#/temario`, `#/proyectos`,
+`#/proyectos/P20`, `#/progreso`), cabecera `sticky` y campo visible tras desplazarse (`top=72`).
+Estados: vacío («Escribe un concepto, una etiqueta o una fórmula.»), carga (>300 ms), sin resultados
+(«Nada para «x»» + glosario y plan) y error con «Reintentar».
+
+**Lo que fallaba:** a 390 la marca partía en dos líneas y la cabecera medía **123 px** (el criterio
+era ≤112). En móvil queda la sigla, con el nombre en `aria-label`: **101 px**, campo de **358 px** y
+**0** desbordamiento. Commit `1b45d6f`.
+
+### 2 · Portada por niveles
+
+Estado medido: **Básico 81 · Intermedio 183 · Avanzado 155**, en ese orden; apiladas a 390 con la
+primera sobre la pantalla y **en una fila** a 1280. Lateral `none` en `#/`, `#/temario` y
+`#/proyectos`; `flex` dentro de la lección, donde sí orienta.
+
+**Lo que faltaba:** las tarjetas decían cuántos temas había pero no invitaban a entrar, y las tres
+iban al mismo sitio. Ahora cada una lleva a su nivel (`#/temario/basico`) y dice «N temas ·
+Empezar →». Commit `7a8e438`.
+
+### 3 · Pie y anglicismos
+
+Estado medido: **cuatro grupos** (Academia 4, Tu progreso 4, Ayuda 5, Legal 5), identidad y fecha
+(«actualizado el 14/11/2026», leída de git).
+
+**Lo que fallaba:** a 390 el pie medía **1095 px** en una sola columna y quedaban cuatro etiquetas
+con inglés sin glosa en el lateral. Arreglado: dos columnas a 390 (**610 px**), cuatro columnas a
+1280, enlaces de **44 px** —la primera versión los dejó en 32 y **rompió la puerta del área táctil**;
+se detectó midiendo y se corrigió—, y las fases **F06/F07** y tres títulos de contenido pasan a
+español con el término entre paréntesis.
+
+Auditoría final: **513** etiquetas, **3** con término inglés y **las 3 con glosa**, **0** sueltas.
+Commit `43701aa`.
+
+**Puertas tras cada paso:** 8/8 byte a byte, HTTP 200, tipografía **70/70** y portada **5/5**.
