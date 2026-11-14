@@ -559,3 +559,28 @@ Siguiente proyecto, ya empezado: **`ventas-mensuales.csv`** (3 tiendas × 6 mese
 estacionalidad?»: **centro** 65.280 € (ticket 13,34), **sur** 64.209 € (13,51), **norte** 62.804 €
 (13,50); la variación de enero a junio es **+5,8 %**. La ficha y el panel quedan para la siguiente
 sesión, con el mismo esqueleto.
+
+
+## 5 · Ventas mensuales — cerrado (`0c3f6f0`)
+
+**Pregunta:** ¿crecen las ventas? Y cuando una tienda parece caer, ¿cae de verdad?
+
+**Datos:** `ventas-mensuales` (180 filas: 60 días × 3 tiendas, **con las tiendas en días distintos**),
+sintético del portal con semilla **20261001** y CC0.
+
+**Hallazgo, y es la razón del proyecto:** el total de enero a junio sube **5,8 %**, pero la **media por
+día sube 13,1 %**. Y el centro «cae» un **−7,6 %** en total mientras **sube un +12,9 %** por día: junio
+tiene menos días que enero y el total se lo come. Las otras dos tiendas crecen con las dos medidas
+(sur +19,7 %, norte +7,5 %). Estacionalidad semanal clara: **sábado 34.618 EUR** frente a **martes
+20.234**.
+
+**Ficha:** `#/caso/ventas`, seis apartados, 9 barras y script descargable. Capturas a 390 y 1280
+(**20 PNG** ya en `INFORMES/capturas-proyectos/`).
+
+## 6 · Abandono de clientes — abierto
+
+Siguiente ya empezado, **`clientes-churn`** (200 clientes, 5 columnas). Primeros números para la
+pregunta «¿qué anticipa la baja?»: tasa de baja **47 %**; quien se va usa menos (**19,4** frente a
+25,6) y reclama más (**1,9** frente a 1,0); la antigüedad **no** separa (25,0 frente a 25,5). La señal
+es monotónica con las reclamaciones: **0 → 13 %**, 1 → 43 %, 2 → 54 %, **3 → 87 %**. La ficha y el
+panel quedan para la siguiente sesión.
