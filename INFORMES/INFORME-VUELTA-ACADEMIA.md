@@ -864,3 +864,20 @@ F1 recibe el tratamiento completo:
   mismo orden que los **22,73 s** de paso por el pit lane. Con 30 paradas y 1.309 vueltas.
 - Titular en **2 líneas**, **0 tapados**, capturas regeneradas y ficha enlazada desde `#/portfolio`
   (`/#/caso/f1`, HTTP 200).
+
+
+## URL pública del proyecto de finanzas y aviso al portfolio (`230108f`)
+
+**URL**: https://erdeivih.github.io/data-school-site/#/caso/finanzas — **HTTP 200** (comprobado el
+2026-11-14). Índice de los doce: https://erdeivih.github.io/data-school-site/#/portfolio — **HTTP 200**.
+
+**Aviso al portfolio**, con las tres piezas que necesita para enlazarlo sin preguntar:
+
+1. **Enlaces listos para copiar** en `PORTFOLIO.md` (bloque HTML y bloque Markdown).
+2. **Lista máquina-legible** en `casos-urls.json` — id, título, URL, código HTTP y fecha de comprobación;
+   copia en `INFORMES/casos-urls.json`.
+3. **Comprobación reproducible**: `node scripts/comprobar-urls-casos.mjs` recorre las doce fichas y
+   devuelve **12/12 en 200**; el mismo script regenera el JSON.
+
+Y en el sitio, la sección **«Proyectos de datos con ficha»** de `#/portfolio` enlaza el de finanzas como
+primero, con dos enlaces (título y «ficha completa»).

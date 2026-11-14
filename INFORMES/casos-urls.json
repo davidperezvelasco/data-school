@@ -1,0 +1,91 @@
+{
+  "base": "https://erdeivih.github.io/data-school-site",
+  "indice": "https://erdeivih.github.io/data-school-site/#/portfolio",
+  "comprobado": "2026-11-14",
+  "casos": [
+    {
+      "id": "finanzas",
+      "titulo": "La factura de la luz",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/finanzas",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "f1",
+      "titulo": "Gran Premio de España 2024",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/f1",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "futbol",
+      "titulo": "El gol en el fútbol base",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/futbol",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "app",
+      "titulo": "El embudo de una app",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/app",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "ventas",
+      "titulo": "Ventas: el mes engaña",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/ventas",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "churn",
+      "titulo": "Quién se da de baja",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/churn",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "credito",
+      "titulo": "Riesgo de crédito",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/credito",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "fraude",
+      "titulo": "La alarma de fraude",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/fraude",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "tenis",
+      "titulo": "El saque y la racha",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/tenis",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "texto",
+      "titulo": "De qué habla un texto",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/texto",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "sensores",
+      "titulo": "La avería del sensor",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/sensores",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    },
+    {
+      "id": "ciclismo",
+      "titulo": "La montaña y la unidad",
+      "url": "https://erdeivih.github.io/data-school-site/#/caso/ciclismo",
+      "http": 200,
+      "comprobado": "2026-11-14"
+    }
+  ]
+}
