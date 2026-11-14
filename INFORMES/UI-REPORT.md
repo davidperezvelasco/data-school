@@ -403,3 +403,57 @@ es exactamente el remedio que pedía el hallazgo 3.
 **Comprobado en la URL publicada:** commit `874705f`, `deploy=success`, HTTP 200, **8/8** ficheros
 byte a byte, escala H1 34/43,5 · H2 24,7 · H3 19 px en las tres pantallas y los 5 criterios de la
 portada en verde tras el cambio.
+
+
+## 13. Cierre: 8/8 y tres tamaños en la foto publicada (2026-11-14)
+
+**Republicado desde el fuente.** El publicador reconstruye, sincroniza y solo hace commit si hay
+diferencias. Esta vez `git` no vio ninguna (`Everything up-to-date`), lo que ya es una prueba en sí:
+**el árbol publicado es byte a byte el de una compilación nueva desde el fuente**. Commit publicado
+`874705f` (rama `main` del repo del sitio), `deploy=success` y HTTP 200 en el primer intento.
+
+### 13.1 Hashes (publicado vs build local)
+
+```text
+ok    index.html · http=200 · 6561 B · 503d0025582b / 503d0025582b
+ok    assets/estilo.css · http=200 · 162679 B · f32f955f5a07 / f32f955f5a07
+ok    assets/paquete.js · http=200 · 1730553 B · 1d434cc19ce1 / 1d434cc19ce1
+ok    manifest.webmanifest · http=200 · 474 B · 3ee5fd531b4d / 3ee5fd531b4d
+ok    datos/paquetes.js · http=200 · 7935 B · 511692ef8692 / 511692ef8692
+ok    assets/marca.js · http=200 · 1278 B · 6be19c5528b3 / 6be19c5528b3
+ok    paquetes/P20-codigo.zip · http=200 · 17665 B · 63f6bfd076d6 / 63f6bfd076d6
+ok    og/tarjeta-og.png · http=200 · 52411 B · f54359dde2ec / f54359dde2ec
+
+8/8 ficheros publicados coinciden byte a byte con el build local.
+```
+
+### 13.2 Códigos HTTP de las rutas principales
+
+| Ruta | HTTP | Bytes |
+|---|---|---|
+| `/` | 200 | 6561 |
+| `/assets/estilo.css` | 200 | 162679 |
+| `/assets/paquete.js` | 200 | 1730553 |
+| `/manifest.webmanifest` | 200 | 474 |
+| `/datos/paquetes.js` | 200 | 7935 |
+| `/assets/marca.js` | 200 | 1278 |
+| `/paquetes/P20-codigo.zip` | 200 | 17665 |
+| `/og/tarjeta-og.png` | 200 | 52411 |
+
+### 13.3 Los tres tamaños, medidos en la URL
+
+```text
+portada 390: H1 34 px · H2 24.7 px · H3 19 px · Georgia
+portada 1280: H1 43.5 px · H2 24.7 px · H3 19 px · Georgia
+indice 390: H1 34 px · H2 24.7 px · H3 19 px · Georgia
+indice 1280: H1 43.5 px · H2 24.7 px · H3 19 px · Georgia
+p20 390: H1 34 px · H2 24.7 px · H3 19 px · Georgia
+p20 1280: H1 43.5 px · H2 24.7 px · H3 19 px · Georgia
+
+Escala real en la URL publicada: H1 > H2 > H3 en las tres pantallas.
+```
+
+**Lectura de cierre.** Los tres tamaños que la app ya tenía están en la foto, y el 8/8 no es una
+foto de un momento: como la compilación es reproducible (marca sin reloj), volver a construir no
+cambia un byte y el publicador no tiene nada que subir. Eso es lo que hace comprobable la frase
+«el publicado coincide con el fuente».
