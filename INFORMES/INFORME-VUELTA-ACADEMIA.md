@@ -278,3 +278,29 @@ JavaScript interpretó `$$` como escape y dejó `$(".practica")`, que reventaba 
 con una función de reemplazo.
 
 **Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
+
+
+## Tercer bloque: la app ejecutada y el tope por examen (2026-11-14)
+
+**1 · Tercer proyecto ejecutado: embudo de la app** (`2b17462`). Con `eventos-app` (**2000 eventos, 500
+usuarios**) el panel calcula el embudo completo: **visita 500 → registro 462 → activación 291 → compra
+74** (14,8 % del total, 25,4 % desde activación), con **322 abandonos**. Por canal, la compra es
+**orgánico 22,3 %**, **referido 18,5 %** y **pago 4,6 %**: pagar por adquirir es, con estos datos, la
+peor forma de conseguir clientes que compran. Es el tercer panel de `#/paneles`, tras F1 y fútbol.
+
+**2 · Del informe de tests, el tope por fecha de examen** (`22f0663`). Codex pedía que ningún intervalo
+se pase de la mitad de los días que faltan para el examen. Implementado en `intervaloDe` y con un
+campo opcional en «Mi progreso» que dice cuántos días quedan. Medido sobre la función pura: **sin
+fecha 50 días, con 20 días 10, con 200 días 50**.
+
+**El dato que justifica probar en vez de leer:** la primera versión parecía correcta y estaba rota.
+`Number(null)` es **0**, no `NaN`, así que *sin* fecha puesta el tope se aplicaba igual y dejaba todo
+el repaso en **1 día** — habría destruido la repetición espaciada de todos sin que nadie lo notara,
+porque el síntoma es «vuelve mañana», que parece normal. Se vio extrayendo la función y llamándola
+con tres casos.
+
+**Lo que no se hizo, con motivo:** la **calibración visible** (acierto según la seguridad declarada)
+no se puede construir todavía porque la seguridad es una preferencia («¿preguntar la seguridad?») y
+**no se guarda por intento**. Mostrarla exigiría registrar un campo por respuesta; queda apuntado.
+
+**Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
