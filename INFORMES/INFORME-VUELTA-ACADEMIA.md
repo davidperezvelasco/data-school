@@ -650,3 +650,35 @@ script descargables. Capturas a 390 y 1280: **28 PNG** en total.
 | 5 | Ventas | 3 tiendas × 6 meses | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
 | 6 | Abandono | 200 clientes | reclamaciones 0→13 % · 3→87 % | `79255c6` |
 | 7 | Crédito | 300 empresas | exactitud 74,7 % < 91 % trivial · F1 0,36 | `4200c22` |
+
+
+## 8 · Fraude con tarjeta — cerrado (`4d31bbe`)
+
+**Pregunta:** si dejar pasar un fraude cuesta 100 € y cada aviso falso 5 €, ¿qué regla compensa?
+
+**Datos:** `transacciones-fraude`, **3.000 transacciones y 69 fraudes (2,3 %)**, sintético del portal con
+semilla **20261110** y CC0.
+
+**Hallazgo:** con coste asimétrico (FN 100 € · FP 5 €), **no hacer nada cuesta 6.900 €** y la regla más
+intuitiva —«importe > 200 €»— cuesta **8.005 €**: detecta el **96 %** del fraude pero genera **1.541**
+avisos falsos. Combinar dos señales («importe > 200 € **y** 3+ intentos») baja a **4.540 €**, con recall
+74 % y 548 falsos positivos: **ahorra 2.360 €**. Avisar de todo cuesta **14.655 €**.
+
+**La lección:** el coste manda sobre la métrica. Una precisión del 9 % puede ser rentable si el falso
+negativo es caro, y la regla con mejor recall puede ser peor negocio que no hacer nada.
+
+**Ficha:** `#/caso/fraude` con los seis apartados, 10 barras (coste por regla y tasa por intentos), CSV y
+script descargables. Capturas a 390 y 1280: **32 PNG** en total.
+
+### Los ocho proyectos
+
+| # | Proyecto | Hallazgo | Commit |
+|---|---|---|---|
+| 1 | Finanzas | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
+| 8 | Fraude | la mejor alarma ahorra 2.360 €; la intuitiva pierde 1.105 € | `4d31bbe` |
