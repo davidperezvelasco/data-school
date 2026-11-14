@@ -716,3 +716,37 @@ Capturas a 390 y 1280: **36 PNG** en total.
 | 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
 | 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
 | 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
+
+
+## 10 · Texto — cerrado (`b6ee276`)
+
+**Pregunta:** ¿se distingue de qué tema habla un documento solo por el vocabulario? Y si el clasificador
+acierta el 100 %, ¿es bueno el método o es fácil el problema?
+
+**Datos:** `documentos-corpus`, **120 documentos** en 6 temas (20 cada uno) y 3 niveles; sintético del
+portal con semilla **20261109** y CC0. **342** palabras de vocabulario, **43** palabras por documento.
+
+**Proceso:** normalizar (minúsculas, sin tildes, sin palabras vacías) → vector de frecuencias → centroide
+por tema → similitud coseno → **deja-uno-fuera** (el documento no cuenta en su propio centroide).
+
+**Hallazgo:** **120 de 120 (100 %)** frente a un **16,7 %** de base al azar. La explicación está en la
+tercera cifra: los temas comparten como máximo el **5,1 %** de su vocabulario (fútbol/finanzas). El
+clasificador acierta porque el corpus es **demasiado fácil**, no porque el método sea brillante.
+
+**Ficha:** `#/caso/texto` con los seis apartados, 14 barras (vocabulario por tema y palabras frecuentes),
+CSV y script descargables. Capturas a 390 y 1280: **40 PNG** en total.
+
+### Los diez proyectos
+
+| # | Proyecto | Hallazgo | Commit |
+|---|---|---|---|
+| 1 | Finanzas | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
+| 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
+| 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
+| 10 | Texto | 100 % de acierto = corpus demasiado fácil (solape 5,1 %) | `b6ee276` |
