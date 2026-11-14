@@ -826,3 +826,25 @@ detalle: un km/h inventado arrastra todo el análisis.
 | 10 | Texto | 100 % de acierto = corpus demasiado fácil | `b6ee276` |
 | 11 | Sensores | 8 / 18 / 0 según el detector | `9c1c41c` |
 | 12 | Ciclismo | montaña 36,1 % vs llano 26,4 % · la unidad miente | `324ab69` |
+
+
+## Correcciones de ficha y URL pública (2026-11-14)
+
+**1 · Titular corto** (`c1a09a8`). El h1 de finanzas medía **156 px a 390** (cuatro líneas). Se añade
+`tituloCorto` por proyecto y las fichas lo usan: medido en las **12**, entre **1 y 2 líneas**
+(finanzas queda en «La factura de la luz»).
+
+**2 · Reserva inferior** (`c1a09a8`). La barra mide **54 px** y el `body` reservaba **52**: pasa a
+**64 px** más área segura. Verificado en las doce fichas al final del scroll: **0 elementos de texto
+bajo la barra**. Nota honesta: el «Real Decreto…» que viste **no se reproduce** en la página viva
+(medido, 0 elementos tapados); encaja con el artefacto conocido de las capturas de **página completa**,
+donde la barra fija se pinta encima del contenido. La captura de 390×844 es de viewport y ahí tampoco
+aparece.
+
+**3 · URL pública y portfolio** (`9d27fe7`). Cada ficha tiene URL
+`https://erdeivih.github.io/data-school-site/#/caso/<id>` con **HTTP 200** comprobado (/, /#/caso/finanzas,
+/#/caso/f1, /#/portfolio). `#/portfolio` estrena la sección **«Proyectos de datos con ficha»** con los
+doce enlaces, generada desde `PANELES`, y `PORTFOLIO.md` lista los doce ids con su hallazgo y su URL.
+
+**4 · F1 con el mismo tratamiento** (`849f6e3`). Titular «Gran Premio de España 2024» en **2 líneas**
+(78 px), **0 tapados**, capturas regeneradas y ficha enlazada desde el portfolio.
