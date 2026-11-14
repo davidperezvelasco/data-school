@@ -280,6 +280,8 @@ singular/plural (`ficha(s)`, `paquete(s)`); usabilidad queda en **134/134** (una
 Al añadir el objetivo, la medida de lectura de la portada falló (69/70) y se corrigió calibrando su
 `max-width` a 34 em para 13 px (→ **70/70**).
 
+**Cierre del paso (2026-11-14):** no hizo falta republicar; el build publicado ya era idéntico al fuente. Salida literal de hashes, códigos HTTP y los tres tamaños en `INFORMES/cierre-publicacion-2026-11-14.md`.
+
 **Publicación y comprobación real:** commit publicado `bd078db`, `deploy=success`, HTTP 200;
 **8/8 ficheros byte a byte** con el fuente; tipografía **70/70 contra la URL**; los **5 criterios de la
 portada verificados contra la URL publicada** (`portada-publico.json`); y los **tres tamaños
