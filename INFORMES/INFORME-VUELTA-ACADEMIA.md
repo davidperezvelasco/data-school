@@ -111,4 +111,4 @@ los 5 criterios de portada. Nada se publicó sin volver a medir.
 3. **Cuaderno con nombre y fechas**: el perfil local existe, pero la página todavía no enseña el
    historial con fechas.
 
-**5 · Relación inversa tema → proyecto** (`f2c7f6f` o el commit de esta pieza). La ficha del tema estrena «Lo aplicarás en», con hasta 4 proyectos que lo usan, leídos de `rutaAprendizaje`; «Relacionados» pasa a lista sin separadores. Cobertura medida y honesta: «Pandas: fundamentos» → **4 proyectos**; en una muestra de **12** conceptos tempranos, **0** tenían proyecto asociado, así que el bloque no aparece. No se inventa la relación que no está en los datos.
+**5 · Relación inversa tema → proyecto** (`09bf4d7` o el commit de esta pieza). La ficha del tema estrena «Lo aplicarás en», con hasta 4 proyectos que lo usan, leídos de `rutaAprendizaje`; «Relacionados» pasa a lista sin separadores. Cobertura medida y honesta: «Pandas: fundamentos» → **4 proyectos**; en una muestra de **12** conceptos tempranos, **0** tenían proyecto asociado, así que el bloque no aparece. No se inventa la relación que no está en los datos.
