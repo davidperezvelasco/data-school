@@ -304,3 +304,24 @@ no se puede construir todavía porque la seguridad es una preferencia («¿pregu
 **no se guarda por intento**. Mostrarla exigiría registrar un campo por respuesta; queda apuntado.
 
 **Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
+
+
+## Cuarto bloque: calibración y finanzas (2026-11-14)
+
+**1 · Calibración visible** (`a96b0b2`). Era la decisión que quedaba pendiente del informe de tests
+(Claude): enseñar el acierto real según la seguridad declarada. No hacía falta registrar nada nuevo
+—cada intento ya guarda `seguro`—, así que «Mi progreso» pinta una tabla con respuestas, aciertos y
+porcentaje por banda, más un estado vacío honesto cuando no hay datos. Medido a 390 con ocho intentos
+inyectados: **Poco seguro 3/3 (100 %)** frente a **Seguro del todo 2/4 (50 %)** — exactamente el
+autoengaño que la métrica existe para enseñar.
+
+**2 · Cuarto proyecto ejecutado: finanzas** (`6089d2e`). Con `precios-empresa` (**4.000 filas, 8
+empresas × 500 sesiones**) calcula el retorno del periodo (primer cierre → último) y la **volatilidad
+anualizada** de los retornos diarios. Mejor: **EMP-B +68,5 %**; peor: **EMP-G −15,9 %**; la más
+volátil sale por encima del 19 % anualizado. Es el cuarto panel, tras F1, fútbol y app.
+
+**Con esto quedan los cuatro proyectos del encargo ejecutados**: F1 (1.200 frenadas), fútbol (380
+partidos), app/WhatsApp (2.000 eventos) y finanzas (4.000 cotizaciones). Los cuatro se calculan al
+compilar desde el CSV del portal y enseñan su `sha256`.
+
+**Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
