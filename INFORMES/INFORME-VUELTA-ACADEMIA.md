@@ -537,3 +537,25 @@ descargables. Capturas a 390 y 1280 en `INFORMES/capturas-proyectos/`.
 | Finanzas | PVPC de REE, 2.184 horas (Q1 2024) | mover el consumo a la hora barata: −26,7 % de energía | `446a197` |
 | Fórmula 1 | GP de España 2024, 20 pilotos, 30 paradas, 1.309 vueltas | Verstappen desde la 2.ª; Norris, vuelta rápida; 5 cambios de líder | `2ba8ffb` + `0922586` |
 | Fútbol | FACYLF, 162 goles de Salamanca | 4,63 goles por partido, 59,3 % del local, tramo 60-75 el más cargado | `0618202` |
+
+
+## 4 · App de mensajería — cerrado (`a3387b0`)
+
+Cuarto proyecto, el que faltaba de la lista de David. **Fuente declarada:** `eventos-app`, 2.000 eventos y
+500 usuarios, conjunto sintético del portal (semilla **20261111**, licencia CC0), con muestra y
+diccionario en la ficha.
+
+**Hallazgo:** el embudo va **500 → 462 → 291 → 74** (14,8 % a compra). El golpe no está donde parece:
+el registro retiene al **92,4 %**, la activación al **63 %** y la compra solo al **25,4 %** de los
+activados. Por canal, **orgánico 22,3 %**, referido 18,5 % y **pago 4,6 %**; hay **322 abandonos**.
+
+**Ficha:** `#/caso/app` con los seis apartados, panel de 7 barras, CSV y script descargables.
+Capturas a 390 y 1280. Total acumulado: **16 PNG** en `INFORMES/capturas-proyectos/`.
+
+## 5 · Ventas mensuales — abierto
+
+Siguiente proyecto, ya empezado: **`ventas-mensuales.csv`** (3 tiendas × 6 meses, enero–junio de
+2026). Primeros números para la pregunta «¿qué tienda crece y cuánto es tendencia frente a
+estacionalidad?»: **centro** 65.280 € (ticket 13,34), **sur** 64.209 € (13,51), **norte** 62.804 €
+(13,50); la variación de enero a junio es **+5,8 %**. La ficha y el panel quedan para la siguiente
+sesión, con el mismo esqueleto.
