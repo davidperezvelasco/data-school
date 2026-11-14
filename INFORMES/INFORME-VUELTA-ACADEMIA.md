@@ -364,3 +364,25 @@ el cambio.
   tiempos, paradas y posiciones.
 - **Fútbol:** los datos reales de Castilla y León están en **`F:/Proyectos/facylf`**
   (`metricas-facylf.json`), que es lo que pide el encargo para enlazar con el proyecto propio.
+
+
+### Finanzas, segunda pasada: fuente, proceso y calculadora (`43cac10`)
+
+La ficha existía; le faltaban las tres cosas que separan un ejercicio de un proyecto de portafolio.
+
+**Fuente con trazabilidad.** El CSV no es histórico y ahora lo dice: lo genera `datos/generar-datasets.mjs`
+con **semilla 20261108**, imita el mercado diario español y se avisa de que para decidir de verdad
+haría falta el operador del mercado. Antes decía «conjunto de práctica del portal», que es cierto pero
+no permite reproducirlo.
+
+**Proceso descargable.** `scripts/proyecto-finanzas.mjs` lee el mismo CSV y imprime el paso a paso:
+filas y días, media y mediana, hora barata y cara, coste de 270 kWh e correlaciones. Se publica en
+`descargas/proyecto-finanzas.mjs` (**HTTP 200, 3.082 B**) y la ficha lo enlaza. El proceso no se
+cuenta: se entrega.
+
+**Dashboard que se puede tocar.** Calculadora de hora + kWh: a las 13:00 con 270 kWh son **5,07 EUR**
+frente a **11,81 EUR** a precio medio (**57,1 %** de ahorro); a las 0:00 se paga de más.
+
+**Fallo de coherencia, corregido:** el panel redondeaba la media **antes** de multiplicar y daba 11,80,
+mientras el script descargable daba 11,81. Dos cifras del mismo dato huelen a error, así que el coste
+se calcula ahora con la media sin redondear y panel, calculadora y script dicen lo mismo.
