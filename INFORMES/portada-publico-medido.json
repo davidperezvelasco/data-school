@@ -1,0 +1,70 @@
+{
+  "fecha": "2026-11-14T09:53:03.036Z",
+  "url": "https://erdeivih.github.io/data-school-site",
+  "prefijo": "publico-medido",
+  "primeraPantalla": {
+    "cifras": 0,
+    "definicion": "Un temario abierto para aprender haciendo: cada ficha trae su código ejecutado y su salida real, y cada proyecto, sus datos, su rúbrica y su paquete descargable con verificador.",
+    "buscador": {
+      "top": 382,
+      "bottom": 465,
+      "alto": 83,
+      "ancho": 366
+    },
+    "cta": {
+      "top": 481,
+      "bottom": 578,
+      "alto": 97,
+      "ancho": 366
+    },
+    "ctaEnPrimera": true,
+    "paquetes": {
+      "tarjetas": 3,
+      "altoSeccion": 751,
+      "altoPagina": 3248,
+      "conObjetivo": 3,
+      "metas": [
+        "intermedio · 8 KB",
+        "intermedio · 39 KB",
+        "intermedio · 11 KB"
+      ],
+      "textos": [
+        "Tiendas: ingresos, ticket y dependenciaintermedio · 8 KBSeparar ingresosDescargar ZIP",
+        "Fraude: cuánto cuesta bloquear de másintermedio · 39 KBCostear una regla de bloqueo: fraud",
+        "Amarillas: el partido que se calientaintermedio · 11 KBModelar las tarjetas de un partido "
+      ],
+      "enlaceVerTodos": true
+    },
+    "enlacesPie": {
+      "total": 21,
+      "pequenos": [],
+      "solapes": 0,
+      "primero": {
+        "texto": "Lo que me falta hoy",
+        "ancho": 358,
+        "alto": 44,
+        "top": 2164,
+        "bottom": 2208,
+        "izquierda": 16,
+        "oculto": false
+      }
+    }
+  },
+  "pie": {
+    "ultimoLegal": {
+      "texto": "Términos",
+      "bottom": 768,
+      "top": 724
+    },
+    "barra": {
+      "top": 790,
+      "bottom": 844,
+      "alto": 54,
+      "visible": true
+    },
+    "scrollMaximo": true,
+    "tapado": false
+  },
+  "alto1280": 2029,
+  "fallos": []
+}

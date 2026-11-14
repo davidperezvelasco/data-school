@@ -273,6 +273,14 @@ Lo que no aguantó la medición se documenta, no se aplica.
 
 **Falso positivo, con nombre y número:** el hallazgo **5**. Los hallazgos **1–4** eran ciertos y están aplicados. El sexto («la marca y el menú aparecen después de los paquetes»), que ya descartaste tú, es el mismo artefacto: en el DOM la cabecera va antes y la captura de viewport lo confirma.
 
+**Re-medido contra la URL publicada** (`d780550`, 2026-11-14 10:53): los cinco criterios devuelven
+los mismos números que la columna «después» — **0 cifras**, CTA **481–578** y en la primera
+pantalla, **3 tarjetas · 751 px · 3/3 con objetivo**, **21 enlaces** en el pie con **0 pequeños y
+0 solapes**, `tapado=false`. Comando: `PORTAL=https://erdeivih.github.io/data-school-site node
+_medir-portada.mjs`; salida en `INFORMES/portada-publico-medido.json`. El «antes» sale de
+`portada-antes.json`: 4 cifras, CTA 512–608, 6 tarjetas · 1.292 px, 0 con objetivo y 2 enlaces
+pequeños (18×44 y 0×0).
+
 | # | Hallazgo | Antes (medido) | Cambio | Después (criterio) |
 |---|---|---|---|---|
 | 1 | El párrafo encadena cifras y empuja el CTA | **4 cifras** en la frase; el CTA **sí** cabía en la primera pantalla (y 512–608 de 844) | Frase de propuesta sin cifras; las cifras pasan al temario (`#/plan`: «El temario completo: 459 fichas · 8 laboratorios · 63 proyectos · 63 paquetes») | **0 cifras**; CTA visible (y 481–578) |
