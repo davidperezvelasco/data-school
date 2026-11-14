@@ -617,3 +617,36 @@ la **antigüedad no separa nada** (42,9 / 58,5 / 39,6 / 46,2: sin orden, ruido).
 
 **Siguiente candidato:** `credito-empresas` (riesgo de impago) o `transacciones-fraude` (detección):
 los dos admiten el mismo esqueleto con una matriz de confusión de verdad.
+
+
+## 7 · Riesgo de crédito — cerrado (`4200c22`)
+
+**Pregunta:** ¿se puede anticipar el impago con una sola variable y, sobre todo, qué significa «acierta
+el 75 %»?
+
+**Datos:** `credito-empresas`, **300 empresas** con apalancamiento, cobertura, liquidez, margen, tamaño
+e impago; sintético del portal con semilla **20261116** y CC0.
+
+**Hallazgo:** **27 impagos (9 % de tasa base)**. La tasa crece con el apalancamiento: **2,7 % / 1,8 % /
+6,0 % / 21,8 %** por tramos de deuda/equity. Con el umbral elegido por F1 (**deuda/equity > 1,85**):
+**TP 21 · FP 70 · FN 6 · TN 203** → precisión **23,1 %**, recall **77,8 %**, F1 **0,36** y exactitud
+**74,7 %**… **peor que el 91 %** de decir que nadie impaga.
+
+**La lección del proyecto:** con clases desbalanceadas, la exactitud premia no hacer nada. La regla es
+útil (encuentra 21 de 27 impagos) y a la vez insuficiente (70 falsas alarmas): precisión y recall son
+una decisión de negocio, no un número único.
+
+**Ficha:** `#/caso/credito` con los seis apartados, **matriz de confusión** en tabla, 4 barras, CSV y
+script descargables. Capturas a 390 y 1280: **28 PNG** en total.
+
+### Los siete proyectos
+
+| # | Proyecto | Datos | Hallazgo | Commit |
+|---|---|---|---|---|
+| 1 | Finanzas | PVPC de REE, 2.184 h | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | GP España 2024, 1.309 vueltas | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | FACYLF, 162 goles | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | eventos-app, 2.000 eventos | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | 3 tiendas × 6 meses | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | 200 clientes | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | 300 empresas | exactitud 74,7 % < 91 % trivial · F1 0,36 | `4200c22` |
