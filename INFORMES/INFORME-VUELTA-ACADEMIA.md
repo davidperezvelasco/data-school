@@ -72,3 +72,41 @@ proyecto, y se han traducido: «scikit-learn: un proceso que no se autoengaña»
 cartera: asignación, riesgo y referencia».
 
 **Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y los 5 criterios de portada en verde.
+
+
+## Sesión autónoma (2026-11-14, tarde) — cuatro piezas, cuatro commits
+
+**1 · Buscador completo de teclado** (`df6eda1`). Los resultados pasan a `role="listbox"` con
+`role="option"` y `aria-selected`; el campo lleva `aria-activedescendant`. Flechas ↑↓ mueven la
+opción activa, `Enter` abre la activa (o la primera si no hay ninguna) y `Escape` cierra primero y
+borra después. Con la lista abierta, `body.buscador-abierto` bloquea el scroll del fondo.
+
+Medido a 390×844 en la URL: **25 opciones**, dos `ArrowDown` → `res-1` activo, `Enter` →
+`#/c/pandas-fundamentos`, y el bloqueo se libera al navegar.
+
+**2 · Pie con identidad y fecha** (`7955f46`). El pie dice qué es el sitio, de cuándo es el
+contenido y enlaza «Quién está detrás»: «Data School · academia abierta de datos e IA · actualizado
+el 14/11/2026». La fecha sale de **git** (fecha del commit, no del reloj), así que sigue siendo
+reproducible: dos compilaciones del mismo commit dan el mismo HTML. Medido: 4 grupos, sin desborde.
+
+**3 · Proyectos y temario, por fin relacionados** (`04f8c4d`). Cada tarjeta del índice de proyectos
+dice con qué temas se practica y los enlaza, usando `rutaAprendizaje` (dato que ya existía y no se
+mostraba). Medido: **63 de 63** tarjetas con enlace, **0** sin temas.
+
+**4 · «Tu cuaderno»: entrada con usuario sin mentir** (`006b83a`). El enlace de cuenta se
+**ocultaba** cuando no hay servicio de cuentas, así que «registrar lo que voy haciendo» no tenía
+entrada. Ahora se llama **«Tu cuaderno»**, está siempre visible y lleva a una página que explica que
+el progreso vive en este navegador, con «Ver mi progreso» y «Guardar una copia». Medido a 390:
+enlace visible, `h1` «Tu cuaderno», 2 acciones, 0 desborde.
+
+**Puertas después de cada paso:** 8/8 byte a byte contra el fuente, HTTP 200, tipografía **70/70** y
+los 5 criterios de portada. Nada se publicó sin volver a medir.
+
+### Lo que sigue, por orden
+
+1. **Relación inversa**: cada tema debe decir «lo aplicarás en el proyecto X» (hoy está en una
+   dirección, del proyecto al tema).
+2. **Traducción por lotes** de los títulos de contenido, con sinónimos para no perder la búsqueda en
+   inglés.
+3. **Cuaderno con nombre y fechas**: el perfil local existe, pero la página todavía no enseña el
+   historial con fechas.
