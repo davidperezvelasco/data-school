@@ -2,6 +2,77 @@
 
 Estado: **borrador para revisar**. Proyecto nuevo, sin material previo en el disco: se construye desde cero.
 
+---
+
+# Vuelta de academia (2026-11-14) — mapa nuevo
+
+**Por qué.** La revisión de David y las dos revisiones por CLI (`INFORMES/REVISION-CLI-2026-11-14.md`)
+coinciden: el sitio funciona como **índice de ficheros**, no como **academia**. El contenido está;
+lo que falta es la entrada, la relación entre las piezas y el lenguaje. Esta sección **sustituye el
+mapa de pantallas de la tanda anterior**; el modelo de datos (rutas, recursos, proyectos, datasets,
+progreso) sigue vigente.
+
+## Decisión de producto
+
+1. **La portada orienta, no lista.** Tres niveles —**Básico, Intermedio, Avanzado**— cada uno con
+   qué se aprende y cuántos temas tiene, más «cómo funciona esto» en tres pasos:
+   *aprender → practicar → demostrar*.
+2. **El temario se entra por nivel**, no por un árbol de 13 fases a la izquierda. El árbol completo
+   queda como «ver todo el temario» dentro de `#/temario`.
+3. **Buscador en la cabecera**, en todas las pantallas. A 390 px, segunda fila de la cabecera; a
+   1280 px, en la misma fila que la navegación. Se retira el buscador del lateral.
+4. **Menú superior a cinco entradas**: Temario · Proyectos · Rutas · Mi progreso · Glosario.
+   «Pendientes», «Método» y «Aprender» se alcanzan desde Temario y desde el pie.
+5. **«Entrada con usuario» = perfil local**, sin contraseña: el sitio no tiene backend
+   (`config.js`, `api: ""`) y no se va a fingir una cuenta. El perfil guarda avances en este
+   navegador, se puede exportar e importar, y la interfaz lo dice con todas las letras. Una cuenta
+   real con recuperación y sincronización exige un servicio externo: **fuera de alcance**.
+6. **El aviso de conexión sale del cuerpo de lectura**: pasa al pie de la lección y al área de
+   estado, nunca entre el titular y el primer párrafo.
+7. **Anglicismos**: en la interfaz se escribe en español y el término inglés, cuando ayuda, va entre
+   paréntesis la primera vez (*conjunto de datos (dataset)*, *prueba corta (quiz)*). Los
+   identificadores de código y los nombres de herramienta no se traducen.
+8. **Pie en cuatro grupos**: Academia · Tu progreso · Ayuda · Legal y privacidad, con cinco enlaces
+   como máximo por grupo. Las páginas internas de muestra salen del pie.
+
+## Mapa de pantallas
+
+| # | Pantalla | Ruta | Qué tiene que lograr |
+|---|---|---|---|
+| 1 | Inicio de academia | `#/` | Que en una pantalla se entienda qué es, por dónde empezar y cuánto hay |
+| 2 | Temario por niveles | `#/temario` | Tres niveles con sus fases y temas; el árbol completo, accesible pero no impuesto |
+| 3 | Proyectos | `#/proyectos` | Qué se construye, con qué nivel y con qué temas se relaciona |
+| 4 | Lección | `#/aprender/…` | Leer sin interrupciones; sin aviso de conexión entre titular y primer párrafo |
+| 5 | Buscar | `#/buscar` | Buscar desde cualquier pantalla, desde la cabecera |
+| 6 | Mi progreso | `#/progreso` | Qué llevas hecho, en este navegador, con copia exportable |
+| 7 | Pie | — | Cierre de academia: identidad, grupos, legal |
+
+## Criterios de aceptación (medibles)
+
+| Criterio | 390×844 | 1280×900 |
+|---|---|---|
+| Buscador en la cabecera | visible sin abrir nada | en la fila de navegación, ≥240 px |
+| Buscador duplicado | 0 campos de búsqueda en el lateral | 0 |
+| Menú superior | 5 entradas | 5 entradas |
+| Portada con tres niveles | los tres, apilados, primero cabe en pantalla | los tres en una fila |
+| Temario por niveles | tres bloques apilados, 0 desbordamiento horizontal | tres columnas |
+| Cada tema aparece en un nivel | 0 lecciones huérfanas | 0 |
+| Aviso de conexión en el cuerpo | 0 entre `h1` y primer párrafo | 0 |
+| Pie | 4 grupos, ≤5 enlaces cada uno | 4 columnas |
+| Anglicismos en la navegación | 0 sin traducir | 0 |
+| Enlaces anteriores | siguen funcionando | siguen funcionando |
+
+## Alcance de esta vuelta y lo que queda
+
+**Entra ahora:** buscador en cabecera y fuera del lateral (1), menú a cinco entradas (4), portada de
+academia con tres niveles y «cómo funciona» (1), `#/temario` por niveles (2), aviso de conexión
+fuera del cuerpo (6), pie en cuatro grupos (8), etiquetas de navegación en español (7).
+
+**Queda para la siguiente, con motivo:** relación completa tema ↔ proyecto en los 63 proyectos
+(exige trabajo editorial, no se puede inferir sin inventar), traducción de los títulos de contenido
+(351 lecciones; se hace por lotes con revisión), y cuentas reales (necesitan backend).
+
+
 ## Objetivo
 
 Una **academia de datos**: el sitio donde David aprende a ser *data engineer*, *data scientist* y *AI engineer*, con las tres rutas en una sola casa y los mejores recursos que existen en internet, ordenados y verificados.
