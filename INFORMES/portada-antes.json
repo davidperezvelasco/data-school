@@ -1,0 +1,97 @@
+{
+  "fecha": "2026-11-14T09:03:06.586Z",
+  "url": "http://127.0.0.1:8801",
+  "prefijo": "antes",
+  "primeraPantalla": {
+    "cifras": 4,
+    "definicion": "Un temario abierto para aprender haciendo: 459 fichas con el código ejecutado y su salida real, 8 laboratorios, 63 proyectos con rúbrica y 63 paquetes descargables con datos de ejemplo y verificador p",
+    "buscador": {
+      "top": 413,
+      "bottom": 496,
+      "alto": 83,
+      "ancho": 366
+    },
+    "cta": {
+      "top": 512,
+      "bottom": 608,
+      "alto": 97,
+      "ancho": 366
+    },
+    "ctaEnPrimera": true,
+    "paquetes": {
+      "tarjetas": 6,
+      "altoSeccion": 1292,
+      "altoPagina": 3247,
+      "conObjetivo": 0,
+      "metas": [
+        "intermedio · 8 KB",
+        "intermedio · 39 KB",
+        "intermedio · 11 KB",
+        "intermedio · 9 KB",
+        "intermedio · 8 KB",
+        "intermedio · 23 KB"
+      ],
+      "textos": [
+        "Tiendas: ingresos, ticket y dependenciaintermedio · 8 KBDescargar ZIP",
+        "Fraude: cuánto cuesta bloquear de másintermedio · 39 KBDescargar ZIP",
+        "Amarillas: el partido que se calientaintermedio · 11 KBDescargar ZIP",
+        "Tenis: el saque no lo es todointermedio · 9 KBDescargar ZIP",
+        "Sensores: la deriva que avisaintermedio · 8 KBDescargar ZIP",
+        "La factura de la luz: dónde se va el dinerointermedio · 23 KBDescargar ZIP"
+      ],
+      "enlaceVerTodos": true
+    },
+    "enlacesPie": {
+      "total": 21,
+      "pequenos": [
+        {
+          "texto": "Cambiar la medición",
+          "ancho": 0,
+          "alto": 0,
+          "top": 0,
+          "bottom": 0,
+          "izquierda": 0
+        },
+        {
+          "texto": "CV",
+          "ancho": 18,
+          "alto": 44,
+          "top": 3041,
+          "bottom": 3085,
+          "izquierda": 196
+        }
+      ],
+      "solapes": 0,
+      "primero": {
+        "texto": "Lo que me falta hoy",
+        "ancho": 130,
+        "alto": 44,
+        "top": 2736,
+        "bottom": 2780,
+        "izquierda": 16
+      }
+    }
+  },
+  "pie": {
+    "ultimoLegal": {
+      "texto": "Términos",
+      "bottom": 768,
+      "top": 724
+    },
+    "barra": {
+      "top": 790,
+      "bottom": 844,
+      "alto": 54,
+      "visible": true
+    },
+    "scrollMaximo": true,
+    "tapado": false
+  },
+  "alto1280": 2149,
+  "fallos": [
+    "1 · la frase inicial no encadena cifras (≤1 número) · {\"cifras\":4,\"definicion\":\"Un temario abierto para aprender haciendo: 459 fichas con el código ejecutado y su salida real, 8 laboratorios, 63 proyectos con rúbrica y 63 paquetes descargables con datos de ejemplo y verificador p\"}",
+    "2 · «Últimos paquetes» enseña 3 tarjetas · 6",
+    "3 · cada tarjeta dice qué se aprende antes del botón · {\"conObjetivo\":0,\"tarjetas\":6}",
+    "4 · enlaces del pie con área táctil ≥44 px · [{\"texto\":\"Cambiar la medición\",\"ancho\":0,\"alto\":0,\"top\":0,\"bottom\":0,\"izquierda\":0},{\"texto\":\"CV\",\"ancho\":18,\"alto\":44,\"top\":3041,\"bottom\":3085,\"izquierda\":196}]"
+  ]
+}

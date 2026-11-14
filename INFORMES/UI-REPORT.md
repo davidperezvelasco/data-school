@@ -74,12 +74,13 @@ una sola vez).
 | Recorrido | `npm run test:usabilidad` | **133/133**; VERDE |
 | Tipografía (nueva) | `npm run test:tipografia` | **70/70**; «Tipografía y lectura: puerta en verde». Seis comprobaciones nuevas: ningún control tapado en las tres pantallas a 390 y 1280 |
 | Estados (nueva) | `npm run test:estados` | **37/37**; «Estados, foco y contraste: puerta en verde» |
+| Pantallas heredadas (nueva) | `npm run test:pantallas` | **532/532** (14 comprobaciones × 19 pantallas × 2 anchos); «las 19 pantallas heredadas cumplen el sistema tipográfico y los objetivos táctiles» |
 | Diseño | `npx @enmera/ai-design-check` | **0 errores**, 322 avisos, 1 nota; salida 0 (`ai-design-check.json` limita el escaneo a `sitio/`, que es la interfaz; contenido y paquetes quedan fuera por §1) |
 | Diseño en navegador | `npx @enmera/ai-design-check scan <url>` | portada **0 errores**; P20 **0 errores**; índice 9 errores de `text-not-covered` que son **falsos positivos** de la tabla plegada por diseño: `details#proyectos-descargas[open=false]` y `table.checkVisibility() = false` (contenido en `content-visibility: hidden` para el buscador del navegador). Sus avisos de contraste (2,2:1 y 1,3:1) no coinciden con la medida real: **6,07:1** (botón activo) y **5,46:1** (rótulos), medidos sobre los colores renderizados |
 | Slop (medido) | `_auditar-slop.mjs` sobre 3 pantallas × 2 anchos (checklist `heydamir/unslop`) | **0 degradados, 0 mayúsculas con tracking, 0 pastillas con caja, 0 sombras de color, 0 emoji, 0 «!», 0 reclamos, 0 puntos finales, 0 pesos ≥800, 0 datos falsos**. Signos cerrados en la segunda ronda (§8); movimiento: 0 `transition: all`, 0 `hover: scale`, 0 `pulse/ping` |
 | Tarjeta OG | `npm run og:check` | **1200×630 · 52.411 B · sha256 f54359dde2ec55b3…**; el PNG publicado es el versionado en `recursos/og/` |
 | Previas | `npm run audit:previas` | **0 SVG anunciadas como previa**; 1 tarjeta PNG absoluta en `index.html` y `todo.html`; 349 SVG de contenido tratadas como «sin previa» |
-| Publicación | URL pública | **HTTP 200**; commit publicado `9aaf75e`, `deploy=success`; **8/8 ficheros byte a byte** con el build local (sha256, incluidos `paquetes/P20-codigo.zip` y `og/tarjeta-og.png`); la puerta de tipografía contra la URL: **70/70**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build`. |
+| Publicación | URL pública | **HTTP 200**; commit publicado `bd078db`, `deploy=success`; **8/8 ficheros byte a byte** con el build local (sha256, incluidos `paquetes/P20-codigo.zip` y `og/tarjeta-og.png`); la puerta de tipografía contra la URL: **70/70**. Republicado tras la construcción final: `paquete.js` lleva la marca de generación, así que se publica después de cada `build`. |
 
 ### 4.1 Puertas de diseño: `ai-design-check` y `unslop`
 
@@ -128,7 +129,7 @@ otras pantallas (heredan el sistema). Tema oscuro: fuera de esta tanda (no se ha
 ```bash
 cd F:\\Proyectos\\ProyectoServidor\\aprender
 npm run build
-npm run test:tipografia && npm run test:estados && npm run test:interfaz && npm run test:usabilidad
+npm run test:tipografia && npm run test:estados && npm run test:interfaz && npm run test:usabilidad && npm run test:pantallas
 npm run measure:tipografia -- --prefijo despues   # -> medicion-despues.json + capturas/ui-despues-*
 PORTAL=https://erdeivih.github.io/data-school-site node _comprobar-tipografia.mjs
 node _verificar-publicacion-2026-11-13.mjs        # hash local vs publicado
@@ -190,4 +191,97 @@ ninguna SVG anunciada como og:image; 1 tarjeta PNG absoluta por página».
 | `npm run og:check` | tarjeta 1200×630 · 52.411 B · sha256 `f54359dde2ec55b3…` |
 | `npm run audit:previas` | 0 SVG como previa · 1 PNG absoluta por página |
 | `unslop` medido | 0 degradados · 0 mayúsculas con tracking · 0 pastillas con caja · 0 emoji · 0 reclamos · 0 pesos ≥800 |
-| Publicación | commit `9aaf75e` · `deploy=success` · HTTP 200 · **8/8 ficheros byte a byte** (incluye `og/tarjeta-og.png`, servido `image/png`) |
+| Publicación | commit `bd078db` · `deploy=success` · HTTP 200 · **8/8 ficheros byte a byte** (incluye `og/tarjeta-og.png`, servido `image/png`) |
+
+
+## 9. Las 19 pantallas heredadas (2026-11-13, segunda tanda)
+
+La tanda anterior rediseñó portada, índice, P20 y las dos pantallas de lectura. Estas 19 heredan el
+CSS y el JS del sistema pero no se habían medido una a una. **Ya venían heredando la tipografía**
+(H1 34/43,5 px, tablas sin scroll, código con aviso, anclas y controles tapados a 0), así que lo que
+faltaba de verdad eran los **objetivos táctiles**: se han medido **1.033 controles por debajo de
+24 px** y se han llevado a **0**.
+
+**Las 19:** orientación, plan, fase, ruta, sesión, repaso, pendientes (estudiar) · biblioteca,
+biblioteca sin resultados, mapa, glosario, favoritos, notas, dudas (explorar) · progreso, informe,
+laboratorios, experimentos, paquetes (avanzar). Son las 23 filas de esas tres familias del
+`docs/ui-inventario/INVENTARIO-PANTALLAS.md` menos las 4 ya rediseñadas (inicio, proyectos, ficha de
+proyecto y ficha de concepto).
+
+**Método.** `_medir-pantallas.mjs` (medidor) + `scripts/medir-pantallas.mjs` (levantas servidor y
+mide), a **390×844** y **1280×900**, con capturas en `INFORMES/capturas-heredadas/` (76 PNG: antes y
+después × 19 × 2). La puerta `npm run test:pantallas` comprueba 14 cosas por pantalla y ancho:
+sin errores de vista, sin desborde de página, un solo h1 y a escala (≥30/≥34), jerarquía sin saltos,
+medida de lectura 66–72 cuando hay prosa larga, tablas sin scroll, código con aviso, anclas únicas,
+controles tapados 0, contraste AA, sin texto recortado y objetivos táctiles ≥24 px.
+**532/532 en verde.**
+
+| Medida (38 filas: 19 pantallas × 2 anchos) | Antes | Después |
+|---|---|---|
+| Objetivos táctiles <24 px | **1.033** (1.033 medidos en esa pasada) | **0** (de 2.996 medidos) |
+| Contraste AA | 0 | 0 |
+| Texto recortado | 0 | 0 |
+| Tablas con scroll a 390 | 0 | 0 |
+| `pre` que desbordan sin aviso | 0 | 0 |
+| Anclas sin id | 0 | 0 |
+| Controles tapados | 0 | 0 |
+| Errores de vista | 0 | 0 |
+| H1 a 390 · 1280 | 34 · 43,5 px | 34 · 43,5 px |
+| Medida de lectura 1280 (páginas con prosa larga) | 69 ch | 69 ch |
+
+**Las 8 pantallas que sí fallaban, una a una** (objetivos <24 px, antes → después):
+
+| Pantalla | Antes | Después | Dónde estaban |
+|---|---|---|---|
+| Mapa | **906** | 0 | 447 enlaces de 22 px a 390 y 459 a 1280, en `#/mapa` |
+| Biblioteca | **60** | 0 | resultados de 22 px a 1280 |
+| Plan | **19** | 0 | enlaces de 22 px dentro de tablas a 1280 |
+| Progreso | **18** | 0 | enlaces de 22 px en `competencia-detalle`, a los dos anchos |
+| Sesión | **16** | 0 | conceptos de 22 px en `plan-fila`, a los dos anchos |
+| Informe | **8** | 0 | casillas de 13 px en el exportador |
+| Dudas | **4** | 0 | campos de texto de 21 px |
+| Experimentos | **2** | 0 | campo de texto de 21 px |
+
+**Qué se cambió (solo CSS, `sitio/estilo.css`):** los enlaces de listas, tablas, tarjetas y migas
+pasan a `inline-flex` con `min-height: 24px`; las casillas a 24×24; los campos de texto a 28 px. Los
+enlaces en línea dentro de una frase se dejan como estaban: WCAG 2.2 §2.5.8 los exime y subirlos
+rompería el ritmo de lectura. El alto de las páginas apenas cambia (plan 9.711 → 9.337 px a 390;
+ruta 57.844 → 56.107) porque el sistema ya venía aplicado.
+
+**Un fallo de medición, corregido:** la primera pasada marcaba fallos de contraste en las 19
+pantallas; eran falsos positivos del medidor — los navegadores devuelven `color(srgb …)` cuando hay
+`color-mix` y un parser de regex leía 0,98 como canal 0-255. Se cambió el parser a canvas (normaliza
+cualquier sintaxis a RGBA) y las 19 pantallas dan **0 fallos de contraste**. El error queda aquí
+porque la medición también se corrige, no solo el código.
+
+
+## 10. Ronda de Codex sobre la portada (2026-11-14)
+
+**Método.** Cada hallazgo se pasó por `_medir-portada.mjs` (viewport 390×844 y 1280×900; capturas de
+**viewport** en `INFORMES/capturas-portada-codex/`; JSON `portada-antes.json` y `portada-despues.json`).
+Lo que no aguantó la medición se documenta, no se aplica.
+
+| # | Hallazgo | Antes (medido) | Cambio | Después (criterio) |
+|---|---|---|---|---|
+| 1 | El párrafo encadena cifras y empuja el CTA | **4 cifras** en la frase; el CTA **sí** cabía en la primera pantalla (y 512–608 de 844) | Frase de propuesta sin cifras; las cifras pasan al temario (`#/plan`: «El temario completo: 459 fichas · 8 laboratorios · 63 proyectos · 63 paquetes») | **0 cifras**; CTA visible (y 481–578) |
+| 2 | 6 tarjetas idénticas, ~1.500 px | 6 tarjetas; sección **1.292 px** | 3 tarjetas + «Ver los 63 paquetes y sus fichas →» | **751 px → −41,9 %** (≥40 %) |
+| 3 | Nivel y peso, pero no qué se aprende | **0** tarjetas con objetivo | Objetivo de una línea (primera proposición del resumen) **antes** del botón | **3/3** tarjetas |
+| 4 | Enlaces del pie en línea y pequeños | 21 enlaces; **2** con área <44 px (CV 18×44; uno invisible 0×0) | Columna vertical, 44 px y ancho completo | **0 pequeños, 0 solapes** |
+| 5 | Legal bajo la barra inferior fija | **No reproducido**: al final del scroll el último enlace legal termina por encima de la barra (`tapado:false`, scroll máximo alcanzado) | Ningún cambio | El criterio ya se cumplía; el «corte» era artefacto de la captura de página completa |
+
+**Descartado:** «la marca y el menú aparecen después de los paquetes». Es un artefacto de la captura
+de página completa con cabecera fija: en el DOM la cabecera va antes y la captura de viewport lo
+confirma. **Cambio de método:** las capturas de revisión son de viewport (390×844), no de página
+entera.
+
+**Puertas ajustadas al contrato nuevo (no relajadas):** T2-1 pasa de exigir 6 descargas y 6 fichas a
+**3 + enlace al catálogo completo** (lo que pide el diseño nuevo), y la frase de portada se admite en
+singular/plural (`ficha(s)`, `paquete(s)`); usabilidad queda en **134/134** (una comprobación más).
+Al añadir el objetivo, la medida de lectura de la portada falló (69/70) y se corrigió calibrando su
+`max-width` a 34 em para 13 px (→ **70/70**).
+
+**Publicación y comprobación real:** commit publicado `bd078db`, `deploy=success`, HTTP 200;
+**8/8 ficheros byte a byte** con el fuente; tipografía **70/70 contra la URL**; los **5 criterios de la
+portada verificados contra la URL publicada** (`portada-publico.json`); y los **tres tamaños
+tipográficos en la foto publicada**: H1 **34/43,5 px** · H2 **24,7 px** · H3 **19 px** en portada,
+índice y P20 (`tipografia-publica.json`).

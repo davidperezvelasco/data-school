@@ -1,0 +1,55 @@
+{
+  "fecha": "2026-11-14T09:15:17.436Z",
+  "url": "https://erdeivih.github.io/data-school-site",
+  "pantallas": [
+    {
+      "pantalla": "portada",
+      "ancho": 390,
+      "h1": 34,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    },
+    {
+      "pantalla": "portada",
+      "ancho": 1280,
+      "h1": 43.5,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    },
+    {
+      "pantalla": "indice",
+      "ancho": 390,
+      "h1": 34,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    },
+    {
+      "pantalla": "indice",
+      "ancho": 1280,
+      "h1": 43.5,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 390,
+      "h1": 34,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    },
+    {
+      "pantalla": "p20",
+      "ancho": 1280,
+      "h1": 43.5,
+      "h2": 24.7,
+      "h3": 19,
+      "fuente": "Georgia"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,3011 @@
+{
+  "fecha": "2026-11-13T22:06:40.433Z",
+  "url": "http://127.0.0.1:45183",
+  "prefijo": "antes",
+  "pantallas": [
+    {
+      "ruta": "#/orientacion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 15,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1712,
+        "desborda": false
+      },
+      "pantalla": "orientacion",
+      "nombre": "Orientación",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/orientacion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 15,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1396,
+        "desborda": false
+      },
+      "pantalla": "orientacion",
+      "nombre": "Orientación",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/plan",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 66,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 9711,
+        "desborda": false
+      },
+      "pantalla": "plan",
+      "nombre": "Plan de estudio",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/plan",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 66,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 19,
+        "pequenos": 19,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "NUC Núcleo",
+            "ancho": 93,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "DE Ingeniería de datos",
+            "ancho": 169,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "DS Ciencia de datos",
+            "ancho": 149,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "QT Mercados",
+            "ancho": 99,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "ALG Algoritmos y software",
+            "ancho": 199,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Fase 0 · Aprender a aprender",
+            "ancho": 215,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 6159,
+        "desborda": false
+      },
+      "pantalla": "plan",
+      "nombre": "Plan de estudio",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/fase/f01",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 42,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 16012,
+        "desborda": false
+      },
+      "pantalla": "fase",
+      "nombre": "Fase",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/fase/f01",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 42,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 9841,
+        "desborda": false
+      },
+      "pantalla": "fase",
+      "nombre": "Fase",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/ruta/de",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 169,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 57844,
+        "desborda": false
+      },
+      "pantalla": "ruta",
+      "nombre": "Ruta",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/ruta/de",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 169,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 34414,
+        "desborda": false
+      },
+      "pantalla": "ruta",
+      "nombre": "Ruta",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/sesion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 16,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 8,
+        "pequenos": 8,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "como-estudiar",
+            "ancho": 109,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "escribir-tarjetas-de-repaso",
+            "ancho": 199,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "hacer-preguntas-buenas",
+            "ancho": 184,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2284,
+        "desborda": false
+      },
+      "pantalla": "sesion",
+      "nombre": "Sesión de estudio",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/sesion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 16,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 8,
+        "pequenos": 8,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "como-estudiar",
+            "ancho": 109,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "escribir-tarjetas-de-repaso",
+            "ancho": 199,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "hacer-preguntas-buenas",
+            "ancho": 184,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "como-leer-un-paper",
+            "ancho": 153,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1816,
+        "desborda": false
+      },
+      "pantalla": "sesion",
+      "nombre": "Sesión de estudio",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/repaso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 8,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2314,
+        "desborda": false
+      },
+      "pantalla": "repaso",
+      "nombre": "Repaso espaciado",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/repaso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 8,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1766,
+        "desborda": false
+      },
+      "pantalla": "repaso",
+      "nombre": "Repaso espaciado",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/pendientes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1555,
+        "desborda": false
+      },
+      "pantalla": "pendientes",
+      "nombre": "Pendientes",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/pendientes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "pendientes",
+      "nombre": "Pendientes",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 65,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 15498,
+        "desborda": false
+      },
+      "pantalla": "buscar",
+      "nombre": "Biblioteca",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 83,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 60,
+        "pequenos": 60,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "Cómo estudiar esto",
+            "ancho": 146,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Cómo leer un paper",
+            "ancho": 150,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Escribir tarjetas de repaso",
+            "ancho": 192,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Fuentes, canales y datos",
+            "ancho": 181,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Formular buenas preguntas",
+            "ancho": 206,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Leer la documentación oficial",
+            "ancho": 219,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 10918,
+        "desborda": false
+      },
+      "pantalla": "buscar",
+      "nombre": "Biblioteca",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar/zzzzqqqq",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1574,
+        "desborda": false
+      },
+      "pantalla": "buscar-vacio",
+      "nombre": "Biblioteca sin resultados",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar/zzzzqqqq",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 25,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1477,
+        "desborda": false
+      },
+      "pantalla": "buscar-vacio",
+      "nombre": "Biblioteca sin resultados",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/mapa",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 468,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 447,
+        "pequenos": 447,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "Cómo estudiar esto",
+            "ancho": 155,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Cómo leer un paper",
+            "ancho": 158,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Escribir tarjetas de repaso",
+            "ancho": 205,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Fuentes, canales y datos",
+            "ancho": 192,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Formular buenas preguntas",
+            "ancho": 220,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Leer la documentación oficial",
+            "ancho": 234,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 30589,
+        "desborda": false
+      },
+      "pantalla": "mapa",
+      "nombre": "Mapa de conocimiento",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/mapa",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 468,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 459,
+        "pequenos": 459,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "Cómo estudiar esto",
+            "ancho": 155,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Cómo leer un paper",
+            "ancho": 158,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Escribir tarjetas de repaso",
+            "ancho": 205,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Fuentes, canales y datos",
+            "ancho": 192,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Formular buenas preguntas",
+            "ancho": 220,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "Leer la documentación oficial",
+            "ancho": 234,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 17676,
+        "desborda": false
+      },
+      "pantalla": "mapa",
+      "nombre": "Mapa de conocimiento",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/glosario",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 485,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 99859,
+        "desborda": false
+      },
+      "pantalla": "glosario",
+      "nombre": "Glosario",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/glosario",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 485,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 47001,
+        "desborda": false
+      },
+      "pantalla": "glosario",
+      "nombre": "Glosario",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/favoritos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 3,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1204,
+        "desborda": false
+      },
+      "pantalla": "favoritos",
+      "nombre": "Favoritos",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/favoritos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 3,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "favoritos",
+      "nombre": "Favoritos",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/notas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 6,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1500,
+        "desborda": false
+      },
+      "pantalla": "notas",
+      "nombre": "Notas",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/notas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 6,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "notas",
+      "nombre": "Notas",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/dudas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 10,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 2,
+        "pequenos": 2,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1560,
+        "desborda": false
+      },
+      "pantalla": "dudas",
+      "nombre": "Dudas",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/dudas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 10,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 2,
+        "pequenos": 2,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "dudas",
+      "nombre": "Dudas",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/progreso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 44,
+        "parrafosLargos": 2,
+        "parrafoMayor": "Cuál de tus respuestas cuenta para la nota que se enseña La mejor — cu"
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": true
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 57,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 9,
+        "pequenos": 9,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "lista de lo que te falta",
+            "ancho": 162,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "lista de lo que te falta",
+            "ancho": 162,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 13534,
+        "desborda": false
+      },
+      "pantalla": "progreso",
+      "nombre": "Progreso",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/progreso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 69,
+        "parrafosLargos": 2,
+        "parrafoMayor": "Cuál de tus respuestas cuenta para la nota que se enseña La mejor — cu"
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 57,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 9,
+        "pequenos": 9,
+        "ejemplos": [
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "lista de lo que te falta",
+            "ancho": 162,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "lista de lo que te falta",
+            "ancho": 162,
+            "alto": 22
+          },
+          {
+            "tag": "a",
+            "texto": "el glosario",
+            "ancho": 78,
+            "alto": 22
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 8839,
+        "desborda": false
+      },
+      "pantalla": "progreso",
+      "nombre": "Progreso",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/informe",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": true
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 4,
+        "pequenos": 4,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2128,
+        "desborda": false
+      },
+      "pantalla": "informe",
+      "nombre": "Informe",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/informe",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 4,
+        "pequenos": 4,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          },
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 13,
+            "alto": 13
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1567,
+        "desborda": false
+      },
+      "pantalla": "informe",
+      "nombre": "Informe",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/laboratorios",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 14,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2383,
+        "desborda": false
+      },
+      "pantalla": "laboratorios",
+      "nombre": "Laboratorios",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/laboratorios",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 14,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2220,
+        "desborda": false
+      },
+      "pantalla": "laboratorios",
+      "nombre": "Laboratorios",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/experimentos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 44,
+        "parrafosLargos": 1,
+        "parrafoMayor": "Ventas mensuales por tienda Clientes y baja Precios diarios de una acc"
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 3,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 36,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 1,
+        "pequenos": 1,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 3558,
+        "desborda": false
+      },
+      "pantalla": "experimentos",
+      "nombre": "Mesa de experimentos",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/experimentos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 69,
+        "parrafosLargos": 1,
+        "parrafoMayor": "Ventas mensuales por tienda Clientes y baja Precios diarios de una acc"
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 3,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 36,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 1,
+        "pequenos": 1,
+        "ejemplos": [
+          {
+            "tag": "input",
+            "texto": "",
+            "ancho": 177,
+            "alto": 21
+          }
+        ]
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2646,
+        "desborda": false
+      },
+      "pantalla": "experimentos",
+      "nombre": "Mesa de experimentos",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/paquetes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1708,
+        "desborda": false
+      },
+      "pantalla": "paquetes",
+      "nombre": "Material sin conexión",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/paquetes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "total": 0,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1399,
+        "desborda": false
+      },
+      "pantalla": "paquetes",
+      "nombre": "Material sin conexión",
+      "ancho": 1280,
+      "erroresVista": []
+    }
+  ]
+}

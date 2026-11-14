@@ -1,0 +1,2625 @@
+{
+  "fecha": "2026-11-13T22:08:20.282Z",
+  "url": "http://127.0.0.1:52049",
+  "prefijo": "despues",
+  "pantallas": [
+    {
+      "ruta": "#/orientacion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 15,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 14,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1712,
+        "desborda": false
+      },
+      "pantalla": "orientacion",
+      "nombre": "Orientación",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/orientacion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 15,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 14,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1396,
+        "desborda": false
+      },
+      "pantalla": "orientacion",
+      "nombre": "Orientación",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/plan",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 66,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 66,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 9337,
+        "desborda": false
+      },
+      "pantalla": "plan",
+      "nombre": "Plan de estudio",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/plan",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 66,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 66,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 6013,
+        "desborda": false
+      },
+      "pantalla": "plan",
+      "nombre": "Plan de estudio",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/fase/f01",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 42,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 42,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 15559,
+        "desborda": false
+      },
+      "pantalla": "fase",
+      "nombre": "Fase",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/fase/f01",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 42,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 42,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 9222,
+        "desborda": false
+      },
+      "pantalla": "fase",
+      "nombre": "Fase",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/ruta/de",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 169,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 169,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 56107,
+        "desborda": false
+      },
+      "pantalla": "ruta",
+      "nombre": "Ruta",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/ruta/de",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [
+          19,
+          19,
+          19
+        ],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 169,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 169,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 31936,
+        "desborda": false
+      },
+      "pantalla": "ruta",
+      "nombre": "Ruta",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/sesion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 16,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 15,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2264,
+        "desborda": false
+      },
+      "pantalla": "sesion",
+      "nombre": "Sesión de estudio",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/sesion",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 16,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 15,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1796,
+        "desborda": false
+      },
+      "pantalla": "sesion",
+      "nombre": "Sesión de estudio",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/repaso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 8,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 8,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2277,
+        "desborda": false
+      },
+      "pantalla": "repaso",
+      "nombre": "Repaso espaciado",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/repaso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 8,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 8,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1766,
+        "desborda": false
+      },
+      "pantalla": "repaso",
+      "nombre": "Repaso espaciado",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/pendientes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 5,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1508,
+        "desborda": false
+      },
+      "pantalla": "pendientes",
+      "nombre": "Pendientes",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/pendientes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 5,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "pendientes",
+      "nombre": "Pendientes",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 65,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 65,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 14567,
+        "desborda": false
+      },
+      "pantalla": "buscar",
+      "nombre": "Biblioteca",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 83,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 83,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 10787,
+        "desborda": false
+      },
+      "pantalla": "buscar",
+      "nombre": "Biblioteca",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar/zzzzqqqq",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 7,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1509,
+        "desborda": false
+      },
+      "pantalla": "buscar-vacio",
+      "nombre": "Biblioteca sin resultados",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/buscar/zzzzqqqq",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 25,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 25,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1345,
+        "desborda": false
+      },
+      "pantalla": "buscar-vacio",
+      "nombre": "Biblioteca sin resultados",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/mapa",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 468,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 468,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 30596,
+        "desborda": false
+      },
+      "pantalla": "mapa",
+      "nombre": "Mapa de conocimiento",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/mapa",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 468,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 468,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 17617,
+        "desborda": false
+      },
+      "pantalla": "mapa",
+      "nombre": "Mapa de conocimiento",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/glosario",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 485,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 485,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 94751,
+        "desborda": false
+      },
+      "pantalla": "glosario",
+      "nombre": "Glosario",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/glosario",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 485,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 485,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 43626,
+        "desborda": false
+      },
+      "pantalla": "glosario",
+      "nombre": "Glosario",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/favoritos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 3,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 3,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1165,
+        "desborda": false
+      },
+      "pantalla": "favoritos",
+      "nombre": "Favoritos",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/favoritos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 3,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 3,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "favoritos",
+      "nombre": "Favoritos",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/notas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 6,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 6,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1475,
+        "desborda": false
+      },
+      "pantalla": "notas",
+      "nombre": "Notas",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/notas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 6,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 6,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "notas",
+      "nombre": "Notas",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/dudas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 10,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 10,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1502,
+        "desborda": false
+      },
+      "pantalla": "dudas",
+      "nombre": "Dudas",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/dudas",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 10,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 10,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1297,
+        "desborda": false
+      },
+      "pantalla": "dudas",
+      "nombre": "Dudas",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/progreso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 44,
+        "parrafosLargos": 2,
+        "parrafoMayor": "Cuál de tus respuestas cuenta para la nota que se enseña La mejor — cu"
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": true
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 57,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 56,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 13526,
+        "desborda": false
+      },
+      "pantalla": "progreso",
+      "nombre": "Progreso",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/progreso",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 69,
+        "parrafosLargos": 2,
+        "parrafoMayor": "Cuál de tus respuestas cuenta para la nota que se enseña La mejor — cu"
+      },
+      "tablas": [
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 57,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 56,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 8821,
+        "desborda": false
+      },
+      "pantalla": "progreso",
+      "nombre": "Progreso",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/informe",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": true
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 7,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2134,
+        "desborda": false
+      },
+      "pantalla": "informe",
+      "nombre": "Informe",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/informe",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7,
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 5,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 7,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 7,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1573,
+        "desborda": false
+      },
+      "pantalla": "informe",
+      "nombre": "Informe",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/laboratorios",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 14,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 14,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2204,
+        "desborda": false
+      },
+      "pantalla": "laboratorios",
+      "nombre": "Laboratorios",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/laboratorios",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 14,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 14,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2081,
+        "desborda": false
+      },
+      "pantalla": "laboratorios",
+      "nombre": "Laboratorios",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/experimentos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 44,
+        "parrafosLargos": 1,
+        "parrafoMayor": "Ventas mensuales por tienda Clientes y baja Precios diarios de una acc"
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 3,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 36,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 36,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 3005,
+        "desborda": false
+      },
+      "pantalla": "experimentos",
+      "nombre": "Mesa de experimentos",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/experimentos",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 69,
+        "parrafosLargos": 1,
+        "parrafoMayor": "Ventas mensuales por tienda Clientes y baja Precios diarios de una acc"
+      },
+      "tablas": [
+        {
+          "columnas": 2,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 4,
+          "desborda": false,
+          "apilada": false
+        },
+        {
+          "columnas": 3,
+          "desborda": false,
+          "apilada": false
+        }
+      ],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 36,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 0
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 36,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 2330,
+        "desborda": false
+      },
+      "pantalla": "experimentos",
+      "nombre": "Mesa de experimentos",
+      "ancho": 1280,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/paquetes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          34
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 4,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1675,
+        "desborda": false
+      },
+      "pantalla": "paquetes",
+      "nombre": "Material sin conexión",
+      "ancho": 390,
+      "erroresVista": []
+    },
+    {
+      "ruta": "#/paquetes",
+      "titulo": "Data School",
+      "escala": {
+        "h1": [
+          43.5
+        ],
+        "h2": [
+          24.7
+        ],
+        "h3": [],
+        "h4": []
+      },
+      "medida": {
+        "capacidad": 0,
+        "parrafosLargos": 0,
+        "parrafoMayor": ""
+      },
+      "tablas": [],
+      "codigos": [],
+      "anclas": {
+        "sinId": 0,
+        "duplicados": [],
+        "margenes": [
+          80
+        ]
+      },
+      "controles": {
+        "total": 5,
+        "tapados": 0,
+        "ejemplos": []
+      },
+      "estados": {
+        "error": 0,
+        "vacio": 1
+      },
+      "contraste": {
+        "fallos": 0,
+        "ejemplos": []
+      },
+      "objetivos": {
+        "medidos": 4,
+        "pequenos": 0,
+        "ejemplos": []
+      },
+      "recortes": {
+        "total": 0,
+        "ejemplos": []
+      },
+      "jerarquia": {
+        "h1": 1,
+        "saltos": []
+      },
+      "pagina": {
+        "alto": 1365,
+        "desborda": false
+      },
+      "pantalla": "paquetes",
+      "nombre": "Material sin conexión",
+      "ancho": 1280,
+      "erroresVista": []
+    }
+  ]
+}
