@@ -313,3 +313,42 @@ la siguiente. La marca pasa a ser determinista (fecha opcional con `SOURCE_DATE_
 **HTTP 200**; y los **tres tamaños tipográficos en la foto publicada**: H1 **34/43,5 px** ·
 H2 **24,7 px** · H3 **19 px** en portada, índice y P20. Salida literal en
 `INFORMES/cierre-publicacion-2026-11-14.md` y `INFORMES/tipografia-publica.json`.
+
+
+## 11. Recursos de diseño y revisión de Codex por CLI (2026-11-14)
+
+**Método.** Leídas `indice/GUIA-UI.md` y `indice/RECETAS-UI.md` (familia **F · Documentación o guía**).
+Captura de viewport **390×844** de la ficha P20 (`INFORMES/capturas-portada-codex/ui-390.png`) pasada por
+`codex exec --sandbox read-only -i capturas/ui-390.png` (codex-cli 0.165.0, modelo `gpt-6.1-sol`).
+Cada hallazgo se contrastó **midiendo la URL publicada** antes de aceptarlo.
+
+### 11.1 Familia F: lo que pide y lo que hay
+
+| Pieza obligatoria | Estado medido | Evidencia |
+|---|---|---|
+| Índice navegable | **sí** | índice de 63 proyectos |
+| Búsqueda | **sí** | «Buscar» en cabecera y barra inferior |
+| Copiar código con un clic | **sí** | **1.478** botones `class="copiar"` en el artefacto (`todo.html`, 2.424 `<pre>`) |
+| Bloques de código sin corte horizontal | **sí** | indicador «desliza →» (puerta de tipografía) |
+| Navegación anterior/siguiente | **no en la ficha** | P20: **0** enlaces «anterior», **0** «siguiente», **0** `rel=prev/next` |
+| Marca de qué versión documenta | **no** | **0** marcas de versión en el documento |
+
+### 11.2 Los 3 hallazgos de Codex sobre la captura de 390
+
+| # | Hallazgo | Medición en la URL publicada | Veredicto |
+|---|---|---|---|
+| 1 | La apertura retrasa el resultado consultable (proponía reducir el H1) | Tabla en **y=675** con **2 de 3** filas visibles a 844 | **Cierto lo medido, remedio rechazado**: el H1 de **34 px a 390** es contrato certificado en esta misma tanda; bajarlo por un viewport rompe la escala. Sin cambio |
+| 2 | Los metadatos parten `futbol-partidos.csv` | El `<code>` ocupa **2** rectángulos (parte por el guion) | **Aplicado**: `nowrap` en `.datos-ejemplo-rotulo code` → **1** rectángulo, píldora de **332 px**, sin desborde (`scrollWidth === clientWidth`) |
+| 3 | La barra inferior no marca el destino actual | `aria-current` nulo en §Plan/◈Repaso/▤Progreso/⌕Buscar **en P20**; en `#/plan` sí marca «Plan» y «§Plan» | **Descartado**: ninguna de las cuatro opciones corresponde a una ficha, así que no hay destino que marcar; el mecanismo existe y funciona |
+
+**No evaluable desde una captura estática** (lo declara el propio Codex y se confirma): si la barra
+tapa contenido al final del scroll (ya medido aparte: `tapado=false`), contraste exacto, foco y
+nombres accesibles (cubiertos por otras puertas) y la estructura de la tabla completa.
+
+**Pendientes con motivo, no aplicados en este paso:** «anterior/siguiente» en fichas y marca de
+versión. Los dos piden una decisión de producto (qué secuencia y qué versión se declara), no un
+parche de CSS; quedan medidos para el paso siguiente.
+
+**Efecto del cambio:** publicado `36b75b0`, **8/8** byte a byte, **HTTP 200**, la escala
+H1 34/43,5 · H2 24,7 · H3 19 px sigue verde en las tres pantallas y los 5 criterios de la portada
+siguen en verde.
