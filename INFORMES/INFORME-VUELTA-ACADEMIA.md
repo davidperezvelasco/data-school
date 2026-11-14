@@ -478,3 +478,21 @@ color; tres KPIs nuevos y el CSV de vueltas publicado y enlazado.
 en la ficha: contarlos como adelantamientos sería atribuirse de más.
 
 **Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
+
+
+### F1, tercera pasada: el proceso se reconstruye desde la fuente (`c73f42d`)
+
+Un portafolio no pide solo «datos y proceso»: pide que se pueda rehacer. El script del proyecto gana el
+modo **`--descargar`**, que baja resultados, paradas y las catorce páginas de tiempos de vuelta de
+Jolpica y escribe los tres CSV.
+
+**La prueba, que es lo que vale:** después de re-descargar desde la API, los tres ficheros tienen el
+**mismo `sha256`** que antes —resultados `551254758b0d`, paradas `de97f1e9c7d8`, vueltas
+`f3ffc8733ba7`—. Es decir: el dato se reconstruye desde cero y sale idéntico, no una copia guardada.
+
+**Dos cosas que hubo que resolver al hacerlo:** la API pagina por *tiempos* (100 por página, cinco
+vueltas) y en algún offset devuelve una página sin carreras, así que el script usa acceso seguro y una
+pausa de 200 ms entre peticiones.
+
+**En la ficha:** el proceso pasa a **6 pasos** (incluye bajar la serie) y el aprendizaje suma dos
+lecciones —cómo pagina una API y que «reproducible» se demuestra, no se promete—.
