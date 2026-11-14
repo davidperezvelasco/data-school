@@ -43,3 +43,32 @@ Publicado en `https://erdeivih.github.io/data-school-site/` (deploy verde, HTTP 
    por el término inglés.
 
 Cada uno tiene su criterio de aceptación en `ESPECIFICACION.md`; no se han marcado como hechos.
+
+
+## Paso 2 · Buscador con estados, portada sin lateral y etiquetas (2026-11-14)
+
+**Buscador en la cabecera con sus cuatro estados**, probados en la URL publicada forzando la red:
+
+| Estado | Texto que se ve | Cómo se provocó |
+|---|---|---|
+| Vacío (campo con foco) | «Escribe un concepto, una etiqueta o una fórmula.» | foco sin escribir |
+| Cargando | «Cargando el índice completo… Mientras tanto, se busca por título.» | índice retrasado 2,5 s |
+| Sin resultados | «Nada para «zzzqqqxxx».» + glosario y plan | consulta inventada |
+| Error | «No se ha podido cargar el índice completo…» + **Reintentar** | petición de `datos/busqueda.js` abortada |
+
+Medidas a **390×844**: cabecera **101 px** (≤112), campo **44 px** de alto y **358 px** de ancho,
+**0** desbordamiento horizontal. A **1280×900**: cabecera **56 px**, desplegable **476 px** (≥28rem),
+25 resultados. Además: `aria-live` en la caja, `role="combobox"` y `aria-expanded` en el campo, y un
+contador de petición para que **una respuesta vieja no se pinte** como si fuera la consulta actual.
+
+**La portada manda y el árbol se calla.** Medido a 1280: lateral **oculto** en `#/`, `#/temario` y
+`#/proyectos`; **visible** dentro de la lección (`#/proyectos/P20`), donde sí sitúa. El contenido se
+centra a 60rem para conservar la medida de lectura al ganar los 320 px del lateral: la puerta de
+tipografía sigue en **70/70**.
+
+**Anglicismos de etiquetas: 0.** Auditadas **51** etiquetas de interfaz (cabecera, pie, títulos de
+sección y botones) en tres vistas: ninguna con término inglés. Los dos que aparecían eran títulos de
+proyecto, y se han traducido: «scikit-learn: un proceso que no se autoengaña» y «Cuadro de mando de
+cartera: asignación, riesgo y referencia».
+
+**Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y los 5 criterios de portada en verde.
