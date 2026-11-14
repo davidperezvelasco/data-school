@@ -261,6 +261,18 @@ porque la medición también se corrige, no solo el código.
 **viewport** en `INFORMES/capturas-portada-codex/`; JSON `portada-antes.json` y `portada-despues.json`).
 Lo que no aguantó la medición se documenta, no se aplica.
 
+### 10.1 Balance de los 5 hallazgos (uno por línea)
+
+| # | Veredicto | Medición antes → después | Por qué |
+|---|---|---|---|
+| 1 | **Aplicado** | 4 cifras → **0**; CTA y 512–608 → **481–578** (ventana de 844) | La frase sí encadenaba cifras; el CTA **no** estaba fuera de la pantalla, así que se corrigió la frase y no se tocó el CTA |
+| 2 | **Aplicado** | 6 tarjetas · 1.292 px → **3 · 751 px** (**−41,9 %**) | Criterio «≥40 % más corta» cumplido con 3 tarjetas + enlace al catálogo completo |
+| 3 | **Aplicado** | 0 → **3/3** tarjetas con objetivo | Objetivo de una línea (primera proposición del resumen) antes del botón |
+| 4 | **Aplicado** | 2 enlaces <44 px (CV 18×44 y uno invisible 0×0) → **0**; solapes 0 → **0**; 21 enlaces | Pie en columna, 44 px de alto y ancho completo |
+| 5 | **Descartado: falso positivo** | Al final del scroll: último enlace legal («Términos») termina en y=768 y la barra inferior empieza en y=790 → **22 px de hueco**, `tapado=false`, `scrollMaximo=true` | El «corte» solo existe en la captura de **página completa** con la barra fija pintada encima del pie; en el navegador no se produce. No se cambia CSS por un artefacto; se cambia el método: capturas de revisión de **viewport 390×844** |
+
+**Falso positivo, con nombre y número:** el hallazgo **5**. Los hallazgos **1–4** eran ciertos y están aplicados. El sexto («la marca y el menú aparecen después de los paquetes»), que ya descartaste tú, es el mismo artefacto: en el DOM la cabecera va antes y la captura de viewport lo confirma.
+
 | # | Hallazgo | Antes (medido) | Cambio | Después (criterio) |
 |---|---|---|---|---|
 | 1 | El párrafo encadena cifras y empuja el CTA | **4 cifras** en la frase; el CTA **sí** cabía en la primera pantalla (y 512–608 de 844) | Frase de propuesta sin cifras; las cifras pasan al temario (`#/plan`: «El temario completo: 459 fichas · 8 laboratorios · 63 proyectos · 63 paquetes») | **0 cifras**; CTA visible (y 481–578) |
