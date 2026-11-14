@@ -112,3 +112,37 @@ los 5 criterios de portada. Nada se publicó sin volver a medir.
    historial con fechas.
 
 **5 · Relación inversa tema → proyecto** (`09bf4d7` o el commit de esta pieza). La ficha del tema estrena «Lo aplicarás en», con hasta 4 proyectos que lo usan, leídos de `rutaAprendizaje`; «Relacionados» pasa a lista sin separadores. Cobertura medida y honesta: «Pandas: fundamentos» → **4 proyectos**; en una muestra de **12** conceptos tempranos, **0** tenían proyecto asociado, así que el bloque no aparece. No se inventa la relación que no está en los datos.
+
+
+## Sesión autónoma 2 (2026-11-14) — tres piezas más
+
+**6 · «Cómo funciona» y cada nivel a su nivel** (`a09b6d2`). La portada estrena tres pasos —
+**Aprende → Practica → Demuestra**— con enlace a temario, laboratorios y proyectos. Las tarjetas de
+nivel dejan de ir todas al mismo sitio: `#/temario/basico|intermedio|avanzado` salta a la sección de
+ese nivel (la ruta va sin tildes y el id las lleva: `nivel-básico`).
+
+Medido a 390×844: tres pasos visibles, tres `href` distintos, y al entrar por `#/temario/basico` la
+sección queda en `top=152` con `scrollY=370`.
+
+**7 · Seis títulos con inglés suelto, a español con glosa** (`bc6b15e`). Auditoría de **320** títulos
+de proyecto: los que tenían término inglés sin explicar pasan a español con el original entre
+paréntesis, que es la regla de la especificación: «Datos en flujo (streaming)», «Montar el flujo de
+datos (pipeline)», «Entrenar el potenciado de modelos (boosting)», «Procesamiento de lenguaje (NLP)»,
+«Clasificar con vectores semánticos (embeddings)», «Modelos de lenguaje por dentro (LLM)».
+Resultado: **0** términos ingleses sin glosa real (el único que marca la regex es «tokenizador», que
+ya es español).
+
+**8 · El cuaderno recuerda con fechas** (`0fb4a44`). El progreso guardaba `ts` en cada escritura y no
+se enseñaba: era un contador sin memoria. «Mi progreso» lista ahora las **5** últimas fichas con su
+fecha, avisa de que se guarda en este navegador y, sin historial, lo dice en vez de quedarse en
+blanco. Medido a 390: «Pandas: fundamentos · 14 nov 2026».
+
+**Puertas tras cada paso:** 8/8 byte a byte, HTTP 200, tipografía **70/70** y portada **5/5**. Sin
+`git diff` de binarios: solo `--stat` y comprobaciones de estado.
+
+### Lo que queda, por orden
+
+1. **Traducción del resto del contenido** (fases y conceptos): mismo criterio, por lotes y con
+   sinónimos para no perder la búsqueda en inglés.
+2. **Filtro por nivel en el temario** para quien llega sabiendo dónde está.
+3. **Más relaciones tema ↔ proyecto**: donde hoy sale el hueco, es trabajo editorial, no un parche.
