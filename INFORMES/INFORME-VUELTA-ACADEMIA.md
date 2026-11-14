@@ -508,3 +508,32 @@ captura de cualquier proyecto, para que las tres se hagan igual y no a mano.
 
 Cuatro PNG en `INFORMES/capturas-proyectos/` (390 y 1280, arranque y ficha completa), con la grafica de
 posiciones del podio vuelta a vuelta.
+
+
+## 3 · Fútbol — cerrado (`0618202`)
+
+**Datos reales de Castilla y León** del proyecto **FACYLF** (`F:/Proyectos/facylf`, commit `78226b2`).
+De los 9 dosieres de club, se usan **6 con grupo de Salamanca** y se excluyen 3 de otras federaciones
+(el dosier grande, 1.064 goles, era de *Grup 7*). **Deduplicación:** el mismo gol aparece en el dosier
+de los dos equipos, así que se descartan **86 repetidos** (partido + minuto + lado) y quedan
+**162 goles en 35 partidos** con al menos un gol.
+
+**Hallazgo:** **4,63 goles por partido**; **59,3 %** los marca el local; el tramo **60-75** es el que más
+acumula (32 goles) y el **0-15** el que menos (20). Equipos: Villamayor y Unionistas «C», 24 cada uno.
+
+**Sin datos personales:** solo equipo, minuto y lado; no se guardan nombres de jugadores.
+
+**Tres honestidades en la ficha, y son la mitad del proyecto:** que el mismo gol venía dos veces (sin
+deduplicar la cuenta salía un 53 % más alta), que **solo existen partidos con gol** (los 0-0 no están en
+la fuente) y que **con 35 partidos no se generaliza**.
+
+**Ficha:** `#/caso/futbol` con los seis apartados, muestra del dato, diccionario, CSV y script
+descargables. Capturas a 390 y 1280 en `INFORMES/capturas-proyectos/`.
+
+### Los tres proyectos, cerrados
+
+| Proyecto | Datos | Hallazgo principal | Commit |
+|---|---|---|---|
+| Finanzas | PVPC de REE, 2.184 horas (Q1 2024) | mover el consumo a la hora barata: −26,7 % de energía | `446a197` |
+| Fórmula 1 | GP de España 2024, 20 pilotos, 30 paradas, 1.309 vueltas | Verstappen desde la 2.ª; Norris, vuelta rápida; 5 cambios de líder | `2ba8ffb` + `0922586` |
+| Fútbol | FACYLF, 162 goles de Salamanca | 4,63 goles por partido, 59,3 % del local, tramo 60-75 el más cargado | `0618202` |
