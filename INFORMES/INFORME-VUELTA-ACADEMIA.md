@@ -789,3 +789,40 @@ y 1280: **44 PNG** en total.
 | 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
 | 10 | Texto | 100 % de acierto = corpus demasiado fácil | `b6ee276` |
 | 11 | Sensores | 8 / 18 / 0 según el detector | `9c1c41c` |
+
+
+## 12 · Ciclismo — cerrado (`324ab69`)
+
+**Pregunta:** ¿qué perfil de etapa separa más? Y antes: ¿se puede calcular la velocidad con estos datos?
+
+**Datos:** `etapas-ciclismo`, **21 etapas × 20 corredores = 420 filas**; sintético del portal con semilla
+**20261106** y CC0.
+
+**Hallazgo doble.** Primero, la unidad: 161 km en 444 unidades daría **1.449 km/h**, así que el campo
+`tiempo_s` **no son segundos reales**; no se calcula velocidad. Segundo, con lo que sí es comparable:
+la **montaña separa más** —**36,1 %** de diferencia relativa con el último, frente al **26,4 %** del
+llano y **27,4 %** del perfil medio—. La general, por suma de tiempos (válida porque comparten unidad):
+**corredor-12 (9.788)** por delante de corredor-18 (9.910).
+
+**La ficha lo dice en el paso 1 del proceso:** comprobar la unidad antes de derivar nada. No es un
+detalle: un km/h inventado arrastra todo el análisis.
+
+**Ficha:** `#/caso/ciclismo` con los seis apartados, 8 barras, CSV y script descargables. Capturas a 390 y
+1280: **48 PNG** en total.
+
+### Los doce proyectos
+
+| # | Proyecto | Hallazgo | Commit |
+|---|---|---|---|
+| 1 | Finanzas | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
+| 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
+| 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
+| 10 | Texto | 100 % de acierto = corpus demasiado fácil | `b6ee276` |
+| 11 | Sensores | 8 / 18 / 0 según el detector | `9c1c41c` |
+| 12 | Ciclismo | montaña 36,1 % vs llano 26,4 % · la unidad miente | `324ab69` |
