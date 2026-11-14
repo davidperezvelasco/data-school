@@ -848,3 +848,19 @@ doce enlaces, generada desde `PANELES`, y `PORTFOLIO.md` lista los doce ids con 
 
 **4 · F1 con el mismo tratamiento** (`849f6e3`). Titular «Gran Premio de España 2024» en **2 líneas**
 (78 px), **0 tapados**, capturas regeneradas y ficha enlazada desde el portfolio.
+
+
+### F1 con el estándar de finanzas (`f780520`)
+
+Las dos correcciones de finanzas siguen verificadas tras los cambios: h1 **1 línea** («La factura de la
+luz»), **0 textos** bajo la barra y reserva de **64 px**; URL **HTTP 200** en `/#/caso/finanzas`.
+
+F1 recibe el tratamiento completo:
+
+- **«Reproducirlo en tres pasos»**: descargar el script, `node proyecto-f1.mjs --descargar`, y comparar
+  los `sha256` de los tres CSV.
+- **Análisis nuevo que no estaba**: lo que cuesta una parada en tiempo de vuelta. La vuelta de entrada
+  pierde **4,9 s** y la de salida **18,7 s** frente a la mediana del piloto; **coste neto 23,6 s**, del
+  mismo orden que los **22,73 s** de paso por el pit lane. Con 30 paradas y 1.309 vueltas.
+- Titular en **2 líneas**, **0 tapados**, capturas regeneradas y ficha enlazada desde `#/portfolio`
+  (`/#/caso/f1`, HTTP 200).
