@@ -325,3 +325,42 @@ partidos), app/WhatsApp (2.000 eventos) y finanzas (4.000 cotizaciones). Los cua
 compilar desde el CSV del portal y enseñan su `sha256`.
 
 **Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
+
+
+## Encargo grande: tres proyectos con ficha de portafolio (2026-11-14)
+
+David elige tres proyectos de datos hechos de verdad, cada uno con la ficha que piden los
+portafolios: **pregunta → datos y fuente → proceso paso a paso → hallazgo → qué he aprendido →
+conceptos usados**. Se empieza por finanzas.
+
+### 1 · Finanzas — cerrado (`4af174e`)
+
+**Pregunta:** ¿cuánto pesa en la factura de la luz *cuándo* se gasta, y no solo cuánto?
+
+**Datos:** `precios-luz.csv` (1.440 filas, 60 días × 24 h, licencia CC0-1.0), con precio, demanda,
+viento y sol por hora. La ficha enseña el `sha256` del fichero.
+
+**Proceso:** cargar y validar que son 60 × 24 horas → agregar por mes y por hora → comparar media y
+mediana → simular ${270} kWh al mes a precio medio y a la hora más barata → buscar la causa en la
+producción solar y eólica.
+
+**Hallazgo:** precio medio **43,72** y mediana **44,28** EUR/MWh; hora más barata **13:00 (18,76)** y
+más cara **20:00 (77,5)** — el precio se multiplica por **4,1** entre una y otra. Con 270 kWh, el
+coste de energía pasa de **11,80** a **5,07 EUR**: **57 % menos** sin gastar un kilovatio menos. La
+causa: correlación **−0,79** con el sol y −0,10 con el viento.
+
+**Aprendizaje:** agregar no es sumar; la media necesita la mediana al lado; correlación no es causa;
+y un resultado se cuenta con su límite (energía, no factura total).
+
+**Ficha:** `#/caso/finanzas`, con los seis apartados y el panel dentro; enlazada desde `#/paneles`.
+
+**Fallo propio:** la primera versión de la ficha usaba un `kpi()` que era local de la vista de
+paneles, así que la página decía «No se ha podido cargar». Se detectó abriendo la ruta, no leyendo
+el cambio.
+
+### 2 y 3 · Pendientes, con los datos ya localizados
+
+- **F1:** `telemetria-f1.csv` y `f1-clasificacion.csv` ya están en el portal; la ficha irá sobre
+  tiempos, paradas y posiciones.
+- **Fútbol:** los datos reales de Castilla y León están en **`F:/Proyectos/facylf`**
+  (`metricas-facylf.json`), que es lo que pide el encargo para enlazar con el proyecto propio.
