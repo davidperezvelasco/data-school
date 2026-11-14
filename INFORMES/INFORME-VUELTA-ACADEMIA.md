@@ -457,3 +457,24 @@ descargable (`descargas/proyecto-f1.mjs`) que reproduce las cifras. Enlazada des
 
 **Lo que se corrigió al medir:** la media de paradas salía con tres decimales en el panel y la
 duración se podía leer como «tiempo parado». Las dos cosas se arreglaron antes de cerrar.
+
+
+### F1, segunda pasada: la serie de vueltas (`0922586`)
+
+El encargo pedía «series temporales y contar una carrera»; lo que había era una foto (parrilla, final,
+paradas) y no una serie. Ahora sí:
+
+**Datos:** **1.309 tiempos de vuelta** con la posición de cada piloto en cada vuelta, del mismo GP de
+España 2024 de Jolpica. La API pagina por *tiempos*, no por vueltas —100 tiempos por página, cinco
+vueltas—, así que se descargó en 14 peticiones y se dedujo por número de vuelta.
+
+**Cifras:** vuelta rápida de **Norris (77,115 s, vuelta 51)**, **5 cambios de líder** en 66 vueltas, y
+el ganador con media **80,315 s** y desviación **3,33 s** (consistencia, no solo velocidad).
+
+**Ficha:** gráfica SVG de la **posición del podio vuelta a vuelta**, con leyenda por nombre y no solo por
+color; tres KPIs nuevos y el CSV de vueltas publicado y enlazado.
+
+**Honestidad estadística:** los **204 cambios de posición** incluyen los que provoca una parada. Se dice
+en la ficha: contarlos como adelantamientos sería atribuirse de más.
+
+**Puertas:** 8/8 byte a byte, HTTP 200 y tipografía 70/70.
