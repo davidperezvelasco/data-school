@@ -503,3 +503,8 @@ lecciones —cómo pagina una API y que «reproducible» se demuestra, no se pro
 Captura del proyecto en `INFORMES/capturas-proyectos/`: **390 y 1280**, primera pantalla (con
 `scrollY` comprobado a 0) y **ficha completa**. El script `scripts/capturar-proyecto.mjs` repite la
 captura de cualquier proyecto, para que las tres se hagan igual y no a mano.
+
+### F1 cerrado con captura (`1c4df2d`)
+
+Cuatro PNG en `INFORMES/capturas-proyectos/` (390 y 1280, arranque y ficha completa), con la grafica de
+posiciones del podio vuelta a vuelta.
