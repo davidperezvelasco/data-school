@@ -433,3 +433,27 @@ ventana de tres horas empieza a las **3:00** y sale un **25,8 %** por debajo de 
    57 % de ahorro) frente al real (2,1×, 26,7 %). Eso también es una lección de portafolio.
 
 **Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
+
+
+### 2 · Fórmula 1 — cerrado (`2ba8ffb`)
+
+**Datos reales del Gran Premio de España 2024** (Barcelona, 23 de junio): 20 pilotos y **30 paradas**,
+descargados de **Jolpica-F1** (espejo del proyecto Ergast), con fichero de fuente —URLs, fecha de
+consulta y licencia— y los valores sin modificar. Dos CSV: resultados (parrilla, posición, puntos,
+vueltas, estado) y paradas (vuelta y duración).
+
+**Proceso:** descargar dos tablas del mismo GP → unirlas por piloto → calcular posiciones ganadas
+(parrilla − final, excluyendo la salida desde el pit lane) → agregar paradas por piloto → comparar la
+posición media según el número de paradas.
+
+**Hallazgo:** gana **Verstappen desde la 2.ª plaza**, con podio de Norris y Hamilton. La parada más
+rápida es la de **Pérez (21,464 s)** y la media del fin de semana es **22,73 s** —tiempo en el pit
+lane, no el tiempo parado—. **Pérez gana 3 posiciones** y **Bottas pierde 4**. Los diez pilotos que
+pararon una vez acabaron de media en la **8,7**; los diez que pararon dos, en la **12,3**: se presenta
+como relación, no como causa, porque el coche rápido también es el que menos para.
+
+**Ficha:** `#/caso/f1` con los seis apartados, muestra del dato, diccionario de columnas y script
+descargable (`descargas/proyecto-f1.mjs`) que reproduce las cifras. Enlazada desde `#/paneles`.
+
+**Lo que se corrigió al medir:** la media de paradas salía con tres decimales en el panel y la
+duración se podía leer como «tiempo parado». Las dos cosas se arreglaron antes de cerrar.
