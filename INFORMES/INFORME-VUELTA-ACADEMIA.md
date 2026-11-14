@@ -250,3 +250,31 @@ buscador estrena reintento único (`6753d7b`) para no confundir un CDN lento con
 2. **Paneles de los otros proyectos** (fútbol, app, finanzas) con el mismo patrón: calcular al
    compilar y pintar sin cifras a mano.
 3. **Simulacro cronometrado** separado del entrenamiento, con resultado por bloque.
+
+
+## Segundo bloque: práctica, paneles y niveles (2026-11-14, tarde)
+
+**1 · Compromiso antes de revelar** (`bb2ecc2`). Es la primera regla que pedía Claude para la
+práctica: en un supuesto abierto, leer la solución y decir «lo sabía» no demuestra nada. Cada
+`:::practica` pide ahora **40 caracteres** antes de abrir la solución, guarda lo escrito en el
+navegador y lo restaura al volver. Medido en `#/c/calidad-de-datos`: bloqueada a 0/40, el clic no
+abre y avisa; con 40+ se desbloquea; tras recargar, el texto sigue ahí.
+
+**2 · Segundo proyecto ejecutado: fútbol** (`4353ae1`). `scripts/paneles.mjs` calcula ahora también
+`futbol-partidos` (380 filas): **717 goles, 1,89 por partido**, gana el local **174**, empate **114**,
+visitante **92**, y **goles − xG** en el total; los seis equipos con más goles van en barras. La vista
+`#/paneles` pinta los dos paneles y cada ficha enlaza el suyo. Medido a 390: 6 KPIs, 6 barras, 0
+desborde.
+
+**3 · Temario con objetivo y requisitos** (`dd490d3`). Cada nivel dice qué se aprende y qué hace
+falta antes: *Básico* (81) → leer y escribir datos con SQL y pandas y medir si un dato es fiable;
+*Intermedio* (183) → plantear una pregunta, elegir el método y comprobarlo; *Avanzado* (195) → llevar
+un modelo a producción y defenderlo. El texto es criterio editorial; las cifras siguen saliendo del
+catálogo.
+
+**Fallo propio, para el registro:** al convertir `$$(".practica")` en el cableado, el reemplazo de
+JavaScript interpretó `$$` como escape y dejó `$(".practica")`, que reventaba las fichas con
+«`$(...).forEach is not a function`». Se detectó midiendo la página, no leyendo el cambio. Arreglado
+con una función de reemplazo.
+
+**Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
