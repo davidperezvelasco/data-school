@@ -682,3 +682,37 @@ script descargables. Capturas a 390 y 1280: **32 PNG** en total.
 | 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
 | 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
 | 8 | Fraude | la mejor alarma ahorra 2.360 €; la intuitiva pierde 1.105 € | `4d31bbe` |
+
+
+## 9 · Tenis — cerrado (`8dcbe9e`)
+
+**Pregunta:** ¿cuánto pesa el saque y existe la racha?
+
+**Datos:** `tenis-puntos`, **600 puntos de 10 partidos** en tres superficies; sintético del portal con
+semilla **20261107** y CC0.
+
+**Hallazgo:** el sacador gana el **58,2 %** de los puntos (dura **60,8 %**, hierba 57,2 %, tierra
+**55,6 %**). Y la racha **no aparece**: repetir el ganador del punto anterior ocurre el **48,8 %** de las
+veces —menos que una moneda— y el sacador gana **más después de perder** un punto (**63,1 %**, n=198)
+que después de ganarlo (**57,1 %**, n=282). Los puntos que se lleva el resto duran más (**8,09 s**
+frente a 7,57).
+
+**La lección:** una probabilidad condicionada sola no dice nada; 57 % y 63 % solo significan algo contra
+el 58 % de base. Y el orden importa: sin agrupar por juego, «el punto anterior» no existe.
+
+**Ficha:** `#/caso/tenis` con los seis apartados, 3 barras por superficie, CSV y script descargables.
+Capturas a 390 y 1280: **36 PNG** en total.
+
+### Los nueve proyectos
+
+| # | Proyecto | Hallazgo | Commit |
+|---|---|---|---|
+| 1 | Finanzas | −26,7 % de energía moviendo la hora | `446a197` |
+| 2 | F1 | Verstappen desde la 2.ª · 5 cambios de líder | `2ba8ffb` |
+| 3 | Fútbol | 4,63 goles/partido · 59,3 % del local | `0618202` |
+| 4 | App | embudo 14,8 % · pago 4,6 % | `a3387b0` |
+| 5 | Ventas | total +5,8 % vs media/día +13,1 % | `0c3f6f0` |
+| 6 | Abandono | reclamaciones 0→13 % · 3→87 % | `79255c6` |
+| 7 | Crédito | exactitud 74,7 % < 91 % trivial | `4200c22` |
+| 8 | Fraude | la mejor alarma ahorra 2.360 € | `4d31bbe` |
+| 9 | Tenis | racha 48,8 %: menos que una moneda | `8dcbe9e` |
