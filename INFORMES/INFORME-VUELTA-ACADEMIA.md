@@ -386,3 +386,26 @@ frente a **11,81 EUR** a precio medio (**57,1 %** de ahorro); a las 0:00 se paga
 **Fallo de coherencia, corregido:** el panel redondeaba la media **antes** de multiplicar y daba 11,80,
 mientras el script descargable daba 11,81. Dos cifras del mismo dato huelen a error, así que el coste
 se calcula ahora con la media sin redondear y panel, calculadora y script dicen lo mismo.
+
+
+### Finanzas, tercera pasada: enseñar el dato y la ventana útil (`32f3ce4`)
+
+Tres huecos que quedaban en la ficha, cerrados en un solo commit:
+
+**Enseñar el dato, no solo enlazarlo.** La sección 2 incluye ahora las **cinco primeras filas** del CSV
+en tabla y un **diccionario de las seis columnas** con su unidad, dentro de un desplegable. Antes había
+que descargar el fichero para saber qué había dentro; un portafolio que pide «datos con fuente» debería
+poder leerse sin descargar nada.
+
+**Reproducirlo en tres pasos.** Descargar CSV y script → ejecutar `node proyecto-finanzas.mjs` sin
+instalar nada → comparar con el `sha256` de la página. El proceso deja de ser una promesa y pasa a ser
+una comprobación.
+
+**La ventana que importa.** El hallazgo gana el dato práctico: las **tres horas consecutivas** más
+baratas empiezan a las **12:00** y salen a **21,57 EUR/MWh**, un **50,7 %** por debajo de la media. Para
+la lavadora no hace falta buscar la hora exacta: basta con caer en la franja.
+
+Y la ficha ya se encuentra: la portada la enlaza desde el paso «Demuestra» («Un proyecto hecho, de
+principio a fin»), no solo desde el índice de paneles.
+
+**Puertas:** 8/8 byte a byte, HTTP 200, tipografía 70/70 y portada 5/5.
