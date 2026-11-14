@@ -292,10 +292,16 @@ singular/plural (`ficha(s)`, `paquete(s)`); usabilidad queda en **134/134** (una
 Al añadir el objetivo, la medida de lectura de la portada falló (69/70) y se corrigió calibrando su
 `max-width` a 34 em para 13 px (→ **70/70**).
 
-**Cierre del paso (2026-11-14):** no hizo falta republicar; el build publicado ya era idéntico al fuente. Salida literal de hashes, códigos HTTP y los tres tamaños en `INFORMES/cierre-publicacion-2026-11-14.md`.
+**Cierre del paso (2026-11-14, corregido).** Sí hizo falta republicar. Al volver a medir, la
+comprobación daba **7/8**: `assets/paquete.js` tenía el mismo tamaño y otros bytes (`72d70fe38b46`
+local frente a `27049b9818af` publicado). La causa no era la publicación sino el build:
+`generar.mjs` escribía `new Date().toISOString()` en `datos/portal.js`, que `assets/paquete.js`
+concatena, así que **cada compilación cambiaba los bytes** y el hash solo podía coincidir hasta
+la siguiente. La marca pasa a ser determinista (fecha opcional con `SOURCE_DATE_EPOCH`).
 
-**Publicación y comprobación real:** commit publicado `bd078db`, `deploy=success`, HTTP 200;
-**8/8 ficheros byte a byte** con el fuente; tipografía **70/70 contra la URL**; los **5 criterios de la
-portada verificados contra la URL publicada** (`portada-publico.json`); y los **tres tamaños
-tipográficos en la foto publicada**: H1 **34/43,5 px** · H2 **24,7 px** · H3 **19 px** en portada,
-índice y P20 (`tipografia-publica.json`).
+**Publicación y comprobación real:** commit publicado **`d780550`** (antes `bd078db`),
+`deploy=success` y HTTP 200; **8/8 ficheros byte a byte** con el build local, que ahora es
+**reproducible** (tres compilaciones, un solo hash: `15586f987914652e…`); rutas principales con
+**HTTP 200**; y los **tres tamaños tipográficos en la foto publicada**: H1 **34/43,5 px** ·
+H2 **24,7 px** · H3 **19 px** en portada, índice y P20. Salida literal en
+`INFORMES/cierre-publicacion-2026-11-14.md` y `INFORMES/tipografia-publica.json`.
