@@ -3,54 +3,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cuánto se gana adelantando? · proyecto de datos (Data School)</title>
 <style>
-:root{--tinta:#1b2a24;--suave:#5b6b63;--borde:#d5ddd6;--acento:#1f6f54}
+:root{--tinta:#1b2a24;--suave:#55655d;--borde:#d5ddd6;--acento:#1f6f54;--fondo:#fbfcfa;--papel:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#fbfcfa;color:var(--tinta);font:17px/1.6 Georgia,serif}
-main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3rem}
-h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem}
-h2{font-size:1.2rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--borde);padding-bottom:.25rem}
-h3{font-size:1rem;margin:1.2rem 0 .4rem}
-p,li{max-width:66ch}
-.nota{font-size:.85rem;color:var(--suave)}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.6 Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:1.6rem 1.25rem 3rem}
+h1{font-size:clamp(1.7rem,5.2vw,2.05rem);line-height:1.18;margin:.2rem 0 .5rem;letter-spacing:-.01em}
+h2{font-size:1.24rem;line-height:1.3;margin:2rem 0 .6rem;border-bottom:1px solid var(--borde);padding-bottom:.3rem;scroll-margin-top:1rem}
+h3{font-size:1.03rem;line-height:1.35;margin:1.4rem 0 .4rem}
+p,li{max-width:37rem}
+ul,ol{padding-left:1.2rem}
+.nota{font-size:.92rem;color:var(--suave);max-width:37rem}
+.resumen{display:grid;gap:.7rem 1rem;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));margin:1.1rem 0 .6rem;padding:0;list-style:none}
+.resumen li{border-left:3px solid var(--acento);padding:.1rem 0 .1rem .7rem;max-width:none}
+.resumen b{display:block;font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.resumen span{display:block;font-size:.86rem;color:var(--suave);line-height:1.35}
+nav.indice{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem;margin:.4rem 0 0;padding:.5rem .7rem;background:#f1f5f1;border:1px solid var(--borde);border-radius:8px}
+nav.indice a{color:var(--acento);text-decoration:none;border-bottom:1px solid rgba(31,111,84,.35);line-height:1.5}
+nav.indice a:hover,nav.indice a:focus{border-bottom-color:var(--acento)}
 .kpis{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1rem 0}
-.kpi{border:1px solid var(--borde);border-radius:8px;padding:.6rem .8rem;background:#fff}
-.kpi .rot{font-size:.72rem;color:var(--suave);font-family:ui-monospace,monospace}
-.kpi strong{display:block;font-size:1.3rem}
-.kpi em{font-style:normal;font-size:.85rem;color:var(--suave)}
-ul.barras{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-direction:column;gap:.25rem}
-ul.barras li{display:grid;grid-template-columns:6rem 1fr 4.5rem;align-items:center;gap:.5rem;font-size:.85rem}
-ul.barras .b{display:block;height:9px;border-radius:3px;background:var(--acento)}
-ul.barras strong{text-align:right}
-table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.5rem 0}
-th,td{border-bottom:1px solid var(--borde);padding:.35rem .4rem;text-align:left}
-code{font-family:ui-monospace,monospace;font-size:.85em}
-footer{margin-top:2.5rem;border-top:1px solid var(--borde);padding-top:1rem;font-size:.8rem;color:var(--suave)}
-@media print{body{background:#fff}main{max-width:none}}
+.kpi{border:1px solid var(--borde);border-radius:8px;padding:.6rem .8rem;background:var(--papel)}
+.kpi .rot{font-size:.82rem;color:var(--suave);line-height:1.3;display:block}
+.kpi strong{display:block;font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums;margin:.15rem 0}
+.kpi em{font-style:normal;font-size:.86rem;color:var(--suave);line-height:1.35;display:block}
+ul.barras{list-style:none;padding:0;margin:.5rem 0;display:flex;flex-direction:column;gap:.3rem}
+ul.barras li{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 5.2rem;align-items:center;gap:.55rem;font-size:.88rem;max-width:none}
+ul.barras .b{display:block;height:10px;border-radius:3px;background:var(--acento)}
+ul.barras strong{text-align:right;font-variant-numeric:tabular-nums}
+.tabla{max-width:100%;margin:.6rem 0 1rem;overflow-x:auto}
+.tabla table{width:100%}
+caption{display:block;width:100%}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+caption{caption-side:top;text-align:left;font-size:.86rem;color:var(--suave);padding:0 0 .45rem;line-height:1.4}
+th,td{border-bottom:1px solid var(--borde);padding:.42rem .45rem;text-align:left;vertical-align:top}
+th{font-size:.85rem;color:var(--suave);font-weight:600;line-height:1.3}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,monospace;font-size:.86em;overflow-wrap:anywhere}
+details{margin:.7rem 0;font-size:.9rem;color:var(--suave);border:1px solid var(--borde);border-radius:8px;padding:.5rem .8rem;background:var(--papel)}
+summary{cursor:pointer;color:var(--acento);font-weight:600}
+details p{max-width:64ch}
+footer{margin-top:2.6rem;border-top:1px solid var(--borde);padding-top:1rem;font-size:.86rem;color:var(--suave)}
+footer a{color:var(--acento)}
+@media (max-width:640px){
+  main{padding:1.2rem 1rem 2.4rem}
+  p,li,.nota{max-width:none}
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tbody tr{border:1px solid var(--borde);border-radius:8px;margin:.5rem 0;padding:.18rem .65rem;background:var(--papel)}
+  td{border:0;padding:.2rem 0;display:grid;grid-template-columns:minmax(6.2rem,38%) minmax(0,1fr);gap:.6rem;align-items:baseline}
+  td::before{content:attr(data-label);font-size:.72rem;color:var(--suave);text-transform:uppercase;letter-spacing:.03em;line-height:1.45}
+  td.num{text-align:left}
+  ul.barras li{grid-template-columns:3.4rem minmax(0,1fr) 4.6rem;font-size:.85rem}
+  .resumen{grid-template-columns:1fr 1fr;gap:.6rem .8rem}
+  .resumen b{font-size:1.32rem}
+}
+@media print{body{background:#fff}main{max-width:none}nav.indice{display:none}}
 </style></head>
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>¿Cuánto se gana adelantando?</h1>
-<p>1.169 carreras de Fórmula 1, 26.313 filas piloto-carrera y 77 temporadas. La pregunta era cuánto
-se gana de la parrilla a la meta; la respuesta obligó a separar dos cosas que se suelen mezclar.</p>
+<p>De cada 100 salidas, <strong>51 acaban más arriba</strong> que la parrilla y 39 más abajo. Pero la
+mitad de ese movimiento no es adelantar: el <strong>52,3 %</strong> lo producen coches que no acaban.
+Por eso la página mide dos cosas por separado: todos los que salen y solo los que llegan.</p>
 
-<h2>1 · La pregunta</h2>
+<ul class="resumen">
+<li><b>51,0 %</b><span>de las salidas acaban más arriba que su parrilla</span></li>
+<li><b>1,97</b><span>puestos de cambio medio entre los que llegan</span></li>
+<li><b>52,3 %</b><span>del movimiento lo producen coches que no acaban</span></li>
+<li><b>26.313</b><span>filas piloto-carrera: 1.169 carreras · 77 temporadas (1950–2026)</span></li>
+</ul>
+<nav class="indice" aria-label="Contenido"><a href="#resultado">Resultado</a><a href="#datos">Datos</a><a href="#proceso">Cómo se calculó</a><a href="#aprendizaje">Aprendizaje</a></nav>
+
+
+<h2 id="pregunta">1 · La pregunta</h2>
 <p>Salir delante ayuda, pero no se sabe cuánto. La pregunta medible es: <strong>¿cuánto cambia el orden
 de la parrilla desde la salida hasta la meta?</strong> Se contesta con datos públicos de todas las
 carreras, comparando la posición de salida con la de llegada y separando por circuito y por época.</p>
 <p class="nota">Lo que esta página no mide es la primera vuelta: la fuente no trae la posición al paso
 por la vuelta 1. Se mide de la parrilla a la meta.</p>
 
-<h2>2 · Los datos y su fuente</h2>
+<h2 id="datos">2 · Los datos y su fuente</h2>
 <p><strong>26.313 filas piloto-carrera</strong> de <strong>1.169 carreras</strong> y
 <strong>77 temporadas</strong> (1950–2026), con 820 pilotos y 78 circuitos. Fuente: resultados
 históricos de la API pública <a href="https://api.jolpi.ca/ergast/f1/">jolpica</a>, la continuación
 mantenida de Ergast. <strong>Corte: 8 de noviembre de 2026</strong> (GP de Brasil); la temporada 2026
 está en curso, así que la última temporada no está completa.</p>
-<p class="nota">El cliente de descarga es propio (no existe paquete instalable con ese nombre), guarda
-el JSON en crudo con su huella y está en el repositorio. Huella del CSV de trabajo:
-<code>ade23bf3b79a</code>.</p>
+<details><summary>Cómo se descargó y qué se guardó</summary>
+<p>El cliente de descarga es propio —no hay paquete instalable con el nombre de la API—, pagina de 100
+en 100, guarda el JSON en crudo con su huella y está en el repositorio. Huella del CSV de trabajo:
+<code>ade23bf3b79a</code>.</p></details>
 
-<h2>3 · El proceso</h2>
+<h2 id="proceso">3 · El proceso</h2>
 <ol>
 <li>Descargar las temporadas paginando de 100 en 100 y respetando los límites de la API.</li>
 <li>Guardar el crudo con su sha256 y normalizar a una tabla de piloto-carrera.</li>
@@ -61,12 +103,12 @@ el JSON en crudo con su huella y está en el repositorio. Huella del CSV de trab
 <li>Agrupar por circuito y por tramo (1950–1999 / 2000+).</li>
 </ol>
 
-<h2>4 · El hallazgo</h2>
+<h2 id="resultado">4 · El hallazgo</h2>
 <div class="kpis">
-<div class="kpi"><span class="rot">Salidas comparables</span><strong>25.958</strong><em>26.313 filas · 1.169 carreras</em></div>
-<div class="kpi"><span class="rot">Acaban más arriba</span><strong>51,0 %</strong><em>39,4 % más abajo</em></div>
-<div class="kpi"><span class="rot">Movimiento (parrilla completa)</span><strong>5,33 puestos</strong><em>de media</em></div>
-<div class="kpi"><span class="rot">Movimiento (solo los que llegan)</span><strong>1,97 puestos</strong><em>de media</em></div>
+<div class="kpi"><span class="rot">Acaban más arriba</span><strong>51,0 %</strong><em>39,4 % más abajo · 9,5 % igual</em></div>
+<div class="kpi"><span class="rot">Cambio absoluto medio · todos los que salen</span><strong>5,33 puestos</strong><em>25.958 salidas</em></div>
+<div class="kpi"><span class="rot">Cambio absoluto medio · solo los que llegan</span><strong>1,97 puestos</strong><em>15.462 llegadas</em></div>
+<div class="kpi"><span class="rot">Movimiento que ponen los abandonos</span><strong>52,3 %</strong><em>suma de cambios en valor absoluto</em></div>
 </div>
 
 <h3>Las dos medidas, con un ejemplo</h3>
@@ -97,30 +139,20 @@ todo el movimiento (suma de cambios en valor absoluto) lo producen coches que no
 completa; «llegan» = solo los clasificados, reordenados entre sí.</p>
 
 <h3>Dónde se mueve la parrilla</h3>
-<table>
-<tr><th>Circuito</th><th>Carreras</th><th>Salidas</th><th>Movimiento</th><th>% que sube</th></tr>
-<tr><td>Indianapolis Motor Speedway</td><td>19</td><td>549</td><td>8,15</td><td>49,7 %</td></tr>
-<tr><td>Phoenix street circuit</td><td>3</td><td>78</td><td>8,03</td><td>56,4 %</td></tr>
-<tr><td>Nivelles-Baulers</td><td>2</td><td>56</td><td>7,75</td><td>53,6 %</td></tr>
-<tr><td>Donington Park</td><td>1</td><td>25</td><td>7,52</td><td>56,0 %</td></tr>
-<tr><td>Zolder</td><td>10</td><td>247</td><td>7,42</td><td>49,4 %</td></tr>
-<tr><td>Madring</td><td>1</td><td>22</td><td>2,18</td><td>68,2 %</td></tr>
-<tr><td>Autódromo do Algarve</td><td>2</td><td>40</td><td>2,55</td><td>47,5 %</td></tr>
-<tr><td>Circuito da Boavista</td><td>2</td><td>30</td><td>2,87</td><td>43,3 %</td></tr>
-<tr><td>Jeddah Corniche</td><td>4</td><td>99</td><td>2,99</td><td>46,5 %</td></tr>
-<tr><td>Miami International</td><td>4</td><td>100</td><td>3,08</td><td>41,0 %</td></tr>
-</table>
+<div class="tabla"><table><caption>Circuitos con más movimiento de la parrilla (mínimo 20 salidas)</caption><thead><tr><th>Circuito</th><th class="num">Carreras</th><th class="num">Salidas</th><th class="num">Movimiento</th><th class="num">% que sube</th></tr></thead><tbody><tr><td data-label="Circuito">Indianapolis Motor Speedway</td><td class="num" data-label="Carreras">19</td><td class="num" data-label="Salidas">549</td><td class="num" data-label="Movimiento">8,15</td><td class="num" data-label="% que sube">49,7 %</td></tr><tr><td data-label="Circuito">Phoenix street circuit</td><td class="num" data-label="Carreras">3</td><td class="num" data-label="Salidas">78</td><td class="num" data-label="Movimiento">8,03</td><td class="num" data-label="% que sube">56,4 %</td></tr><tr><td data-label="Circuito">Nivelles-Baulers</td><td class="num" data-label="Carreras">2</td><td class="num" data-label="Salidas">56</td><td class="num" data-label="Movimiento">7,75</td><td class="num" data-label="% que sube">53,6 %</td></tr><tr><td data-label="Circuito">Donington Park</td><td class="num" data-label="Carreras">1</td><td class="num" data-label="Salidas">25</td><td class="num" data-label="Movimiento">7,52</td><td class="num" data-label="% que sube">56,0 %</td></tr><tr><td data-label="Circuito">Zolder</td><td class="num" data-label="Carreras">10</td><td class="num" data-label="Salidas">247</td><td class="num" data-label="Movimiento">7,42</td><td class="num" data-label="% que sube">49,4 %</td></tr></tbody></table></div>
+
+<div class="tabla"><table><caption>Circuitos con menos movimiento de la parrilla (mínimo 20 salidas)</caption><thead><tr><th>Circuito</th><th class="num">Carreras</th><th class="num">Salidas</th><th class="num">Movimiento</th><th class="num">% que sube</th></tr></thead><tbody><tr><td data-label="Circuito">Madring</td><td class="num" data-label="Carreras">1</td><td class="num" data-label="Salidas">22</td><td class="num" data-label="Movimiento">2,18</td><td class="num" data-label="% que sube">68,2 %</td></tr><tr><td data-label="Circuito">Autódromo do Algarve</td><td class="num" data-label="Carreras">2</td><td class="num" data-label="Salidas">40</td><td class="num" data-label="Movimiento">2,55</td><td class="num" data-label="% que sube">47,5 %</td></tr><tr><td data-label="Circuito">Circuito da Boavista</td><td class="num" data-label="Carreras">2</td><td class="num" data-label="Salidas">30</td><td class="num" data-label="Movimiento">2,87</td><td class="num" data-label="% que sube">43,3 %</td></tr><tr><td data-label="Circuito">Jeddah Corniche</td><td class="num" data-label="Carreras">4</td><td class="num" data-label="Salidas">99</td><td class="num" data-label="Movimiento">2,99</td><td class="num" data-label="% que sube">46,5 %</td></tr><tr><td data-label="Circuito">Miami International</td><td class="num" data-label="Carreras">4</td><td class="num" data-label="Salidas">100</td><td class="num" data-label="Movimiento">3,08</td><td class="num" data-label="% que sube">41,0 %</td></tr></tbody></table></div>
 <p class="nota">Mínimo 20 salidas por circuito. Indianápolis incluye las 500 Millas de 1950–1960
 (óvalo, 33 coches, averías constantes): sin ellas, el primero es Phoenix.</p>
 
-<h2>5 · Qué he hecho</h2>
+<h2 id="hecho">5 · Qué he hecho</h2>
 <p>Descargué todas las carreras con un cliente propio, guardé el crudo con su huella y validé el
 tamaño antes de analizar. Al mirar los datos vi que había que separar dos cosas que se suelen mezclar:
 lo que se gana cambiando de posición y lo que se gana porque el de delante se retira. Por eso publico
 dos medidas y no una, y cuantifico cuánto movimiento aportan los coches que no acaban (52,3 %). El
 código, las pruebas y los datos están en el repositorio y se pueden repetir.</p>
 
-<h2>6 · Qué no he hecho</h2>
+<h2 id="limites">6 · Qué no he hecho</h2>
 <ul>
 <li><strong>No mido la primera vuelta</strong>: la fuente no trae la posición al paso por la vuelta 1;
   mido de la parrilla a la meta.</li>
@@ -134,14 +166,14 @@ código, las pruebas y los datos están en el repositorio y se pueden repetir.</
   alternativa.</li>
 </ul>
 
-<h2>7 · Qué he aprendido</h2>
+<h2 id="aprendizaje">7 · Qué he aprendido</h2>
 <p>Que <strong>la primera cifra que sale suele estar sesgada</strong>. Si se cuenta solo a los que
 llegan, la media sale +3,2 puestos a favor de todos: no porque todos adelanten, sino porque quitar de
 la cuenta a los que abandonan deja libres sus puestos. Al separar las dos medidas, el resultado cambia
 de signo: la F1 antigua se movía más en bruto, pero menos entre los que terminaban. También que una fuente vieja tiene rarezas
 —pilotos con dos coches en una carrera— que hay que contar y apartar, no borrar.</p>
 
-<h2>8 · Conceptos usados</h2>
+<h2 id="conceptos">8 · Conceptos usados</h2>
 <ul>
 <li><strong>Parrilla y orden de meta</strong>: <code>grid</code> y <code>positionOrder</code>, la base
   del cálculo.</li>
