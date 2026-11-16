@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto se gana adelantando? · proyecto de datos (Data School)</title>
+<style>
+:root{--tinta:#1b2a24;--suave:#5b6b63;--borde:#d5ddd6;--acento:#1f6f54}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfa;color:var(--tinta);font:17px/1.6 Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{font-size:1.2rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--borde);padding-bottom:.25rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p,li{max-width:66ch}
+.nota{font-size:.85rem;color:var(--suave)}
+.kpis{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1rem 0}
+.kpi{border:1px solid var(--borde);border-radius:8px;padding:.6rem .8rem;background:#fff}
+.kpi .rot{font-size:.72rem;color:var(--suave);font-family:ui-monospace,monospace}
+.kpi strong{display:block;font-size:1.3rem}
+.kpi em{font-style:normal;font-size:.85rem;color:var(--suave)}
+ul.barras{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-direction:column;gap:.25rem}
+ul.barras li{display:grid;grid-template-columns:6rem 1fr 4.5rem;align-items:center;gap:.5rem;font-size:.85rem}
+ul.barras .b{display:block;height:9px;border-radius:3px;background:var(--acento)}
+ul.barras strong{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.5rem 0}
+th,td{border-bottom:1px solid var(--borde);padding:.35rem .4rem;text-align:left}
+code{font-family:ui-monospace,monospace;font-size:.85em}
+footer{margin-top:2.5rem;border-top:1px solid var(--borde);padding-top:1rem;font-size:.8rem;color:var(--suave)}
+@media print{body{background:#fff}main{max-width:none}}
+</style></head>
+<body><main>
+<p class="nota">Proyecto de datos · Data School</p>
+<h1>¿Cuánto se gana adelantando?</h1>
+<p>1.169 carreras de Fórmula 1, 26.313 filas piloto-carrera y 77 temporadas. La pregunta era cuánto
+se gana de la parrilla a la meta; la respuesta obligó a separar dos cosas que se suelen mezclar.</p>
+
+<h2>1 · La pregunta</h2>
+<p>Todo el mundo sabe que salir delante ayuda, pero no cuánto. <strong>Un piloto que gana posiciones
+desde la parrilla, ¿termina mejor de lo que salió?</strong> Y al revés: ¿cuántas veces se pierde la
+carrera en la salida? Se puede contestar con datos públicos de todas las carreras, comparando la
+posición de salida con la de llegada, y separando por circuito y por época.</p>
+
+<h2>2 · Los datos y su fuente</h2>
+<p><strong>26.313 filas piloto-carrera</strong> de <strong>1.169 carreras</strong> y
+<strong>77 temporadas</strong> (1950–2026), con 820 pilotos y 78 circuitos. Fuente: resultados
+históricos de la API pública <strong>jolpica</strong> (<code>api.jolpi.ca/ergast/f1/</code>), la
+continuación mantenida de Ergast. Como no hay paquete instalable con ese nombre, el cliente es propio
+y está en el repo; el JSON en crudo se guarda con su huella (77 ficheros). Licencia: datos abiertos,
+se cita la fuente.</p>
+<p class="nota">Huella del CSV de trabajo: <code>ade23bf3b79a</code>. 89 filas de los años 50 tienen
+dos coches del mismo piloto en una carrera: se cuentan y se apartan.</p>
+
+<h2>3 · El proceso</h2>
+<ol>
+<li>Descargar las temporadas paginando de 100 en 100 y respetando los límites de la API.</li>
+<li>Guardar el crudo con su sha256 y normalizar a una tabla de piloto-carrera.</li>
+<li>Validar: 0 filas sin parrilla, 0 sin meta, 0 duplicados inesperados.</li>
+<li>Calcular dos medidas separadas: parrilla completa y solo los que llegan.</li>
+<li>Agrupar por circuito y por tramo (1950–1999 / 2000+).</li>
+</ol>
+
+<h2>4 · El hallazgo</h2>
+<div class="kpis">
+<div class="kpi"><span class="rot">Salidas comparables</span><strong>25.958</strong><em>26.313 filas · 1.169 carreras</em></div>
+<div class="kpi"><span class="rot">Acaban más arriba</span><strong>51,0 %</strong><em>39,4 % más abajo</em></div>
+<div class="kpi"><span class="rot">Movimiento (parrilla completa)</span><strong>5,33 puestos</strong><em>de media</em></div>
+<div class="kpi"><span class="rot">Movimiento (solo los que llegan)</span><strong>1,97 puestos</strong><em>de media</em></div>
+</div>
+
+<h3>La mitad de la remontada era abandono ajeno</h3>
+<p>Si se cuenta a todos los que salen, la Fórmula 1 antigua parece moverse mucho más: 6,31 puestos de
+media frente a 3,98 desde 2000. Pero en 1950–1999 <strong>abandonaba el 50,7 % de la parrilla</strong>
+(26,3 % desde 2000). Entre los que llegan, la cosa se da la vuelta: la F1 moderna se mueve
+<strong>más</strong> (2,12 puestos frente a 1,81).</p>
+<ul class="barras">
+<li><span class="r">1950–99 bruto</span><span class="b" style="width:100%"></span><strong>6,31</strong></li>
+<li><span class="r">2000+ bruto</span><span class="b" style="width:63%"></span><strong>3,98</strong></li>
+</ul>
+<p class="nota">Movimiento medio de la parrilla a la meta, todos los que salen.</p>
+<ul class="barras">
+<li><span class="r">1950–99 llegan</span><span class="b" style="width:85%"></span><strong>1,81</strong></li>
+<li><span class="r">2000+ llegan</span><span class="b" style="width:100%"></span><strong>2,12</strong></li>
+</ul>
+<p class="nota">Movimiento medio entre los pilotos que acaban la carrera, reordenados entre sí.</p>
+
+<h3>Dónde se mueve la parrilla</h3>
+<table>
+<tr><th>Circuito</th><th>Salidas</th><th>Movimiento</th><th>% que gana</th></tr>
+<tr><td>Indianapolis Motor Speedway</td><td>549</td><td>8,15</td><td>49,7 %</td></tr>
+<tr><td>Phoenix street circuit</td><td>78</td><td>8,03</td><td>56,4 %</td></tr>
+<tr><td>Nivelles-Baulers</td><td>56</td><td>7,75</td><td>53,6 %</td></tr>
+<tr><td>Donington Park</td><td>25</td><td>7,52</td><td>56,0 %</td></tr>
+<tr><td>Zolder</td><td>247</td><td>7,42</td><td>49,4 %</td></tr>
+<tr><td>Madring</td><td>22</td><td>2,18</td><td>68,2 %</td></tr>
+<tr><td>Autódromo do Algarve</td><td>40</td><td>2,55</td><td>47,5 %</td></tr>
+<tr><td>Circuito da Boavista</td><td>30</td><td>2,87</td><td>43,3 %</td></tr>
+<tr><td>Jeddah Corniche</td><td>99</td><td>2,99</td><td>46,5 %</td></tr>
+<tr><td>Miami International</td><td>100</td><td>3,08</td><td>41,0 %</td></tr>
+</table>
+<p class="nota">Mínimo 20 salidas por circuito. Indianápolis incluye las 500 Millas de 1950–1960
+(óvalo, 33 coches, averías constantes): sin ellas, el primero es Phoenix.</p>
+
+<h2>5 · Qué he hecho</h2>
+<p>Elegí una pregunta que se puede contestar con datos públicos y comprobables. Descargué todas las
+carreras con un cliente propio, guardé el crudo con su huella y validé el tamaño antes de analizar:
+26.313 filas, 1.169 carreras, 77 temporadas. Al mirar los datos descubrí que había que separar dos
+cosas que se suelen mezclar: lo que se gana adelantando y lo que se gana porque el de delante se
+retira. Por eso publico dos medidas y no una. Comparé por circuito y por tramo, y comprobé que la
+sensación de que antes se adelantaba más es, en buena parte, el efecto de que antes abandonaba la
+mitad de la parrilla. El código y los datos están en el repositorio y se pueden repetir.</p>
+
+<h2>6 · Qué no he hecho</h2>
+<ul>
+<li><strong>No mido la primera vuelta</strong>: la fuente no trae la posición al paso por la vuelta 1;
+  mido de la parrilla a la meta.</li>
+<li><strong>No separo adelantamiento de error</strong>: un piloto que se sale y pierde cinco puestos
+  aparece igual que uno que se deja pasar.</li>
+<li><strong>No corrijo por coche</strong>: no digo si el que sube lo hace por pilotaje o por tener un
+  coche superior.</li>
+<li><strong>No uso telemetría</strong>, tiempos de vuelta ni neumáticos: no hacen falta y multiplican el
+  tamaño.</li>
+<li><strong>Incluyo las 500 Millas de Indianápolis</strong> en el cómputo global; se avisa y se da la
+  alternativa.</li>
+</ul>
+
+<h2>7 · Qué he aprendido</h2>
+<p>Que <strong>la primera cifra que sale suele estar sesgada</strong>. Si se cuenta solo a los que
+llegan, la media sale +3,2 puestos a favor de todo el mundo, lo cual es imposible: era el efecto de
+quitar a los que abandonan. Al separar las dos medidas, el resultado cambia de signo: la F1 antigua se
+movía más en bruto, pero menos entre los que terminaban. También que una fuente vieja tiene rarezas
+—pilotos con dos coches en una carrera— que hay que contar y apartar, no borrar.</p>
+
+<h2>8 · Conceptos usados</h2>
+<ul>
+<li><strong>Parrilla y orden de meta</strong>: <code>grid</code> y <code>positionOrder</code>, la base
+  del cálculo.</li>
+<li><strong>Doble medida</strong>: parrilla completa frente a solo los que llegan; sin separarlas, el
+  resultado se atribuye a lo que no es.</li>
+<li><strong>Efecto de composición</strong>: el abandono cambia la media sin que nadie haya
+  adelantado.</li>
+<li><strong>Tramo histórico</strong>: 1950–1999 frente a 2000+, para comparar épocas.</li>
+<li><strong>Huella del fichero</strong>: <code>ade23bf3b79a</code> y una por cada JSON crudo (en
+  <code>huellas.json</code>).</li>
+<li><strong>Reproducibilidad</strong>: cliente, validación, análisis y pruebas en el repositorio.</li>
+</ul>
+
+<footer>
+<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/f1.html">https://erdeivih.github.io/data-school-site/casos/f1.html</a> · este fichero: <code>aprender/web/casos/f1.html</code></p>
+<p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
+</footer>
+</main></body></html>
