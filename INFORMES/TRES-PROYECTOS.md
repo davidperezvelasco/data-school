@@ -24,12 +24,27 @@ del servidor:
 Ninguna da 567.634. Se trabaja con la cifra medida (328.100 partidos, 321.326 con marcador) y se dice
 en la ficha. No se inventa ni se ajusta el análisis para que cuadre.
 
+## UI de las tres páginas (revisión de Codex)
+
+Las tres páginas llevan **resumen de cifras arriba**, **índice interno** y **tablas que no desbordan**
+a 390 px; medido antes/después en `INFORMES/UI-MEDICIONES.md` y revisado por Codex en
+`INFORMES/CODEX-UI.md`. Capturas: `INFORMES/capturas-ui/`.
+
+- Desbordamiento horizontal a 390 px: **sí → no** en F1 y fútbol.
+- Caracteres por línea en escritorio: **80 → 69**.
+- Letra más pequeña: **12,8 → 13,6 px**; contraste de notas **5,47 → 5,99**.
+
+**Ojo con finanzas:** la página publicada sigue con la versión antigua (incluida la barra de abril,
+fuera del periodo). Aquí está la copia corregida en `INFORMES/finanzas.html`; para verla en la URL
+pública hay que publicarla, y eso lo hace el chat de servidor.
+
 ## Ficheros que toca crear (y quién publica)
 
 | Fichero aquí (Data School) | Destino en el servidor | Quién |
 |---|---|---|
 | `INFORMES/f1.html` | `aprender/web/casos/f1.html` | chat de servidor |
 | `INFORMES/futbol.html` | `aprender/web/casos/futbol.html` | chat de servidor |
+| `INFORMES/finanzas.html` (versión con UI nueva y abril fuera) | `aprender/web/casos/finanzas.html` (reemplazo) | chat de servidor |
 
 **No se escribe en `F:\Proyectos\ProyectoServidor`**: la publicación la hace el chat de servidor.
 

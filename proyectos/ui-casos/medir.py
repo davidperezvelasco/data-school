@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 PAGINAS = {
-    "finanzas": RAIZ / "INFORMES" / "_revision-finanzas.html",
+    "finanzas": RAIZ / "INFORMES" / "finanzas.html",
     "f1": RAIZ / "INFORMES" / "f1.html",
     "futbol": RAIZ / "INFORMES" / "futbol.html",
 }

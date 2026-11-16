@@ -27,7 +27,7 @@ Revisión basada en las capturas y en el HTML/CSS, sin modificar archivos. Los c
 | **Escaneabilidad · las tres · ambos tamaños** | “La pregunta”, “El proceso” y “El hallazgo” orientan sobre el documento, pero no cuentan nada del resultado. Sustituirlos por encabezados informativos: “La hora cambia el precio”, “Qué cambia al excluir abandonos”, etc. |
 | **Cifras · las tres · ambos tamaños** | Las etiquetas de KPI son de **11,5 px**, monoespaciadas; el número crece, pero su significado queda pequeño. Subir etiquetas a 14–16 px, usar una tipografía de lectura y reservar monoespaciada para códigos. Aplicar `font-variant-numeric: tabular-nums` a cifras comparables. |
 
-**Finanzas — `_revision-finanzas.html`**
+**Finanzas — `finanzas.html`**
 
 - **Jerarquía · 390×844 y 1280×800.** “La factura de la luz” identifica el tema, pero no la conclusión. En escritorio, “El hallazgo” apenas aparece al pie de la captura; en móvil todavía se está entrando en el proceso. Propondría un titular como **“La hora de consumo cambia el coste de la luz”**, seguido del resultado cuantificado y su periodo. Mover el bloque de resultados antes de fuente y proceso.
 
