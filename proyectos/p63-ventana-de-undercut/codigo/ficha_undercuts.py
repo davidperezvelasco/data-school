@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Genera la ficha HTML del proyecto de undercuts.
+"""Genera la ficha HTML de undercuts a partir de resultados/undercut-real.json.
 
     python ficha_undercuts.py     # INFORMES/undercuts.html
 """
@@ -10,10 +10,9 @@ import json
 import pathlib
 import re
 
-RAIZ = pathlib.Path(__file__).resolve().parents[3]  # raíz del repo
+RAIZ = pathlib.Path(__file__).resolve().parents[3]
 CODIGO = pathlib.Path(__file__).resolve().parent
 REAL = CODIGO / "resultados" / "undercut-real.json"
-SINTETICO = CODIGO / "resultados" / "sintetico.json"
 SALIDA = RAIZ / "INFORMES" / "undercuts.html"
 CSS = re.search(r"<style>.*?</style>", (RAIZ / "INFORMES" / "f1.html").read_text(encoding="utf-8"), flags=re.S).group(0)
 
@@ -22,59 +21,62 @@ def num(v, d=2):
     return f"{v:.{d}f}".replace(".", ",")
 
 
+def miles(v):
+    return f"{int(v):,}".replace(",", ".")
+
+
+def tabla(filas, cabeceras, campos, etiquetas):
+    head = "".join(f'<th class="num">{c}</th>' if i else f"<th>{c}</th>" for i, c in enumerate(cabeceras))
+    body = "\n".join(
+        "<tr>" + "".join(
+            f'<td{" class=\"num\"" if i else ""} data-label="{etiquetas[i]}">'
+            f'{(str(f[c][0]).replace(".", ",") + "–" + str(f[c][1]).replace(".", ",")) if c == "ic95" else f[c]}</td>'
+            for i, c in enumerate(campos)) + "</tr>"
+        for f in filas)
+    return f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody>'
+
+
 def main() -> None:
     real = json.loads(REAL.read_text(encoding="utf-8"))
-    sintetico = json.loads(SINTETICO.read_text(encoding="utf-8")) if SINTETICO.exists() else None
+    ahora = real["temporadas"]
+    duelos = real["duelos"]
+    exitos = sum(1 for d in real.get("duelos_muestra", []) if d.get("exito"))
+    temporadas = ", ".join(str(t) for t in ahora)
 
-    filas_circuito = "\n".join(
-        f'<tr><td data-label="Circuito">{c["circuito"]}</td>'
-        f'<td class="num" data-label="Paradas">{c["paradas_medidas"]}</td>'
-        f'<td class="num" data-label="Pérdida media">{num(c["perdida_media"])} s</td>'
-        f'<td class="num" data-label="Mínima">{num(c["perdida_min"])} s</td>'
-        f'<td class="num" data-label="Máxima">{num(c["perdida_max"])} s</td></tr>'
-        for c in real["circuitos"])
-    filas_equipo = "\n".join(
-        f'<tr><td data-label="Equipo">{e["equipo"]}</td>'
-        f'<td class="num" data-label="Paradas">{e["paradas"]}</td>'
-        f'<td class="num" data-label="Pérdida media">{num(e["perdida_media"])} s</td></tr>'
-        for e in real["equipos"][:10])
-    filas_eficacia = "\n".join(
-        f'<tr><td data-label="Circuito">{c["circuito"]}</td>'
-        f'<td class="num" data-label="Paradas">{c["paradas"]}</td>'
-        f'<td class="num" data-label="Puestos ganados">{num(c["ganadas_media"])}</td>'
-        f'<td class="num" data-label="% que gana">{num(c["pct_gana"], 1)} %</td></tr>'
-        for c in real["eficacia_circuito"][:6])
-    filas_exito = "\n".join(
-        f'<tr><td data-label="Circuito">{c["clave"]}</td>'
-        f'<td class="num" data-label="Paradas">{c["paradas"]}</td>'
-        f'<td class="num" data-label="% de éxito">{num(c["pct_exito"], 1)} %</td></tr>'
-        for c in real["exito_circuito"][:8])
-    filas_epoca = "\n".join(
-        f'<tr><td data-label="Temporada">{c["clave"]}</td>'
-        f'<td class="num" data-label="Paradas">{c["paradas"]}</td>'
-        f'<td class="num" data-label="% de éxito">{num(c["pct_exito"], 1)} %</td></tr>'
-        for c in real["exito_temporada"])
-    filas_ventana = "\n".join(
-        f'<tr><td data-label="Circuito">{c["circuito"]}</td>'
-        f'<td class="num" data-label="Casos">{c["paradas"]}</td>'
-        f'<td class="num" data-label="Vueltas de mediana">{num(c["vueltas_mediana"], 1)}</td></tr>'
-        for c in real["ventana_circuito"][:8])
-    filas_pilotos = "\n".join(
-        f'<tr><td data-label="Piloto">{p["piloto"]}</td>'
-        f'<td class="num" data-label="Paradas">{p["paradas"]}</td>'
-        f'<td class="num" data-label="Puestos ganados">{num(p["ganadas_media"])}</td></tr>'
-        for p in real["pilotos"][:8])
-
-    medios = sorted(c["perdida_media"] for c in real["circuitos"])
-    mediana = medios[len(medios) // 2] if medios else 0.0
-    sint = ""
-    if sintetico:
-        sint = (f"<p>El banco de pruebas sintético (180 vueltas, 3 carreras, 6 grupos) dio una pérdida "
-                f"de <strong>{num(sintetico['perdida_media'])} s</strong> (mediana), degradación de "
-                f"<strong>{num(sintetico['degradacion_media'], 4)}</strong> s/vuelta en el compuesto medio y "
-                f"<strong>{num(sintetico['degradacion_duro'], 4)}</strong> en el duro, y una ventana de "
-                f"<strong>{sintetico['ventana_min']}–{sintetico['ventana_max']} vueltas</strong> con una "
-                f"diferencia inicial de 1,0 s.</p>")
+    filas_circuito = tabla(
+        [f for f in real["exito_circuito"]],
+        ["Circuito", "Duelos", "Carreras", "% éxito", "IC95"],
+        ["clave", "n", "carreras", "pct_exito", "ic95"],
+        ["Circuito", "Duelos", "Carreras", "Éxito", "IC95"])
+    filas_piloto = tabla(
+        [f for f in real["exito_piloto"][:10]],
+        ["Piloto", "Duelos", "Carreras", "% éxito"],
+        ["clave", "n", "carreras", "pct_exito"],
+        ["Piloto", "Duelos", "Carreras", "Éxito"])
+    filas_equipo = tabla(
+        [f for f in real["exito_equipo"]],
+        ["Equipo", "Duelos", "% éxito"],
+        ["clave", "n", "pct_exito"],
+        ["Equipo", "Duelos", "Éxito"])
+    filas_temporada = tabla(
+        [f for f in real["exito_temporada"]],
+        ["Temporada", "Duelos", "% éxito", "IC95"],
+        ["clave", "n", "pct_exito", "ic95"],
+        ["Temporada", "Duelos", "Éxito", "IC95"])
+    coste = tabla(
+        [f for f in real["coste_circuito"]],
+        ["Circuito", "Paradas", "Mediana pit lane", "Media"],
+        ["circuito", "n", "mediana", "media"],
+        ["Circuito", "Paradas", "Mediana", "Media"])
+    sens = "\n".join(
+        f'<tr><td data-label="Ventana">{h} vueltas</td><td class="num" data-label="Duelos">{v["n"]}</td>'
+        f'<td class="num" data-label="Éxito">{num(v["pct_exito"], 1)} %</td></tr>'
+        for h, v in real["sensibilidad_horizonte"].items())
+    exclusiones = "\n".join(
+        f'<tr><td data-label="Motivo">{k}</td><td class="num" data-label="Casos">{v}</td></tr>'
+        for k, v in real["exclusiones"].items())
+    exito_global = real["sensibilidad_horizonte"]["5"]["pct_exito"]
+    mediana_coste = real["coste_circuito"][0]["mediana"] if real["coste_circuito"] else 0
 
     doc = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
@@ -84,147 +86,152 @@ def main() -> None:
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>Undercuts: la parada que adelanta</h1>
-<p>{real['paradas_totales']} paradas reales de {real['carreras']} carreras de 2024 y 2025. Cuánto cuesta entrar a boxes en cada circuito,
-cuánto se gana al hacerlo antes que el rival y qué condiciones lo hacen funcionar.</p>
+<p>{miles(real['paradas'])} paradas de {real['carreras']} carreras ({temporadas}). De ellas, <strong>{duelos} duelos
+compatibles con undercut</strong>: rival inmediatamente por delante que para después y dentro de la
+ventana. El desenlace se mide cuando <strong>los dos</strong> han completado su parada.</p>
 
-<p class="lead"><b>En una frase:</b> la parada cuesta entre {num(min(medios))} y {num(max(medios))} s
-de pit lane según el circuito (mediana {num(mediana)} s), y en las cinco vueltas siguientes se
-<strong>pierden</strong> de media entre {num(abs(real['eficacia_circuito'][0]['ganadas_media']))} y
-{num(abs(real['eficacia_circuito'][-1]['ganadas_media']))} puestos: parar no sale gratis.<span class="mas">
-<b>Con un dato más:</b> el hueco exacto entre coches segundo a segundo (OpenF1 lo da por vueltas, no por
-décimas) convertiría la horquilla en una respuesta cerrada.</span></p>
+<p class="lead"><b>En una frase:</b> de cada 100 duelos de undercut, solo <strong>{num(exito_global, 1)}</strong>
+acaban con el piloto que paró antes por delante del rival cuando ambos han parado; el tiempo en el
+pit lane va de {num(real['coste_circuito'][0]['mediana'])} a {num(real['coste_circuito'][-1]['mediana'])} s
+según el circuito.<span class="mas"><b>Con un dato más:</b> el hueco en segundos entre los dos coches
+(OpenF1 lo da por intervalos, no por décimas) diría cuánto margen había de verdad.</span></p>
 
 <nav class="indice" aria-label="Contenido"><a href="#pregunta">Pregunta</a><a href="#datos">Datos</a><a href="#proceso">Proceso</a><a href="#resultado">Resultado</a><a href="#hecho">Qué he hecho</a><a href="#limites">Límites</a><a href="#aprendizaje">Aprendizaje</a><a href="#conceptos">Conceptos</a><a href="#codigo">Código</a></nav>
 
 <h2 id="pregunta">1 · La pregunta</h2>
-<p><strong>¿Merece la pena adelantar la parada?</strong> El undercut es entrar a boxes una vuelta antes
-que el rival para salir delante cuando él pare. La pregunta tiene tres partes medibles: cuánto cuesta
-la parada en cada circuito, cuántas veces se gana la posición tras parar y qué condiciones (circuito,
-época, compuesto) lo hacen funcionar.</p>
+<p><strong>¿Merece la pena adelantar la parada?</strong> El undercut es parar antes que el rival para
+salir por delante cuando él pare. La pregunta se separa en tres: cuánto cuesta la parada en cada
+circuito (tiempo en el pit lane), cuántas veces se gana <strong>el duelo</strong> al rival que aún no
+ha parado y cuánto se tarda en recuperar la posición si se pierde.</p>
 
 <h2 id="datos">2 · Los datos y su fuente</h2>
-<p><strong>{real['paradas_totales']} paradas</strong> de <strong>{real['carreras']} carreras</strong>
-de las temporadas 2024 y 2025, con vueltas, paradas y posiciones de <strong>OpenF1</strong>
-(<code>api.openf1.org/v1</code>), API gratuita y sin clave. El bruto queda cacheado en
-<code>datos-openf1/</code>. El banco de pruebas inicial usó un CSV sintético de 180 vueltas para
-validar el método antes de tocar datos reales.</p>
+<p><strong>{miles(real['paradas'])} paradas</strong> de <strong>{real['carreras']} carreras</strong> de
+{temporadas}, con vueltas, paradas, posiciones y control de carrera de <strong>OpenF1</strong>
+(<code>api.openf1.org/v1</code>), API gratuita. El bruto queda cacheado en <code>datos-openf1/</code>.
+El banco de pruebas inicial fue un CSV sintético de 180 vueltas para fijar el método.</p>
 
 <h2 id="proceso">3 · El proceso</h2>
 <ol>
-<li>Descargar por carrera las vueltas, las paradas y las posiciones (con pausas: la API limita).</li>
-<li>Calcular la pérdida en boxes como (vuelta de entrada + vuelta de salida) − 2 × vuelta verde
-  mediana del piloto.</li>
-<li>Medir la eficacia: posición antes de la parada frente a la posición cinco vueltas después.</li>
-<li>Agrupar por circuito, equipo y piloto, y quedarse solo con grupos con muestra suficiente.</li>
+<li>Descargar por carrera vueltas, paradas, posiciones y control de carrera (con pausas: la API limita).</li>
+<li>Anclar cada vuelta a su <code>date_start</code> y tomar la última posición conocida antes de ese instante.</li>
+<li>Definir el duelo: rival inmediatamente por delante antes de parar, que para después y dentro de
+  una ventana de {real['ventana_duelo']} vueltas. Se excluyen paradas simultáneas y periodos de coche
+  de seguridad o bandera roja.</li>
+<li>Medir el desenlace cuando <strong>ambos</strong> han parado, no en un número fijo de vueltas.</li>
+<li>Publicar éxito con IC95 por bootstrap de carreras, sensibilidad a la ventana (3, 5 y 8) y el
+  detalle de las exclusiones.</li>
 </ol>
 
 <h2 id="resultado">4 · El hallazgo</h2>
 <div class="kpis">
-<div class="kpi"><span class="rot">Paradas medidas</span><strong>{real['paradas_totales']}</strong><em>{real['carreras']} carreras de 2024</em></div>
-<div class="kpi"><span class="rot">Pérdida mediana</span><strong>{num(mediana)} s</strong><em>de {num(min(medios))} a {num(max(medios))} s</em></div>
-<div class="kpi"><span class="rot">Paradas con posición</span><strong>{real['paradas_con_posicion']}</strong><em>seguidas 5 vueltas</em></div>
-<div class="kpi"><span class="rot">Éxito al parar</span><strong>{num(real['exito_temporada'][0]['pct_exito'], 1)} %</strong><em>{real['exito_temporada'][-1]['clave']}: {num(real['exito_temporada'][-1]['pct_exito'], 1)} %</em></div>
+<div class="kpi"><span class="rot">Paradas medidas</span><strong>{miles(real['paradas'])}</strong><em>{real['carreras']} carreras</em></div>
+<div class="kpi"><span class="rot">Duelos evaluables</span><strong>{duelos}</strong><em>{num(100 * duelos / real['paradas'], 1)} % de las paradas</em></div>
+<div class="kpi"><span class="rot">Éxito del duelo</span><strong>{num(exito_global, 1)} %</strong><em>por delante al cerrar ambos</em></div>
+<div class="kpi"><span class="rot">Tiempo en pit lane</span><strong>{num(mediana_coste)} s</strong><em>mediana del circuito más rápido</em></div>
 </div>
-{sint}
 
-<h3>Pérdida en boxes por circuito</h3>
+<h3>Éxito por circuito</h3>
 <div class="tabla"><table>
-<caption>Segundos perdidos al pasar por boxes (vuelta de entrada + salida − 2 vueltas verdes)</caption>
-<thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">Media</th><th class="num">Mínima</th><th class="num">Máxima</th></tr></thead>
-<tbody>{filas_circuito}</tbody></table></div>
+<caption>Duelos compatibles con undercut; IC95 por bootstrap de carreras. «Exploratorio» si n &lt; 100</caption>
+{filas_circuito}</table></div>
 
-<h3>Posición antes y cinco vueltas después</h3>
+<h3>Por temporada</h3>
 <div class="tabla"><table>
-<caption>Puestos netos tras la parada (negativo = se pierde posición); es el coste de parar, no el duelo de undercut</caption>
-<thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">Puestos</th><th class="num">% que gana</th></tr></thead>
-<tbody>{filas_eficacia}</tbody></table></div>
-
-<h3>¿Se gana la posición? Éxito por circuito</h3>
-<div class="tabla"><table>
-<caption>Porcentaje de paradas en las que el piloto está más arriba cinco vueltas después</caption>
-<thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">% de éxito</th></tr></thead>
-<tbody>{filas_exito}</tbody></table></div>
-
-<h3>Por época</h3>
-<div class="tabla"><table>
-<caption>Misma métrica separada por temporada</caption>
-<thead><tr><th>Temporada</th><th class="num">Paradas</th><th class="num">% de éxito</th></tr></thead>
-<tbody>{filas_epoca}</tbody></table></div>
-
-<h3>Vueltas hasta recuperar la posición</h3>
-<div class="tabla"><table>
-<caption>En las paradas en que se pierde posición, cuántas vueltas se tarda en recuperarla (máximo 10)</caption>
-<thead><tr><th>Circuito</th><th class="num">Casos</th><th class="num">Vueltas (mediana)</th></tr></thead>
-<tbody>{filas_ventana}</tbody></table></div>
+<caption>2024 frente a 2025, con el mismo protocolo</caption>
+{filas_temporada}</table></div>
 
 <h3>Por piloto</h3>
 <div class="tabla"><table>
-<caption>Pilotos con 8 o más paradas medidas (2024)</caption>
-<thead><tr><th>Piloto</th><th class="num">Paradas</th><th class="num">Puestos ganados</th></tr></thead>
-<tbody>{filas_pilotos}</tbody></table></div>
+<caption>Pilotos con 8 o más duelos (muestras pequeñas: exploratorio)</caption>
+{filas_piloto}</table></div>
 
 <h3>Por equipo</h3>
 <div class="tabla"><table>
-<caption>Pérdida media en boxes por equipo (10 paradas o más)</caption>
-<thead><tr><th>Equipo</th><th class="num">Paradas</th><th class="num">Pérdida media</th></tr></thead>
-<tbody>{filas_equipo}</tbody></table></div>
+<caption>Duelos por equipo</caption>
+{filas_equipo}</table></div>
+
+<h3>Sensibilidad a la ventana</h3>
+<div class="tabla"><table>
+<caption>El resultado no depende de elegir 5 vueltas: con 3 y con 8 sale parecido</caption>
+<thead><tr><th>Ventana</th><th class="num">Duelos</th><th class="num">Éxito</th></tr></thead>
+<tbody>{sens}</tbody></table></div>
+
+<h3>Cuánto cuesta parar (tiempo en pit lane)</h3>
+<div class="tabla"><table>
+<caption>No es la pérdida neta frente a seguir en pista: es el tiempo dentro del pit lane</caption>
+<thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">Mediana</th><th class="num">Media</th></tr></thead>
+<tbody>{coste}</tbody></table></div>
+
+<h3>Qué se queda fuera y por qué</h3>
+<div class="tabla"><table>
+<caption>Exclusiones del denominador del duelo</caption>
+<thead><tr><th>Motivo</th><th class="num">Casos</th></tr></thead>
+<tbody>{exclusiones}</tbody></table></div>
 
 <h2 id="hecho">5 · Qué he hecho</h2>
-<p>Empecé con un CSV sintético para fijar el método: pérdida en boxes, degradación y ventana. Después
-lo llevé a datos reales: descargué las 48 carreras de 2024 y 2025 de OpenF1, calculé la pérdida de cada
-parada con las vueltas de entrada y salida, y medí cuántas posiciones se ganan cinco vueltas después.
-Agrupé por circuito, equipo y piloto y me quedé solo con los grupos con muestra suficiente.</p>
+<p>Empecé con un CSV sintético para fijar el método (pérdida en boxes, degradación y ventana). Después
+lo llevé a datos reales: descargué las carreras de 2024 y 2025 de OpenF1, anclé posiciones a las
+vueltas y definí el duelo de undercut con un protocolo explícito. Medí el desenlace cuando ambos coches
+han parado, separé las exclusiones y comprobé que el resultado no depende de la ventana elegida.</p>
 
 <h2 id="limites">6 · Qué no he hecho</h2>
 <ul>
-<li><strong>No tengo el hueco segundo a segundo</strong>: OpenF1 da posiciones por vuelta, no la
-  diferencia exacta entre dos coches; el undercut se mide por posición, no por décimas.</li>
-<li><strong>No separo coche de seguridad ni banderas</strong>: las paradas bajo neutralización no se
-  distinguen de las normales.</li>
-<li><strong>No modelo la degradación real por compuesto</strong> con estas vueltas: el compuesto
-  cambia en la misma vuelta que la parada y no se separa del efecto del combustible.</li>
-<li><strong>La muestra por circuito es desigual</strong>: los circuitos con menos paradas medidas
-  tienen estimaciones más frágiles.</li>
+<li><strong>No hay hueco en segundos</strong>: OpenF1 da posiciones por vuelta; el duelo se mide por
+  posición, no por décimas.</li>
+<li><strong>No se identifica causalidad</strong>: ganar el duelo no demuestra que la parada fuera la
+  causa; el rival puede haber tenido tráfico o neumático peor.</li>
+<li><strong>El tiempo en pit lane no es la pérdida neta</strong>: para eso haría falta comparar con la
+  vuelta que se habría hecho en pista.</li>
+<li><strong>Las muestras por circuito y piloto son pequeñas</strong>: se publican con IC y marca de
+  exploratorio cuando no llegan a 100 duelos.</li>
+<li><strong>La ventana de recuperación es clasificatoria</strong>, no estratégica: recuperar la
+  posición no mide el beneficio de parar antes.</li>
 </ul>
 
 <h2 id="aprendizaje">7 · Qué he aprendido</h2>
-<p>Que <strong>el coste de parar no es una constante</strong>: cambia varios segundos entre circuitos, y
-sin medirlo por circuito cualquier cálculo de ventana falla. Que <strong>ganar posición tras parar no
-es ganar la posición</strong>: muchas veces se mantiene; el undercut de verdad exige comparar con el
-rival que aún no ha parado. Y que la API gratuita impone su ritmo: sin pausas y reintentos, la mitad
-de las peticiones se quedan por el camino.</p>
+<p>Que <strong>medir undercuts no es contar posiciones</strong>: hay que fijar el rival antes de parar y
+medir cuando los dos han parado, o se cuenta otra cosa. Que la mayoría de las paradas no tienen duelo
+(el rival no responde en la ventana) y que decirlo es parte del resultado. Y que un IC por bootstrap de
+carreras cambia la lectura: con muestras de una sola carrera, el intervalo es tan ancho que no permite
+afirmar nada.</p>
 
 <h2 id="conceptos">8 · Conceptos usados</h2>
 <ul>
-<li><strong>Pérdida en boxes</strong>: tiempo que cuesta la parada frente a seguir en pista.</li>
 <li><strong>Undercut</strong>: parar antes para salir delante del rival cuando él pare.</li>
-<li><strong>Ventana de undercut</strong>: vueltas en las que la degradación compensa el coste de parar.</li>
-<li><strong>Degradación</strong>: segundos que se pierden por vuelta con el neumático usado.</li>
-<li><strong>Muestra mínima</strong>: no se publica un circuito con menos de 10 paradas medidas.</li>
+<li><strong>Duelo compatible</strong>: rival inmediatamente por delante que para después, dentro de la
+  ventana; no implica intención estratégica observada.</li>
+<li><strong>Tiempo en pit lane</strong>: lo que dura el paso por boxes; no es la pérdida neta.</li>
+<li><strong>Bootstrap por carrera</strong>: IC que respeta que los duelos de una carrera dependen entre sí.</li>
+<li><strong>Sensibilidad</strong>: repetir con ventanas de 3, 5 y 8 vueltas.</li>
+<li><strong>Censura</strong>: recuperaciones que no llegan a las 10 vueltas se cuentan aparte.</li>
 </ul>
 
 <h2 id="codigo">9 · Cómo se ha hecho</h2>
-<p>El código está en <code>proyectos/p63-ventana-de-undercut/codigo/</code>:
-<code>undercut.py</code> (método con el CSV sintético) y <code>undercut_real.py</code> (OpenF1).</p>
+<p>Código en <code>proyectos/p63-ventana-de-undercut/codigo/</code>: <code>undercut.py</code> (método con
+CSV sintético) y <code>undercut_real.py</code> (OpenF1). Son extractos.</p>
 
-<h3>1 · Pérdida en boxes de una parada</h3>
-<p>Qué hace: resta la vuelta de entrada y la de salida a dos vueltas verdes medianas.</p>
-<pre><code><span class="com"># vueltas verdes: sin parada y sin salida de boxes</span>
-media = statistics.median(verdes[piloto])
-entrada = por_vuelta[(piloto, vuelta)]
-salida = por_vuelta[(piloto, vuelta + 1)]
-perdida = entrada + salida - 2 * media</code></pre>
-<p>Qué sale: de {num(min(medios))} a {num(max(medios))} s según el circuito.</p>
+<h3>1 · Definir el duelo y su desenlace</h3>
+<p>Qué hace: fija el rival antes de parar y mide cuando los dos han parado.</p>
+<pre><code><span class="com"># rival inmediatamente por delante en la vuelta anterior</span>
+nuestra = posicion_en(piloto, momento_previo)
+rival = max((p for p in posiciones if p &lt; nuestra), default=None)
+<span class="com"># solo vale si para después y dentro de la ventana</span>
+su_parada = next((q for q in paradas_piloto[rival]
+                  if vuelta &lt; q["lap_number"] &lt;= vuelta + 5), None)
+<span class="com"># desenlace: la vuelta de salida del rival</span>
+fin = fecha_vuelta[(piloto, su_parada["lap_number"] + 1)]
+exito = posicion_en(piloto, fin) &lt; posicion_en(rival, fin)</code></pre>
+<p>Qué sale: {duelos} duelos evaluables de {miles(real['paradas'])} paradas.</p>
 
-<h3>2 · Eficacia: posición antes y cinco vueltas después</h3>
-<p>Qué hace: compara la posición del piloto al entrar y cinco muestras después.</p>
-<pre><code><span class="com"># posiciones ordenadas por fecha; se busca la previa y la quinta posterior</span>
-previas = [x for x in muestras if x[0] &lt;= fecha_parada]
-antes = previas[-1][1]
-posteriores = [x for x in muestras if x[0] &gt; fecha_parada]
-despues = posteriores[5][1]
-ganadas = antes - despues</code></pre>
-<p>Qué sale: {real['paradas_con_posicion']} paradas con posición medida.</p>
+<h3>2 · Intervalo por bootstrap de carreras</h3>
+<p>Qué hace: remuestrea carreras, no duelos, porque los duelos de una carrera no son independientes.</p>
+<pre><code>por_carrera = agrupar(exitos, carreras)
+for _ in range(600):
+    muestra = [rng.choice(claves) for _ in claves]
+    casos = [x for c in muestra for x in por_carrera[c]]
+    valores.append(100 * sum(casos) / len(casos))
+ic95 = percentiles(valores, [2.5, 97.5])</code></pre>
+<p>Qué sale: éxito global {num(exito_global, 1)} % con intervalo por temporada en la tabla.</p>
 
 <footer>
 <p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/undercuts.html">https://erdeivih.github.io/data-school-site/casos/undercuts.html</a></p>
@@ -233,7 +240,7 @@ ganadas = antes - despues</code></pre>
 </main></body></html>
 """
     SALIDA.write_text(doc, encoding="utf-8")
-    print(f"{SALIDA} · {len(doc)} B")
+    print(f"{SALIDA} · {len(doc)} B · {duelos} duelos")
 
 
 if __name__ == "__main__":
