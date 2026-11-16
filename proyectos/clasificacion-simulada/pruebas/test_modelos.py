@@ -14,6 +14,7 @@ ESPEC.loader.exec_module(MODULO)
 log_loss = MODULO.log_loss
 brier = MODULO.brier
 probabilidades_poisson = MODULO.probabilidades_poisson
+tau_dixon_coles = MODULO.tau_dixon_coles
 RESULTADOS = MODULO.RESULTADOS
 
 
@@ -41,6 +42,20 @@ def test_probabilidades_poisson_suman_uno():
         p = probabilidades_poisson(lh, la)
         assert abs(sum(p) - 1.0) < 1e-4
         assert all(0 <= x <= 1 for x in p)
+
+
+def test_dixon_coles_con_rho_cero_es_poisson():
+    assert probabilidades_poisson(1.4, 1.1, rho=0.0) == probabilidades_poisson(1.4, 1.1)
+
+
+def test_dixon_coles_corrige_los_marcadores_bajos():
+    base = probabilidades_poisson(1.2, 1.0)
+    corregido = probabilidades_poisson(1.2, 1.0, rho=0.1)
+    assert abs(sum(corregido) - 1.0) < 1e-4
+    assert tau_dixon_coles(0, 0, 1.2, 1.0, 0.1) < 1.0        # 0-0 menos probable
+    assert tau_dixon_coles(1, 1, 1.2, 1.0, 0.1) < 1.0        # 1-1 también
+    assert tau_dixon_coles(0, 1, 1.2, 1.0, 0.1) > 1.0        # 0-1 más
+    assert base != corregido
 
 
 def test_probabilidades_poisson_favorecen_al_que_mas_marca():

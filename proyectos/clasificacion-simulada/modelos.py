@@ -30,8 +30,9 @@ from scipy.optimize import minimize
 RAIZ = pathlib.Path(__file__).resolve().parent
 DATOS = RAIZ / "data"
 RESULTADOS = ["local", "empate", "visitante"]
-TEMPORADAS_ENTRENO = {"2018-19", "2019-20", "2020-21", "2021-22", "2022-23"}
-TEMPORADAS_PRUEBA = {"2023-24", "2024-25", "2025-26"}
+TEMPORADAS_ENTRENO = {"2012-13", "2013-14", "2014-15", "2015-16", "2016-17", "2017-18",
+                      "2018-19", "2019-20", "2020-21", "2021-22", "2022-23"}
+TEMPORADAS_PRUEBA = {"2023-24", "2024-25", "2025-26", "2026-27"}
 
 
 # --- métricas --------------------------------------------------------------
@@ -72,7 +73,21 @@ def calibracion(probabilidades: list[list[float]], reales: list[int], clase: int
 
 # --- modelos ---------------------------------------------------------------
 
-def probabilidades_poisson(lam_local: float, lam_visitante: float, tope: int = 10) -> list[float]:
+def tau_dixon_coles(x: int, y: int, lam: float, mu: float, rho: float) -> float:
+    """Corrección de Dixon-Coles para los cuatro marcadores bajos."""
+    if x == 0 and y == 0:
+        return 1 - lam * mu * rho
+    if x == 0 and y == 1:
+        return 1 + lam * rho
+    if x == 1 and y == 0:
+        return 1 + mu * rho
+    if x == 1 and y == 1:
+        return 1 - rho
+    return 1.0
+
+
+def probabilidades_poisson(lam_local: float, lam_visitante: float, tope: int = 10,
+                           rho: float | None = None) -> list[float]:
     def poisson(k: int, lam: float) -> float:
         return math.exp(-lam) * lam ** k / math.factorial(k)
 
@@ -80,6 +95,8 @@ def probabilidades_poisson(lam_local: float, lam_visitante: float, tope: int = 1
     for i in range(tope + 1):
         for j in range(tope + 1):
             p = poisson(i, lam_local) * poisson(j, lam_visitante)
+            if rho is not None:
+                p *= tau_dixon_coles(i, j, lam_local, lam_visitante, rho)
             if i > j:
                 p_local += p
             elif i == j:
@@ -90,7 +107,8 @@ def probabilidades_poisson(lam_local: float, lam_visitante: float, tope: int = 1
     return [p_local / total, p_empate / total, p_visitante / total]
 
 
-def ajustar_poisson(partidos: list[dict], equipos: list[str], regularizacion: float = 0.05) -> dict:
+def ajustar_poisson(partidos: list[dict], equipos: list[str], regularizacion: float = 0.05,
+                    dc: bool = False) -> dict:
     """Ataque, defensa y ventaja de casa por máxima verosimilitud con ridge."""
     indice = {e: i for i, e in enumerate(equipos)}
     n = len(equipos)
@@ -98,30 +116,39 @@ def ajustar_poisson(partidos: list[dict], equipos: list[str], regularizacion: fl
     def negativo(theta: np.ndarray) -> float:
         ataque = np.exp(theta[:n])
         defensa = np.exp(theta[n:2 * n])
-        gamma = math.exp(theta[-1])
+        gamma = math.exp(theta[2 * n])
+        rho = theta[-1] if dc else 0.0
         ataque = ataque / np.exp(np.mean(np.log(ataque)))
         total = 0.0
         for p in partidos:
             i, j = indice[p["local_id"]], indice[p["visitante_id"]]
             lh = ataque[i] * defensa[j] * gamma
             la = ataque[j] * defensa[i]
-            total -= p["gl"] * math.log(lh) - lh + p["gv"] * math.log(la) - la
-        return total + regularizacion * n * float(np.sum(theta ** 2))
+            correccion = 1.0
+            if dc:
+                correccion = tau_dixon_coles(p["gl"], p["gv"], lh, la, rho)
+                correccion = max(correccion, 1e-9)
+            total -= math.log(correccion) + p["gl"] * math.log(lh) - lh + p["gv"] * math.log(la) - la
+        return total + regularizacion * n * float(np.sum(theta[:2 * n] ** 2)) + 0.1 * rho ** 2
 
-    inicio = np.zeros(2 * n + 1)
-    inicio[-1] = math.log(1.3)
-    r = minimize(negativo, inicio, method="L-BFGS-B", options={"maxiter": 300})
+    inicio = np.zeros(2 * n + 2 if dc else 2 * n + 1)
+    inicio[2 * n] = math.log(1.3)
+    limites = [(None, None)] * (2 * n + 1) + ([(-0.2, 0.2)] if dc else [])
+    r = minimize(negativo, inicio, method="L-BFGS-B", bounds=limites, options={"maxiter": 300})
     theta = r.x
     ataque = np.exp(theta[:n])
     ataque = ataque / np.exp(np.mean(np.log(ataque)))
-    return {"ataque": dict(zip(equipos, ataque)), "defensa": dict(zip(equipos, np.exp(theta[n:2 * n]))),
-            "gamma": math.exp(theta[-1])}
+    salida = {"ataque": dict(zip(equipos, ataque)), "defensa": dict(zip(equipos, np.exp(theta[n:2 * n]))),
+              "gamma": math.exp(theta[2 * n])}
+    if dc:
+        salida["rho"] = float(theta[-1])
+    return salida
 
 
 def predecir_poisson(ajuste: dict, local: str, visitante: str) -> list[float]:
     lh = ajuste["ataque"][local] * ajuste["defensa"][visitante] * ajuste["gamma"]
     la = ajuste["ataque"][visitante] * ajuste["defensa"][local]
-    return probabilidades_poisson(lh, la)
+    return probabilidades_poisson(lh, la, rho=ajuste.get("rho"))
 
 
 def ajustar_logistica(x: np.ndarray, y: np.ndarray, clases: int = 3, l2: float = 1.0) -> np.ndarray:
@@ -163,8 +190,11 @@ def cargar() -> dict:
         if not f["fecha"]:
             sin_fecha += 1
             continue
+        temporada = f["temporada"]
+        if "-" not in temporada and temporada.isdigit():
+            temporada = f"{temporada}-{(int(temporada) + 1) % 100:02d}"
         partidos.append({
-            "temporada": f["temporada"], "grupo": f["grupo"], "jornada": int(f["jornada"]),
+            "temporada": temporada, "grupo": f["grupo"], "jornada": int(f["jornada"]),
             "partido": f["partido"], "fecha": f["fecha"],
             "local_id": f["local_id"], "local": f["local"],
             "visitante_id": f["visitante_id"], "visitante": f["visitante"],

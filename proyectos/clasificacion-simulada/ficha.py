@@ -21,13 +21,18 @@ def num(v: float, d: int = 2) -> str:
     return f"{v:.{d}f}".replace(".", ",")
 
 
+def miles(v: int) -> str:
+    return f"{v:,}".replace(",", ".")
+
+
 def main() -> None:
     ev = json.loads((DATOS / "evaluacion.json").read_text(encoding="utf-8"))
     si = json.loads((DATOS / "simulacion.json").read_text(encoding="utf-8"))
     modelos = ev["modelos"]
-    orden = ["linea_base", "elo", "poisson", "ml"]
+    orden = ["linea_base", "elo", "poisson", "dixon_coles", "ml"]
     etiquetas = {"linea_base": "Línea base (frecuencias)", "elo": "Elo + logística",
-                 "poisson": "Poisson (Maher)", "ml": "ML (logística con variables)"}
+                 "poisson": "Poisson (Maher)", "dixon_coles": "Dixon-Coles (rho)",
+                 "ml": "ML (logística con variables)"}
 
     filas = "\n".join(
         f'<tr><td data-label="Modelo">{etiquetas[m]}</td>'
@@ -36,6 +41,23 @@ def main() -> None:
         f'<td class="num" data-label="Acierto">{num(100 * modelos[m]["acierto"], 1)} %</td></tr>'
         for m in orden)
     calib = modelos["ml"]["calibracion_local"]
+    ancho, alto, margen = 420, 190, 34
+    barras = []
+    for i, f in enumerate(calib):
+        x = margen + i * ((ancho - 2 * margen) / max(1, len(calib)))
+        alto_pred = (alto - 2 * margen) * f["predicho"]
+        alto_obs = (alto - 2 * margen) * f["observado"]
+        barras.append(f'<rect x="{x:.1f}" y="{alto - margen - alto_pred:.1f}" width="10" height="{alto_pred:.1f}" fill="#9fc3b0"/>')
+        barras.append(f'<rect x="{x + 12:.1f}" y="{alto - margen - alto_obs:.1f}" width="10" height="{alto_obs:.1f}" fill="#1f6f54"/>')
+    svg_calib = (f'<svg viewBox="0 0 {ancho} {alto}" width="100%" height="{alto}" role="img" '
+                 f'aria-label="Calibración: predicho frente a observado" style="max-width:100%">'
+                 f'<line x1="{margen}" y1="{alto - margen}" x2="{ancho - margen}" y2="{alto - margen}" stroke="#d5ddd6"/>'
+                 f'<line x1="{margen}" y1="{margen}" x2="{margen}" y2="{alto - margen}" stroke="#d5ddd6"/>'
+                 + "".join(barras) +
+                 f'<text x="{margen}" y="{alto - 8}" font-size="10" fill="#55655d">probabilidad dicha (0 a 1)</text>'
+                 f'<text x="{margen}" y="14" font-size="10" fill="#55655d">barra clara = predicho · barra oscura = observado</text>'
+                 f'</svg>')
+
     filas_calib = "\n".join(
         f'<tr><td data-label="Banda">{f["bin"]}</td><td class="num" data-label="n">{f["n"]}</td>'
         f'<td class="num" data-label="Predicho">{num(100 * f["predicho"], 1)} %</td>'
@@ -45,7 +67,8 @@ def main() -> None:
         f'<tr><td data-label="Puesto real">{f["puesto_real"]}</td>'
         f'<td data-label="Equipo">{html.escape(f["equipo"])}</td>'
         f'<td class="num" data-label="Posición media">{num(f["posicion_media"])}</td>'
-        f'<td class="num" data-label="Puntos esperados">{num(f["puntos_esperados"], 1)}</td>'
+        f'<td class="num" data-label="Puntos">{num(f["puntos_esperados"], 1)}</td>'
+        f'<td class="num" data-label="Rango de puntos">{f["puntos_p10"]}–{f["puntos_p90"]}</td>'
         f'<td class="num" data-label="P(1.º)">{num(100 * f["p_champion"], 1)} %</td>'
         f'<td class="num" data-label="P(descenso)">{num(100 * f["p_descenso"], 1)} %</td></tr>'
         for f in si["tabla"])
@@ -58,8 +81,8 @@ def main() -> None:
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>Clasificación simulada</h1>
-<p>¿Quién acaba dónde? Con {ev['partidos_entrenamiento']:,} partidos de cinco temporadas para aprender y
-{ev['partidos_prueba']:,} de tres temporadas para comprobar, cuatro modelos compiten por predecir el
+<p>¿Quién acaba dónde? Con {miles(ev['partidos_entrenamiento'])} partidos de {len(ev['temporadas_entreno'])} temporadas para aprender y
+{miles(ev['partidos_prueba'])} de {len(ev['temporadas_prueba'])} temporadas para comprobar, cuatro modelos compiten por predecir el
 1X2. El mejor baja el error un <strong>{num(ev['mejora_vs_base_pct'], 1)} %</strong> frente a no modelar nada.</p>
 
 <p class="lead"><b>En una frase:</b> un modelo con variables (Elo, forma, descanso, cambios de
@@ -81,8 +104,8 @@ aficionados de Castilla y León, temporadas 2018-19 a 2025-26. Fuente: base can�
 Fondo Popular/FACYLF en el servidor, alimentada desde el portal de la Real Federación de Castilla y
 León. Variables construidas con los partidos, las alineaciones (apariciones) y los cuerpos técnicos.</p>
 <ul>
-<li><strong>Entrenamiento:</strong> {', '.join(ev['temporadas_entreno'])} ({ev['partidos_entrenamiento']:,} partidos).</li>
-<li><strong>Prueba:</strong> {', '.join(ev['temporadas_prueba'])} ({ev['partidos_prueba']:,} partidos).</li>
+<li><strong>Entrenamiento:</strong> {', '.join(ev['temporadas_entreno'])} ({miles(ev['partidos_entrenamiento'])} partidos).</li>
+<li><strong>Prueba:</strong> {', '.join(ev['temporadas_prueba'])} ({miles(ev['partidos_prueba'])} partidos).</li>
 <li><strong>Grupos:</strong> {ev['grupos']} (cada uno es una liga de 14 a 18 equipos).</li>
 </ul>
 
@@ -92,7 +115,7 @@ León. Variables construidas con los partidos, las alineaciones (apariciones) y 
   cinco, descanso, cambio de entrenador e impacto de los jugadores de la temporada anterior.</li>
 <li>Se comparan cuatro modelos: línea base (frecuencias), Elo, Poisson y regresión logística con
   todas las variables.</li>
-<li>Se mide con <strong>log loss y Brier</strong> sobre las tres temporadas de prueba, y se revisa la
+<li>Se mide con <strong>log loss y Brier</strong> sobre las {len(ev['temporadas_prueba'])} temporadas de prueba, y se revisa la
   calibración por bandas.</li>
 <li>Con el Poisson ajustado se simulan las jornadas que quedan 20.000 veces para dar la probabilidad
   de cada puesto.</li>
@@ -107,13 +130,14 @@ León. Variables construidas con los partidos, las alineaciones (apariciones) y 
 </div>
 
 <div class="tabla"><table>
-<caption>Error en las tres temporadas de prueba ({ev['partidos_prueba']:,} partidos que el modelo no vio)</caption>
+<caption>Error en las {len(ev['temporadas_prueba'])} temporadas de prueba ({miles(ev['partidos_prueba'])} partidos que el modelo no vio)</caption>
 <thead><tr><th>Modelo</th><th class="num">Log loss</th><th class="num">Brier</th><th class="num">Acierto</th></tr></thead>
 <tbody>{filas}</tbody></table></div>
 <p class="nota">Menos es mejor en log loss y Brier. La línea base predice siempre las frecuencias del
 entrenamiento: es lo que se obtiene sin mirar al rival.</p>
 
 <h3>Calibración del mejor modelo (probabilidad de victoria local)</h3>
+{svg_calib}
 <div class="tabla"><table>
 <caption>Si dice 50 %, ¿pasa la mitad de las veces?</caption>
 <thead><tr><th>Banda</th><th class="num">Partidos</th><th class="num">Predicho</th><th class="num">Observado</th></tr></thead>
@@ -127,13 +151,13 @@ campeón real sale primero en el <strong>{num(100 * si['p_campeon_real'], 1)} %<
 simulaciones.</p>
 <div class="tabla"><table>
 <caption>Tabla estimada frente a la real</caption>
-<thead><tr><th>Puesto real</th><th>Equipo</th><th class="num">Posición media</th><th class="num">Puntos</th><th class="num">P(1.º)</th><th class="num">P(descenso)</th></tr></thead>
+<thead><tr><th>Puesto real</th><th>Equipo</th><th class="num">Posición media</th><th class="num">Puntos</th><th class="num">Rango de puntos (P10–P90)</th><th class="num">P(1.º)</th><th class="num">P(descenso)</th></tr></thead>
 <tbody>{filas_sim}</tbody></table></div>
 
 <h2 id="hecho">5 · Qué he hecho</h2>
 <p>Elegí un problema con respuesta comprobable y construí las variables con datos reales: alineaciones
 para el impacto de jugadores, cuerpos técnicos para los cambios de entrenador, fechas para el
-descanso. Entrené con cinco temporadas y probé con tres que el modelo nunca vio. Comparé cuatro
+descanso. Entrené con {len(ev['temporadas_entreno'])} temporadas y probé con {len(ev['temporadas_prueba'])} que el modelo nunca vio. Comparé cinco
 modelos y publiqué el error de cada uno, no solo del que gana. Después simulé las jornadas que quedan
 y comparé la tabla estimada con la real.</p>
 
@@ -199,7 +223,7 @@ cambio = 20 * (real - esperado)
 con = puntos_con / partidos
 sin = (puntos_equipo - puntos_con) / (partidos_equipo - partidos)</code></pre>
 <p>Qué sale: {len(ev['temporadas_entreno'])} temporadas de entrenamiento y
-{ev['partidos_prueba']:,} partidos de prueba.</p>
+{miles(ev['partidos_prueba'])} partidos de prueba.</p>
 
 <h3>3 · Simular la liga que queda</h3>
 <p>Qué hace: 20.000 temporadas simuladas con los goles esperados de cada partido pendiente.</p>

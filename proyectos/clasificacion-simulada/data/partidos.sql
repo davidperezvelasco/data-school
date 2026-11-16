@@ -12,6 +12,6 @@ join core.matchday md on md.id=m.matchday_id
 join core.team_entry th on th.id=m.home_team_entry_id
 join core.team_entry ta on ta.id=m.away_team_entry_id
 where f.codigo='castilla-leon' and ce.categoria='aficionados'
-  and s.etiqueta between '2018-19' and '2025-26'
+  and s.etiqueta between '2012-13' and '2026-27'
   and m.official_status='played' and m.goles_local is not null and m.goles_visitante is not null
 order by s.orden, pg.id, md.numero, m.id;

@@ -8,5 +8,5 @@ join core.competition_edition ce on ce.id=pg.competition_edition_id
 join core.season s on s.id=ce.season_id
 join core.federation f on f.id=ce.federation_id
 where f.codigo='castilla-leon' and ce.categoria='aficionados'
-  and s.etiqueta between '2018-19' and '2025-26' and lower(ms.rol)='entrenador'
+  and s.etiqueta between '2012-13' and '2026-27' and lower(ms.rol)='entrenador'
 group by 1,2,3 order by 1,2,4;

@@ -79,7 +79,7 @@ def main() -> int:
     for clave in por_grupo:
         por_grupo[clave].sort(key=lambda p: (p["jornada"], p["fecha"]))
 
-    probabilidades = {"linea_base": [], "elo": [], "poisson": [], "ml": []}
+    probabilidades = {"linea_base": [], "elo": [], "poisson": [], "dixon_coles": [], "ml": []}
     reales = []
     inicio_reloj = time.time()
     grupos = 0
@@ -88,20 +88,25 @@ def main() -> int:
             continue
         grupos += 1
         equipos_grupo = sorted({p["local_id"] for p in filas_grupo} | {p["visitante_id"] for p in filas_grupo})
-        ajuste, poisson_ok, jornada_ajuste = None, False, -99
+        ajuste, dc, poisson_ok, jornada_ajuste = None, None, False, -99
         for jornada in sorted({p["jornada"] for p in filas_grupo}):
             filas = [p for p in filas_grupo if p["jornada"] == jornada]
             historial = [p for p in filas_grupo if p["jornada"] < jornada]
             if jornada - jornada_ajuste >= 3 and len(historial) >= 20:
                 ajuste = M.ajustar_poisson(historial, equipos_grupo)
+                dc = M.ajustar_poisson(historial, equipos_grupo, dc=True)
                 poisson_ok, jornada_ajuste = True, jornada
             for p in filas:
                 reales.append(p["resultado"])
                 probabilidades["linea_base"].append(base)
                 probabilidades["elo"].append(M.predecir_logistica(w_elo, matriz([p])[:, :1])[0])
                 probabilidades["ml"].append(M.predecir_logistica(w_ml, matriz([p]))[0])
-                probabilidades["poisson"].append(
-                    M.predecir_poisson(ajuste, p["local_id"], p["visitante_id"]) if poisson_ok else base)
+                if poisson_ok:
+                    probabilidades["poisson"].append(M.predecir_poisson(ajuste, p["local_id"], p["visitante_id"]))
+                    probabilidades["dixon_coles"].append(M.predecir_poisson(dc, p["local_id"], p["visitante_id"]))
+                else:
+                    probabilidades["poisson"].append(base)
+                    probabilidades["dixon_coles"].append(base)
     print(f"{grupos} grupos · {len(reales)} partidos de prueba en {time.time() - inicio_reloj:.0f} s")
 
     resumen = {}
