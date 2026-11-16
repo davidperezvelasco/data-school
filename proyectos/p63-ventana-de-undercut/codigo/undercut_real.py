@@ -45,7 +45,10 @@ def bajar(ruta: str) -> list:
 
 
 def main() -> int:
-    sesiones = [s for s in bajar("sessions?year=2024&session_name=Race") if s.get("session_key")]
+    años = [int(a) for a in __import__("sys").argv[1:]] or [2024]
+    sesiones = []
+    for año in años:
+        sesiones += [s for s in bajar(f"sessions?year={año}&session_name=Race") if s.get("session_key")]
     sesiones.sort(key=lambda s: s["date_start"])
     print(f"Carreras 2024: {len(sesiones)}")
 
@@ -109,7 +112,18 @@ def main() -> int:
             if ancla_antes and ancla_despues:
                 antes = posicion_en(piloto, ancla_antes)
                 despues = posicion_en(piloto, ancla_despues)
+            recuperacion = None
+            if antes:
+                for k in range(1, 11):
+                    ancla = fecha_vuelta.get((piloto, vuelta + k))
+                    if not ancla:
+                        break
+                    pos = posicion_en(piloto, ancla)
+                    if pos is not None and pos <= antes:
+                        recuperacion = k
+                        break
             paradas.append({
+                "temporada": int(s["date_start"][:4]),
                 "circuito": circuito,
                 "piloto": pilotos.get(piloto, {}).get("full_name", str(piloto)),
                 "equipo": pilotos.get(piloto, {}).get("team_name", ""),
@@ -119,6 +133,8 @@ def main() -> int:
                 "posicion_antes": antes,
                 "posicion_despues": despues,
                 "ganadas": (antes - despues) if antes and despues else None,
+                "exito": (1 if antes and despues and despues < antes else 0),
+                "recuperacion": recuperacion,
             })
 
     resumen_circuito = []
@@ -157,12 +173,47 @@ def main() -> int:
                    for k, v in por_piloto.items() if len(v) >= 8]
     pilotos_top.sort(key=lambda p: -p["ganadas_media"])
 
+    # éxito (¿se gana la posición?) por circuito y por temporada
+    def tasa(grupos, clave):
+        salida = []
+        for k, v in grupos.items():
+            if len(v) < 10:
+                continue
+            salida.append({"clave": k, "paradas": len(v),
+                           "pct_exito": round(100 * sum(v) / len(v), 1)})
+        salida.sort(key=lambda f: -f["pct_exito"])
+        return salida
+
+    exito_circuito: dict[str, list[int]] = defaultdict(list)
+    exito_temporada: dict[int, list[int]] = defaultdict(list)
+    exito_equipo: dict[str, list[int]] = defaultdict(list)
+    exito_piloto: dict[str, list[int]] = defaultdict(list)
+    for p in con_ganancia:
+        exito_circuito[p["circuito"]].append(p["exito"])
+        exito_temporada[p["temporada"]].append(p["exito"])
+        exito_equipo[p["equipo"]].append(p["exito"])
+        exito_piloto[p["piloto"]].append(p["exito"])
+
+    # ventana: vueltas que tarda en recuperar la posición perdida
+    ventana_circuito: dict[str, list[int]] = defaultdict(list)
+    for p in paradas:
+        if p.get("recuperacion") and p.get("perdida_s"):
+            ventana_circuito[p["circuito"]].append(p["recuperacion"])
+    ventanas = [{"circuito": c, "paradas": len(v),
+                 "vueltas_mediana": round(statistics.median(v), 1)}
+                for c, v in ventana_circuito.items() if len(v) >= 5]
+    ventanas.sort(key=lambda v: v["vueltas_mediana"])
+
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
     SALIDA.write_text(json.dumps({
         "temporada": 2024, "carreras": len(sesiones),
         "paradas_totales": len(paradas),
         "circuitos": resumen_circuito, "equipos": equipos,
         "eficacia_circuito": por_circuito_efecto, "pilotos": pilotos_top,
+        "exito_circuito": tasa(exito_circuito, "circuito"),
+        "exito_temporada": tasa(exito_temporada, "temporada"),
+        "exito_equipo": tasa(exito_equipo, "equipo"),
+        "ventana_circuito": ventanas,
         "paradas_con_posicion": len(con_ganancia),
         "paradas_muestra": paradas[:20],
     }, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -174,6 +225,15 @@ def main() -> int:
     print("\nEficacia (puestos ganados 5 vueltas después):")
     for c in por_circuito_efecto[:6]:
         print(f"  {c['circuito'][:18]:<18} {c['paradas']:>4} paradas · {c['ganadas_media']:>+5} · {c['pct_gana']} % gana")
+    print("\nÉxito (se gana la posición tras parar):")
+    for e in tasa(exito_circuito, "circuito")[:5]:
+        print(f"  {str(e['clave'])[:18]:<18} {e['pct_exito']:>5} % de {e['paradas']} paradas")
+    for e in tasa(exito_temporada, "temporada"):
+        print(f"  temporada {e['clave']}: {e['pct_exito']} % ({e['paradas']} paradas)")
+    print("\nVentana (vueltas hasta recuperar la posición):")
+    for v in ventanas[:6]:
+        print(f"  {v['circuito'][:18]:<18} {v['vueltas_mediana']} vueltas · {v['paradas']} casos")
+
     print("\nPor equipo:")
     for e in equipos[:6]:
         print(f"  {e['equipo'][:24]:<24} {e['paradas']:>4} paradas · {e['perdida_media']:>6} s")

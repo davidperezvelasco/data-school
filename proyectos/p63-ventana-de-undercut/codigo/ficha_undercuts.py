@@ -44,6 +44,21 @@ def main() -> None:
         f'<td class="num" data-label="Puestos ganados">{num(c["ganadas_media"])}</td>'
         f'<td class="num" data-label="% que gana">{num(c["pct_gana"], 1)} %</td></tr>'
         for c in real["eficacia_circuito"][:6])
+    filas_exito = "\n".join(
+        f'<tr><td data-label="Circuito">{c["clave"]}</td>'
+        f'<td class="num" data-label="Paradas">{c["paradas"]}</td>'
+        f'<td class="num" data-label="% de éxito">{num(c["pct_exito"], 1)} %</td></tr>'
+        for c in real["exito_circuito"][:8])
+    filas_epoca = "\n".join(
+        f'<tr><td data-label="Temporada">{c["clave"]}</td>'
+        f'<td class="num" data-label="Paradas">{c["paradas"]}</td>'
+        f'<td class="num" data-label="% de éxito">{num(c["pct_exito"], 1)} %</td></tr>'
+        for c in real["exito_temporada"])
+    filas_ventana = "\n".join(
+        f'<tr><td data-label="Circuito">{c["circuito"]}</td>'
+        f'<td class="num" data-label="Casos">{c["paradas"]}</td>'
+        f'<td class="num" data-label="Vueltas de mediana">{num(c["vueltas_mediana"], 1)}</td></tr>'
+        for c in real["ventana_circuito"][:8])
     filas_pilotos = "\n".join(
         f'<tr><td data-label="Piloto">{p["piloto"]}</td>'
         f'<td class="num" data-label="Paradas">{p["paradas"]}</td>'
@@ -69,7 +84,7 @@ def main() -> None:
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>Undercuts: la parada que adelanta</h1>
-<p>825 paradas reales de las 24 carreras de 2024. Cuánto cuesta entrar a boxes en cada circuito,
+<p>{real['paradas_totales']} paradas reales de {real['carreras']} carreras de 2024 y 2025. Cuánto cuesta entrar a boxes en cada circuito,
 cuánto se gana al hacerlo antes que el rival y qué condiciones lo hacen funcionar.</p>
 
 <p class="lead"><b>En una frase:</b> la parada cuesta entre {num(min(medios))} y {num(max(medios))} s
@@ -84,12 +99,12 @@ décimas) convertiría la horquilla en una respuesta cerrada.</span></p>
 <h2 id="pregunta">1 · La pregunta</h2>
 <p><strong>¿Merece la pena adelantar la parada?</strong> El undercut es entrar a boxes una vuelta antes
 que el rival para salir delante cuando él pare. La pregunta tiene tres partes medibles: cuánto cuesta
-la parada en cada circuito, cuántas posiciones se pierden al parar y qué condiciones (circuito,
-compuesto, edad del neumático) lo hacen funcionar.</p>
+la parada en cada circuito, cuántas veces se gana la posición tras parar y qué condiciones (circuito,
+época, compuesto) lo hacen funcionar.</p>
 
 <h2 id="datos">2 · Los datos y su fuente</h2>
 <p><strong>{real['paradas_totales']} paradas</strong> de <strong>{real['carreras']} carreras</strong>
-de la temporada 2024, con vueltas, paradas y posiciones de <strong>OpenF1</strong>
+de las temporadas 2024 y 2025, con vueltas, paradas y posiciones de <strong>OpenF1</strong>
 (<code>api.openf1.org/v1</code>), API gratuita y sin clave. El bruto queda cacheado en
 <code>datos-openf1/</code>. El banco de pruebas inicial usó un CSV sintético de 180 vueltas para
 validar el método antes de tocar datos reales.</p>
@@ -108,7 +123,7 @@ validar el método antes de tocar datos reales.</p>
 <div class="kpi"><span class="rot">Paradas medidas</span><strong>{real['paradas_totales']}</strong><em>{real['carreras']} carreras de 2024</em></div>
 <div class="kpi"><span class="rot">Pérdida mediana</span><strong>{num(mediana)} s</strong><em>de {num(min(medios))} a {num(max(medios))} s</em></div>
 <div class="kpi"><span class="rot">Paradas con posición</span><strong>{real['paradas_con_posicion']}</strong><em>seguidas 5 vueltas</em></div>
-<div class="kpi"><span class="rot">Menos puestos perdidos al parar</span><strong>{real['eficacia_circuito'][0]['circuito']}</strong><em>{num(real['eficacia_circuito'][0]['ganadas_media'])} puestos de media</em></div>
+<div class="kpi"><span class="rot">Éxito al parar</span><strong>{num(real['exito_temporada'][0]['pct_exito'], 1)} %</strong><em>{real['exito_temporada'][-1]['clave']}: {num(real['exito_temporada'][-1]['pct_exito'], 1)} %</em></div>
 </div>
 {sint}
 
@@ -124,6 +139,24 @@ validar el método antes de tocar datos reales.</p>
 <thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">Puestos</th><th class="num">% que gana</th></tr></thead>
 <tbody>{filas_eficacia}</tbody></table></div>
 
+<h3>¿Se gana la posición? Éxito por circuito</h3>
+<div class="tabla"><table>
+<caption>Porcentaje de paradas en las que el piloto está más arriba cinco vueltas después</caption>
+<thead><tr><th>Circuito</th><th class="num">Paradas</th><th class="num">% de éxito</th></tr></thead>
+<tbody>{filas_exito}</tbody></table></div>
+
+<h3>Por época</h3>
+<div class="tabla"><table>
+<caption>Misma métrica separada por temporada</caption>
+<thead><tr><th>Temporada</th><th class="num">Paradas</th><th class="num">% de éxito</th></tr></thead>
+<tbody>{filas_epoca}</tbody></table></div>
+
+<h3>Vueltas hasta recuperar la posición</h3>
+<div class="tabla"><table>
+<caption>En las paradas en que se pierde posición, cuántas vueltas se tarda en recuperarla (máximo 10)</caption>
+<thead><tr><th>Circuito</th><th class="num">Casos</th><th class="num">Vueltas (mediana)</th></tr></thead>
+<tbody>{filas_ventana}</tbody></table></div>
+
 <h3>Por piloto</h3>
 <div class="tabla"><table>
 <caption>Pilotos con 8 o más paradas medidas (2024)</caption>
@@ -138,7 +171,7 @@ validar el método antes de tocar datos reales.</p>
 
 <h2 id="hecho">5 · Qué he hecho</h2>
 <p>Empecé con un CSV sintético para fijar el método: pérdida en boxes, degradación y ventana. Después
-lo llevé a datos reales: descargué las 24 carreras de 2024 de OpenF1, calculé la pérdida de cada
+lo llevé a datos reales: descargué las 48 carreras de 2024 y 2025 de OpenF1, calculé la pérdida de cada
 parada con las vueltas de entrada y salida, y medí cuántas posiciones se ganan cinco vueltas después.
 Agrupé por circuito, equipo y piloto y me quedé solo con los grupos con muestra suficiente.</p>
 
