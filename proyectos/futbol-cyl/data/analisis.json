@@ -1,0 +1,845 @@
+{
+ "equipos_temporada": 25055,
+ "equipos_evaluados": 21402,
+ "minimo_partidos": 20,
+ "mejores_por_residuo": [
+  {
+   "temporada": "2015-16",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "Norma San Leonardo C.F.",
+   "partidos": "25",
+   "gf": "77",
+   "ga": "134",
+   "puntos": "40",
+   "puntos_esperados": 15.03,
+   "residuo": 24.97,
+   "residuo_por_partido": 0.999
+  },
+  {
+   "temporada": "2017-18",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "C.D. Almazán",
+   "partidos": "21",
+   "gf": "73",
+   "ga": "127",
+   "puntos": "31",
+   "puntos_esperados": 11.83,
+   "residuo": 19.17,
+   "residuo_por_partido": 0.913
+  },
+  {
+   "temporada": "2024-25",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial Infantil/Alevín Femenina",
+   "equipo": "C.D. Guijuelo",
+   "partidos": "20",
+   "gf": "23",
+   "ga": "53",
+   "puntos": "30",
+   "puntos_esperados": 11.85,
+   "residuo": 18.15,
+   "residuo_por_partido": 0.908
+  },
+  {
+   "temporada": "2022-23",
+   "categoria": "prebenjamin",
+   "nombre_publicado": "3ª Division Provincial de Prebenjamines",
+   "equipo": "Cabrerizos C.F. \"B\"",
+   "partidos": "21",
+   "gf": "43",
+   "ga": "148",
+   "puntos": "21",
+   "puntos_esperados": 2.44,
+   "residuo": 18.55,
+   "residuo_por_partido": 0.884
+  },
+  {
+   "temporada": "2025-26",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "Arévalo C.F.",
+   "partidos": "20",
+   "gf": "36",
+   "ga": "62",
+   "puntos": "33",
+   "puntos_esperados": 15.34,
+   "residuo": 17.66,
+   "residuo_por_partido": 0.883
+  },
+  {
+   "temporada": "2023-24",
+   "categoria": "benjamin",
+   "nombre_publicado": "1ª División Provincial de Benjamines",
+   "equipo": "C.D. Cantalejo",
+   "partidos": "24",
+   "gf": "85",
+   "ga": "136",
+   "puntos": "37",
+   "puntos_esperados": 16.27,
+   "residuo": 20.73,
+   "residuo_por_partido": 0.864
+  },
+  {
+   "temporada": "2018-19",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "C.D. Almazán",
+   "partidos": "28",
+   "gf": "65",
+   "ga": "203",
+   "puntos": "28",
+   "puntos_esperados": 3.84,
+   "residuo": 24.16,
+   "residuo_por_partido": 0.863
+  },
+  {
+   "temporada": "2023-24",
+   "categoria": "alevin",
+   "nombre_publicado": "2ª División Provincial de Alevines",
+   "equipo": "C.D. Herrera de Pisuerga",
+   "partidos": "26",
+   "gf": "84",
+   "ga": "167",
+   "puntos": "33",
+   "puntos_esperados": 10.85,
+   "residuo": 22.16,
+   "residuo_por_partido": 0.852
+  },
+  {
+   "temporada": "2025-26",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "C.D. Covaleda",
+   "partidos": "24",
+   "gf": "49",
+   "ga": "148",
+   "puntos": "25",
+   "puntos_esperados": 4.54,
+   "residuo": 20.46,
+   "residuo_por_partido": 0.852
+  },
+  {
+   "temporada": "2022-23",
+   "categoria": "prebenjamin",
+   "nombre_publicado": "1ª División Provincial de Prebenjamines Fútbol Sala",
+   "equipo": "Laguna F.S. V.V.",
+   "partidos": "20",
+   "gf": "50",
+   "ga": "78",
+   "puntos": "33",
+   "puntos_esperados": 16.17,
+   "residuo": 16.83,
+   "residuo_por_partido": 0.842
+  }
+ ],
+ "peores_por_residuo": [
+  {
+   "temporada": "2022-23",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "C.D. Benavente",
+   "partidos": "24",
+   "gf": "148",
+   "ga": "54",
+   "puntos": "42",
+   "puntos_esperados": 65.15,
+   "residuo": -23.15,
+   "residuo_por_partido": -0.964
+  },
+  {
+   "temporada": "2018-19",
+   "categoria": "infantil",
+   "nombre_publicado": "1ª División Provincial de Infantiles",
+   "equipo": "Gª Segoviana C.F. \"B\"",
+   "partidos": "24",
+   "gf": "118",
+   "ga": "45",
+   "puntos": "39",
+   "puntos_esperados": 62.38,
+   "residuo": -23.38,
+   "residuo_por_partido": -0.974
+  },
+  {
+   "temporada": "2017-18",
+   "categoria": "alevin",
+   "nombre_publicado": "1ª División Provincial de Alevines",
+   "equipo": "C.D. Bosco de Arévalo",
+   "partidos": "24",
+   "gf": "124",
+   "ga": "66",
+   "puntos": "33",
+   "puntos_esperados": 56.65,
+   "residuo": -23.65,
+   "residuo_por_partido": -0.985
+  },
+  {
+   "temporada": "2018-19",
+   "categoria": "benjamin",
+   "nombre_publicado": "1ª Division Provincial de Benjamines",
+   "equipo": "C.D. San José",
+   "partidos": "28",
+   "gf": "192",
+   "ga": "40",
+   "puntos": "54",
+   "puntos_esperados": 81.67,
+   "residuo": -27.67,
+   "residuo_por_partido": -0.988
+  },
+  {
+   "temporada": "2022-23",
+   "categoria": "prebenjamin",
+   "nombre_publicado": "1ª Division Provincial de Prebenjamines",
+   "equipo": "C.D. Manuel Ruiz Zorrilla",
+   "partidos": "27",
+   "gf": "163",
+   "ga": "64",
+   "puntos": "45",
+   "puntos_esperados": 71.96,
+   "residuo": -26.96,
+   "residuo_por_partido": -0.999
+  },
+  {
+   "temporada": "2023-24",
+   "categoria": "prebenjamin",
+   "nombre_publicado": "1ª División Provincial de Prebenjamines",
+   "equipo": "Burgos C.F. S.A.D.",
+   "partidos": "26",
+   "gf": "159",
+   "ga": "49",
+   "puntos": "46",
+   "puntos_esperados": 72.46,
+   "residuo": -26.46,
+   "residuo_por_partido": -1.018
+  },
+  {
+   "temporada": "2024-25",
+   "categoria": "benjamin",
+   "nombre_publicado": "1ª División Provincial de Benjamines",
+   "equipo": "Racing Club Benavente",
+   "partidos": "26",
+   "gf": "140",
+   "ga": "58",
+   "puntos": "39",
+   "puntos_esperados": 67.2,
+   "residuo": -28.2,
+   "residuo_por_partido": -1.085
+  },
+  {
+   "temporada": "2014-15",
+   "categoria": "infantil",
+   "nombre_publicado": "2ª División Provincial Infantil",
+   "equipo": "León C.F. \"B\"",
+   "partidos": "20",
+   "gf": "69",
+   "ga": "42",
+   "puntos": "19",
+   "puntos_esperados": 41.31,
+   "residuo": -22.31,
+   "residuo_por_partido": -1.116
+  },
+  {
+   "temporada": "2023-24",
+   "categoria": "alevin",
+   "nombre_publicado": "2ª División Provincial de Alevines",
+   "equipo": "C.D. Colegios Diocesanos \"B\"",
+   "partidos": "20",
+   "gf": "137",
+   "ga": "69",
+   "puntos": "27",
+   "puntos_esperados": 50.61,
+   "residuo": -23.61,
+   "residuo_por_partido": -1.18
+  },
+  {
+   "temporada": "2025-26",
+   "categoria": "prebenjamin",
+   "nombre_publicado": "2ª División Provincial de Prebenjamines",
+   "equipo": "C.D. San Juanillo \"B\"",
+   "partidos": "20",
+   "gf": "102",
+   "ga": "50",
+   "puntos": "25",
+   "puntos_esperados": 48.63,
+   "residuo": -23.63,
+   "residuo_por_partido": -1.182
+  }
+ ],
+ "mejores_por_categoria": {
+  "aficionados": [
+   {
+    "temporada": "2015-16",
+    "equipo": "C.D. Sotillo \"B\"",
+    "partidos": "29",
+    "puntos": "42",
+    "puntos_esperados": 19.47,
+    "residuo_por_partido": 0.777
+   },
+   {
+    "temporada": "2019-20",
+    "equipo": "C.F. El Tiemblo",
+    "partidos": "21",
+    "puntos": "31",
+    "puntos_esperados": 18.16,
+    "residuo_por_partido": 0.611
+   },
+   {
+    "temporada": "2023-24",
+    "equipo": "Cuéllar Balompié",
+    "partidos": "25",
+    "puntos": "25",
+    "puntos_esperados": 11.03,
+    "residuo_por_partido": 0.559
+   }
+  ],
+  "alevin": [
+   {
+    "temporada": "2015-16",
+    "equipo": "Norma San Leonardo C.F.",
+    "partidos": "25",
+    "puntos": "40",
+    "puntos_esperados": 15.03,
+    "residuo_por_partido": 0.999
+   },
+   {
+    "temporada": "2017-18",
+    "equipo": "C.D. Almazán",
+    "partidos": "21",
+    "puntos": "31",
+    "puntos_esperados": 11.83,
+    "residuo_por_partido": 0.913
+   },
+   {
+    "temporada": "2024-25",
+    "equipo": "C.D. Guijuelo",
+    "partidos": "20",
+    "puntos": "30",
+    "puntos_esperados": 11.85,
+    "residuo_por_partido": 0.908
+   }
+  ],
+  "benjamin": [
+   {
+    "temporada": "2023-24",
+    "equipo": "C.D. Cantalejo",
+    "partidos": "24",
+    "puntos": "37",
+    "puntos_esperados": 16.27,
+    "residuo_por_partido": 0.864
+   },
+   {
+    "temporada": "2024-25",
+    "equipo": "C.D. Almazán",
+    "partidos": "25",
+    "puntos": "37",
+    "puntos_esperados": 17.41,
+    "residuo_por_partido": 0.784
+   },
+   {
+    "temporada": "2023-24",
+    "equipo": "C.D. Casa de Asturias en León \"C\"",
+    "partidos": "22",
+    "puntos": "25",
+    "puntos_esperados": 8.4,
+    "residuo_por_partido": 0.754
+   }
+  ],
+  "cadete": [
+   {
+    "temporada": "2014-15",
+    "equipo": "León C.F. \"B\"",
+    "partidos": "21",
+    "puntos": "31",
+    "puntos_esperados": 14.11,
+    "residuo_por_partido": 0.804
+   },
+   {
+    "temporada": "2025-26",
+    "equipo": "C.D. Guijuelo \"B\"",
+    "partidos": "28",
+    "puntos": "30",
+    "puntos_esperados": 8.47,
+    "residuo_por_partido": 0.769
+   },
+   {
+    "temporada": "2025-26",
+    "equipo": "C.D. Hergar Helmántica \"D\"",
+    "partidos": "28",
+    "puntos": "32",
+    "puntos_esperados": 10.66,
+    "residuo_por_partido": 0.762
+   }
+  ],
+  "desconocida": [
+   {
+    "temporada": "2022-23",
+    "equipo": "C.D. Quintanar-Palacio",
+    "partidos": "22",
+    "puntos": "23",
+    "puntos_esperados": 10.23,
+    "residuo_por_partido": 0.58
+   },
+   {
+    "temporada": "2022-23",
+    "equipo": "C.D. San Pío X \"B\"",
+    "partidos": "22",
+    "puntos": "16",
+    "puntos_esperados": 4.31,
+    "residuo_por_partido": 0.531
+   },
+   {
+    "temporada": "2022-23",
+    "equipo": "C.D. Parquesol \"C\"",
+    "partidos": "22",
+    "puntos": "18",
+    "puntos_esperados": 6.65,
+    "residuo_por_partido": 0.516
+   }
+  ],
+  "infantil": [
+   {
+    "temporada": "2022-23",
+    "equipo": "C.D.D. Base Villamuriel \"B\"",
+    "partidos": "22",
+    "puntos": "24",
+    "puntos_esperados": 8.02,
+    "residuo_por_partido": 0.727
+   },
+   {
+    "temporada": "2025-26",
+    "equipo": "C.D. San Lorenzo La Parrilla",
+    "partidos": "20",
+    "puntos": "24",
+    "puntos_esperados": 9.57,
+    "residuo_por_partido": 0.722
+   },
+   {
+    "temporada": "2014-15",
+    "equipo": "C.D.F. Cubillos",
+    "partidos": "21",
+    "puntos": "26",
+    "puntos_esperados": 10.97,
+    "residuo_por_partido": 0.715
+   }
+  ],
+  "juvenil": [
+   {
+    "temporada": "2024-25",
+    "equipo": "C.D. Velilla",
+    "partidos": "28",
+    "puntos": "21",
+    "puntos_esperados": 2.98,
+    "residuo_por_partido": 0.644
+   },
+   {
+    "temporada": "2021-22",
+    "equipo": "C.D. Cigales",
+    "partidos": "24",
+    "puntos": "26",
+    "puntos_esperados": 11.15,
+    "residuo_por_partido": 0.619
+   },
+   {
+    "temporada": "2024-25",
+    "equipo": "C.D.F. Chamberí",
+    "partidos": "28",
+    "puntos": "30",
+    "puntos_esperados": 14.68,
+    "residuo_por_partido": 0.547
+   }
+  ],
+  "prebenjamin": [
+   {
+    "temporada": "2022-23",
+    "equipo": "Cabrerizos C.F. \"B\"",
+    "partidos": "21",
+    "puntos": "21",
+    "puntos_esperados": 2.44,
+    "residuo_por_partido": 0.884
+   },
+   {
+    "temporada": "2022-23",
+    "equipo": "Laguna F.S. V.V.",
+    "partidos": "20",
+    "puntos": "33",
+    "puntos_esperados": 16.17,
+    "residuo_por_partido": 0.842
+   },
+   {
+    "temporada": "2025-26",
+    "equipo": "C.D. Casa de Asturias en León",
+    "partidos": "24",
+    "puntos": "33",
+    "puntos_esperados": 13.42,
+    "residuo_por_partido": 0.816
+   }
+  ]
+ },
+ "goles_por_jornada": {
+  "aficionados": [
+   {
+    "jornada": 1,
+    "partidos": 2497,
+    "goles_por_partido": 4.098
+   },
+   {
+    "jornada": 2,
+    "partidos": 2097,
+    "goles_por_partido": 3.892
+   },
+   {
+    "jornada": 3,
+    "partidos": 1983,
+    "goles_por_partido": 3.95
+   },
+   {
+    "jornada": 4,
+    "partidos": 1936,
+    "goles_por_partido": 3.917
+   },
+   {
+    "jornada": 5,
+    "partidos": 1907,
+    "goles_por_partido": 3.91
+   },
+   {
+    "jornada": 6,
+    "partidos": 1902,
+    "goles_por_partido": 3.813
+   },
+   {
+    "jornada": 7,
+    "partidos": 1856,
+    "goles_por_partido": 3.962
+   },
+   {
+    "jornada": 8,
+    "partidos": 1840,
+    "goles_por_partido": 3.911
+   },
+   {
+    "jornada": 9,
+    "partidos": 1760,
+    "goles_por_partido": 3.829
+   },
+   {
+    "jornada": 10,
+    "partidos": 1726,
+    "goles_por_partido": 3.83
+   },
+   {
+    "jornada": 11,
+    "partidos": 1659,
+    "goles_por_partido": 3.828
+   },
+   {
+    "jornada": 12,
+    "partidos": 1656,
+    "goles_por_partido": 3.813
+   },
+   {
+    "jornada": 13,
+    "partidos": 1666,
+    "goles_por_partido": 3.9
+   },
+   {
+    "jornada": 14,
+    "partidos": 1659,
+    "goles_por_partido": 3.859
+   },
+   {
+    "jornada": 15,
+    "partidos": 1634,
+    "goles_por_partido": 3.714
+   },
+   {
+    "jornada": 16,
+    "partidos": 1642,
+    "goles_por_partido": 3.841
+   },
+   {
+    "jornada": 17,
+    "partidos": 1642,
+    "goles_por_partido": 3.769
+   },
+   {
+    "jornada": 18,
+    "partidos": 1645,
+    "goles_por_partido": 3.662
+   },
+   {
+    "jornada": 19,
+    "partidos": 1600,
+    "goles_por_partido": 3.786
+   },
+   {
+    "jornada": 20,
+    "partidos": 1603,
+    "goles_por_partido": 3.726
+   },
+   {
+    "jornada": 21,
+    "partidos": 1592,
+    "goles_por_partido": 3.719
+   },
+   {
+    "jornada": 22,
+    "partidos": 1581,
+    "goles_por_partido": 3.855
+   },
+   {
+    "jornada": 23,
+    "partidos": 1390,
+    "goles_por_partido": 3.731
+   },
+   {
+    "jornada": 24,
+    "partidos": 1397,
+    "goles_por_partido": 3.877
+   },
+   {
+    "jornada": 25,
+    "partidos": 1359,
+    "goles_por_partido": 3.89
+   },
+   {
+    "jornada": 26,
+    "partidos": 1345,
+    "goles_por_partido": 3.993
+   },
+   {
+    "jornada": 27,
+    "partidos": 1040,
+    "goles_por_partido": 3.695
+   },
+   {
+    "jornada": 28,
+    "partidos": 1018,
+    "goles_por_partido": 3.683
+   },
+   {
+    "jornada": 29,
+    "partidos": 987,
+    "goles_por_partido": 3.819
+   },
+   {
+    "jornada": 30,
+    "partidos": 982,
+    "goles_por_partido": 4.195
+   },
+   {
+    "jornada": 31,
+    "partidos": 391,
+    "goles_por_partido": 3.427
+   },
+   {
+    "jornada": 32,
+    "partidos": 391,
+    "goles_por_partido": 3.558
+   },
+   {
+    "jornada": 33,
+    "partidos": 391,
+    "goles_por_partido": 3.565
+   },
+   {
+    "jornada": 34,
+    "partidos": 391,
+    "goles_por_partido": 3.87
+   },
+   {
+    "jornada": 35,
+    "partidos": 77,
+    "goles_por_partido": 2.701
+   },
+   {
+    "jornada": 36,
+    "partidos": 77,
+    "goles_por_partido": 2.532
+   },
+   {
+    "jornada": 37,
+    "partidos": 78,
+    "goles_por_partido": 3.218
+   },
+   {
+    "jornada": 38,
+    "partidos": 78,
+    "goles_por_partido": 3.218
+   }
+  ],
+  "base": [
+   {
+    "jornada": 1,
+    "partidos": 15612,
+    "goles_por_partido": 7.027
+   },
+   {
+    "jornada": 2,
+    "partidos": 12686,
+    "goles_por_partido": 6.988
+   },
+   {
+    "jornada": 3,
+    "partidos": 12443,
+    "goles_por_partido": 6.881
+   },
+   {
+    "jornada": 4,
+    "partidos": 12084,
+    "goles_por_partido": 6.684
+   },
+   {
+    "jornada": 5,
+    "partidos": 12061,
+    "goles_por_partido": 6.619
+   },
+   {
+    "jornada": 6,
+    "partidos": 11856,
+    "goles_por_partido": 6.574
+   },
+   {
+    "jornada": 7,
+    "partidos": 11128,
+    "goles_por_partido": 6.566
+   },
+   {
+    "jornada": 8,
+    "partidos": 10847,
+    "goles_por_partido": 6.466
+   },
+   {
+    "jornada": 9,
+    "partidos": 10834,
+    "goles_por_partido": 6.458
+   },
+   {
+    "jornada": 10,
+    "partidos": 10575,
+    "goles_por_partido": 6.421
+   },
+   {
+    "jornada": 11,
+    "partidos": 9980,
+    "goles_por_partido": 6.405
+   },
+   {
+    "jornada": 12,
+    "partidos": 9979,
+    "goles_por_partido": 6.323
+   },
+   {
+    "jornada": 13,
+    "partidos": 9934,
+    "goles_por_partido": 6.357
+   },
+   {
+    "jornada": 14,
+    "partidos": 9942,
+    "goles_por_partido": 6.244
+   },
+   {
+    "jornada": 15,
+    "partidos": 9909,
+    "goles_por_partido": 6.2
+   },
+   {
+    "jornada": 16,
+    "partidos": 9809,
+    "goles_por_partido": 6.227
+   },
+   {
+    "jornada": 17,
+    "partidos": 9789,
+    "goles_por_partido": 6.219
+   },
+   {
+    "jornada": 18,
+    "partidos": 9781,
+    "goles_por_partido": 6.254
+   },
+   {
+    "jornada": 19,
+    "partidos": 9036,
+    "goles_por_partido": 6.227
+   },
+   {
+    "jornada": 20,
+    "partidos": 8915,
+    "goles_por_partido": 6.351
+   },
+   {
+    "jornada": 21,
+    "partidos": 8858,
+    "goles_por_partido": 6.396
+   },
+   {
+    "jornada": 22,
+    "partidos": 8809,
+    "goles_por_partido": 6.371
+   },
+   {
+    "jornada": 23,
+    "partidos": 7756,
+    "goles_por_partido": 6.432
+   },
+   {
+    "jornada": 24,
+    "partidos": 7738,
+    "goles_por_partido": 6.488
+   },
+   {
+    "jornada": 25,
+    "partidos": 7728,
+    "goles_por_partido": 6.6
+   },
+   {
+    "jornada": 26,
+    "partidos": 7584,
+    "goles_por_partido": 6.713
+   },
+   {
+    "jornada": 27,
+    "partidos": 2140,
+    "goles_por_partido": 6.171
+   },
+   {
+    "jornada": 28,
+    "partidos": 1372,
+    "goles_por_partido": 5.711
+   },
+   {
+    "jornada": 29,
+    "partidos": 765,
+    "goles_por_partido": 4.78
+   },
+   {
+    "jornada": 30,
+    "partidos": 765,
+    "goles_por_partido": 5.003
+   },
+   {
+    "jornada": 31,
+    "partidos": 34,
+    "goles_por_partido": 5.941
+   },
+   {
+    "jornada": 32,
+    "partidos": 34,
+    "goles_por_partido": 6.029
+   },
+   {
+    "jornada": 33,
+    "partidos": 34,
+    "goles_por_partido": 6.941
+   },
+   {
+    "jornada": 34,
+    "partidos": 34,
+    "goles_por_partido": 6.794
+   }
+  ]
+ }
+}
