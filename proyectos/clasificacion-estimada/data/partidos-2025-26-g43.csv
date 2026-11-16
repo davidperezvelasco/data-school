@@ -1,0 +1,307 @@
+jornada,local,visitante,gl,gv
+1,Unionistas de Salamanca C.F. "B",Atlético Tordesillas,1,1
+1,C.D. Colegios Diocesanos,C.D. Numancia de Soria S.A.D. "B",2,2
+1,C.D. Villaralbo,C.D. Palencia Cristo Atlético,0,2
+1,Júpiter Leonés,C.D. La Virgen del Camino,0,1
+1,Palencia C.F. S.A.D.,Arandina C.F.,4,0
+1,C.D. Mirandés S.A.D. "B",C.D. Becerril,4,1
+1,C.D.F. Mojados,U.D. Santa Marta de Tormes,1,3
+1,C.D. Guijuelo,Atlético Mansillés,1,0
+1,C.D. Almazán,Atlético Bembibre,1,1
+2,Atlético Tordesillas,C.D. Colegios Diocesanos,0,0
+2,C.D. Numancia de Soria S.A.D. "B",C.D. Villaralbo,1,1
+2,Arandina C.F.,C.D. Almazán,1,1
+2,C.D. La Virgen del Camino,C.D. Guijuelo,2,2
+2,Atlético Mansillés,Unionistas de Salamanca C.F. "B",0,0
+2,U.D. Santa Marta de Tormes,Júpiter Leonés,2,0
+2,Atlético Bembibre,C.D.F. Mojados,4,0
+2,C.D. Palencia Cristo Atlético,C.D. Mirandés S.A.D. "B",1,0
+2,C.D. Becerril,Palencia C.F. S.A.D.,1,2
+3,C.D. Colegios Diocesanos,Atlético Mansillés,1,2
+3,Unionistas de Salamanca C.F. "B",C.D. La Virgen del Camino,0,1
+3,C.D. Villaralbo,Atlético Tordesillas,0,2
+3,C.D. Guijuelo,U.D. Santa Marta de Tormes,1,1
+3,C.D.F. Mojados,Arandina C.F.,0,1
+3,Júpiter Leonés,Atlético Bembibre,1,2
+3,C.D. Mirandés S.A.D. "B",Palencia C.F. S.A.D.,0,2
+3,C.D. Palencia Cristo Atlético,C.D. Numancia de Soria S.A.D. "B",2,0
+3,C.D. Almazán,C.D. Becerril,1,1
+4,C.D. Numancia de Soria S.A.D. "B",C.D. Mirandés S.A.D. "B",0,1
+4,U.D. Santa Marta de Tormes,Unionistas de Salamanca C.F. "B",2,2
+4,Atlético Mansillés,C.D. Villaralbo,1,0
+4,C.D. La Virgen del Camino,C.D. Colegios Diocesanos,0,0
+4,Atlético Tordesillas,C.D. Palencia Cristo Atlético,0,1
+4,Arandina C.F.,Júpiter Leonés,0,1
+4,Atlético Bembibre,C.D. Guijuelo,1,2
+4,C.D. Becerril,C.D.F. Mojados,3,1
+4,Palencia C.F. S.A.D.,C.D. Almazán,1,0
+5,C.D. Colegios Diocesanos,U.D. Santa Marta de Tormes,0,1
+5,C.D.F. Mojados,Palencia C.F. S.A.D.,0,0
+5,C.D. Numancia de Soria S.A.D. "B",Atlético Tordesillas,0,2
+5,C.D. Villaralbo,C.D. La Virgen del Camino,1,0
+5,C.D. Mirandés S.A.D. "B",C.D. Almazán,3,0
+5,Unionistas de Salamanca C.F. "B",Atlético Bembibre,3,2
+5,Júpiter Leonés,C.D. Becerril,2,1
+5,C.D. Palencia Cristo Atlético,Atlético Mansillés,1,2
+5,C.D. Guijuelo,Arandina C.F.,2,0
+6,C.D. La Virgen del Camino,C.D. Palencia Cristo Atlético,0,2
+6,Atlético Tordesillas,C.D. Mirandés S.A.D. "B",1,0
+6,Atlético Mansillés,C.D. Numancia de Soria S.A.D. "B",0,0
+6,U.D. Santa Marta de Tormes,C.D. Villaralbo,3,0
+6,C.D. Almazán,C.D.F. Mojados,4,1
+6,Arandina C.F.,Unionistas de Salamanca C.F. "B",2,1
+6,Atlético Bembibre,C.D. Colegios Diocesanos,0,1
+6,C.D. Becerril,C.D. Guijuelo,1,3
+6,Palencia C.F. S.A.D.,Júpiter Leonés,3,2
+7,C.D. Colegios Diocesanos,Arandina C.F.,2,0
+7,C.D. Numancia de Soria S.A.D. "B",C.D. La Virgen del Camino,0,1
+7,C.D. Villaralbo,Atlético Bembibre,0,1
+7,Unionistas de Salamanca C.F. "B",C.D. Becerril,1,2
+7,C.D. Mirandés S.A.D. "B",C.D.F. Mojados,0,0
+7,Júpiter Leonés,C.D. Almazán,2,3
+7,Atlético Tordesillas,Atlético Mansillés,2,0
+7,C.D. Palencia Cristo Atlético,U.D. Santa Marta de Tormes,2,1
+7,C.D. Guijuelo,Palencia C.F. S.A.D.,2,1
+8,C.D.F. Mojados,Júpiter Leonés,1,0
+8,Atlético Mansillés,C.D. Mirandés S.A.D. "B",1,0
+8,C.D. La Virgen del Camino,Atlético Tordesillas,0,1
+8,U.D. Santa Marta de Tormes,C.D. Numancia de Soria S.A.D. "B",1,0
+8,C.D. Becerril,C.D. Colegios Diocesanos,0,1
+8,C.D. Almazán,C.D. Guijuelo,1,0
+8,Arandina C.F.,C.D. Villaralbo,2,0
+8,Palencia C.F. S.A.D.,Unionistas de Salamanca C.F. "B",3,1
+8,Atlético Bembibre,C.D. Palencia Cristo Atlético,0,1
+9,C.D. Colegios Diocesanos,Palencia C.F. S.A.D.,1,2
+9,Unionistas de Salamanca C.F. "B",C.D. Almazán,1,1
+9,Atlético Mansillés,C.D. La Virgen del Camino,2,1
+9,C.D. Numancia de Soria S.A.D. "B",Atlético Bembibre,0,1
+9,C.D. Villaralbo,C.D. Becerril,2,0
+9,C.D. Guijuelo,C.D.F. Mojados,1,1
+9,C.D. Palencia Cristo Atlético,Arandina C.F.,1,0
+9,C.D. Mirandés S.A.D. "B",Júpiter Leonés,0,1
+9,Atlético Tordesillas,U.D. Santa Marta de Tormes,2,1
+10,C.D. La Virgen del Camino,C.D. Mirandés S.A.D. "B",1,1
+10,Júpiter Leonés,C.D. Guijuelo,1,2
+10,U.D. Santa Marta de Tormes,Atlético Mansillés,2,0
+10,C.D.F. Mojados,Unionistas de Salamanca C.F. "B",1,0
+10,Arandina C.F.,C.D. Numancia de Soria S.A.D. "B",0,0
+10,Palencia C.F. S.A.D.,C.D. Villaralbo,0,0
+10,C.D. Becerril,C.D. Palencia Cristo Atlético,1,1
+10,Atlético Bembibre,Atlético Tordesillas,0,4
+10,C.D. Almazán,C.D. Colegios Diocesanos,0,2
+11,C.D. La Virgen del Camino,U.D. Santa Marta de Tormes,0,1
+11,C.D. Mirandés S.A.D. "B",C.D. Guijuelo,0,0
+11,Atlético Mansillés,Atlético Bembibre,1,0
+11,C.D. Numancia de Soria S.A.D. "B",C.D. Becerril,2,1
+11,C.D. Villaralbo,C.D. Almazán,0,0
+11,C.D. Colegios Diocesanos,C.D.F. Mojados,2,2
+11,Unionistas de Salamanca C.F. "B",Júpiter Leonés,0,0
+11,Atlético Tordesillas,Arandina C.F.,3,1
+11,C.D. Palencia Cristo Atlético,Palencia C.F. S.A.D.,1,2
+12,C.D.F. Mojados,C.D. Villaralbo,1,2
+12,Júpiter Leonés,C.D. Colegios Diocesanos,2,2
+12,U.D. Santa Marta de Tormes,C.D. Mirandés S.A.D. "B",0,2
+12,Arandina C.F.,Atlético Mansillés,0,0
+12,Palencia C.F. S.A.D.,C.D. Numancia de Soria S.A.D. "B",2,0
+12,C.D. Becerril,Atlético Tordesillas,2,3
+12,C.D. Almazán,C.D. Palencia Cristo Atlético,1,1
+12,Atlético Bembibre,C.D. La Virgen del Camino,1,2
+12,C.D. Guijuelo,Unionistas de Salamanca C.F. "B",1,0
+13,C.D. Mirandés S.A.D. "B",Unionistas de Salamanca C.F. "B",3,1
+13,C.D. La Virgen del Camino,Arandina C.F.,1,1
+13,Atlético Mansillés,C.D. Becerril,2,2
+13,Atlético Tordesillas,Palencia C.F. S.A.D.,1,0
+13,C.D. Numancia de Soria S.A.D. "B",C.D. Almazán,0,2
+13,C.D. Villaralbo,Júpiter Leonés,0,0
+13,C.D. Colegios Diocesanos,C.D. Guijuelo,0,1
+13,U.D. Santa Marta de Tormes,Atlético Bembibre,2,0
+13,C.D. Palencia Cristo Atlético,C.D.F. Mojados,3,0
+14,Palencia C.F. S.A.D.,Atlético Mansillés,1,1
+14,C.D.F. Mojados,C.D. Numancia de Soria S.A.D. "B",3,2
+14,Júpiter Leonés,C.D. Palencia Cristo Atlético,2,1
+14,Unionistas de Salamanca C.F. "B",C.D. Colegios Diocesanos,1,2
+14,Arandina C.F.,U.D. Santa Marta de Tormes,0,1
+14,C.D. Becerril,C.D. La Virgen del Camino,1,2
+14,C.D. Almazán,Atlético Tordesillas,1,1
+14,C.D. Guijuelo,C.D. Villaralbo,1,0
+14,Atlético Bembibre,C.D. Mirandés S.A.D. "B",1,0
+15,C.D. Mirandés S.A.D. "B",C.D. Colegios Diocesanos,3,0
+15,C.D. La Virgen del Camino,Palencia C.F. S.A.D.,2,0
+15,C.D. Villaralbo,Unionistas de Salamanca C.F. "B",0,0
+15,U.D. Santa Marta de Tormes,C.D. Becerril,5,0
+15,Atlético Bembibre,Arandina C.F.,1,1
+15,C.D. Palencia Cristo Atlético,C.D. Guijuelo,1,2
+15,Atlético Tordesillas,C.D.F. Mojados,4,1
+15,C.D. Numancia de Soria S.A.D. "B",Júpiter Leonés,2,1
+15,Atlético Mansillés,C.D. Almazán,1,0
+16,C.D. Mirandés S.A.D. "B",Arandina C.F.,3,0
+16,Unionistas de Salamanca C.F. "B",C.D. Palencia Cristo Atlético,0,0
+16,C.D. Almazán,C.D. La Virgen del Camino,0,0
+16,Palencia C.F. S.A.D.,U.D. Santa Marta de Tormes,2,1
+16,C.D. Becerril,Atlético Bembibre,2,1
+16,Júpiter Leonés,Atlético Tordesillas,1,1
+16,C.D. Colegios Diocesanos,C.D. Villaralbo,1,2
+16,C.D.F. Mojados,Atlético Mansillés,1,1
+16,C.D. Guijuelo,C.D. Numancia de Soria S.A.D. "B",3,0
+17,C.D. La Virgen del Camino,C.D.F. Mojados,2,0
+17,Atlético Mansillés,Júpiter Leonés,1,0
+17,C.D. Numancia de Soria S.A.D. "B",Unionistas de Salamanca C.F. "B",2,0
+17,C.D. Villaralbo,C.D. Mirandés S.A.D. "B",1,1
+17,U.D. Santa Marta de Tormes,C.D. Almazán,3,2
+17,Arandina C.F.,C.D. Becerril,1,0
+17,Atlético Tordesillas,C.D. Guijuelo,0,0
+17,Atlético Bembibre,Palencia C.F. S.A.D.,1,4
+17,C.D. Palencia Cristo Atlético,C.D. Colegios Diocesanos,3,1
+18,C.D. La Virgen del Camino,Júpiter Leonés,1,0
+18,U.D. Santa Marta de Tormes,C.D.F. Mojados,1,0
+18,Arandina C.F.,Palencia C.F. S.A.D.,0,1
+18,Atlético Tordesillas,Unionistas de Salamanca C.F. "B",2,0
+18,Atlético Mansillés,C.D. Guijuelo,2,1
+18,Atlético Bembibre,C.D. Almazán,2,2
+18,C.D. Becerril,C.D. Mirandés S.A.D. "B",0,1
+18,C.D. Palencia Cristo Atlético,C.D. Villaralbo,2,0
+18,C.D. Numancia de Soria S.A.D. "B",C.D. Colegios Diocesanos,6,1
+19,C.D. Mirandés S.A.D. "B",C.D. Palencia Cristo Atlético,2,1
+19,Júpiter Leonés,U.D. Santa Marta de Tormes,1,0
+19,C.D. Villaralbo,C.D. Numancia de Soria S.A.D. "B",3,1
+19,Palencia C.F. S.A.D.,C.D. Becerril,2,1
+19,C.D. Guijuelo,C.D. La Virgen del Camino,3,1
+19,C.D. Almazán,Arandina C.F.,1,3
+19,C.D. Colegios Diocesanos,Atlético Tordesillas,3,2
+19,Unionistas de Salamanca C.F. "B",Atlético Mansillés,2,2
+19,C.D.F. Mojados,Atlético Bembibre,0,0
+20,U.D. Santa Marta de Tormes,C.D. Guijuelo,1,0
+20,C.D. Numancia de Soria S.A.D. "B",C.D. Palencia Cristo Atlético,1,0
+20,Atlético Mansillés,C.D. Colegios Diocesanos,1,0
+20,Arandina C.F.,C.D.F. Mojados,1,1
+20,Palencia C.F. S.A.D.,C.D. Mirandés S.A.D. "B",3,1
+20,Atlético Tordesillas,C.D. Villaralbo,3,1
+20,Atlético Bembibre,Júpiter Leonés,0,1
+20,C.D. Becerril,C.D. Almazán,1,3
+20,C.D. La Virgen del Camino,Unionistas de Salamanca C.F. "B",1,1
+21,C.D. Mirandés S.A.D. "B",C.D. Numancia de Soria S.A.D. "B",2,0
+21,C.D. Colegios Diocesanos,C.D. La Virgen del Camino,0,1
+21,Unionistas de Salamanca C.F. "B",U.D. Santa Marta de Tormes,0,0
+21,Júpiter Leonés,Arandina C.F.,3,0
+21,C.D. Villaralbo,Atlético Mansillés,1,0
+21,C.D.F. Mojados,C.D. Becerril,1,0
+21,C.D. Palencia Cristo Atlético,Atlético Tordesillas,0,0
+21,C.D. Guijuelo,Atlético Bembibre,0,0
+21,C.D. Almazán,Palencia C.F. S.A.D.,3,1
+22,U.D. Santa Marta de Tormes,C.D. Colegios Diocesanos,0,0
+22,Atlético Mansillés,C.D. Palencia Cristo Atlético,0,2
+22,C.D. Almazán,C.D. Mirandés S.A.D. "B",1,1
+22,Atlético Tordesillas,C.D. Numancia de Soria S.A.D. "B",3,0
+22,Atlético Bembibre,Unionistas de Salamanca C.F. "B",0,0
+22,Arandina C.F.,C.D. Guijuelo,1,2
+22,C.D. Becerril,Júpiter Leonés,2,1
+22,Palencia C.F. S.A.D.,C.D.F. Mojados,2,0
+22,C.D. La Virgen del Camino,C.D. Villaralbo,1,0
+23,C.D. Mirandés S.A.D. "B",Atlético Tordesillas,0,1
+23,Unionistas de Salamanca C.F. "B",Arandina C.F.,2,2
+23,C.D. Colegios Diocesanos,Atlético Bembibre,2,1
+23,Júpiter Leonés,Palencia C.F. S.A.D.,2,2
+23,C.D. Numancia de Soria S.A.D. "B",Atlético Mansillés,0,1
+23,C.D. Villaralbo,U.D. Santa Marta de Tormes,0,1
+23,C.D. Guijuelo,C.D. Becerril,2,1
+23,C.D.F. Mojados,C.D. Almazán,1,1
+23,C.D. Palencia Cristo Atlético,C.D. La Virgen del Camino,0,1
+24,C.D.F. Mojados,C.D. Mirandés S.A.D. "B",1,2
+24,C.D. La Virgen del Camino,C.D. Numancia de Soria S.A.D. "B",0,2
+24,U.D. Santa Marta de Tormes,C.D. Palencia Cristo Atlético,1,2
+24,Atlético Bembibre,C.D. Villaralbo,1,0
+24,Atlético Mansillés,Atlético Tordesillas,0,4
+24,Arandina C.F.,C.D. Colegios Diocesanos,2,0
+24,Palencia C.F. S.A.D.,C.D. Guijuelo,1,2
+24,C.D. Becerril,Unionistas de Salamanca C.F. "B",3,3
+24,C.D. Almazán,Júpiter Leonés,3,0
+25,C.D. Mirandés S.A.D. "B",Atlético Mansillés,0,0
+25,Júpiter Leonés,C.D.F. Mojados,2,0
+25,C.D. Guijuelo,C.D. Almazán,0,2
+25,C.D. Palencia Cristo Atlético,Atlético Bembibre,2,0
+25,C.D. Villaralbo,Arandina C.F.,2,0
+25,C.D. Colegios Diocesanos,C.D. Becerril,1,5
+25,Unionistas de Salamanca C.F. "B",Palencia C.F. S.A.D.,0,1
+25,C.D. Numancia de Soria S.A.D. "B",U.D. Santa Marta de Tormes,1,3
+25,Atlético Tordesillas,C.D. La Virgen del Camino,1,0
+26,C.D. La Virgen del Camino,Atlético Mansillés,0,0
+26,U.D. Santa Marta de Tormes,Atlético Tordesillas,1,2
+26,Atlético Bembibre,C.D. Numancia de Soria S.A.D. "B",2,0
+26,Palencia C.F. S.A.D.,C.D. Colegios Diocesanos,2,1
+26,Arandina C.F.,C.D. Palencia Cristo Atlético,0,2
+26,Júpiter Leonés,C.D. Mirandés S.A.D. "B",2,0
+26,C.D. Almazán,Unionistas de Salamanca C.F. "B",3,0
+26,C.D. Becerril,C.D. Villaralbo,0,0
+26,C.D.F. Mojados,C.D. Guijuelo,3,1
+27,C.D. Mirandés S.A.D. "B",C.D. La Virgen del Camino,1,1
+27,C.D. Colegios Diocesanos,C.D. Almazán,1,0
+27,Atlético Mansillés,U.D. Santa Marta de Tormes,2,0
+27,Atlético Tordesillas,Atlético Bembibre,4,1
+27,C.D. Numancia de Soria S.A.D. "B",Arandina C.F.,0,2
+27,C.D. Villaralbo,Palencia C.F. S.A.D.,3,2
+27,Unionistas de Salamanca C.F. "B",C.D.F. Mojados,3,1
+27,C.D. Palencia Cristo Atlético,C.D. Becerril,1,1
+27,C.D. Guijuelo,Júpiter Leonés,4,0
+28,Júpiter Leonés,Unionistas de Salamanca C.F. "B",0,4
+28,U.D. Santa Marta de Tormes,C.D. La Virgen del Camino,4,0
+28,Atlético Bembibre,Atlético Mansillés,1,1
+28,Arandina C.F.,Atlético Tordesillas,1,2
+28,C.D. Almazán,C.D. Villaralbo,2,1
+28,C.D.F. Mojados,C.D. Colegios Diocesanos,0,1
+28,Palencia C.F. S.A.D.,C.D. Palencia Cristo Atlético,0,1
+28,C.D. Becerril,C.D. Numancia de Soria S.A.D. "B",1,1
+28,C.D. Guijuelo,C.D. Mirandés S.A.D. "B",1,0
+29,C.D. Mirandés S.A.D. "B",U.D. Santa Marta de Tormes,2,3
+29,Atlético Tordesillas,C.D. Becerril,2,1
+29,Atlético Mansillés,Arandina C.F.,1,1
+29,C.D. Palencia Cristo Atlético,C.D. Almazán,4,2
+29,C.D. Villaralbo,C.D.F. Mojados,1,1
+29,Unionistas de Salamanca C.F. "B",C.D. Guijuelo,1,2
+29,C.D. La Virgen del Camino,Atlético Bembibre,3,1
+29,C.D. Colegios Diocesanos,Júpiter Leonés,0,3
+29,C.D. Numancia de Soria S.A.D. "B",Palencia C.F. S.A.D.,2,3
+30,Júpiter Leonés,C.D. Villaralbo,1,2
+30,Atlético Bembibre,U.D. Santa Marta de Tormes,2,2
+30,C.D.F. Mojados,C.D. Palencia Cristo Atlético,1,2
+30,Unionistas de Salamanca C.F. "B",C.D. Mirandés S.A.D. "B",1,2
+30,C.D. Almazán,C.D. Numancia de Soria S.A.D. "B",5,0
+30,Arandina C.F.,C.D. La Virgen del Camino,3,1
+30,Palencia C.F. S.A.D.,Atlético Tordesillas,1,2
+30,C.D. Becerril,Atlético Mansillés,0,2
+30,C.D. Guijuelo,C.D. Colegios Diocesanos,4,0
+31,C.D. Villaralbo,C.D. Guijuelo,1,1
+31,C.D. La Virgen del Camino,C.D. Becerril,0,1
+31,U.D. Santa Marta de Tormes,Arandina C.F.,1,1
+31,Atlético Mansillés,Palencia C.F. S.A.D.,2,1
+31,C.D. Numancia de Soria S.A.D. "B",C.D.F. Mojados,1,1
+31,C.D. Palencia Cristo Atlético,Júpiter Leonés,1,0
+31,C.D. Mirandés S.A.D. "B",Atlético Bembibre,2,2
+31,Atlético Tordesillas,C.D. Almazán,1,0
+31,C.D. Colegios Diocesanos,Unionistas de Salamanca C.F. "B",0,1
+32,Júpiter Leonés,C.D. Numancia de Soria S.A.D. "B",3,0
+32,C.D. Colegios Diocesanos,C.D. Mirandés S.A.D. "B",3,1
+32,Palencia C.F. S.A.D.,C.D. La Virgen del Camino,3,2
+32,Unionistas de Salamanca C.F. "B",C.D. Villaralbo,0,1
+32,C.D. Almazán,Atlético Mansillés,0,1
+32,C.D.F. Mojados,Atlético Tordesillas,0,4
+32,C.D. Guijuelo,C.D. Palencia Cristo Atlético,1,2
+32,Arandina C.F.,Atlético Bembibre,3,3
+32,C.D. Becerril,U.D. Santa Marta de Tormes,2,2
+33,C.D. La Virgen del Camino,C.D. Almazán,1,2
+33,C.D. Villaralbo,C.D. Colegios Diocesanos,2,1
+33,Atlético Bembibre,C.D. Becerril,4,1
+33,U.D. Santa Marta de Tormes,Palencia C.F. S.A.D.,2,1
+33,Atlético Mansillés,C.D.F. Mojados,0,1
+33,Atlético Tordesillas,Júpiter Leonés,1,2
+33,C.D. Numancia de Soria S.A.D. "B",C.D. Guijuelo,0,2
+33,Arandina C.F.,C.D. Mirandés S.A.D. "B",2,1
+33,C.D. Palencia Cristo Atlético,Unionistas de Salamanca C.F. "B",0,1
+34,C.D. Mirandés S.A.D. "B",C.D. Villaralbo,4,2
+34,C.D. Becerril,Arandina C.F.,2,0
+34,Palencia C.F. S.A.D.,Atlético Bembibre,4,1
+34,C.D. Almazán,U.D. Santa Marta de Tormes,1,1
+34,C.D.F. Mojados,C.D. La Virgen del Camino,2,1
+34,Júpiter Leonés,Atlético Mansillés,1,1
+34,C.D. Guijuelo,Atlético Tordesillas,4,0
+34,Unionistas de Salamanca C.F. "B",C.D. Numancia de Soria S.A.D. "B",1,0
+34,C.D. Colegios Diocesanos,C.D. Palencia Cristo Atlético,1,2

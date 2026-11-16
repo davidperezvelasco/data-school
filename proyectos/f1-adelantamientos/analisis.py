@@ -116,13 +116,17 @@ def _agrupar(carreras: list[dict], clave: str) -> dict[str, list[dict]]:
     return grupos
 
 
-def por_circuito(carreras: list[dict], minimo: int = UMBRAL_CIRCUITO, medida: str = "bruto") -> list[dict]:
-    """Un registro por circuito: cuánto se mueve la parrilla hasta la meta."""
+def por_circuito(carreras: list[dict], minimo: int = UMBRAL_CIRCUITO, medida: str = "bruto",
+                 minimo_carreras: int = 3) -> list[dict]:
+    """Un registro por circuito: cuánto se mueve la parrilla hasta la meta.
+
+    Un circuito con una sola carrera no es un circuito: es una anécdota. Se exigen 3.
+    """
     tabla = []
     for circuito_id, grupo in _agrupar(carreras, "circuito_id").items():
         deltas = [d for c in grupo for d in c[medida]]
         r = resumir(deltas)
-        if r["n"] < minimo:
+        if r["n"] < minimo or len(grupo) < minimo_carreras:
             continue
         tabla.append({
             "circuito_id": circuito_id,

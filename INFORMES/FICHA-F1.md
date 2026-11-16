@@ -48,12 +48,12 @@ llegada, y separando por circuito (Mónaco no es Monza) y por tramo (1950-1999 /
 | Acaban más arriba | **51,0 %** |
 | Acaban más abajo | 39,4 % |
 | Movimiento medio (parrilla completa) | **5,33 puestos** |
-| Movimiento medio (solo los que llegan) | **1,97 puestos** |
-| Movimiento que aportan los coches que no acaban | **52,3 %** |
+| Movimiento medio (solo los que llegan) | **2,01 puestos** |
+| Movimiento que aportan los coches que no acaban | **51,2 %** |
 
-**La mitad del movimiento lo producen coches que no acaban (52,3 %).** En bruto, la F1 antigua se movía mucho
-más (6,31 puestos frente a 3,98), pero abandonaba la mitad de la parrilla (50,7 % frente a 26,3 %).
-Entre los que llegan, la F1 moderna se mueve **más** (2,12 frente a 1,81).
+**La mitad del movimiento lo producen coches que no acaban (51,2 %).** En bruto, la F1 antigua se movía mucho
+más (6,31 puestos frente a 3,98), pero abandonaba la mitad de la parrilla (50,7 % frente a 22,4 %).
+Entre los que llegan, la F1 moderna se mueve **más** (2,18 frente a 1,81).
 
 **Por circuito:** los que más mueven la parrilla son Indianápolis (8,15; incluye las 500 Millas de
 1950–1960), Phoenix (8,03) y Nivelles (7,75). Los que menos, Madring (2,18), Algarve (2,55) y
@@ -66,7 +66,7 @@ carreras con un cliente propio (la API no tiene paquete instalable), guardé el 
 validé el tamaño antes de analizar: 26.313 filas, 1.169 carreras, 77 temporadas. Al mirar los datos
 descubrí que había que separar dos cosas que se suelen mezclar: lo que se gana adelantando y lo que se
 gana porque el de delante se retira. Por eso publico dos medidas y no una: con todos los que salen
-(5,33 puestos de movimiento medio) y solo con los que llegan (1,97). Comparé por circuito y por tramo,
+(5,33 puestos de movimiento medio) y solo con los que llegan (2,01). Comparé por circuito y por tramo,
 y comprobé que la sensación de que antes se adelantaba más es, en buena parte, el efecto de que antes
 abandonaba la mitad de la parrilla. El código y los datos están en el repo y se pueden repetir.
 

@@ -124,3 +124,26 @@ Las tablas que escribe `python undercut.py` (`boxes.csv`, `degradacion.csv`, `ve
   cuenta en una frase; `DELTA_T` es un supuesto, no un dato del CSV.
 - **Presentar OpenF1 o Jolpica como si fueran estas vueltas**: el contraste es cualitativo y con otra
   resolución; no valida la ventana.
+
+## Datos reales que hacen falta (y de dónde salen)
+
+El código corre sobre un CSV sintético de 180 vueltas. Para hacerlo con carreras reales y medir
+undercuts de verdad hacen falta cuatro cosas, todas de **OpenF1** (`api.openf1.org/v1`), que es
+gratuita y no pide clave:
+
+| Dato | Endpoint | Para qué |
+|---|---|---|
+| Paradas | `/pit?session_key=…` | duración de cada parada y vuelta en la que ocurre |
+| Vueltas | `/laps?session_key=…` | tiempo por vuelta y piloto, para la vuelta de entrada y las verdes |
+| Tramos | `/stints?session_key=…` | compuesto y rango de vueltas de cada stint (el confusor: el compuesto cambia en la misma vuelta que la parada) |
+| Sesiones y pilotos | `/sessions?year=…`, `/drivers?session_key=…` | identificar carrera y piloto |
+
+Y de **jolpica** (`api.jolpi.ca/ergast/f1`), los resultados y la parrilla para saber a quién se
+adelantó de verdad.
+
+**Lo que falta y no se puede inventar:** el *gap* en pista entre dos pilotos justo antes y después de
+la parada (OpenF1 da posiciones por vuelta, no diferencias de tiempo por vuelta de todos), el desgaste
+real del neumático (solo se ve por tiempos) y la estrategia libre (coches de seguridad y banderas
+cambian la ventana). Con eso, el cálculo honesto es: pérdida en boxes medida, degradación por
+compuesto, y ventana de undercut en vueltas; el resto —quién gana la posición— exige simular el
+*gap*, y ahí el resultado es una horquilla, no un número.

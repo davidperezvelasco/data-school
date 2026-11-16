@@ -122,6 +122,6 @@ def medir(nombre: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("antes", "despues"):
+    if len(sys.argv) != 2 or not sys.argv[1].strip():
         raise SystemExit(__doc__)
     medir(sys.argv[1])

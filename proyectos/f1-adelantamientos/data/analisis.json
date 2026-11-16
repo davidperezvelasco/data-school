@@ -18,15 +18,15 @@
   "mayor_perdida": -31
  },
  "solo_los_que_llegan": {
-  "n": 15462,
-  "ganan": 6068,
-  "pierden": 5594,
-  "quedan_igual": 3800,
+  "n": 15887,
+  "ganan": 6274,
+  "pierden": 5797,
+  "quedan_igual": 3816,
   "media": 0.0,
-  "media_abs": 1.973,
-  "pct_ganan": 39.2,
-  "pct_pierden": 36.2,
-  "pct_igual": 24.6,
+  "media_abs": 2.007,
+  "pct_ganan": 39.5,
+  "pct_pierden": 36.5,
+  "pct_igual": 24.0,
   "mayor_ganancia": 18,
   "mayor_perdida": -20
  },
@@ -73,17 +73,17 @@
    "mayor_perdida": -20
   },
   "2000+": {
-   "n": 8060,
-   "ganan": 3091,
-   "pierden": 3100,
-   "quedan_igual": 1869,
+   "n": 8485,
+   "ganan": 3297,
+   "pierden": 3303,
+   "quedan_igual": 1885,
    "media": 0.0,
-   "media_abs": 2.122,
-   "pct_ganan": 38.3,
-   "pct_pierden": 38.5,
-   "pct_igual": 23.2,
+   "media_abs": 2.178,
+   "pct_ganan": 38.9,
+   "pct_pierden": 38.9,
+   "pct_igual": 22.2,
    "mayor_ganancia": 17,
-   "mayor_perdida": -16
+   "mayor_perdida": -18
   }
  },
  "abandonos": {
@@ -94,8 +94,8 @@
   },
   "2000+": {
    "salidas": 10930,
-   "llegan": 8060,
-   "abandonos_pct": 26.3
+   "llegan": 8485,
+   "abandonos_pct": 22.4
   }
  },
  "circuitos_parrilla_completa": [
@@ -132,74 +132,6 @@
    "pct_igual": 6.4,
    "mayor_ganancia": 22,
    "mayor_perdida": -21
-  },
-  {
-   "circuito_id": "nivelles",
-   "circuito": "Nivelles-Baulers",
-   "pais": "Belgium",
-   "carreras": 2,
-   "n": 56,
-   "ganan": 30,
-   "pierden": 21,
-   "quedan_igual": 5,
-   "media": 0.0,
-   "media_abs": 7.75,
-   "pct_ganan": 53.6,
-   "pct_pierden": 37.5,
-   "pct_igual": 8.9,
-   "mayor_ganancia": 22,
-   "mayor_perdida": -23
-  },
-  {
-   "circuito_id": "donington",
-   "circuito": "Donington Park",
-   "pais": "UK",
-   "carreras": 1,
-   "n": 25,
-   "ganan": 14,
-   "pierden": 10,
-   "quedan_igual": 1,
-   "media": 0.0,
-   "media_abs": 7.52,
-   "pct_ganan": 56.0,
-   "pct_pierden": 40.0,
-   "pct_igual": 4.0,
-   "mayor_ganancia": 14,
-   "mayor_perdida": -19
-  },
-  {
-   "circuito_id": "zeltweg",
-   "circuito": "Zeltweg",
-   "pais": "Austria",
-   "carreras": 1,
-   "n": 20,
-   "ganan": 10,
-   "pierden": 9,
-   "quedan_igual": 1,
-   "media": 0.0,
-   "media_abs": 7.5,
-   "pct_ganan": 50.0,
-   "pct_pierden": 45.0,
-   "pct_igual": 5.0,
-   "mayor_ganancia": 15,
-   "mayor_perdida": -19
-  },
-  {
-   "circuito_id": "ain-diab",
-   "circuito": "Ain Diab",
-   "pais": "Morocco",
-   "carreras": 1,
-   "n": 25,
-   "ganan": 16,
-   "pierden": 9,
-   "quedan_igual": 0,
-   "media": 0.0,
-   "media_abs": 7.44,
-   "pct_ganan": 64.0,
-   "pct_pierden": 36.0,
-   "pct_igual": 0.0,
-   "mayor_ganancia": 10,
-   "mayor_perdida": -18
   },
   {
    "circuito_id": "zolder",
@@ -251,23 +183,6 @@
    "pct_igual": 8.8,
    "mayor_ganancia": 20,
    "mayor_perdida": -23
-  },
-  {
-   "circuito_id": "las_vegas",
-   "circuito": "Las Vegas Street Circuit",
-   "pais": "USA",
-   "carreras": 2,
-   "n": 51,
-   "ganan": 27,
-   "pierden": 22,
-   "quedan_igual": 2,
-   "media": 0.0,
-   "media_abs": 6.941,
-   "pct_ganan": 52.9,
-   "pct_pierden": 43.1,
-   "pct_igual": 3.9,
-   "mayor_ganancia": 13,
-   "mayor_perdida": -19
   },
   {
    "circuito_id": "kyalami",
@@ -372,23 +287,6 @@
    "mayor_perdida": -22
   },
   {
-   "circuito_id": "dallas",
-   "circuito": "Fair Park",
-   "pais": "USA",
-   "carreras": 1,
-   "n": 25,
-   "ganan": 10,
-   "pierden": 14,
-   "quedan_igual": 1,
-   "media": 0.0,
-   "media_abs": 6.56,
-   "pct_ganan": 40.0,
-   "pct_pierden": 56.0,
-   "pct_igual": 4.0,
-   "mayor_ganancia": 20,
-   "mayor_perdida": -19
-  },
-  {
    "circuito_id": "watkins_glen",
    "circuito": "Watkins Glen",
    "pais": "USA",
@@ -404,23 +302,6 @@
    "pct_igual": 7.0,
    "mayor_ganancia": 22,
    "mayor_perdida": -23
-  },
-  {
-   "circuito_id": "riverside",
-   "circuito": "Riverside International Raceway",
-   "pais": "USA",
-   "carreras": 1,
-   "n": 23,
-   "ganan": 11,
-   "pierden": 9,
-   "quedan_igual": 3,
-   "media": 0.0,
-   "media_abs": 6.348,
-   "pct_ganan": 47.8,
-   "pct_pierden": 39.1,
-   "pct_igual": 13.0,
-   "mayor_ganancia": 9,
-   "mayor_perdida": -17
   },
   {
    "circuito_id": "montjuic",
@@ -576,23 +457,6 @@
    "mayor_perdida": -26
   },
   {
-   "circuito_id": "okayama",
-   "circuito": "Okayama International Circuit",
-   "pais": "Japan",
-   "carreras": 2,
-   "n": 50,
-   "ganan": 31,
-   "pierden": 16,
-   "quedan_igual": 3,
-   "media": 0.0,
-   "media_abs": 5.68,
-   "pct_ganan": 62.0,
-   "pct_pierden": 32.0,
-   "pct_igual": 6.0,
-   "mayor_ganancia": 16,
-   "mayor_perdida": -23
-  },
-  {
    "circuito_id": "imola",
    "circuito": "Autodromo Enzo e Dino Ferrari",
    "pais": "Italy",
@@ -729,23 +593,6 @@
    "mayor_perdida": -25
   },
   {
-   "circuito_id": "tremblant",
-   "circuito": "Circuit Mont-Tremblant",
-   "pais": "Canada",
-   "carreras": 2,
-   "n": 40,
-   "ganan": 23,
-   "pierden": 15,
-   "quedan_igual": 2,
-   "media": 0.25,
-   "media_abs": 5.3,
-   "pct_ganan": 57.5,
-   "pct_pierden": 37.5,
-   "pct_igual": 5.0,
-   "mayor_ganancia": 11,
-   "mayor_perdida": -17
-  },
-  {
    "circuito_id": "dijon",
    "circuito": "Dijon-Prenois",
    "pais": "France",
@@ -812,23 +659,6 @@
    "pct_igual": 9.8,
    "mayor_ganancia": 19,
    "mayor_perdida": -22
-  },
-  {
-   "circuito_id": "pedralbes",
-   "circuito": "Circuit de Pedralbes",
-   "pais": "Spain",
-   "carreras": 2,
-   "n": 42,
-   "ganan": 21,
-   "pierden": 16,
-   "quedan_igual": 5,
-   "media": 0.238,
-   "media_abs": 5.0,
-   "pct_ganan": 50.0,
-   "pct_pierden": 38.1,
-   "pct_igual": 11.9,
-   "mayor_ganancia": 13,
-   "mayor_perdida": -18
   },
   {
    "circuito_id": "rodriguez",
@@ -982,23 +812,6 @@
    "pct_igual": 14.0,
    "mayor_ganancia": 10,
    "mayor_perdida": -13
-  },
-  {
-   "circuito_id": "mugello",
-   "circuito": "Autodromo Internazionale del Mugello",
-   "pais": "Italy",
-   "carreras": 1,
-   "n": 20,
-   "ganan": 11,
-   "pierden": 6,
-   "quedan_igual": 3,
-   "media": 0.0,
-   "media_abs": 4.3,
-   "pct_ganan": 55.0,
-   "pct_pierden": 30.0,
-   "pct_igual": 15.0,
-   "mayor_ganancia": 7,
-   "mayor_perdida": -16
   },
   {
    "circuito_id": "yeongam",
@@ -1288,57 +1101,6 @@
    "pct_igual": 15.2,
    "mayor_ganancia": 13,
    "mayor_perdida": -15
-  },
-  {
-   "circuito_id": "boavista",
-   "circuito": "Circuito da Boavista",
-   "pais": "Portugal",
-   "carreras": 2,
-   "n": 30,
-   "ganan": 13,
-   "pierden": 8,
-   "quedan_igual": 9,
-   "media": 0.0,
-   "media_abs": 2.867,
-   "pct_ganan": 43.3,
-   "pct_pierden": 26.7,
-   "pct_igual": 30.0,
-   "mayor_ganancia": 7,
-   "mayor_perdida": -10
-  },
-  {
-   "circuito_id": "portimao",
-   "circuito": "Autódromo Internacional do Algarve",
-   "pais": "Portugal",
-   "carreras": 2,
-   "n": 40,
-   "ganan": 19,
-   "pierden": 13,
-   "quedan_igual": 8,
-   "media": 0.0,
-   "media_abs": 2.55,
-   "pct_ganan": 47.5,
-   "pct_pierden": 32.5,
-   "pct_igual": 20.0,
-   "mayor_ganancia": 7,
-   "mayor_perdida": -8
-  },
-  {
-   "circuito_id": "madring",
-   "circuito": "Madring",
-   "pais": "Spain",
-   "carreras": 1,
-   "n": 22,
-   "ganan": 15,
-   "pierden": 5,
-   "quedan_igual": 2,
-   "media": 0.0,
-   "media_abs": 2.182,
-   "pct_ganan": 68.2,
-   "pct_pierden": 22.7,
-   "pct_igual": 9.1,
-   "mayor_ganancia": 6,
-   "mayor_perdida": -18
   }
  ],
  "circuitos_los_que_llegan": [
@@ -1347,15 +1109,15 @@
    "circuito": "Las Vegas Strip Street Circuit",
    "pais": "USA",
    "carreras": 3,
-   "n": 46,
-   "ganan": 17,
-   "pierden": 20,
-   "quedan_igual": 9,
+   "n": 50,
+   "ganan": 20,
+   "pierden": 23,
+   "quedan_igual": 7,
    "media": 0.0,
-   "media_abs": 3.391,
-   "pct_ganan": 37.0,
-   "pct_pierden": 43.5,
-   "pct_igual": 19.6,
+   "media_abs": 3.72,
+   "pct_ganan": 40.0,
+   "pct_pierden": 46.0,
+   "pct_igual": 14.0,
    "mayor_ganancia": 12,
    "mayor_perdida": -10
   },
@@ -1411,23 +1173,6 @@
    "mayor_perdida": -12
   },
   {
-   "circuito_id": "nivelles",
-   "circuito": "Nivelles-Baulers",
-   "pais": "Belgium",
-   "carreras": 2,
-   "n": 31,
-   "ganan": 15,
-   "pierden": 12,
-   "quedan_igual": 4,
-   "media": 0.0,
-   "media_abs": 2.581,
-   "pct_ganan": 48.4,
-   "pct_pierden": 38.7,
-   "pct_igual": 12.9,
-   "mayor_ganancia": 8,
-   "mayor_perdida": -7
-  },
-  {
    "circuito_id": "fuji",
    "circuito": "Fuji Speedway",
    "pais": "Japan",
@@ -1479,21 +1224,21 @@
    "mayor_perdida": -11
   },
   {
-   "circuito_id": "miami",
-   "circuito": "Miami International Autodrome",
-   "pais": "USA",
-   "carreras": 5,
-   "n": 74,
-   "ganan": 25,
-   "pierden": 34,
-   "quedan_igual": 15,
+   "circuito_id": "losail",
+   "circuito": "Lusail International Circuit",
+   "pais": "Qatar",
+   "carreras": 4,
+   "n": 66,
+   "ganan": 32,
+   "pierden": 23,
+   "quedan_igual": 11,
    "media": 0.0,
-   "media_abs": 2.432,
-   "pct_ganan": 33.8,
-   "pct_pierden": 45.9,
-   "pct_igual": 20.3,
-   "mayor_ganancia": 8,
-   "mayor_perdida": -7
+   "media_abs": 2.545,
+   "pct_ganan": 48.5,
+   "pct_pierden": 34.8,
+   "pct_igual": 16.7,
+   "mayor_ganancia": 7,
+   "mayor_perdida": -9
   },
   {
    "circuito_id": "anderstorp",
@@ -1511,7 +1256,24 @@
    "pct_igual": 21.8,
    "mayor_ganancia": 6,
    "mayor_perdida": -10
+  },
+  {
+   "circuito_id": "miami",
+   "circuito": "Miami International Autodrome",
+   "pais": "USA",
+   "carreras": 5,
+   "n": 87,
+   "ganan": 30,
+   "pierden": 43,
+   "quedan_igual": 14,
+   "media": 0.0,
+   "media_abs": 2.368,
+   "pct_ganan": 34.5,
+   "pct_pierden": 49.4,
+   "pct_igual": 16.1,
+   "mayor_ganancia": 8,
+   "mayor_perdida": -7
   }
  ],
- "circuitos_evaluados": 73
+ "circuitos_evaluados": 59
 }

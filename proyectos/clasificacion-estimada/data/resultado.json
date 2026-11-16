@@ -1,0 +1,354 @@
+{
+ "hasta_jornada": 12,
+ "partidos_previos": 108,
+ "partidos_simulados": 198,
+ "equipos": 18,
+ "gamma": 1.133,
+ "remuestreos": 10,
+ "simulaciones": 50000,
+ "mae_posicion": 2.17,
+ "mae_puntos": 4.22,
+ "p_campeon_real": 0.47,
+ "campeon_real": "Atlético Tordesillas",
+ "campeon_estimado": "Atlético Tordesillas",
+ "acierta_campeon": true,
+ "tabla": [
+  {
+   "equipo": "Arandina C.F.",
+   "puesto_real": 12,
+   "posicion_media": 13.73,
+   "puntos_estimados": 32.7,
+   "p_champion": 0.0,
+   "p_descenso": 0.506
+  },
+  {
+   "equipo": "Atlético Bembibre",
+   "puesto_real": 14,
+   "posicion_media": 11.17,
+   "puntos_estimados": 38.8,
+   "p_champion": 0.005,
+   "p_descenso": 0.253
+  },
+  {
+   "equipo": "Atlético Mansillés",
+   "puesto_real": 6,
+   "posicion_media": 9.33,
+   "puntos_estimados": 50.3,
+   "p_champion": 0.007,
+   "p_descenso": 0.118
+  },
+  {
+   "equipo": "Atlético Tordesillas",
+   "puesto_real": 1,
+   "posicion_media": 2.1,
+   "puntos_estimados": 75.7,
+   "p_champion": 0.47,
+   "p_descenso": 0.0
+  },
+  {
+   "equipo": "C.D. Almazán",
+   "puesto_real": 7,
+   "posicion_media": 10.33,
+   "puntos_estimados": 42.5,
+   "p_champion": 0.002,
+   "p_descenso": 0.162
+  },
+  {
+   "equipo": "C.D. Becerril",
+   "puesto_real": 17,
+   "posicion_media": 13.12,
+   "puntos_estimados": 30.2,
+   "p_champion": 0.0,
+   "p_descenso": 0.422
+  },
+  {
+   "equipo": "C.D. Colegios Diocesanos",
+   "puesto_real": 13,
+   "posicion_media": 8.33,
+   "puntos_estimados": 48.4,
+   "p_champion": 0.006,
+   "p_descenso": 0.05
+  },
+  {
+   "equipo": "C.D. Guijuelo",
+   "puesto_real": 2,
+   "posicion_media": 6.12,
+   "puntos_estimados": 60.9,
+   "p_champion": 0.054,
+   "p_descenso": 0.028
+  },
+  {
+   "equipo": "C.D. La Virgen del Camino",
+   "puesto_real": 9,
+   "posicion_media": 9.97,
+   "puntos_estimados": 43.5,
+   "p_champion": 0.003,
+   "p_descenso": 0.13
+  },
+  {
+   "equipo": "C.D. Mirandés S.A.D. \"B\"",
+   "puesto_real": 8,
+   "posicion_media": 7.41,
+   "puntos_estimados": 49.0,
+   "p_champion": 0.052,
+   "p_descenso": 0.054
+  },
+  {
+   "equipo": "C.D. Numancia de Soria S.A.D. \"B\"",
+   "puesto_real": 18,
+   "posicion_media": 14.81,
+   "puntos_estimados": 26.2,
+   "p_champion": 0.0,
+   "p_descenso": 0.625
+  },
+  {
+   "equipo": "C.D. Palencia Cristo Atlético",
+   "puesto_real": 3,
+   "posicion_media": 4.32,
+   "puntos_estimados": 66.5,
+   "p_champion": 0.117,
+   "p_descenso": 0.003
+  },
+  {
+   "equipo": "C.D. Villaralbo",
+   "puesto_real": 11,
+   "posicion_media": 14.0,
+   "puntos_estimados": 32.9,
+   "p_champion": 0.0,
+   "p_descenso": 0.514
+  },
+  {
+   "equipo": "C.D.F. Mojados",
+   "puesto_real": 16,
+   "posicion_media": 14.78,
+   "puntos_estimados": 28.9,
+   "p_champion": 0.0,
+   "p_descenso": 0.62
+  },
+  {
+   "equipo": "Júpiter Leonés",
+   "puesto_real": 10,
+   "posicion_media": 10.55,
+   "puntos_estimados": 38.6,
+   "p_champion": 0.001,
+   "p_descenso": 0.149
+  },
+  {
+   "equipo": "Palencia C.F. S.A.D.",
+   "puesto_real": 4,
+   "posicion_media": 3.7,
+   "puntos_estimados": 71.0,
+   "p_champion": 0.193,
+   "p_descenso": 0.001
+  },
+  {
+   "equipo": "U.D. Santa Marta de Tormes",
+   "puesto_real": 5,
+   "posicion_media": 5.04,
+   "puntos_estimados": 62.1,
+   "p_champion": 0.089,
+   "p_descenso": 0.01
+  },
+  {
+   "equipo": "Unionistas de Salamanca C.F. \"B\"",
+   "puesto_real": 15,
+   "posicion_media": 12.18,
+   "puntos_estimados": 32.9,
+   "p_champion": 0.002,
+   "p_descenso": 0.355
+  }
+ ],
+ "ajuste": {
+  "equipos": [
+   "Arandina C.F.",
+   "Atlético Bembibre",
+   "Atlético Mansillés",
+   "Atlético Tordesillas",
+   "C.D. Almazán",
+   "C.D. Becerril",
+   "C.D. Colegios Diocesanos",
+   "C.D. Guijuelo",
+   "C.D. La Virgen del Camino",
+   "C.D. Mirandés S.A.D. \"B\"",
+   "C.D. Numancia de Soria S.A.D. \"B\"",
+   "C.D. Palencia Cristo Atlético",
+   "C.D. Villaralbo",
+   "C.D.F. Mojados",
+   "Júpiter Leonés",
+   "Palencia C.F. S.A.D.",
+   "U.D. Santa Marta de Tormes",
+   "Unionistas de Salamanca C.F. \"B\""
+  ],
+  "ataque": {
+   "Arandina C.F.": 0.6768973272551377,
+   "Atlético Bembibre": 1.0767076094502046,
+   "Atlético Mansillés": 0.8380978561216342,
+   "Atlético Tordesillas": 1.8624092092837516,
+   "C.D. Almazán": 1.0395375825159927,
+   "C.D. Becerril": 1.2710147210661304,
+   "C.D. Colegios Diocesanos": 1.1297425084042232,
+   "C.D. Guijuelo": 1.247328648853605,
+   "C.D. La Virgen del Camino": 0.8895895628148436,
+   "C.D. Mirandés S.A.D. \"B\"": 0.9021476599407762,
+   "C.D. Numancia de Soria S.A.D. \"B\"": 0.48139820313774845,
+   "C.D. Palencia Cristo Atlético": 1.301716181677495,
+   "C.D. Villaralbo": 0.564125639237969,
+   "C.D.F. Mojados": 0.8140571736942463,
+   "Júpiter Leonés": 0.9927370274031391,
+   "Palencia C.F. S.A.D.": 1.7115374565830017,
+   "U.D. Santa Marta de Tormes": 1.6010821745440178,
+   "Unionistas de Salamanca C.F. \"B\"": 0.7514591262165061
+  },
+  "defensa": {
+   "Arandina C.F.": 1.024497838244338,
+   "Atlético Bembibre": 1.2919392745058966,
+   "Atlético Mansillés": 0.613260861332272,
+   "Atlético Tordesillas": 0.5660723781490408,
+   "C.D. Almazán": 1.0351445525759315,
+   "C.D. Becerril": 1.651810050627908,
+   "C.D. Colegios Diocesanos": 0.803966093748502,
+   "C.D. Guijuelo": 0.6685219827884118,
+   "C.D. La Virgen del Camino": 0.8457909044908585,
+   "C.D. Mirandés S.A.D. \"B\"": 0.5328231770028791,
+   "C.D. Numancia de Soria S.A.D. \"B\"": 0.9027923618291132,
+   "C.D. Palencia Cristo Atlético": 0.5781896188422039,
+   "C.D. Villaralbo": 0.8428277663774432,
+   "C.D.F. Mojados": 1.3552814794151626,
+   "Júpiter Leonés": 1.1896195361527095,
+   "Palencia C.F. S.A.D.": 0.6992172786164258,
+   "U.D. Santa Marta de Tormes": 0.8008014567477421,
+   "Unionistas de Salamanca C.F. \"B\"": 1.0535128486866996
+  },
+  "gamma": 1.1593525998926788,
+  "hasta_jornada": 12,
+  "partidos": 108
+ },
+ "simulacion": {
+  "Arandina C.F.": {
+   "p_champion": 4e-05,
+   "p_top5": 0.02142,
+   "p_descenso": 0.5059,
+   "puntos_medios": 20.7093,
+   "posicion_media": 13.73394
+  },
+  "Atlético Bembibre": {
+   "p_champion": 0.00456,
+   "p_top5": 0.10288,
+   "p_descenso": 0.25292,
+   "puntos_medios": 25.8487,
+   "posicion_media": 11.17024
+  },
+  "Atlético Mansillés": {
+   "p_champion": 0.0075,
+   "p_top5": 0.17698,
+   "p_descenso": 0.11808,
+   "puntos_medios": 29.33176,
+   "posicion_media": 9.32884
+  },
+  "Atlético Tordesillas": {
+   "p_champion": 0.47022,
+   "p_top5": 0.96456,
+   "p_descenso": 4e-05,
+   "puntos_medios": 46.67844,
+   "posicion_media": 2.1029
+  },
+  "C.D. Almazán": {
+   "p_champion": 0.00176,
+   "p_top5": 0.11112,
+   "p_descenso": 0.16232,
+   "puntos_medios": 27.54866,
+   "posicion_media": 10.33224
+  },
+  "C.D. Becerril": {
+   "p_champion": 0.0001,
+   "p_top5": 0.02438,
+   "p_descenso": 0.42224,
+   "puntos_medios": 22.166,
+   "posicion_media": 13.12468
+  },
+  "C.D. Colegios Diocesanos": {
+   "p_champion": 0.00554,
+   "p_top5": 0.24618,
+   "p_descenso": 0.05014,
+   "puntos_medios": 31.37308,
+   "posicion_media": 8.33246
+  },
+  "C.D. Guijuelo": {
+   "p_champion": 0.05374,
+   "p_top5": 0.50692,
+   "p_descenso": 0.02838,
+   "puntos_medios": 35.86128,
+   "posicion_media": 6.11894
+  },
+  "C.D. La Virgen del Camino": {
+   "p_champion": 0.00284,
+   "p_top5": 0.1196,
+   "p_descenso": 0.13006,
+   "puntos_medios": 28.49452,
+   "posicion_media": 9.97164
+  },
+  "C.D. Mirandés S.A.D. \"B\"": {
+   "p_champion": 0.05168,
+   "p_top5": 0.37894,
+   "p_descenso": 0.05402,
+   "puntos_medios": 33.9526,
+   "posicion_media": 7.40896
+  },
+  "C.D. Numancia de Soria S.A.D. \"B\"": {
+   "p_champion": 0.0,
+   "p_top5": 0.00584,
+   "p_descenso": 0.62502,
+   "puntos_medios": 19.1801,
+   "posicion_media": 14.80834
+  },
+  "C.D. Palencia Cristo Atlético": {
+   "p_champion": 0.11682,
+   "p_top5": 0.72896,
+   "p_descenso": 0.00324,
+   "puntos_medios": 40.53106,
+   "posicion_media": 4.31506
+  },
+  "C.D. Villaralbo": {
+   "p_champion": 4e-05,
+   "p_top5": 0.0123,
+   "p_descenso": 0.51358,
+   "puntos_medios": 20.94946,
+   "posicion_media": 13.99822
+  },
+  "C.D.F. Mojados": {
+   "p_champion": 5.999999999999999e-05,
+   "p_top5": 0.00738,
+   "p_descenso": 0.62026,
+   "puntos_medios": 18.9211,
+   "posicion_media": 14.78142
+  },
+  "Júpiter Leonés": {
+   "p_champion": 0.001,
+   "p_top5": 0.08184,
+   "p_descenso": 0.14852,
+   "puntos_medios": 27.62402,
+   "posicion_media": 10.55348
+  },
+  "Palencia C.F. S.A.D.": {
+   "p_champion": 0.19296,
+   "p_top5": 0.79692,
+   "p_descenso": 0.00074,
+   "puntos_medios": 42.04898,
+   "posicion_media": 3.69676
+  },
+  "U.D. Santa Marta de Tormes": {
+   "p_champion": 0.08948,
+   "p_top5": 0.64082,
+   "p_descenso": 0.00968,
+   "puntos_medios": 39.09752,
+   "posicion_media": 5.04078
+  },
+  "Unionistas de Salamanca C.F. \"B\"": {
+   "p_champion": 0.00166,
+   "p_top5": 0.07296,
+   "p_descenso": 0.35486,
+   "puntos_medios": 24.89426,
+   "posicion_media": 12.1811
+  }
+ }
+}

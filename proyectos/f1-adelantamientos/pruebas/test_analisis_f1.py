@@ -109,11 +109,13 @@ def test_por_circuito_agrupa_y_respeta_el_minimo():
         fila(circuito_id="monza", circuito="Monza", piloto_id="b", parrilla=20, orden_meta=10),
     ]
     carreras = deltas_carrera(filas)
-    tabla = por_circuito(carreras, minimo=1)
+    tabla = por_circuito(carreras, minimo=1, minimo_carreras=1)
     assert tabla[0]["circuito_id"] == "monza"
     assert tabla[0]["n"] == 2
     assert tabla[0]["media_abs"] == 5.0
-    assert por_circuito(carreras, minimo=3) == []
+    assert por_circuito(carreras, minimo=3, minimo_carreras=1) == []
+    # con una sola carrera no entra: hace falta un mínimo de 3
+    assert por_circuito(carreras, minimo=1, minimo_carreras=3) == []
 
 
 def test_tramos_separan_1950_1999_de_2000_en_adelante():

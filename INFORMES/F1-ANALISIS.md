@@ -10,7 +10,7 @@ misma carrera (26.313 → 26.224 únicas).
 | Medida | Qué cuenta | Salidas |
 |---|---|---:|
 | **Parrilla completa** | Todos los que salen, con el abandono en su posición final de la clasificación | 25.958 |
-| **Solo los que llegan** | Se reordenan los clasificados entre sí y se compara su orden de salida con el de llegada | 15.462 |
+| **Solo los que llegan** | Se reordenan los clasificados entre sí y se compara su orden de salida con el de llegada | 15.887 |
 
 La primera es la que se ve en la hoja de tiempos, pero **incluye el regalo de las retiradas**: si el
 de delante se rompe, tú acabas más arriba sin haber adelantado. La segunda separa ese efecto.
@@ -34,11 +34,11 @@ delante regala puestos a todos los de atrás.
 
 | | Valor |
 |---|---:|
-| Llegadas clasificadas | 15.462 |
-| Mejoran su posición relativa | **39,2 %** |
-| Empeoran | **36,2 %** |
-| Repiten | 24,6 % |
-| Movimiento medio | **1,97 puestos** |
+| Llegadas clasificadas | 15.887 |
+| Mejoran su posición relativa | **39,5 %** |
+| Empeoran | **36,5 %** |
+| Repiten | 24,0 % |
+| Movimiento medio | **2,01 puestos** |
 
 Aquí la cosa está mucho más equilibrada: entre los que acaban, quien sube y quien baja casi se
 reparten a partes iguales. **El movimiento real de la parrilla es de unos dos puestos**, no de cinco.
@@ -48,13 +48,13 @@ reparten a partes iguales. **El movimiento real de la parrilla es de unos dos pu
 | Tramo | Salidas | Movimiento (parrilla completa) | Abandonos | Movimiento (solo los que llegan) |
 |---|---:|---:|---:|---:|
 | 1950–1999 | 15.028 | **6,31** | **50,7 %** | 1,81 |
-| 2000+ | 10.930 | **3,98** | **26,3 %** | **2,12** |
+| 2000+ | 10.930 | **3,98** | **22,4 %** | **2,18** |
 
 La lectura se da la vuelta según la medida:
 
 - **En bruto**, la F1 antigua «se movía» mucho más (6,31 frente a 3,98), pero la mitad de la parrilla
-  abandonaba (50,7 % frente a 26,3 %).
-- **Entre los que llegan**, la F1 moderna se mueve **más** (2,12 frente a 1,81). Es decir: la sensación
+  abandonaba (50,7 % frente a 22,4 %).
+- **Entre los que llegan**, la F1 moderna se mueve **más** (2,18 frente a 1,81). Es decir: la sensación
   de que antes se adelantaba más es, en buena parte, el efecto de que antes se rompían más coches.
 
 ## 5 · Por circuito (parrilla completa, mínimo 20 salidas)

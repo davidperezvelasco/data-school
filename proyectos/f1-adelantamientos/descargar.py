@@ -109,7 +109,8 @@ def entero(valor) -> int | None:
 
 def fila_de(carrera: dict, resultado: dict, temporada: int) -> dict:
     estado = resultado["status"]
-    clasificado = estado == "Finished" or estado.startswith("+")
+    # Lapped = dio vueltas pero le faltaban: está clasificado. Disqualified y DNS no.
+    clasificado = estado in ("Finished", "Lapped") or estado.startswith("+")
     vuelta = resultado.get("FastestLap") or {}
     tiempo_vuelta = (vuelta.get("Time") or {}).get("time")
     return {

@@ -56,7 +56,7 @@ DS = Data science, QT = Quant / trading, ALG = Algoritmos y software.
 | proj:P14 | El riesgo de una cartera, medido | Calcular beta, volatilidad, caida maxima y Sharpe de cinco acciones frente a un indice y explicar que mide cada cifra. | QT | `cartera-acciones` |
 | proj:P15 | ¿Batir al indice o asumir mas riesgo? | Separar el retorno que se explica por el mercado del que no, y decir si el alpha estimado puede ser suerte. | QT | `cartera-acciones` |
 | proj:P18 | Predecir la clasificación sin mirar la carrera | Estimar el puesto de clasificación con los sectores, el compuesto y la temperatura, sin colar la posición final ni mezclar carreras. | DS | `f1-clasificacion` |
-| proj:P19 | ¿Merece la pena el undercut? | Comparar el efecto de adelantar la parada, controlando el compuesto y la edad del neumático, y decir cuánto puede ser ruido. | DS | `f1-clasificacion` |
+| proj:P19 | ¿Merece la pena el undercut? | Comparar el efecto de adelantar la parada, controlando el compuesto y la edad del neumático, y decir cuánto puede ser ruido. **Hecho**: código ejecutable en `p63-ventana-de-undercut/codigo` (pérdida 22,40–22,68 s, degradación 0,0237/0,0278 s/vuelta, ventana 3–5 vueltas); pendiente el contraste con OpenF1. | DS | `p63-ventana-de-undercut` |
 | proj:P21 | Fútbol: el xG no es el marcador | Usar xG para estimar probabilidades de resultado, compararlo con una linea base y decir qué parte del marcador es azar. | DS | `futbol-partidos` |
 
 ## 2. Laboratorios (8)
