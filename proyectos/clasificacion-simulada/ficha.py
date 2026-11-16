@@ -44,13 +44,14 @@ def main() -> None:
         f'<td class="num" data-label="Brier">{num(agregado[m]["brier"], 4)}</td>'
         f'<td class="num" data-label="Acierto">{num(100 * agregado[m]["acierto"], 1)} %</td></tr>'
         for m in orden)
+    temporadas_cascada = list(ev["cascada"].keys())
+    cabecera_modelos = "".join(f'<th class="num">{T}</th>' for T in temporadas_cascada)
     filas_cascada = "\n".join(
-        f'<tr><td data-label="Temporada">{T}</td>'
-        f'<td class="num" data-label="Partidos">{miles(r["partidos"])}</td>'
-        f'<td class="num" data-label="Semivida elegida">{("sin decaimiento" if r["semivida"] > 100 else num(r["semivida"], 0) + " jornadas")}</td>'
-        f'<td class="num" data-label="ML">{num(r["metricas"]["ml"]["log_loss"], 4)}</td>'
-        f'<td class="num" data-label="Elo">{num(r["metricas"]["elo"]["log_loss"], 4)}</td></tr>'
-        for T, r in ev["cascada"].items())
+        f'<tr><td data-label="Modelo">{etiquetas[m]}</td>'
+        + "".join(f'<td class="num" data-label="{T}">{num(ev["cascada"][T]["metricas"][m]["log_loss"], 4)}</td>'
+                  for T in temporadas_cascada)
+        + f'<td class="num" data-label="Agregado">{num(agregado[m]["log_loss"], 4)}</td></tr>'
+        for m in orden)
 
     calib = ev["calibracion_ml"]
     ancho, alto, margen = 420, 190, 34
@@ -88,7 +89,7 @@ def main() -> None:
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clasificación simulada · proyecto de datos (Data School)</title>
-{CSS}</head>
+{CSS}<style>caption{{display:table-caption}}</style></head>
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>Clasificación simulada</h1>
@@ -155,9 +156,10 @@ en el servidor, alimentada desde el portal de la Real Federación de Castilla y 
 
 <h3>Temporada a temporada</h3>
 <div class="tabla"><table>
-<caption>Cada fila es una prueba independiente: se entrena solo con lo anterior</caption>
-<thead><tr><th>Temporada</th><th class="num">Partidos</th><th class="num">Semivida elegida</th><th class="num">ML</th><th class="num">Elo</th></tr></thead>
+<caption>Log loss por temporada de prueba: cada columna es una prueba independiente, entrenada solo con lo anterior</caption>
+<thead><tr><th>Modelo</th>{cabecera_modelos}<th class="num">Agregado</th></tr></thead>
 <tbody>{filas_cascada}</tbody></table></div>
+<p class="nota">Semivida elegida en las cuatro: sin decaimiento (la rejilla incluía 4, 6, 8, 12 jornadas y ∞).</p>
 
 <h3>Calibración del ML (victoria local)</h3>
 {svg}
