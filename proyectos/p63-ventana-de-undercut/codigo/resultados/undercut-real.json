@@ -1,0 +1,702 @@
+{
+ "temporada": 2024,
+ "carreras": 24,
+ "paradas_totales": 825,
+ "circuitos": [
+  {
+   "circuito": "Melbourne",
+   "paradas_medidas": 36,
+   "perdida_media": 19.67,
+   "perdida_min": 17.2,
+   "perdida_max": 46.9
+  },
+  {
+   "circuito": "Baku",
+   "paradas_medidas": 22,
+   "perdida_media": 20.65,
+   "perdida_min": 19.7,
+   "perdida_max": 21.9
+  },
+  {
+   "circuito": "Zandvoort",
+   "paradas_medidas": 26,
+   "perdida_media": 21.32,
+   "perdida_min": 20.7,
+   "perdida_max": 22.9
+  },
+  {
+   "circuito": "Hungaroring",
+   "paradas_medidas": 40,
+   "perdida_media": 21.77,
+   "perdida_min": 21.0,
+   "perdida_max": 23.4
+  },
+  {
+   "circuito": "Las Vegas",
+   "paradas_medidas": 39,
+   "perdida_media": 21.78,
+   "perdida_min": 15.7,
+   "perdida_max": 34.86
+  },
+  {
+   "circuito": "Catalunya",
+   "paradas_medidas": 42,
+   "perdida_media": 22.57,
+   "perdida_min": 21.4,
+   "perdida_max": 28.9
+  },
+  {
+   "circuito": "Spielberg",
+   "paradas_medidas": 45,
+   "perdida_media": 22.75,
+   "perdida_min": 20.7,
+   "perdida_max": 33.9
+  },
+  {
+   "circuito": "Spa-Francorchamps",
+   "paradas_medidas": 34,
+   "perdida_media": 23.03,
+   "perdida_min": 22.3,
+   "perdida_max": 24.1
+  },
+  {
+   "circuito": "Jeddah",
+   "paradas_medidas": 18,
+   "perdida_media": 23.29,
+   "perdida_min": 20.1,
+   "perdida_max": 46.3
+  },
+  {
+   "circuito": "Miami",
+   "paradas_medidas": 28,
+   "perdida_media": 23.35,
+   "perdida_min": 21.6,
+   "perdida_max": 30.7
+  },
+  {
+   "circuito": "Suzuka",
+   "paradas_medidas": 36,
+   "perdida_media": 23.67,
+   "perdida_min": 22.8,
+   "perdida_max": 26.6
+  },
+  {
+   "circuito": "Shanghai",
+   "paradas_medidas": 39,
+   "perdida_media": 23.69,
+   "perdida_min": 22.0,
+   "perdida_max": 39.7
+  },
+  {
+   "circuito": "Mexico City",
+   "paradas_medidas": 21,
+   "perdida_media": 24.28,
+   "perdida_min": 21.82,
+   "perdida_max": 43.73
+  },
+  {
+   "circuito": "Yas Marina Circuit",
+   "paradas_medidas": 28,
+   "perdida_media": 24.52,
+   "perdida_min": 21.28,
+   "perdida_max": 41.14
+  },
+  {
+   "circuito": "Monte Carlo",
+   "paradas_medidas": 7,
+   "perdida_media": 24.73,
+   "perdida_min": 23.8,
+   "perdida_max": 28.2
+  },
+  {
+   "circuito": "Austin",
+   "paradas_medidas": 23,
+   "perdida_media": 25.2,
+   "perdida_min": 23.58,
+   "perdida_max": 34.98
+  },
+  {
+   "circuito": "Sakhir",
+   "paradas_medidas": 42,
+   "perdida_media": 25.44,
+   "perdida_min": 23.8,
+   "perdida_max": 36.6
+  },
+  {
+   "circuito": "Montreal",
+   "paradas_medidas": 41,
+   "perdida_media": 25.99,
+   "perdida_min": 23.4,
+   "perdida_max": 47.1
+  },
+  {
+   "circuito": "Monza",
+   "paradas_medidas": 30,
+   "perdida_media": 26.1,
+   "perdida_min": 23.7,
+   "perdida_max": 38.8
+  },
+  {
+   "circuito": "Interlagos",
+   "paradas_medidas": 18,
+   "perdida_media": 28.26,
+   "perdida_min": 24.57,
+   "perdida_max": 58.98
+  },
+  {
+   "circuito": "Lusail",
+   "paradas_medidas": 60,
+   "perdida_media": 29.24,
+   "perdida_min": 22.6,
+   "perdida_max": 45.05
+  },
+  {
+   "circuito": "Singapore",
+   "paradas_medidas": 23,
+   "perdida_media": 29.59,
+   "perdida_min": 28.7,
+   "perdida_max": 31.5
+  },
+  {
+   "circuito": "Silverstone",
+   "paradas_medidas": 45,
+   "perdida_media": 29.72,
+   "perdida_min": 28.2,
+   "perdida_max": 34.7
+  },
+  {
+   "circuito": "Imola",
+   "paradas_medidas": 27,
+   "perdida_media": 30.6,
+   "perdida_min": 29.5,
+   "perdida_max": 38.4
+  }
+ ],
+ "equipos": [
+  {
+   "equipo": "McLaren",
+   "paradas": 77,
+   "perdida_media": 23.88
+  },
+  {
+   "equipo": "Alpine",
+   "paradas": 71,
+   "perdida_media": 24.18
+  },
+  {
+   "equipo": "Mercedes",
+   "paradas": 78,
+   "perdida_media": 24.21
+  },
+  {
+   "equipo": "Ferrari",
+   "paradas": 75,
+   "perdida_media": 24.26
+  },
+  {
+   "equipo": "Red Bull Racing",
+   "paradas": 80,
+   "perdida_media": 24.31
+  },
+  {
+   "equipo": "Aston Martin",
+   "paradas": 81,
+   "perdida_media": 24.67
+  },
+  {
+   "equipo": "RB",
+   "paradas": 72,
+   "perdida_media": 24.69
+  },
+  {
+   "equipo": "Williams",
+   "paradas": 73,
+   "perdida_media": 25.17
+  },
+  {
+   "equipo": "Kick Sauber",
+   "paradas": 78,
+   "perdida_media": 25.71
+  },
+  {
+   "equipo": "Haas F1 Team",
+   "paradas": 85,
+   "perdida_media": 25.73
+  }
+ ],
+ "eficacia_circuito": [
+  {
+   "circuito": "Silverstone",
+   "paradas": 45,
+   "ganadas_media": -0.09,
+   "pct_gana": 28.9
+  },
+  {
+   "circuito": "Lusail",
+   "paradas": 58,
+   "ganadas_media": -0.38,
+   "pct_gana": 43.1
+  },
+  {
+   "circuito": "Montreal",
+   "paradas": 42,
+   "ganadas_media": -0.81,
+   "pct_gana": 38.1
+  },
+  {
+   "circuito": "Interlagos",
+   "paradas": 35,
+   "ganadas_media": -0.83,
+   "pct_gana": 34.3
+  },
+  {
+   "circuito": "Suzuka",
+   "paradas": 36,
+   "ganadas_media": -1.42,
+   "pct_gana": 19.4
+  },
+  {
+   "circuito": "Baku",
+   "paradas": 21,
+   "ganadas_media": -1.43,
+   "pct_gana": 14.3
+  },
+  {
+   "circuito": "Jeddah",
+   "paradas": 19,
+   "ganadas_media": -1.47,
+   "pct_gana": 21.1
+  },
+  {
+   "circuito": "Sakhir",
+   "paradas": 42,
+   "ganadas_media": -1.74,
+   "pct_gana": 7.1
+  },
+  {
+   "circuito": "Shanghai",
+   "paradas": 40,
+   "ganadas_media": -1.85,
+   "pct_gana": 17.5
+  },
+  {
+   "circuito": "Melbourne",
+   "paradas": 36,
+   "ganadas_media": -1.94,
+   "pct_gana": 8.3
+  },
+  {
+   "circuito": "Spielberg",
+   "paradas": 43,
+   "ganadas_media": -2.21,
+   "pct_gana": 18.6
+  },
+  {
+   "circuito": "Imola",
+   "paradas": 27,
+   "ganadas_media": -2.33,
+   "pct_gana": 7.4
+  },
+  {
+   "circuito": "Catalunya",
+   "paradas": 42,
+   "ganadas_media": -2.55,
+   "pct_gana": 2.4
+  },
+  {
+   "circuito": "Hungaroring",
+   "paradas": 40,
+   "ganadas_media": -2.58,
+   "pct_gana": 15.0
+  },
+  {
+   "circuito": "Spa-Francorchamps",
+   "paradas": 34,
+   "ganadas_media": -2.59,
+   "pct_gana": 11.8
+  },
+  {
+   "circuito": "Miami",
+   "paradas": 28,
+   "ganadas_media": -2.68,
+   "pct_gana": 10.7
+  },
+  {
+   "circuito": "Austin",
+   "paradas": 23,
+   "ganadas_media": -2.7,
+   "pct_gana": 0.0
+  },
+  {
+   "circuito": "Mexico City",
+   "paradas": 21,
+   "ganadas_media": -2.76,
+   "pct_gana": 4.8
+  },
+  {
+   "circuito": "Zandvoort",
+   "paradas": 26,
+   "ganadas_media": -2.88,
+   "pct_gana": 3.8
+  },
+  {
+   "circuito": "Singapore",
+   "paradas": 23,
+   "ganadas_media": -3.13,
+   "pct_gana": 0.0
+  },
+  {
+   "circuito": "Monza",
+   "paradas": 30,
+   "ganadas_media": -3.23,
+   "pct_gana": 0.0
+  },
+  {
+   "circuito": "Yas Marina Circuit",
+   "paradas": 28,
+   "ganadas_media": -3.39,
+   "pct_gana": 14.3
+  },
+  {
+   "circuito": "Las Vegas",
+   "paradas": 39,
+   "ganadas_media": -3.44,
+   "pct_gana": 7.7
+  }
+ ],
+ "pilotos": [
+  {
+   "piloto": "Max VERSTAPPEN",
+   "paradas": 38,
+   "ganadas_media": -0.42
+  },
+  {
+   "piloto": "George RUSSELL",
+   "paradas": 40,
+   "ganadas_media": -0.7
+  },
+  {
+   "piloto": "Lando NORRIS",
+   "paradas": 39,
+   "ganadas_media": -1.08
+  },
+  {
+   "piloto": "Sergio PEREZ",
+   "paradas": 44,
+   "ganadas_media": -1.11
+  },
+  {
+   "piloto": "Lewis HAMILTON",
+   "paradas": 40,
+   "ganadas_media": -1.18
+  },
+  {
+   "piloto": "Charles LECLERC",
+   "paradas": 39,
+   "ganadas_media": -1.28
+  },
+  {
+   "piloto": "Carlos SAINZ",
+   "paradas": 36,
+   "ganadas_media": -1.28
+  },
+  {
+   "piloto": "ZHOU Guanyu",
+   "paradas": 45,
+   "ganadas_media": -1.44
+  },
+  {
+   "piloto": "Oscar PIASTRI",
+   "paradas": 40,
+   "ganadas_media": -1.65
+  },
+  {
+   "piloto": "Logan SARGEANT",
+   "paradas": 24,
+   "ganadas_media": -1.67
+  },
+  {
+   "piloto": "Lance STROLL",
+   "paradas": 40,
+   "ganadas_media": -2.33
+  },
+  {
+   "piloto": "Esteban OCON",
+   "paradas": 37,
+   "ganadas_media": -2.41
+  },
+  {
+   "piloto": "Fernando ALONSO",
+   "paradas": 41,
+   "ganadas_media": -2.49
+  },
+  {
+   "piloto": "Alexander ALBON",
+   "paradas": 38,
+   "ganadas_media": -2.53
+  },
+  {
+   "piloto": "Daniel RICCIARDO",
+   "paradas": 26,
+   "ganadas_media": -2.73
+  },
+  {
+   "piloto": "Nico HULKENBERG",
+   "paradas": 41,
+   "ganadas_media": -2.73
+  },
+  {
+   "piloto": "Pierre GASLY",
+   "paradas": 35,
+   "ganadas_media": -2.86
+  },
+  {
+   "piloto": "Valtteri BOTTAS",
+   "paradas": 38,
+   "ganadas_media": -2.87
+  },
+  {
+   "piloto": "Yuki TSUNODA",
+   "paradas": 35,
+   "ganadas_media": -2.89
+  },
+  {
+   "piloto": "Kevin MAGNUSSEN",
+   "paradas": 40,
+   "ganadas_media": -3.12
+  },
+  {
+   "piloto": "Franco COLAPINTO",
+   "paradas": 10,
+   "ganadas_media": -3.2
+  },
+  {
+   "piloto": "Liam LAWSON",
+   "paradas": 14,
+   "ganadas_media": -3.43
+  }
+ ],
+ "paradas_con_posicion": 785,
+ "paradas_muestra": [
+  {
+   "circuito": "Sakhir",
+   "piloto": "Nico HULKENBERG",
+   "equipo": "Haas F1 Team",
+   "vuelta": 1,
+   "duracion": 36.6,
+   "perdida_s": 36.6,
+   "posicion_antes": null,
+   "posicion_despues": null,
+   "ganadas": null
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "ZHOU Guanyu",
+   "equipo": "Kick Sauber",
+   "vuelta": 9,
+   "duracion": 25.2,
+   "perdida_s": 25.2,
+   "posicion_antes": 12,
+   "posicion_despues": 12,
+   "ganadas": 0
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Lance STROLL",
+   "equipo": "Aston Martin",
+   "vuelta": 9,
+   "duracion": 24.4,
+   "perdida_s": 24.4,
+   "posicion_antes": 19,
+   "posicion_despues": 13,
+   "ganadas": 6
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Esteban OCON",
+   "equipo": "Alpine",
+   "vuelta": 10,
+   "duracion": 24.8,
+   "perdida_s": 24.8,
+   "posicion_antes": 15,
+   "posicion_despues": 15,
+   "ganadas": 0
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Logan SARGEANT",
+   "equipo": "Williams",
+   "vuelta": 10,
+   "duracion": 35.7,
+   "perdida_s": 35.7,
+   "posicion_antes": 13,
+   "posicion_despues": 20,
+   "ganadas": -7
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "George RUSSELL",
+   "equipo": "Mercedes",
+   "vuelta": 11,
+   "duracion": 24.7,
+   "perdida_s": 24.7,
+   "posicion_antes": 3,
+   "posicion_despues": 4,
+   "ganadas": -1
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Charles LECLERC",
+   "equipo": "Ferrari",
+   "vuelta": 11,
+   "duracion": 24.0,
+   "perdida_s": 24.0,
+   "posicion_antes": 5,
+   "posicion_despues": 4,
+   "ganadas": 1
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Kevin MAGNUSSEN",
+   "equipo": "Haas F1 Team",
+   "vuelta": 11,
+   "duracion": 25.9,
+   "perdida_s": 25.9,
+   "posicion_antes": 12,
+   "posicion_despues": 13,
+   "ganadas": -1
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Sergio PEREZ",
+   "equipo": "Red Bull Racing",
+   "vuelta": 12,
+   "duracion": 24.5,
+   "perdida_s": 24.5,
+   "posicion_antes": 2,
+   "posicion_despues": 2,
+   "ganadas": 0
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Oscar PIASTRI",
+   "equipo": "McLaren",
+   "vuelta": 12,
+   "duracion": 25.4,
+   "perdida_s": 25.4,
+   "posicion_antes": 5,
+   "posicion_despues": 7,
+   "ganadas": -2
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Lewis HAMILTON",
+   "equipo": "Mercedes",
+   "vuelta": 12,
+   "duracion": 25.0,
+   "perdida_s": 25.0,
+   "posicion_antes": 8,
+   "posicion_despues": 8,
+   "ganadas": 0
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Pierre GASLY",
+   "equipo": "Alpine",
+   "vuelta": 12,
+   "duracion": 29.9,
+   "perdida_s": 29.9,
+   "posicion_antes": 14,
+   "posicion_despues": 19,
+   "ganadas": -5
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Valtteri BOTTAS",
+   "equipo": "Kick Sauber",
+   "vuelta": 12,
+   "duracion": 26.4,
+   "perdida_s": 26.4,
+   "posicion_antes": 15,
+   "posicion_despues": 18,
+   "ganadas": -3
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Lando NORRIS",
+   "equipo": "McLaren",
+   "vuelta": 13,
+   "duracion": 24.2,
+   "perdida_s": 24.2,
+   "posicion_antes": 5,
+   "posicion_despues": 6,
+   "ganadas": -1
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Daniel RICCIARDO",
+   "equipo": "RB",
+   "vuelta": 13,
+   "duracion": 24.9,
+   "perdida_s": 24.9,
+   "posicion_antes": 10,
+   "posicion_despues": 15,
+   "ganadas": -5
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Carlos SAINZ",
+   "equipo": "Ferrari",
+   "vuelta": 14,
+   "duracion": 24.4,
+   "perdida_s": 24.4,
+   "posicion_antes": 2,
+   "posicion_despues": 3,
+   "ganadas": -1
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Yuki TSUNODA",
+   "equipo": "RB",
+   "vuelta": 14,
+   "duracion": 24.7,
+   "perdida_s": 24.7,
+   "posicion_antes": 5,
+   "posicion_despues": 11,
+   "ganadas": -6
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Fernando ALONSO",
+   "equipo": "Aston Martin",
+   "vuelta": 15,
+   "duracion": 24.7,
+   "perdida_s": 24.7,
+   "posicion_antes": 3,
+   "posicion_despues": 9,
+   "ganadas": -6
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Alexander ALBON",
+   "equipo": "Williams",
+   "vuelta": 15,
+   "duracion": 24.6,
+   "perdida_s": 24.6,
+   "posicion_antes": 5,
+   "posicion_despues": 14,
+   "ganadas": -9
+  },
+  {
+   "circuito": "Sakhir",
+   "piloto": "Max VERSTAPPEN",
+   "equipo": "Red Bull Racing",
+   "vuelta": 17,
+   "duracion": 25.0,
+   "perdida_s": 25.0,
+   "posicion_antes": 1,
+   "posicion_despues": 1,
+   "ganadas": 0
+  }
+ ]
+}
