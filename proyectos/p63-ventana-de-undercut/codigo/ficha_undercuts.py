@@ -49,7 +49,7 @@ def main() -> None:
         ["clave", "n", "carreras", "pct_exito", "ic95"],
         ["Circuito", "Duelos", "Carreras", "Éxito", "IC95"])
     filas_piloto = tabla(
-        [f for f in real["exito_piloto"][:10]],
+        [f for f in real["exito_piloto"]],
         ["Piloto", "Duelos", "Carreras", "% éxito"],
         ["clave", "n", "carreras", "pct_exito"],
         ["Piloto", "Duelos", "Carreras", "Éxito"])
@@ -78,11 +78,32 @@ def main() -> None:
     exito_global = real["sensibilidad_horizonte"]["5"]["pct_exito"]
     mediana_coste = real["coste_circuito"][0]["mediana"] if real["coste_circuito"] else 0
 
+    # gráfico de barras: éxito por circuito (los 8 con más duelos)
+    top = sorted(real["exito_circuito"], key=lambda f: -f["n"])[:8]
+    ancho, alto, margen = 460, 190, 36
+    paso = (ancho - 2 * margen) / max(1, len(top))
+    barras = []
+    maximo = max((f["pct_exito"] for f in top), default=1) or 1
+    for i, f in enumerate(top):
+        x = margen + i * paso
+        h = (alto - 2 * margen) * f["pct_exito"] / maximo
+        barras.append(f'<rect x="{x + 6:.1f}" y="{alto - margen - h:.1f}" width="{paso - 14:.1f}" '
+                      f'height="{h:.1f}" fill="#1f6f54"/>')
+        barras.append(f'<text x="{x + paso / 2:.1f}" y="{alto - margen - h - 4:.0f}" font-size="8" '
+                      f'text-anchor="middle" fill="#1b2a24">{f["pct_exito"]:.0f}</text>')
+        barras.append(f'<text x="{x + paso / 2:.1f}" y="{alto - margen + 12:.0f}" font-size="8" '
+                      f'text-anchor="middle" fill="#55655d">{f["clave"][:9]}</text>')
+    exito_svg = (f'<svg viewBox="0 0 {ancho} {alto}" preserveAspectRatio="xMidYMid meet" role="img" '
+                 f'aria-label="Éxito del duelo de undercut por circuito" style="width:100%;height:auto">'
+                 f'<line x1="{margen}" y1="{alto - margen}" x2="{ancho - margen}" y2="{alto - margen}" stroke="#d5ddd6"/>'
+                 + "".join(barras) +
+                 f'<text x="{margen}" y="14" font-size="10" fill="#55655d">% de duelos ganados (circuitos con más duelos)</text></svg>')
+
     doc = f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undercuts: la parada que adelanta · proyecto de datos (Data School)</title>
-{CSS}</head>
+{CSS}<style>td.num,th.num{{white-space:nowrap}}</style></head>
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>Undercuts: la parada que adelanta</h1>
@@ -131,6 +152,7 @@ El banco de pruebas inicial fue un CSV sintético de 180 vueltas para fijar el m
 </div>
 
 <h3>Éxito por circuito</h3>
+{exito_svg}
 <div class="tabla"><table>
 <caption>Duelos compatibles con undercut; IC95 por bootstrap de carreras. «Exploratorio» si n &lt; 100</caption>
 {filas_circuito}</table></div>
