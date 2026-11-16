@@ -7,13 +7,19 @@ por partido de todos los equipos, y se recortan a [0, 3]. Así «esperado» sign
 suelen sacar los equipos con esa diferencia de goles», no una cuenta teórica.
 """
 
+import importlib.util
 import pathlib
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ))
+ESPEC = importlib.util.spec_from_file_location("analisis_futbol", RAIZ / "analisis.py")
+MODULO = importlib.util.module_from_spec(ESPEC)
+ESPEC.loader.exec_module(MODULO)
 
-from analisis import ajustar, puntos_esperados, residuos  # noqa: E402
+ajustar = MODULO.ajustar
+puntos_esperados = MODULO.puntos_esperados
+residuos = MODULO.residuos
+
 
 
 def equipo(**kw):

@@ -8,20 +8,21 @@ Hay dos medidas y no se pueden mezclar:
 La primera incluye el efecto de las retiradas; la segunda mide movimiento de verdad.
 """
 
+import importlib.util
 import pathlib
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ))
+ESPEC = importlib.util.spec_from_file_location("analisis_f1", RAIZ / "analisis.py")
+MODULO = importlib.util.module_from_spec(ESPEC)
+ESPEC.loader.exec_module(MODULO)
 
-from analisis import (  # noqa: E402
-    delta_puesto,
-    deltas_carrera,
-    por_circuito,
-    por_tramo,
-    resumir,
-    sin_duplicados,
-)
+delta_puesto = MODULO.delta_puesto
+deltas_carrera = MODULO.deltas_carrera
+por_circuito = MODULO.por_circuito
+por_tramo = MODULO.por_tramo
+resumir = MODULO.resumir
+sin_duplicados = MODULO.sin_duplicados
 
 
 def fila(**kw):
