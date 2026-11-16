@@ -42,12 +42,14 @@ dicen sus goles?**
 | Partidos con marcador | 321.326 |
 | Goles | 1.951.390 |
 | Goles por partido | 6,07 (de 3,84 en aficionados a 8,10 en alevines) |
+| Partidos sin categoría | 4.010 (4,10 goles por partido) |
+| Partidos de fútbol sala | 8.638 (7,79 goles por partido) |
 | Gana el local / empate / visitante | 48,6 % / 11,5 % / 39,9 % |
 | Ventaja de casa | +0,435 goles por partido (3,254 frente a 2,819) |
 
-**La caída de goles del final no existe.** Por número de jornada baja de 3,96 a 3,49, pero es
-composición: en las primeras jornadas juegan todas las categorías y en las últimas solo los grupos
-largos. Dentro de cada grupo, el ritmo no baja (aficionados: 3,78 → 3,77 → 3,97).
+**La caída de goles del final es, sobre todo, composición.** Por número de jornada baja de 3,96 a
+3,49; dentro de cada grupo, en aficionados no baja (3,78 → 3,77 → 3,97) y en la base cae un 3,1 %
+(6,69 → 6,31 → 6,48), no un 12 %.
 
 **Quién rinde por encima de sus goles.** Recta ajustada con los datos: puntos/partido = 1,4443 +
 0,2145 × (diferencia de goles/partido). Solo equipos validados contra la clasificación oficial

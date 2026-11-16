@@ -34,26 +34,29 @@ footer{margin-top:2.5rem;border-top:1px solid var(--borde);padding-top:1rem;font
 se gana de la parrilla a la meta; la respuesta obligó a separar dos cosas que se suelen mezclar.</p>
 
 <h2>1 · La pregunta</h2>
-<p>Todo el mundo sabe que salir delante ayuda, pero no cuánto. <strong>Un piloto que gana posiciones
-desde la parrilla, ¿termina mejor de lo que salió?</strong> Y al revés: ¿cuántas veces se pierde la
-carrera en la salida? Se puede contestar con datos públicos de todas las carreras, comparando la
-posición de salida con la de llegada, y separando por circuito y por época.</p>
+<p>Salir delante ayuda, pero no se sabe cuánto. La pregunta medible es: <strong>¿cuánto cambia el orden
+de la parrilla desde la salida hasta la meta?</strong> Se contesta con datos públicos de todas las
+carreras, comparando la posición de salida con la de llegada y separando por circuito y por época.</p>
+<p class="nota">Lo que esta página no mide es la primera vuelta: la fuente no trae la posición al paso
+por la vuelta 1. Se mide de la parrilla a la meta.</p>
 
 <h2>2 · Los datos y su fuente</h2>
 <p><strong>26.313 filas piloto-carrera</strong> de <strong>1.169 carreras</strong> y
 <strong>77 temporadas</strong> (1950–2026), con 820 pilotos y 78 circuitos. Fuente: resultados
-históricos de la API pública <strong>jolpica</strong> (<code>api.jolpi.ca/ergast/f1/</code>), la
-continuación mantenida de Ergast. Como no hay paquete instalable con ese nombre, el cliente es propio
-y está en el repo; el JSON en crudo se guarda con su huella (77 ficheros). Licencia: datos abiertos,
-se cita la fuente.</p>
-<p class="nota">Huella del CSV de trabajo: <code>ade23bf3b79a</code>. 89 filas de los años 50 tienen
-dos coches del mismo piloto en una carrera: se cuentan y se apartan.</p>
+históricos de la API pública <a href="https://api.jolpi.ca/ergast/f1/">jolpica</a>, la continuación
+mantenida de Ergast. <strong>Corte: 8 de noviembre de 2026</strong> (GP de Brasil); la temporada 2026
+está en curso, así que la última temporada no está completa.</p>
+<p class="nota">El cliente de descarga es propio (no existe paquete instalable con ese nombre), guarda
+el JSON en crudo con su huella y está en el repositorio. Huella del CSV de trabajo:
+<code>ade23bf3b79a</code>.</p>
 
 <h2>3 · El proceso</h2>
 <ol>
 <li>Descargar las temporadas paginando de 100 en 100 y respetando los límites de la API.</li>
 <li>Guardar el crudo con su sha256 y normalizar a una tabla de piloto-carrera.</li>
-<li>Validar: 0 filas sin parrilla, 0 sin meta, 0 duplicados inesperados.</li>
+<li>Validar y conciliar las filas: 26.313 descargadas − 89 con dos coches del mismo piloto (años 50)
+  = 26.224; − 266 salidas desde el pit lane (parrilla 0, sin puesto del que salir) = <strong>25.958
+  salidas comparables</strong>.</li>
 <li>Calcular dos medidas separadas: parrilla completa y solo los que llegan.</li>
 <li>Agrupar por circuito y por tramo (1950–1999 / 2000+).</li>
 </ol>
@@ -66,47 +69,56 @@ dos coches del mismo piloto en una carrera: se cuentan y se apartan.</p>
 <div class="kpi"><span class="rot">Movimiento (solo los que llegan)</span><strong>1,97 puestos</strong><em>de media</em></div>
 </div>
 
-<h3>La mitad de la remontada era abandono ajeno</h3>
+<h3>Las dos medidas, con un ejemplo</h3>
+<p><strong>Parrilla completa:</strong> para cada piloto, <em>posición de salida − posición final</em>.
+Entran todos los que salen; el que abandona conserva la posición final que le da la clasificación (por
+eso un abandono desde la pole aparece como −19).</p>
+<p><strong>Solo los que llegan:</strong> se toman los clasificados de esa carrera, se ordenan por
+parrilla del 1 al k y por meta del 1 al k, y se resta <em>orden de salida − orden de meta</em>. Ejemplo:
+tres coches salen 10.º, 1.º y 5.º y llegan 1.º, 2.º y 3.º; reordenados, salen 3.º, 1.º y 2.º, así que
+sus cambios son +2, −1 y −1.</p>
+<p class="nota">«Llegar» significa clasificado: terminó o se le contó vuelta («+2 Laps»). No cuentan
+abandonos, descalificados ni no salidos. Las dos medidas suman cero por construcción: lo que unos
+ganan lo pierden otros.</p>
+
+<h3>La mitad del movimiento viene de coches que no acaban</h3>
 <p>Si se cuenta a todos los que salen, la Fórmula 1 antigua parece moverse mucho más: 6,31 puestos de
 media frente a 3,98 desde 2000. Pero en 1950–1999 <strong>abandonaba el 50,7 % de la parrilla</strong>
 (26,3 % desde 2000). Entre los que llegan, la cosa se da la vuelta: la F1 moderna se mueve
-<strong>más</strong> (2,12 puestos frente a 1,81).</p>
+<strong>más</strong> (2,12 puestos frente a 1,81). Y se puede cuantificar: el <strong>52,3 %</strong> de
+todo el movimiento (suma de cambios en valor absoluto) lo producen coches que no acaban.</p>
 <ul class="barras">
-<li><span class="r">1950–99 bruto</span><span class="b" style="width:100%"></span><strong>6,31</strong></li>
-<li><span class="r">2000+ bruto</span><span class="b" style="width:63%"></span><strong>3,98</strong></li>
+<li><span class="r">1950–99 · todos</span><span class="b" style="width:100%"></span><strong>6,31</strong></li>
+<li><span class="r">2000+ · todos</span><span class="b" style="width:63%"></span><strong>3,98</strong></li>
+<li><span class="r">1950–99 · llegan</span><span class="b" style="width:29%"></span><strong>1,81</strong></li>
+<li><span class="r">2000+ · llegan</span><span class="b" style="width:34%"></span><strong>2,12</strong></li>
 </ul>
-<p class="nota">Movimiento medio de la parrilla a la meta, todos los que salen.</p>
-<ul class="barras">
-<li><span class="r">1950–99 llegan</span><span class="b" style="width:85%"></span><strong>1,81</strong></li>
-<li><span class="r">2000+ llegan</span><span class="b" style="width:100%"></span><strong>2,12</strong></li>
-</ul>
-<p class="nota">Movimiento medio entre los pilotos que acaban la carrera, reordenados entre sí.</p>
+<p class="nota">Movimiento medio en puestos, misma escala para las cuatro barras. «Todos» = parrilla
+completa; «llegan» = solo los clasificados, reordenados entre sí.</p>
 
 <h3>Dónde se mueve la parrilla</h3>
 <table>
-<tr><th>Circuito</th><th>Salidas</th><th>Movimiento</th><th>% que gana</th></tr>
-<tr><td>Indianapolis Motor Speedway</td><td>549</td><td>8,15</td><td>49,7 %</td></tr>
-<tr><td>Phoenix street circuit</td><td>78</td><td>8,03</td><td>56,4 %</td></tr>
-<tr><td>Nivelles-Baulers</td><td>56</td><td>7,75</td><td>53,6 %</td></tr>
-<tr><td>Donington Park</td><td>25</td><td>7,52</td><td>56,0 %</td></tr>
-<tr><td>Zolder</td><td>247</td><td>7,42</td><td>49,4 %</td></tr>
-<tr><td>Madring</td><td>22</td><td>2,18</td><td>68,2 %</td></tr>
-<tr><td>Autódromo do Algarve</td><td>40</td><td>2,55</td><td>47,5 %</td></tr>
-<tr><td>Circuito da Boavista</td><td>30</td><td>2,87</td><td>43,3 %</td></tr>
-<tr><td>Jeddah Corniche</td><td>99</td><td>2,99</td><td>46,5 %</td></tr>
-<tr><td>Miami International</td><td>100</td><td>3,08</td><td>41,0 %</td></tr>
+<tr><th>Circuito</th><th>Carreras</th><th>Salidas</th><th>Movimiento</th><th>% que sube</th></tr>
+<tr><td>Indianapolis Motor Speedway</td><td>19</td><td>549</td><td>8,15</td><td>49,7 %</td></tr>
+<tr><td>Phoenix street circuit</td><td>3</td><td>78</td><td>8,03</td><td>56,4 %</td></tr>
+<tr><td>Nivelles-Baulers</td><td>2</td><td>56</td><td>7,75</td><td>53,6 %</td></tr>
+<tr><td>Donington Park</td><td>1</td><td>25</td><td>7,52</td><td>56,0 %</td></tr>
+<tr><td>Zolder</td><td>10</td><td>247</td><td>7,42</td><td>49,4 %</td></tr>
+<tr><td>Madring</td><td>1</td><td>22</td><td>2,18</td><td>68,2 %</td></tr>
+<tr><td>Autódromo do Algarve</td><td>2</td><td>40</td><td>2,55</td><td>47,5 %</td></tr>
+<tr><td>Circuito da Boavista</td><td>2</td><td>30</td><td>2,87</td><td>43,3 %</td></tr>
+<tr><td>Jeddah Corniche</td><td>4</td><td>99</td><td>2,99</td><td>46,5 %</td></tr>
+<tr><td>Miami International</td><td>4</td><td>100</td><td>3,08</td><td>41,0 %</td></tr>
 </table>
 <p class="nota">Mínimo 20 salidas por circuito. Indianápolis incluye las 500 Millas de 1950–1960
 (óvalo, 33 coches, averías constantes): sin ellas, el primero es Phoenix.</p>
 
 <h2>5 · Qué he hecho</h2>
-<p>Elegí una pregunta que se puede contestar con datos públicos y comprobables. Descargué todas las
-carreras con un cliente propio, guardé el crudo con su huella y validé el tamaño antes de analizar:
-26.313 filas, 1.169 carreras, 77 temporadas. Al mirar los datos descubrí que había que separar dos
-cosas que se suelen mezclar: lo que se gana adelantando y lo que se gana porque el de delante se
-retira. Por eso publico dos medidas y no una. Comparé por circuito y por tramo, y comprobé que la
-sensación de que antes se adelantaba más es, en buena parte, el efecto de que antes abandonaba la
-mitad de la parrilla. El código y los datos están en el repositorio y se pueden repetir.</p>
+<p>Descargué todas las carreras con un cliente propio, guardé el crudo con su huella y validé el
+tamaño antes de analizar. Al mirar los datos vi que había que separar dos cosas que se suelen mezclar:
+lo que se gana cambiando de posición y lo que se gana porque el de delante se retira. Por eso publico
+dos medidas y no una, y cuantifico cuánto movimiento aportan los coches que no acaban (52,3 %). El
+código, las pruebas y los datos están en el repositorio y se pueden repetir.</p>
 
 <h2>6 · Qué no he hecho</h2>
 <ul>
@@ -124,9 +136,9 @@ mitad de la parrilla. El código y los datos están en el repositorio y se puede
 
 <h2>7 · Qué he aprendido</h2>
 <p>Que <strong>la primera cifra que sale suele estar sesgada</strong>. Si se cuenta solo a los que
-llegan, la media sale +3,2 puestos a favor de todo el mundo, lo cual es imposible: era el efecto de
-quitar a los que abandonan. Al separar las dos medidas, el resultado cambia de signo: la F1 antigua se
-movía más en bruto, pero menos entre los que terminaban. También que una fuente vieja tiene rarezas
+llegan, la media sale +3,2 puestos a favor de todos: no porque todos adelanten, sino porque quitar de
+la cuenta a los que abandonan deja libres sus puestos. Al separar las dos medidas, el resultado cambia
+de signo: la F1 antigua se movía más en bruto, pero menos entre los que terminaban. También que una fuente vieja tiene rarezas
 —pilotos con dos coches en una carrera— que hay que contar y apartar, no borrar.</p>
 
 <h2>8 · Conceptos usados</h2>

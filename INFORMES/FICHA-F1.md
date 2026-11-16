@@ -34,8 +34,8 @@ llegada, y separando por circuito (Mónaco no es Monza) y por tramo (1950-1999 /
 
 1. Descargar las 77 temporadas paginando de 100 en 100, con esperas cuando la API responde 429.
 2. Guardar el JSON en crudo y su sha256; normalizar a un CSV con una fila por piloto y carrera.
-3. Validar: 0 filas sin parrilla, 0 sin meta, 0 duplicados inesperados. Las **89 filas** en las que un
-   piloto corre dos coches en la misma carrera (años 50) se apartan.
+3. Validar y conciliar: 26.313 filas − 89 con dos coches del mismo piloto (años 50) = 26.224;
+   − 266 salidas desde el pit lane (parrilla 0) = **25.958 salidas comparables**.
 4. Calcular **dos medidas**: parrilla completa (con el abandono en su posición) y solo los que llegan
    (reordenados entre sí).
 5. Agrupar por circuito y por tramo.
@@ -49,8 +49,9 @@ llegada, y separando por circuito (Mónaco no es Monza) y por tramo (1950-1999 /
 | Acaban más abajo | 39,4 % |
 | Movimiento medio (parrilla completa) | **5,33 puestos** |
 | Movimiento medio (solo los que llegan) | **1,97 puestos** |
+| Movimiento que aportan los coches que no acaban | **52,3 %** |
 
-**La mitad de la «remontada» histórica era abandono ajeno.** En bruto, la F1 antigua se movía mucho
+**La mitad del movimiento lo producen coches que no acaban (52,3 %).** En bruto, la F1 antigua se movía mucho
 más (6,31 puestos frente a 3,98), pero abandonaba la mitad de la parrilla (50,7 % frente a 26,3 %).
 Entre los que llegan, la F1 moderna se mueve **más** (2,12 frente a 1,81).
 
@@ -72,7 +73,8 @@ abandonaba la mitad de la parrilla. El código y los datos están en el repo y s
 ## 6 · Qué no he hecho
 
 - **No mido la primera vuelta**: la fuente no trae la posición al paso por la vuelta 1; mido de la
-  parrilla a la meta.
+  parrilla a la meta. (La pregunta inicial hablaba de «la salida»; lo que se mide es el cambio de
+  posición hasta la meta.)
 - **No separo adelantamiento de error**: un piloto que se sale y pierde cinco puestos aparece igual que
   uno que se deja pasar.
 - **No corrijo por coche**: no digo si el que sube lo hace por pilotaje o por tener un coche superior.

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La factura de la luz · proyecto de datos (Data School)</title>
+<style>
+:root{--tinta:#1b2a24;--suave:#5b6b63;--borde:#d5ddd6;--acento:#1f6f54}
+*{box-sizing:border-box}
+body{margin:0;background:#fbfcfa;color:var(--tinta);font:17px/1.6 Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{font-size:2rem;line-height:1.2;margin:.2rem 0 .6rem}
+h2{font-size:1.2rem;margin:1.8rem 0 .5rem;border-bottom:1px solid var(--borde);padding-bottom:.25rem}
+h3{font-size:1rem;margin:1.2rem 0 .4rem}
+p,li{max-width:66ch}
+.nota{font-size:.85rem;color:var(--suave)}
+.kpis{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1rem 0}
+.kpi{border:1px solid var(--borde);border-radius:8px;padding:.6rem .8rem;background:#fff}
+.kpi .rot{font-size:.72rem;color:var(--suave);font-family:ui-monospace,monospace}
+.kpi strong{display:block;font-size:1.3rem}
+.kpi em{font-style:normal;font-size:.85rem;color:var(--suave)}
+ul.barras{list-style:none;padding:0;margin:.4rem 0;display:flex;flex-direction:column;gap:.25rem}
+ul.barras li{display:grid;grid-template-columns:6rem 1fr 4.5rem;align-items:center;gap:.5rem;font-size:.85rem}
+ul.barras .b{display:block;height:9px;border-radius:3px;background:var(--acento)}
+ul.barras strong{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.5rem 0}
+th,td{border-bottom:1px solid var(--borde);padding:.35rem .4rem;text-align:left}
+code{font-family:ui-monospace,monospace;font-size:.85em}
+footer{margin-top:2.5rem;border-top:1px solid var(--borde);padding-top:1rem;font-size:.8rem;color:var(--suave)}
+@media print{body{background:#fff}main{max-width:none}}
+</style></head>
+<body><main>
+<p class="nota">Proyecto de datos · Data School</p>
+<h1>La factura de la luz</h1>
+<p>La factura de la luz con datos reales: cuándo gastarla importa. 2184 precios horarios del PVPC del primer trimestre de 2024, publicados por Red Eléctrica de España.</p>
+
+<h2>1 · La pregunta</h2>
+<p>¿Cuánto pesa en la factura de la luz <em>cuándo</em> se gasta, y no solo cuánto?</p>
+
+<h2>2 · Los datos y su fuente</h2>
+<p>2184 filas de precio horario (91 días completos). <strong>Indicador:</strong> PVPC (Precio Voluntario para el Pequeño Consumidor), precio horario del mercado a tiempo real. <strong>Consulta concreta:</strong> del 01/01/2024 al 31/03/2024 en la API de Red Eléctrica de España: <a href="https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date=2024-01-01T00:00&amp;end_date=2024-03-31T23:59&amp;time_trunc=hour">enlace a la consulta</a>, consultada el 2026-11-14. Licencia: Datos públicos de REE; se cita la fuente y no se modifican los valores.. Huella del fichero: <code>dc8c6786bf2a</code>.</p>
+
+<h2>3 · El proceso</h2>
+<ol><li>Validar que hay 2184 filas y 91 días × 24 horas.</li>
+<li>Agregar por mes y por hora del día.</li>
+<li>Comparar media (112,14 €/MWh) y mediana (109,57 €/MWh).</li>
+<li>Simular 270 kWh al mes a precio medio y a la hora más barata.</li>
+<li>Buscar la causa en la producción solar y eólica (no está en este CSV).</li></ol>
+
+<h2>4 · El hallazgo</h2>
+<div class="kpis">
+<div class="kpi"><span class="rot">Precio medio</span><strong>112,14 €/MWh</strong><em>mediana 109,57 €/MWh</em></div>
+<div class="kpi"><span class="rot">Hora más barata</span><strong>4:00</strong><em>82,22 €/MWh</em></div>
+<div class="kpi"><span class="rot">Ahorro al mover el consumo</span><strong>26,7 %</strong><em>30,28 → 22,20 €</em></div>
+</div>
+<p>La hora más cara es las 20:00 (175,31 €/MWh): entre una y otra el precio se multiplica por 2,1. Las tres horas consecutivas más baratas empiezan a las 3:00, un 25,8 % por debajo de la media.</p>
+<h3>Precio medio por hora del día</h3>
+<ul class="barras"><li><span class="r">0:00</span><span class="b" style="width:51%"></span><strong>88,86 €</strong></li><li><span class="r">1:00</span><span class="b" style="width:49%"></span><strong>85,78 €</strong></li><li><span class="r">2:00</span><span class="b" style="width:48%"></span><strong>84,82 €</strong></li><li><span class="r">3:00</span><span class="b" style="width:48%"></span><strong>83,31 €</strong></li><li><span class="r">4:00</span><span class="b" style="width:47%"></span><strong>82,22 €</strong></li><li><span class="r">5:00</span><span class="b" style="width:48%"></span><strong>84,03 €</strong></li><li><span class="r">6:00</span><span class="b" style="width:51%"></span><strong>88,94 €</strong></li><li><span class="r">7:00</span><span class="b" style="width:56%"></span><strong>98,23 €</strong></li><li><span class="r">8:00</span><span class="b" style="width:68%"></span><strong>119,45 €</strong></li><li><span class="r">9:00</span><span class="b" style="width:62%"></span><strong>108,04 €</strong></li><li><span class="r">10:00</span><span class="b" style="width:76%"></span><strong>133,68 €</strong></li><li><span class="r">11:00</span><span class="b" style="width:73%"></span><strong>127,92 €</strong></li><li><span class="r">12:00</span><span class="b" style="width:72%"></span><strong>125,38 €</strong></li><li><span class="r">13:00</span><span class="b" style="width:70%"></span><strong>123,31 €</strong></li><li><span class="r">14:00</span><span class="b" style="width:50%"></span><strong>88,11 €</strong></li><li><span class="r">15:00</span><span class="b" style="width:51%"></span><strong>89,91 €</strong></li><li><span class="r">16:00</span><span class="b" style="width:54%"></span><strong>95,30 €</strong></li><li><span class="r">17:00</span><span class="b" style="width:60%"></span><strong>104,78 €</strong></li><li><span class="r">18:00</span><span class="b" style="width:86%"></span><strong>151,21 €</strong></li><li><span class="r">19:00</span><span class="b" style="width:95%"></span><strong>166,96 €</strong></li><li><span class="r">20:00</span><span class="b" style="width:100%"></span><strong>175,31 €</strong></li><li><span class="r">21:00</span><span class="b" style="width:93%"></span><strong>162,50 €</strong></li><li><span class="r">22:00</span><span class="b" style="width:66%"></span><strong>116,27 €</strong></li><li><span class="r">23:00</span><span class="b" style="width:61%"></span><strong>107,06 €</strong></li></ul>
+<h3>Precio medio por mes</h3>
+<ul class="barras"><li><span class="r">2024-01</span><span class="b" style="width:100%"></span><strong>139,51 €</strong></li><li><span class="r">2024-02</span><span class="b" style="width:76%"></span><strong>106,64 €</strong></li><li><span class="r">2024-03</span><span class="b" style="width:64%"></span><strong>89,97 €</strong></li><li><span class="r">2024-04</span><span class="b" style="width:40%"></span><strong>55,34 €</strong></li></ul>
+<p class="nota">Coste de la energía, sin término de potencia ni impuestos.</p>
+
+<h2>5 · Qué he hecho</h2>
+<p>Elegí una pregunta que se puede contestar con datos públicos y comprobables: cuánto importa
+<strong>cuándo</strong> se gasta la luz, no solo cuánto. Descargué los precios horarios del PVPC del primer
+trimestre de 2024 desde la API de Red Eléctrica, validé que hubiera exactamente 91 días × 24 horas
+(<strong>2.184 filas</strong>, sin huecos) y calculé la media y la mediana para ver si la distribución estaba
+torcida. Después agregué por mes y por hora del día, localicé la hora más barata y simulé una
+factura de 270 kWh al mes comparando consumir a precio medio frente a consumir en la hora barata.
+Los datos y las gráficas van dentro del propio HTML: la página funciona sin conexión y cualquiera
+puede repetir el cálculo.</p>
+
+<h2>6 · Qué no he hecho</h2>
+<ul>
+<li><strong>No he explicado la causa</strong> del precio por horas: la producción solar y eólica no está en este
+  conjunto de datos, así que el patrón se describe pero no se justifica con el mix de generación.</li>
+<li><strong>No he usado tu factura real</strong>: es una simulación con 270 kWh al mes, no un análisis de un
+  contrato concreto con sus peajes y cargos.</li>
+<li><strong>No he comparado con otros mercados</strong> ni con otras tarifas (PVPC frente a precio fijo), que es
+  donde estaría la decisión económica de verdad.</li>
+<li><strong>No he hecho previsiones</strong>: todo es descriptivo sobre datos ya publicados.</li>
+</ul>
+
+<h2>7 · Qué he aprendido</h2>
+<p>Que el dato más importante no siempre es la media. La media (112,14 €/MWh) y la mediana
+(109,57 €/MWh) están cerca, y eso ya dice algo: la distribución no tiene colas enormes. La
+diferencia está en la hora: 4:00 sale a 82,22 €/MWh frente a una media de
+112,14 €/MWh, y ese hueco es lo que convierte un análisis en una decisión. También aprendí que
+<strong>validar antes de analizar</strong> —91 días × 24 horas tienen que dar 2184 filas— evita el error
+más caro, que es sacar una conclusión de datos incompletos.</p>
+
+<h2>8 · Conceptos usados</h2>
+<ul>
+<li><strong>PVPC</strong>: precio voluntario para el pequeño consumidor, precio horario regulado.</li>
+<li><strong>Media frente a mediana</strong>: una se desplaza con valores extremos; la otra no.</li>
+<li><strong>Agregación temporal</strong>: agrupar por hora del día y por mes para encontrar patrones.</li>
+<li><strong>Huella del fichero</strong>: <code>dc8c6786bf2a</code>, para saber que se trabajó sobre esos datos y no otros.</li>
+<li><strong>Reproducibilidad</strong>: fuente citada, licencia respetada y datos dentro del propio HTML.</li>
+</ul>
+
+<footer>
+<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/#/caso/finanzas">https://erdeivih.github.io/data-school-site/#/caso/finanzas</a> · este fichero: <a href="https://erdeivih.github.io/data-school-site/casos/finanzas.html">/casos/finanzas.html</a></p>
+<p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
+</footer>
+</main></body></html>

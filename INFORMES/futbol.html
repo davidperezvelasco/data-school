@@ -30,14 +30,11 @@ footer{margin-top:2.5rem;border-top:1px solid var(--borde);padding-top:1rem;font
 <body><main>
 <p class="nota">Proyecto de datos · Data School</p>
 <h1>El gol en el fútbol de Castilla y León</h1>
-<p>321.326 partidos reales de la federación castellano-leonesa, de alevines a aficionados. Sirven para
-contestar tres preguntas incómodas: si de verdad se marcan menos goles al final, cuánto pesa jugar en
-casa y qué equipo rinde por encima de sus goles.</p>
+<p>321.326 partidos reales de la federación castellano-leonesa, de prebenjamines a aficionados.
+Sirven para contestar tres preguntas: si de verdad se marcan menos goles al final, cuánto pesa jugar
+en casa y qué equipo rinde por encima de sus goles.</p>
 
 <h2>1 · La pregunta</h2>
-<p>Todo el mundo tiene una teoría sobre el fútbol de base: que al final de la temporada se marca menos
-porque los equipos se juegan cosas, que jugar en casa vale un plus, y que hay equipos que «ganan sin
-jugar bien». Las tres se pueden medir.</p>
 <p><strong>¿Se marcan menos goles al final de la temporada? ¿Cuánto vale jugar en casa? ¿Qué equipo
 saca más puntos de los que dicen sus goles?</strong></p>
 
@@ -47,20 +44,23 @@ saca más puntos de los que dicen sus goles?</strong></p>
 <strong>Fondo Popular/FACYLF</strong> en el servidor de David, que recolecta del portal de la
 <strong>Real Federación de Castilla y León de Fútbol</strong> (rfcylf.es) y de La Preferente, y guarda
 el bruto con su huella.</p>
-<p>Incluye <strong>866 ediciones</strong> y <strong>290 competiciones</strong> distintas: aficionados,
-juveniles, cadetes, infantiles, alevines, benjamines y prebenjamines, de fútbol y de fútbol sala.
-Licencia: datos públicos de la federación; se citan y no se modifican. Huellas de los ficheros de
-trabajo: <code>5dbaf6bc8d4c</code> (totales), <code>4f89f77a59b9</code> (equipos),
-<code>b76484db3711</code> (tramos de temporada).</p>
-<p class="nota">Aviso de cobertura: solo el 23,8 % de las ediciones están completas. El análisis usa los
-partidos que hay y lo dice; no se rellena lo que falta.</p>
+<p>Incluye <strong>866 ediciones</strong> —una competición en una temporada— y <strong>290
+competiciones</strong> distintas, repartidas en grupos: aficionados, juveniles, cadetes, infantiles,
+alevines, benjamines y prebenjamines. De esos partidos, <strong>8.638 son de fútbol sala</strong>
+(7,79 goles por partido) y el resto de fútbol. Licencia: datos públicos de la federación; se citan y
+no se modifican. Huellas de los ficheros de trabajo: <code>5dbaf6bc8d4c</code> (totales),
+<code>4f89f77a59b9</code> (equipos), <code>b76484db3711</code> (tramos de temporada).</p>
+<p class="nota">Aviso de cobertura: solo el 23,8 % de las ediciones tienen todos sus grupos completos.
+El análisis usa los partidos que hay (sin campos vacíos: los 321.326 tienen marcador) y no rellena las
+jornadas que faltan.</p>
 
 <h2>3 · El proceso</h2>
 <ol>
 <li>Contar en la base canónica los partidos jugados con marcador y comprobar que no hay huecos.</li>
 <li>Agrupar los goles por número de jornada y descubrir que la caída del final desaparecía al separar
   categorías.</li>
-<li>Repetir la medida <strong>dentro de cada grupo</strong>, en tercios de su propia temporada.</li>
+<li>Repetir la medida <strong>dentro de cada grupo</strong>: se toma la última jornada de ese grupo y
+  se parte en tres tercios, ponderando cada jornada por sus partidos.</li>
 <li>Contar victorias locales, empates y victorias visitantes, y comparar goles de local y de visitante.</li>
 <li>Ajustar con los propios datos la recta puntos ↔ diferencia de goles y quedarse solo con los equipos
   cuyo cómputo cuadra con la clasificación oficial.</li>
@@ -77,8 +77,9 @@ partidos que hay y lo dice; no se rellena lo que falta.</p>
 <h3>Los goles no bajan al final: lo parece</h3>
 <p>Por número de jornada, la media cae de 3,96 goles por partido (jornadas 1–5) a 3,49 (31–38). Parece
 un desplome. No lo es: en las primeras jornadas juegan todas las categorías y en las últimas solo los
-grupos largos. Medido <strong>dentro de cada grupo</strong>, el ritmo no baja: en aficionados pasa de
-3,78 a 3,77 y sube a 3,97; en la base, de 6,69 a 6,31 y 6,48.</p>
+grupos largos. Medido <strong>dentro de cada grupo</strong>, el patrón cambia: en aficionados pasa de
+3,78 a 3,77 y sube a 3,97; en la base, de 6,69 a 6,31 y 6,48, es decir, baja un 3,1 % entre el inicio
+y el final, no un 12 %.</p>
 <ul class="barras">
 <li><span class="r">Afic. inicio</span><span class="b" style="width:95%"></span><strong>3,78</strong></li>
 <li><span class="r">Afic. medio</span><span class="b" style="width:95%"></span><strong>3,77</strong></li>
@@ -95,11 +96,14 @@ grupos largos. Medido <strong>dentro de cada grupo</strong>, el ritmo no baja: e
 <li><span class="r">cadete</span><span class="b" style="width:61%"></span><strong>4,97</strong></li>
 <li><span class="r">juvenil</span><span class="b" style="width:57%"></span><strong>4,58</strong></li>
 <li><span class="r">aficionados</span><span class="b" style="width:47%"></span><strong>3,84</strong></li>
+<li><span class="r">sin categoría</span><span class="b" style="width:51%"></span><strong>4,10</strong></li>
 </ul>
+<p class="nota">Suma de partidos de la tabla: 317.316; los 4.010 restantes son los que no traen
+categoría en el origen y se muestran aparte para que cuadre con el total de 321.326.</p>
 
 <h3>Local, empate y visitante por categoría</h3>
 <table>
-<tr><th>Categoría</th><th>Partidos</th><th>Gana local</th><th>Empate</th><th>Gana visitante</th><th>Ventaja local</th></tr>
+<tr><th>Categoría</th><th>Partidos</th><th>Gana local</th><th>Empate</th><th>Gana visitante</th><th>Ventaja local (goles/partido)</th></tr>
 <tr><td>alevín</td><td>59.382</td><td>49,1 %</td><td>7,6 %</td><td>43,3 %</td><td>+0,44</td></tr>
 <tr><td>benjamín</td><td>52.800</td><td>48,7 %</td><td>8,2 %</td><td>43,0 %</td><td>+0,38</td></tr>
 <tr><td>aficionados</td><td>50.475</td><td>48,0 %</td><td>18,7 %</td><td>33,2 %</td><td>+0,49</td></tr>
@@ -107,7 +111,9 @@ grupos largos. Medido <strong>dentro de cada grupo</strong>, el ritmo no baja: e
 <tr><td>cadete</td><td>40.050</td><td>48,5 %</td><td>12,6 %</td><td>38,9 %</td><td>+0,46</td></tr>
 <tr><td>juvenil</td><td>36.769</td><td>48,3 %</td><td>15,7 %</td><td>36,0 %</td><td>+0,50</td></tr>
 <tr><td>prebenjamín</td><td>32.525</td><td>48,8 %</td><td>6,8 %</td><td>44,5 %</td><td>+0,31</td></tr>
+<tr><td>sin categoría</td><td>4.010</td><td>50,4 %</td><td>14,2 %</td><td>35,3 %</td><td>+0,54</td></tr>
 </table>
+<p class="nota">«Ventaja local» es la diferencia de goles por partido entre local y visitante.</p>
 
 <h3>Quién rinde por encima de sus goles</h3>
 <p>Con los datos se ajusta una recta: <strong>puntos por partido = 1,4443 + 0,2145 × diferencia de
@@ -115,27 +121,26 @@ goles por partido</strong>. Cada equipo se compara con lo que suelen sacar los e
 diferencia de goles. Solo entran equipos cuyo cómputo cuadra exactamente con la clasificación oficial
 (30.886 de 46.933) y que han jugado al menos 20 partidos.</p>
 <table>
-<tr><th>Equipo</th><th>Temporada</th><th>Partidos</th><th>Puntos</th><th>Esperados</th><th>Exceso/partido</th></tr>
-<tr><td>C.D. Langa (aficionados)</td><td>2023-24</td><td>30</td><td>76</td><td>50,6</td><td><strong>+0,85</strong></td></tr>
+<tr><th>Equipo</th><th>Temporada</th><th>Partidos</th><th>Puntos</th><th>Puntos esperados (modelo)</th><th>Exceso por partido</th></tr>
+<tr><td>Gª Segoviana "B" (cadete)</td><td>2022-23</td><td>28</td><td>82</td><td>57,0</td><td><strong>+0,89</strong></td></tr>
+<tr><td>C.D. Langa (aficionados)</td><td>2023-24</td><td>30</td><td>76</td><td>50,6</td><td>+0,85</td></tr>
 <tr><td>Atlético Mansillés (aficionados)</td><td>2019-20</td><td>22</td><td>57</td><td>39,3</td><td>+0,81</td></tr>
 <tr><td>C.D. Astudillo (aficionados)</td><td>2023-24</td><td>34</td><td>89</td><td>61,8</td><td>+0,80</td></tr>
-<tr><td>Gª Segoviana "B" (cadete)</td><td>2022-23</td><td>28</td><td>82</td><td>57,0</td><td>+0,89</td></tr>
 </table>
-<p>El C.D. Langa firmó <strong>76 puntos con 74 goles a favor y 40 en contra</strong>: ganó los
-partidos igualados y perdió pocos. En el otro extremo, la S.D. Ponferradina "B" (2023-24) hizo 14
-puntos con un balance de goles que normalmente vale 41. La distancia entre jugar y sumar, medida.</p>
+<p>El C.D. Langa firmó <strong>76 puntos con 74 goles a favor y 40 en contra</strong>: 25 puntos más de
+los que suelen sacar los equipos con ese mismo balance de goles. En el otro extremo, la S.D.
+Ponferradina "B" (2023-24) hizo 14 puntos con un balance que normalmente vale 41.</p>
 <p class="nota">La dispersión es pequeña: desviación típica 0,26 puntos por partido y el 94,1 % de los
-equipos dentro de ±0,5. Salirse de +0,7 es raro de verdad, no ruido.</p>
+equipos dentro de ±0,5. Los cuatro equipos de la tabla están entre el 0,2 % más extremo de esa
+distribución; eso los hace raros, no demuestra que su exceso vaya a repetirse.</p>
 
 <h2>5 · Qué he hecho</h2>
-<p>Elegí tres preguntas que se contestan con datos que ya estaban en casa: goles por jornada, ventaja
-de jugar en casa y rendimiento por encima de los goles. Escribí las consultas contra la base canónica
-del servidor (solo lectura), las guardé en ficheros para que se puedan repetir y exporté los resultados
-a CSV con su huella. Comprobé la cobertura antes de analizar (321.326 de 328.100 partidos tienen
-marcador) y validé el cómputo de cada equipo contra la clasificación oficial: 46.933 comparaciones,
-de las que 30.886 cuadran exactamente y son las que entran en el ranking. El ajuste de puntos se hace
-con los propios datos y se recorta a [0, 3] para no pedir imposibles. La página no hace peticiones
-externas: todo lo que se ve está aquí.</p>
+<p>Elegí tres preguntas que se contestan con estos datos y escribí las consultas contra la base
+canónica (solo lectura), guardadas en ficheros para poder repetirlas. Comprobé la cobertura antes de
+analizar (321.326 de 328.100 partidos tienen marcador) y validé el cómputo de cada equipo contra la
+clasificación oficial: 46.933 comparaciones, de las que 30.886 cuadran exactamente y son las que
+entran en el ranking. El ajuste de puntos se hace con los propios datos y se recorta a [0, 3] para no
+pedir imposibles. La página no hace peticiones externas.</p>
 
 <h2>6 · Qué no he hecho</h2>
 <ul>
