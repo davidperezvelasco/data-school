@@ -1,0 +1,500 @@
+{
+ "generado": "2026-11-16",
+ "fuente": "https://api.jolpi.ca/ergast/f1/seasons.json → results.json",
+ "temporadas": 77,
+ "primera_temporada": 1950,
+ "ultima_temporada": 2026,
+ "carreras": 1169,
+ "filas": 26313,
+ "pilotos_distintos": 820,
+ "circuitos_distintos": 78,
+ "duplicados_temporada_ronda_piloto": 89,
+ "temporadas_con_duplicados": [
+  1950,
+  1951,
+  1952,
+  1953,
+  1954,
+  1955,
+  1956,
+  1957,
+  1958,
+  1960,
+  1961,
+  1962,
+  1964
+ ],
+ "nota_duplicados": "pilotos con dos coches en la misma carrera (años 50); se apartan del cálculo",
+ "sin_puesto_salida": 0,
+ "sin_puesto_meta": 0,
+ "parrilla_fuera_de_rango": 0,
+ "orden_meta_fuera_de_rango": 0,
+ "temporadas_sin_carreras": [],
+ "por_temporada": {
+  "1950": {
+   "carreras": 7,
+   "filas": 160,
+   "pilotos": 81
+  },
+  "1951": {
+   "carreras": 8,
+   "filas": 179,
+   "pilotos": 84
+  },
+  "1952": {
+   "carreras": 8,
+   "filas": 204,
+   "pilotos": 103
+  },
+  "1953": {
+   "carreras": 9,
+   "filas": 246,
+   "pilotos": 108
+  },
+  "1954": {
+   "carreras": 9,
+   "filas": 229,
+   "pilotos": 96
+  },
+  "1955": {
+   "carreras": 7,
+   "filas": 177,
+   "pilotos": 83
+  },
+  "1956": {
+   "carreras": 8,
+   "filas": 189,
+   "pilotos": 85
+  },
+  "1957": {
+   "carreras": 8,
+   "filas": 166,
+   "pilotos": 76
+  },
+  "1958": {
+   "carreras": 11,
+   "filas": 226,
+   "pilotos": 79
+  },
+  "1959": {
+   "carreras": 9,
+   "filas": 181,
+   "pilotos": 76
+  },
+  "1960": {
+   "carreras": 10,
+   "filas": 215,
+   "pilotos": 91
+  },
+  "1961": {
+   "carreras": 8,
+   "filas": 215,
+   "pilotos": 61
+  },
+  "1962": {
+   "carreras": 9,
+   "filas": 205,
+   "pilotos": 57
+  },
+  "1963": {
+   "carreras": 10,
+   "filas": 242,
+   "pilotos": 57
+  },
+  "1964": {
+   "carreras": 10,
+   "filas": 198,
+   "pilotos": 38
+  },
+  "1965": {
+   "carreras": 10,
+   "filas": 192,
+   "pilotos": 44
+  },
+  "1966": {
+   "carreras": 9,
+   "filas": 164,
+   "pilotos": 32
+  },
+  "1967": {
+   "carreras": 11,
+   "filas": 201,
+   "pilotos": 43
+  },
+  "1968": {
+   "carreras": 12,
+   "filas": 229,
+   "pilotos": 42
+  },
+  "1969": {
+   "carreras": 11,
+   "filas": 177,
+   "pilotos": 31
+  },
+  "1970": {
+   "carreras": 13,
+   "filas": 267,
+   "pilotos": 38
+  },
+  "1971": {
+   "carreras": 11,
+   "filas": 257,
+   "pilotos": 50
+  },
+  "1972": {
+   "carreras": 12,
+   "filas": 305,
+   "pilotos": 42
+  },
+  "1973": {
+   "carreras": 15,
+   "filas": 357,
+   "pilotos": 43
+  },
+  "1974": {
+   "carreras": 15,
+   "filas": 387,
+   "pilotos": 56
+  },
+  "1975": {
+   "carreras": 14,
+   "filas": 346,
+   "pilotos": 51
+  },
+  "1976": {
+   "carreras": 16,
+   "filas": 399,
+   "pilotos": 47
+  },
+  "1977": {
+   "carreras": 17,
+   "filas": 405,
+   "pilotos": 48
+  },
+  "1978": {
+   "carreras": 16,
+   "filas": 391,
+   "pilotos": 38
+  },
+  "1979": {
+   "carreras": 15,
+   "filas": 362,
+   "pilotos": 34
+  },
+  "1980": {
+   "carreras": 14,
+   "filas": 336,
+   "pilotos": 34
+  },
+  "1981": {
+   "carreras": 15,
+   "filas": 361,
+   "pilotos": 36
+  },
+  "1982": {
+   "carreras": 16,
+   "filas": 401,
+   "pilotos": 38
+  },
+  "1983": {
+   "carreras": 15,
+   "filas": 385,
+   "pilotos": 33
+  },
+  "1984": {
+   "carreras": 16,
+   "filas": 414,
+   "pilotos": 34
+  },
+  "1985": {
+   "carreras": 16,
+   "filas": 400,
+   "pilotos": 36
+  },
+  "1986": {
+   "carreras": 16,
+   "filas": 407,
+   "pilotos": 32
+  },
+  "1987": {
+   "carreras": 16,
+   "filas": 415,
+   "pilotos": 32
+  },
+  "1988": {
+   "carreras": 16,
+   "filas": 421,
+   "pilotos": 35
+  },
+  "1989": {
+   "carreras": 16,
+   "filas": 418,
+   "pilotos": 42
+  },
+  "1990": {
+   "carreras": 16,
+   "filas": 419,
+   "pilotos": 35
+  },
+  "1991": {
+   "carreras": 16,
+   "filas": 416,
+   "pilotos": 37
+  },
+  "1992": {
+   "carreras": 16,
+   "filas": 419,
+   "pilotos": 36
+  },
+  "1993": {
+   "carreras": 16,
+   "filas": 404,
+   "pilotos": 35
+  },
+  "1994": {
+   "carreras": 16,
+   "filas": 418,
+   "pilotos": 46
+  },
+  "1995": {
+   "carreras": 17,
+   "filas": 418,
+   "pilotos": 35
+  },
+  "1996": {
+   "carreras": 16,
+   "filas": 328,
+   "pilotos": 24
+  },
+  "1997": {
+   "carreras": 17,
+   "filas": 374,
+   "pilotos": 26
+  },
+  "1998": {
+   "carreras": 16,
+   "filas": 347,
+   "pilotos": 23
+  },
+  "1999": {
+   "carreras": 16,
+   "filas": 351,
+   "pilotos": 24
+  },
+  "2000": {
+   "carreras": 17,
+   "filas": 373,
+   "pilotos": 23
+  },
+  "2001": {
+   "carreras": 17,
+   "filas": 373,
+   "pilotos": 26
+  },
+  "2002": {
+   "carreras": 17,
+   "filas": 359,
+   "pilotos": 23
+  },
+  "2003": {
+   "carreras": 16,
+   "filas": 320,
+   "pilotos": 24
+  },
+  "2004": {
+   "carreras": 18,
+   "filas": 360,
+   "pilotos": 25
+  },
+  "2005": {
+   "carreras": 19,
+   "filas": 376,
+   "pilotos": 27
+  },
+  "2006": {
+   "carreras": 18,
+   "filas": 396,
+   "pilotos": 27
+  },
+  "2007": {
+   "carreras": 17,
+   "filas": 374,
+   "pilotos": 26
+  },
+  "2008": {
+   "carreras": 18,
+   "filas": 368,
+   "pilotos": 22
+  },
+  "2009": {
+   "carreras": 17,
+   "filas": 340,
+   "pilotos": 25
+  },
+  "2010": {
+   "carreras": 19,
+   "filas": 456,
+   "pilotos": 27
+  },
+  "2011": {
+   "carreras": 19,
+   "filas": 454,
+   "pilotos": 28
+  },
+  "2012": {
+   "carreras": 20,
+   "filas": 478,
+   "pilotos": 25
+  },
+  "2013": {
+   "carreras": 19,
+   "filas": 418,
+   "pilotos": 23
+  },
+  "2014": {
+   "carreras": 19,
+   "filas": 407,
+   "pilotos": 24
+  },
+  "2015": {
+   "carreras": 19,
+   "filas": 378,
+   "pilotos": 22
+  },
+  "2016": {
+   "carreras": 21,
+   "filas": 462,
+   "pilotos": 24
+  },
+  "2017": {
+   "carreras": 20,
+   "filas": 400,
+   "pilotos": 25
+  },
+  "2018": {
+   "carreras": 21,
+   "filas": 420,
+   "pilotos": 20
+  },
+  "2019": {
+   "carreras": 21,
+   "filas": 420,
+   "pilotos": 20
+  },
+  "2020": {
+   "carreras": 17,
+   "filas": 340,
+   "pilotos": 23
+  },
+  "2021": {
+   "carreras": 22,
+   "filas": 440,
+   "pilotos": 21
+  },
+  "2022": {
+   "carreras": 22,
+   "filas": 440,
+   "pilotos": 22
+  },
+  "2023": {
+   "carreras": 22,
+   "filas": 440,
+   "pilotos": 22
+  },
+  "2024": {
+   "carreras": 24,
+   "filas": 479,
+   "pilotos": 24
+  },
+  "2025": {
+   "carreras": 24,
+   "filas": 479,
+   "pilotos": 21
+  },
+  "2026": {
+   "carreras": 20,
+   "filas": 440,
+   "pilotos": 25
+  }
+ },
+ "sha256_csv": "ade23bf3b79afcc58b8210502301eb597ad9508bc75e14130b3033913d52e594",
+ "sha256_crudos": {
+  "resultados-1950.json": "5c60f25b1e77ce5008143377f57a53c48ea71a662c2bb5aee2f230a921e134d0",
+  "resultados-1951.json": "5e2f9eb71ec921e5880a6c94e32ffafd1470f692ee81854f9cd92cd982dd8c9f",
+  "resultados-1952.json": "9012cbf715d6f0b484162ae08ae82d95e35beb1764889999011ce33b13397bb9",
+  "resultados-1953.json": "d77ad9c2423995ffb150054bb39ee8ce754dbb5e8e0bf29b5a6fa001b6635a0d",
+  "resultados-1954.json": "39580746aee7c0ac12b2db44a6bf5083f8bbed10c1719c08eb559cbc8606b8a1",
+  "resultados-1955.json": "dcb29341109d341acd0c4efdd4bc02203d286cfa039993495b7ca6d3f8df08fc",
+  "resultados-1956.json": "459ca14e711dcb9847cfe7b46771494a63a1533340362a7523528da23bf180ce",
+  "resultados-1957.json": "545bc2dd7ddcddce80c62965bddafc8b77e03b75e387ffc84bf2afddc660067f",
+  "resultados-1958.json": "9a0684f3b2def7ab3142b21c568bec5cd93c6d38350b4b44025a3120326dd5fd",
+  "resultados-1959.json": "a79920ed275aba295f56d762b3eef4111091240fb39c8defc8cf435af58a9aab",
+  "resultados-1960.json": "fb629b19e58832147da76c5f5f6d42c3d273ceb1c29f35875d758894e8797891",
+  "resultados-1961.json": "f76f8422799018ac94c942776c4eb82403513509ec82f5dfa6c311fabd8378e3",
+  "resultados-1962.json": "2f7844f0977bb2f899580b396329e5d1276e05d2fbe0bfe35e3b8ee9c3477e66",
+  "resultados-1963.json": "2543fd3df8a78664c583441699dea505983db4370d75e48c2322f580158b198c",
+  "resultados-1964.json": "06c96275226894f4d8fa25515ba6a886f9306ed82c81a5212e3fc1d59612532b",
+  "resultados-1965.json": "e7a7a5b323ff876d8e267cfbab6cf731853f6c3ccde1a79a968482b939ad6d38",
+  "resultados-1966.json": "2064d016de8c903e7c39ab8c2b8312200e7ffb2c16560b8046eced439a57588e",
+  "resultados-1967.json": "b4d699b5d69484ed305f4779874f1a338f629805ad83258190eafad7ba31f992",
+  "resultados-1968.json": "d40ce9224b8027f2d5f3c4c7dcad6d9c4258b288f4749a6e364d11407f1db2d3",
+  "resultados-1969.json": "b4a1f402205fb91d4ec317d3a33be25b1b2d46bbac4b93516e7d5727a1d44e96",
+  "resultados-1970.json": "504a16653d527f32b9eddfcf9b96ec401df0851493b640525ec939429fa08fb0",
+  "resultados-1971.json": "f178783e4fd8045261a2cea7a6deee5ce5a9b5ddcaed9be54d08a1c5b39ba673",
+  "resultados-1972.json": "cd2e2496f4671948819dd38c9a0965c1a1f270b7c997a840e6aa6bc11c3221d1",
+  "resultados-1973.json": "f3251922b9df5ca65ea6fea35fa12648973de694ba0a28a0b070db98ec3550d4",
+  "resultados-1974.json": "827e009ebd5899da632b68f23d37fc323f8373ffe2b2c01daa5b7741f2f3d4f4",
+  "resultados-1975.json": "c25f7818d266513429fad7309a48474cb73bac4f8fedbc4ce496f0e35b4bbd1b",
+  "resultados-1976.json": "3a122f11dc361275bd2a231dd6890f859b0697e08a1bd1eb8b89ae31a4d93bdc",
+  "resultados-1977.json": "30a0abf445046f0e035ff507587653e3b5e7f2a2d83a500d3137175859dc2aed",
+  "resultados-1978.json": "322009b5ddf3d4c277cb2a91c824c8d022b96df46a37c9e17c11beeaeb57476a",
+  "resultados-1979.json": "ac5326114f5fcd75a7d26c24a6e4e4ac2fd05aa72924d8ef32e6d04dcabf2798",
+  "resultados-1980.json": "22ce923c2c93ddae2da11e7cbdcabbb9aad633fc640a4f3bf42a5c28912d536b",
+  "resultados-1981.json": "c20dac1e264f70409552f09397d095ed2c3763127bd073fe4ee0140ad6410d18",
+  "resultados-1982.json": "0e480234acd18b08dafe79ae178ab981e10013f57556275b99fb84e59da442cd",
+  "resultados-1983.json": "24ab7eac61fbcf3f40ab0bab70df6db99fe10ce3db166a429a5dcf38d25029ef",
+  "resultados-1984.json": "f2793c17bbf8a63b197eede2b624c422d309522a6bbbd6331bbca76015d8d5e4",
+  "resultados-1985.json": "512587ac2fe8052e6fe039920aafeefd18aac24313d7c93ab44655c60b969d20",
+  "resultados-1986.json": "77458ed2871c34c3d1af5d31b274ddf3f92628ed47b3252c4e599136c1e91d55",
+  "resultados-1987.json": "a1a40d88a881ff3b227af764436cd1c77300756053bc96bb09a45d610093c3c0",
+  "resultados-1988.json": "805b57374c92c358c52ae6d1775c518868ee4dff4ceeea5768be3f82c174162b",
+  "resultados-1989.json": "ec1cfde2b83eecd12e163708c1475f4c6ce64eaf7edeac31385035379d331deb",
+  "resultados-1990.json": "28225c9825b4d23cbbebc645da61c6ee3cd0a08d27c2c3c9d35b05c47168483c",
+  "resultados-1991.json": "af1b897f806159bc52a8b1926c86861d58a23cb3e56d5bfcd8eddfff7f688dbe",
+  "resultados-1992.json": "5174a49e7c8128923d775b3757862744987fbb79e37c0e725aacd4d3d4b972b6",
+  "resultados-1993.json": "001ac7352f489b5051f247a302d27875bb10a223b8b49eaa47fc1c77cc9d113f",
+  "resultados-1994.json": "968610d7edd885e8cf3c6979b5d3d6c17e009fb0a5de79e740088270d8e8319d",
+  "resultados-1995.json": "33da3847669d49550b77de6198f48b8ab306dd6b5918d080746a9bafed568b16",
+  "resultados-1996.json": "6e21dac7ef2643457af2d7285422213c5b6dc6625c92e191ab5e416dceb3379f",
+  "resultados-1997.json": "80b32df8f899151c8dc5f33b7455fff1547840ee43022258f4fd644f5738464c",
+  "resultados-1998.json": "06793f4ac4db43f76f06881942cc30d1d6498b74fdc2ac154a13962ac108f70a",
+  "resultados-1999.json": "765bfab65d88ba6ab9e5dd3b6af0a0e7e9e711773989162a6b2774ee43ee8117",
+  "resultados-2000.json": "47946a5c65e7305c1b0e9c36686f7b5566b0e6a8caad152091b790e49e3dd19f",
+  "resultados-2001.json": "e3c006d2cebf7946efa3c2441575dd9b728c0b7344e0f98a5bd4e39d9e5a2879",
+  "resultados-2002.json": "bf76d2dc76e056446c2caa6ff3df898ebc53224e8c057838e35188c82657fce2",
+  "resultados-2003.json": "194e90a04c33b26caee4fc2446d05ba033b433383403e51db9cba3980e742c39",
+  "resultados-2004.json": "f85a20794985d2fefd67bfc19efbd74b38b687ca9c2625221905de7fbb2832a9",
+  "resultados-2005.json": "de0b266e2240dd5a611eecc93689a55b158afa833eb7e02b95b2cc73118079d6",
+  "resultados-2006.json": "3f3aef6cbd07c7b664d3f8bf7c0db1ad3c1ae6152532045d2c8c1413efa58a5f",
+  "resultados-2007.json": "0b011f3bdb6591688d39a56ca3fc7d2b65d5986cccdbc4b6a72278674fb760a5",
+  "resultados-2008.json": "c372b4477c0b760ed61dae09331c408d5baf6d846e45a2b6cc5c4b0819656a73",
+  "resultados-2009.json": "a4e4a4cbcb5fa6221c7a181e857e27694bf0b6ab3084d62bb014950242e33496",
+  "resultados-2010.json": "181a7c4a27fa9aafc0913e34f2dd954e24cba3790033eb106f992b33c8afc8af",
+  "resultados-2011.json": "965faaed9eb4d1b886308c65ef025b37067412570045ee0d15ae2d2eb6a11ba4",
+  "resultados-2012.json": "f54bee8d892997260341ee3646ad10cd1fab0f455646fffdeac06f04c203b887",
+  "resultados-2013.json": "090273595d9f7d7eda825f27ea63d7032db714cc757259e21a78465018b4336f",
+  "resultados-2014.json": "8e8c8cab2f8c6fd7fca4b2831be36497c912fc1a1224a00f393548a83e52139a",
+  "resultados-2015.json": "0926d5362e02adcec26e2b56a9581c367d1f48f38f89edc3fd7adc7ca9399e1b",
+  "resultados-2016.json": "4ccf612a1f8e454d7088d5dfeb5dce41404a674b9ffd28dbd101d8e511cff4c6",
+  "resultados-2017.json": "3d645ff98f9b23eab8d66585758e3754a5ef664d5ed292f329c8d428233b22c3",
+  "resultados-2018.json": "5bdb33d79d1bfc4f708e4c1738f04715571e9b6eee1f681e900f99cf99e72803",
+  "resultados-2019.json": "11abc4b4708c11064143ef6277ac3eab756ca5eca1f5444c6a41f3e5884891ed",
+  "resultados-2020.json": "eac133ac25742e47bd2d289ea4c6926c3688d695b948b9e98d38b174ef081875",
+  "resultados-2021.json": "ae5713f9275d899dd7922954a3b2a2af4c98fc937a84d0c63560e9f53b59883f",
+  "resultados-2022.json": "a5d690970b372db148f0d329a9369b5e8880ed9659db02f31813a0e7319a6f58",
+  "resultados-2023.json": "f31a37ec471c600fef42d30672fbdaa4f3f5a1af814a708ee032281b3eb09fda",
+  "resultados-2024.json": "408b2827424c6671c07c4a2f093b2bfb74209dfc7e64c5d5d60a6c6bba9479ed",
+  "resultados-2025.json": "b4f64b3a47d1958f53b7edb1e9814d23cf1645521fc2e94573faef4d88d33207",
+  "resultados-2026.json": "19d7db515c2f8e5951bca54fe692ddac1bca34c1a2dff7295ece95cd9bc3d649"
+ }
+}
