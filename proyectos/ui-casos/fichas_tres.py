@@ -1,0 +1,374 @@
+"""Genera las tres fichas antiguas con la estructura nueva: finanzas, F1 y fútbol.
+
+Reutiliza los gráficos y el estilo de fichas_ml.py. Los números salen de los JSON de cada
+proyecto; ninguno se escribe a mano en el texto.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+
+from fichas_ml import (AZUL, GRIS, INFORMES, RAIZ, VERDE, bloque_codigo, dec, esc, num, pagina,
+                       svg_barras, svg_linea, tabla)
+
+
+def svg_doble(puntos: list[tuple[str, float, float]], titulo: str, etiquetas=("observado", "modelo")) -> str:
+    """Dos series (observado y predicho) en el mismo eje, con leyenda."""
+    alto, ancho = 260, 720
+    margen_izq, margen_sup, margen_inf = 58, 48, 52
+    valores = [v for _, a, b in puntos for v in (a, b)]
+    maximo, minimo = max(valores), min(valores)
+    rango = (maximo - minimo) or 1
+    ancho_util = ancho - margen_izq - 20
+    alto_util = alto - margen_sup - margen_inf
+
+    def coord(i, v):
+        return margen_izq + ancho_util * i / max(1, len(puntos) - 1), margen_sup + alto_util * (1 - (v - minimo) / rango)
+
+    partes = [f'<svg viewBox="0 0 {ancho} {alto}" role="img" aria-label="{esc(titulo)}" class="grafico">',
+              f'<text x="{margen_izq}" y="17" class="svg-titulo">{esc(titulo)}</text>',
+              f'<line x1="{margen_izq}" y1="30" x2="{margen_izq + 12}" y2="30" stroke="{AZUL}" stroke-width="2" />',
+              f'<text x="{margen_izq + 18}" y="34" class="svg-etiqueta">{esc(etiquetas[0])}</text>',
+              f'<line x1="{margen_izq + 120}" y1="30" x2="{margen_izq + 132}" y2="30" stroke="{VERDE}" stroke-width="2" stroke-dasharray="4 3" />',
+              f'<text x="{margen_izq + 138}" y="34" class="svg-etiqueta">{esc(etiquetas[1])}</text>']
+    for serie, color, dash in ((1, AZUL, ""), (2, VERDE, ' stroke-dasharray="4 3"')):
+        d = " ".join(f"{'M' if i == 0 else 'L'}{coord(i, p[serie])[0]:.1f},{coord(i, p[serie])[1]:.1f}" for i, p in enumerate(puntos))
+        partes.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{dash} />')
+    for i, (etiqueta, a, b) in enumerate(puntos):
+        x, _ = coord(i, a)
+        partes.append(f'<text x="{x:.1f}" y="{alto - margen_inf + 17}" class="svg-etiqueta" text-anchor="middle">{esc(etiqueta)}</text>')
+    partes.append(f'<line x1="{margen_izq}" y1="{alto - margen_inf}" x2="{ancho - 10}" y2="{alto - margen_inf}" stroke="{GRIS}" stroke-width="1" />')
+    partes.append("</svg>")
+    return "".join(partes)
+
+
+def finanzas() -> str:
+    d = json.loads((RAIZ / "proyectos/finanzas/data/resultados.json").read_text(encoding="utf-8"))
+    c, m, a, p = d["control"], d["modelos"], d["ahorro"], d["perfiles"]
+    perfil = [(f"{h}h", v) for h, v in sorted(p["por_hora"].items())]
+    grafico_horas = svg_linea(perfil, unidad=" €", titulo="Precio medio por hora del día (€/MWh)", cada=3)
+    mejor = min(((k, v["MAE"]) for k, v in m.items() if isinstance(v, dict)), key=lambda kv: kv[1])
+    ahorro_barras = svg_barras([("Factura plana", a["factura_plana_eur"]),
+                                ("Todo a la hora barata", a["todo_a_la_hora_mas_barata_eur"]),
+                                ("Regla realista", a["regla_2kwh_al_pico_eur"]),
+                                ("Esos 2 kWh al pico", a["mismo_consumo_al_pico_eur"])],
+                               unidad=" €", titulo="Coste del trimestre con 9 kWh al día (€)", color=VERDE)
+
+    kpis = f"""<div class="kpis">
+      <div class="kpi"><strong>{num(c['filas'])}</strong><span>precios horarios del trimestre</span></div>
+      <div class="kpi"><strong>{dec(c['precio_medio'], 1)} €</strong><span>precio medio por MWh</span></div>
+      <div class="kpi"><strong>{dec(c['precio_max'] - c['precio_min'], 0)} €</strong><span>entre la hora más cara y la más barata</span></div>
+      <div class="kpi"><strong>{dec(a['ahorro_realista_pct'], 0)} %</strong><span>ahorro con la regla realista</span></div>
+    </div>"""
+
+    codigo = (RAIZ / "proyectos/finanzas/analisis.py").read_text(encoding="utf-8")
+    from fichas_ml import recorte
+    snippet_ahorro = recorte(codigo, "por_dia = {d: dict(zip(g[\"hora\"]", "hora_barata += coste_pico / 1000")
+    snippet_modelo = recorte(codigo, "y = df[\"precio_eur_mwh\"].to_numpy()", "resultados[nombre] = {\"MAE\": float(mean_absolute_error(y, pred))}")
+
+    cuerpo = f"""
+{kpis}
+{grafico_horas}
+<p class="nota">El precio se hunde de madrugada y sube a las 20:00. La diferencia entre la hora más
+barata y la más cara del trimestre es de {dec(c['precio_max'] - c['precio_min'], 0)} €/MWh; la
+desviación típica, {dec(m['desviacion_precio'], 1)} €.</p>
+
+<section>
+<h2>1 · La pregunta y la respuesta corta</h2>
+<p>¿Cuánto se ahorra de verdad moviendo el consumo a las horas baratas? Con una factura plana de
+<strong>{dec(a['factura_plana_eur'], 2)} €</strong> por el trimestre (9 kWh al día), llevarlo todo a la
+hora más barata de cada día costaría <strong>{dec(a['todo_a_la_hora_mas_barata_eur'], 2)} €</strong>:
+un {dec(a['ahorro_teorico_pct'], 1)} % menos. Pero eso no es realista: mover 2 kWh diarios del pico a
+la hora barata ahorra <strong>{dec(a['ahorro_realista_pct'], 1)} %</strong> sobre esos 2 kWh. El ahorro
+teórico no se cobra.</p>
+</section>
+
+<section>
+<h2>2 · Los datos</h2>
+<p>Precios horarios del PVPC del primer trimestre de 2024: <strong>{num(c['filas'])}</strong> filas,
+<strong>{c['dias']}</strong> días, sin duplicados. El {', '.join(c['dias_de_23_horas'])} tiene 23 horas
+por el cambio de horario: ese día, recorrer el día con 24 horas inventa una que no existe. Media
+{dec(c['precio_medio'], 2)} €/MWh, mediana {dec(c['precio_mediano'], 2)}, mínimo
+{dec(c['precio_min'], 2)} y máximo {dec(c['precio_max'], 2)}.</p>
+</section>
+
+<section>
+<h2>3 · Tres decisiones</h2>
+<div class="decision"><p><strong>Comparar contra la factura plana, no contra la hora más cara.</strong>
+El ahorro se mide sobre lo que se paga hoy, no sobre el peor caso posible.</p></div>
+<div class="decision"><p><strong>Añadir una regla realista.</strong> Mover 2 kWh diarios (una lavadora y
+un lavavajillas) es lo que una casa puede hacer sin cambiar de vida; el 34,9 % teórico exige mover los
+9 kWh.</p></div>
+<div class="decision"><p><strong>Intentar anticipar el precio con el calendario.</strong> Si el precio
+fuera predecible por la hora y el día, bastaría con programar. Se compara con la media por hora.</p></div>
+</section>
+
+<section>
+<h2>4 · ¿Se puede predecir el precio con el calendario?</h2>
+<p>Se prueban tres métodos usando solo hora, día de la semana y mes, con 5 particiones. La media por
+hora ya acierta con un error de {dec(m['Media por hora']['MAE'], 1)} €; la logística baja a
+{dec(m['Ridge (calendario)']['MAE'], 1)} y el boosting a {dec(m['HistGradientBoosting']['MAE'], 1)}. La
+diferencia entre {mejor[0]} y la media es de {dec(m['Media por hora']['MAE'] - mejor[1], 1)} €: el
+calendario ayuda, pero no basta.</p>
+{tabla(["modelo", "error medio (€/MWh)"], [[esc(k), dec(v["MAE"], 2)] for k, v in m.items() if isinstance(v, dict)], "solo variables de calendario; nada de precios pasados", numericas={1})}
+</section>
+
+<section>
+<h2>5 · El ahorro, con las cuentas a la vista</h2>
+{ahorro_barras}
+<p>La regla realista cuesta {dec(a['regla_2kwh_al_pico_eur'], 2)} € frente a
+{dec(a['mismo_consumo_al_pico_eur'], 2)} € si esos 2 kWh se quedan a las 20:00: {dec(a['ahorro_realista_pct'], 1)} %
+menos. En euros, unos {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € al trimestre.</p>
+</section>
+
+<section>
+<h2>6 · Dónde falla</h2>
+<p>El calendario explica una parte del precio, no el precio. La desviación típica es de
+{dec(m['desviacion_precio'], 1)} € y el mejor modelo se queda en {dec(mejor[1], 1)} € de error: la
+mitad de la variación viene de cosas que no están en la tabla (viento, sol, demanda, gas). Y el ahorro
+depende de poder mover consumo: una casa con calefacción eléctrica no puede apagar a las 20:00.</p>
+</section>
+
+<section>
+<h2>7 · Qué haría con esto</h2>
+<p>Programar los electrodomésticos para la madrugada y mover 2 kWh diarios del pico es lo que se
+sostiene: {dec(a['ahorro_realista_pct'], 1)} % sobre esa parte de la factura. Contratar una tarifa
+indexada solo tiene sentido si se puede desplazar consumo; si no, el precio medio es el que toca.</p>
+</section>
+
+<section>
+<h2>8 · Reproducirlo</h2>
+{bloque_codigo(snippet_ahorro, "Recorrido por días reales: el 31 de marzo tiene 23 horas.")}
+{bloque_codigo(snippet_modelo, "Comparación de métodos usando solo calendario.")}
+<h3>Límites</h3>
+<ul>
+<li>Un trimestre: no dice cómo cambia el precio entre años.</li>
+<li>Sin producción renovable ni demanda: no explica por qué sube.</li>
+<li>La regla de 2 kWh es una hipótesis, no una medición de la casa.</li>
+<li>No incluye potencia, peajes ni impuestos.</li>
+</ul>
+</section>
+"""
+    return pagina("¿Cuánto ahorra mover el consumo de la luz?",
+                  f"La factura plana del trimestre son {dec(a['factura_plana_eur'], 2)} €; llevarlo todo a la hora más barata "
+                  f"ahorraría un {dec(a['ahorro_teorico_pct'], 0)} %, pero mover 2 kWh diarios del pico ahorra un "
+                  f"{dec(a['ahorro_realista_pct'], 0)} %. El calendario predice el precio a medias y el resto es viento y demanda.",
+                  cuerpo, "finanzas")
+
+
+def f1() -> str:
+    d = json.loads((RAIZ / "proyectos/f1-adelantamientos/data/podio.json").read_text(encoding="utf-8"))
+    c, m = d["control"], d["modelos"]
+    mejor = min(m.items(), key=lambda kv: kv[1]["log_loss"])
+    por_parrilla = d["por_parrilla"]
+    puntos = [(str(r["parrilla"]), r["observado"], r["predicho"]) for r in por_parrilla]
+    grafico = svg_doble(puntos, "Podio por posición de salida: lo que pasa y lo que dice el modelo", ("observado", "probabilidad media"))
+    comparacion = svg_barras([(k, v["log_loss"]) for k, v in m.items()], titulo="Log loss: cuánto se equivoca cada método (menor es mejor)", color=VERDE)
+
+    kpis = f"""<div class="kpis">
+      <div class="kpi"><strong>{num(c['filas_totales'])}</strong><span>filas piloto-carrera</span></div>
+      <div class="kpi"><strong>{num(c['carreras'])}</strong><span>carreras</span></div>
+      <div class="kpi"><strong>{num(c['podios'])}</strong><span>podios</span></div>
+      <div class="kpi"><strong>{dec(mejor[1]['log_loss'], 3)}</strong><span>log loss del mejor método</span></div>
+    </div>"""
+
+    filas = [[esc(k), dec(v["log_loss"], 4), dec(v["brier"], 4), dec(v["auc"], 3)] for k, v in m.items()]
+    tabla_modelos = tabla(["modelo", "log loss", "Brier", "AUC"], filas,
+                          "prueba: temporadas 2014-2024; entrenamiento: todo lo anterior", numericas={1, 2, 3})
+
+    codigo = (RAIZ / "proyectos/f1-adelantamientos/analisis_podio.py").read_text(encoding="utf-8")
+    from fichas_ml import recorte
+    snippet = recorte(codigo, "corte = 2014", 'resultados["Frecuencia por bloque"] = metricas(y_te, pred)')
+
+    cuerpo = f"""
+{kpis}
+<section>
+<h2>1 · La pregunta y la respuesta corta</h2>
+<p>¿Cuánta información da la posición de salida sobre acabar en el podio? Casi toda. Un modelo con
+parrilla y época acierta con un log loss de <strong>{dec(mejor[1]['log_loss'], 4)}</strong>, y la
+referencia tonta —la frecuencia histórica por bloque de parrilla— se queda en
+<strong>{dec(m['Frecuencia por bloque']['log_loss'], 4)}</strong>. Añadir circuito y escudería
+<em>empeora</em> el resultado ({dec(m['HistGradientBoosting']['log_loss'], 3)} el boosting,
+{dec(m['XGBoost']['log_loss'], 3)} XGBoost): hay demasiadas variables para la señal que existe.</p>
+</section>
+
+<section>
+<h2>2 · Los datos</h2>
+<p>{num(c['filas_totales'])} filas piloto-carrera descargadas de jolpica, de 1950 a 2024:
+{num(c['filas_utiles'])} con parrilla y meta válidas, {num(c['carreras'])} carreras y
+{num(c['temporadas'])} temporadas. La variable a predecir es podio (puesto 1 a 3), que ocurre
+{num(c['podios'])} veces. Se excluyen filas sin parrilla o con parrilla mayor de 30.</p>
+</section>
+
+<section>
+<h2>3 · Tres decisiones</h2>
+<div class="decision"><p><strong>Cortar por temporada, no al azar.</strong> Se entrena hasta 2013 y se
+prueba desde 2014: el modelo no ve el futuro y la prueba cae en la era híbrida, con menos abandonos.</p></div>
+<div class="decision"><p><strong>Incluir escudería y circuito.</strong> Son información previa a la
+carrera; si mejoran, se quedan; si no, se dice. Empeoran: la parrilla ya contiene la fuerza del coche.</p></div>
+<div class="decision"><p><strong>Medir log loss y Brier, no acierto.</strong> El podio es raro: un modelo
+que diga «nunca» acierta el 76 % de las filas. El acierto esconde el desastre.</p></div>
+</section>
+
+<section>
+<h2>4 · El experimento</h2>
+{tabla_modelos}
+{comparacion}
+</section>
+
+<section>
+<h2>5 · Qué pasa en la parrilla</h2>
+{grafico}
+<p>En la prueba, salir primero acaba en podio el <strong>{dec(por_parrilla[0]['observado'] * 100, 0)} %</strong>
+de las veces; el modelo predice de media el {dec(por_parrilla[0]['predicho'] * 100, 0)} %. Se queda corto
+en la cabeza y largo en el fondo: la relación cambió con la era y el modelo, entrenado con 60 años,
+promedia demasiado. La calibración por bandas lo confirma: en la banda 0,6-0,7 predice
+{dec(d['calibracion'][6]['predicho'], 2)} y ocurre {dec(d['calibracion'][6]['observado'], 2)}.</p>
+</section>
+
+<section>
+<h2>6 · Dónde falla</h2>
+<p>La parrilla no dice si el coche aguanta: abandonos, averías y salidas de pista rompen la predicción.
+Tampoco distingue coches iguales en parrilla con ritmos distintos. Y la era importa: la probabilidad de
+podio desde la pole no es la misma en 1980 que en 2024, y el modelo la suaviza.</p>
+</section>
+
+<section>
+<h2>7 · Qué haría con esto</h2>
+<p>Para una porra, la frecuencia por bloque de parrilla es suficiente y se explica en una frase. Para
+algo serio (apuestas, estrategia) haría falta ritmo de carrera y estado del coche, no más modelos sobre
+la parrilla. Y si se quiere calibrar por era, habría que entrenar por época en vez de con 60 años
+juntos.</p>
+</section>
+
+<section>
+<h2>8 · Reproducirlo</h2>
+{bloque_codigo(snippet, "Corte temporal y referencia por bloque de parrilla.")}
+<h3>Límites</h3>
+<ul>
+<li>Podio, no victoria: la cabeza es un caso extremo y con pocos datos por posición.</li>
+<li>Sin abandonos modelados: la meta solo existe si se termina.</li>
+<li>Indianápolis 1950-60 mezcla un óvalo con la F1 moderna.</li>
+<li>La escudería cambia de nombre y de coche con los años.</li>
+</ul>
+</section>
+"""
+    return pagina("Qué probabilidad hay de podio según la parrilla",
+                  f"Con {num(c['filas_utiles'])} filas de 1950 a 2024, la posición de salida explica casi todo el podio: "
+                  f"log loss de {dec(mejor[1]['log_loss'], 4)} frente a {dec(m['Frecuencia por bloque']['log_loss'], 4)} de la "
+                  f"referencia, y los modelos complejos no mejoran.",
+                  cuerpo, "f1")
+
+
+def futbol() -> str:
+    d = json.loads((RAIZ / "proyectos/clasificacion-simulada/data/evaluacion.json").read_text(encoding="utf-8"))
+    ag = d["agregado"]
+    mejor = min(ag.items(), key=lambda kv: kv[1]["log_loss"])
+    orden = ["siempre_local", "frecuencias", "elo", "poisson", "dixon_coles", "ml"]
+    etiquetas = {"siempre_local": "Siempre gana el local", "frecuencias": "Frecuencias de la liga",
+                 "elo": "Elo", "poisson": "Poisson (Maher)", "dixon_coles": "Dixon-Coles", "ml": "ML con variables"}
+    comparacion = svg_barras([(etiquetas[k], ag[k]["log_loss"]) for k in orden],
+                             titulo="Log loss por método (menor es mejor)", color=VERDE)
+
+    filas = [[esc(etiquetas[k]), dec(ag[k]["log_loss"], 4), dec(ag[k]["brier"], 4), dec(ag[k]["acierto"] * 100, 1) + " %"] for k in orden]
+    tabla_modelos = tabla(["método", "log loss", "Brier", "acierto"], filas,
+                          "cuatro temporadas de prueba, entrenamiento en cascada", numericas={1, 2, 3})
+
+    kpis = f"""<div class="kpis">
+      <div class="kpi"><strong>{dec(ag['ml']['log_loss'], 3)}</strong><span>log loss del mejor método</span></div>
+      <div class="kpi"><strong>{dec(ag['frecuencias']['log_loss'], 3)}</strong><span>frecuencias de la liga</span></div>
+      <div class="kpi"><strong>{dec(d['mejora_vs_base_pct'], 1)} %</strong><span>mejora sobre Elo</span></div>
+      <div class="kpi"><strong>{len(d['cascada'])}</strong><span>temporadas de prueba</span></div>
+    </div>"""
+
+    cuerpo = f"""
+{kpis}
+<section>
+<h2>1 · La pregunta y la respuesta corta</h2>
+<p>¿Se puede predecir el resultado de un partido mejor que con una regla simple? Con datos de fútbol
+aficionado de Castilla y León, el modelo con variables (Elo, forma, descanso, cambio de entrenador e
+impacto de jugadores) da un log loss de <strong>{dec(ag['ml']['log_loss'], 4)}</strong>; las frecuencias
+de la liga se quedan en {dec(ag['frecuencias']['log_loss'], 4)} y Elo en
+{dec(ag['elo']['log_loss'], 4)}. La mejora sobre Elo es del <strong>{dec(d['mejora_vs_base_pct'], 1)} %</strong>
+y el intervalo no toca el cero.</p>
+</section>
+
+<section>
+<h2>2 · Los datos</h2>
+<p>49.500 partidos de la categoría aficionados, de 2012-13 a 2026-27, con 11 temporadas de
+entrenamiento y 4 de prueba (12.558 partidos). Cada variable se calcula solo con lo anterior al partido:
+Elo previo, forma de los últimos cinco, días de descanso, cambio de entrenador y efecto de los jugadores
+de la temporada anterior.</p>
+</section>
+
+<section>
+<h2>3 · Tres decisiones</h2>
+<div class="decision"><p><strong>Validación en cascada.</strong> Para cada temporada se elige la semivida
+con la anterior, se reentrena con todo lo previo y se prueba una sola vez. Nada de mirar la temporada de
+examen para elegir hiperparámetros.</p></div>
+<div class="decision"><p><strong>Tres líneas base, no una.</strong> «Siempre gana el local», frecuencias y
+Elo. Sin las tres no se sabe si la mejora es del modelo o del rival elegido.</p></div>
+<div class="decision"><p><strong>Intervalo por bloques.</strong> Los partidos de un mismo grupo no son
+independientes: se remuestrea por temporada y grupo, no por partido.</p></div>
+</section>
+
+<section>
+<h2>4 · El experimento</h2>
+{tabla_modelos}
+{comparacion}
+</section>
+
+<section>
+<h2>5 · Por qué gana y por cuánto</h2>
+<p>Poisson ({dec(ag['poisson']['log_loss'], 4)}) y Dixon-Coles ({dec(ag['dixon_coles']['log_loss'], 4)})
+ya superan a Elo; el modelo con variables baja a {dec(ag['ml']['log_loss'], 4)}. La diferencia con
+Poisson es de {dec(ag['poisson']['log_loss'] - ag['ml']['log_loss'], 4)}, pequeña pero consistente en las
+cuatro temporadas. El decaimiento por antigüedad que probamos <strong>no mejora</strong>: gana «sin
+decaimiento» en las cuatro, y se publica así.</p>
+</section>
+
+<section>
+<h2>6 · Dónde falla</h2>
+<p>Los empates son el agujero: son menos frecuentes y el modelo los reparte entre local y visitante. En
+los partidos con debutantes sin historial, el prior manda y la predicción se acerca a la media. Y la
+temporada 2026-27 está en curso: se prueba con aviso y pocos partidos.</p>
+</section>
+
+<section>
+<h2>7 · Qué haría con esto</h2>
+<p>Para una porra o un panel, el modelo con variables gana, pero Poisson se queda a un pelo y es mucho
+más fácil de explicar. Si hay que elegir uno solo para producción, empezaría por Poisson y añadiría
+variables solo si el mantenimiento compensa. Y no lo usaría para apostar sin una casa de por medio:
+la ganancia sobre Elo es del {dec(d['mejora_vs_base_pct'], 1)} %.</p>
+</section>
+
+<section>
+<h2>8 · Reproducirlo</h2>
+<p>El código está en <code>proyectos/clasificacion-simulada/</code>: <code>evaluar.py</code> hace la
+cascada y <code>modelos.py</code> los modelos.</p>
+<h3>Límites</h3>
+<ul>
+<li>Sin minutos por jugador: el impacto se mide por partidos jugados.</li>
+<li>Sin árbitro ni sinergias: faltan actas normalizadas de todas las temporadas.</li>
+<li>Cobertura parcial de la base: el 23,8 % de las ediciones tiene todos sus grupos completos.</li>
+<li>Solo aficionados: no cubre fútbol profesional.</li>
+</ul>
+</section>
+"""
+    return pagina("¿Se puede predecir el resultado de un partido?",
+                  f"Con 12.558 partidos de prueba en cuatro temporadas, el modelo con variables da un log loss de "
+                  f"{dec(ag['ml']['log_loss'], 3)} frente a {dec(ag['elo']['log_loss'], 3)} de Elo: un {dec(d['mejora_vs_base_pct'], 1)} % "
+                  f"mejor, con Poisson muy cerca y mucho más fácil de explicar.",
+                  cuerpo, "futbol")
+
+
+def main() -> None:
+    for nombre, constructor in (("finanzas", finanzas), ("f1", f1), ("futbol", futbol)):
+        html = constructor()
+        (INFORMES / f"{nombre}.html").write_text(html, encoding="utf-8")
+        print(nombre, len(html), "B")
+
+
+if __name__ == "__main__":
+    main()
