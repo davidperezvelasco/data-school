@@ -175,12 +175,15 @@ def main() -> int:
         y_val = np.array([p["resultado"] for p in validacion]) if validacion else None
         y_pru = np.array([p["resultado"] for p in prueba])
 
-        # elección de semivida dentro de temporada con la validación anterior
+        # Elección de semivida con validación anidada: la temporada anterior no puede estar
+        # también en el ajuste del que se elige, o la elección se hace sobre datos ya vistos.
+        entrenamiento_sel = [p for p in partidos if p["temporada"] < temporadas[idx - 1]] if idx else []
         mejor_semivida, mejor_error = 8.0, None
         for semivida in (4.0, 6.0, 8.0, 12.0, 1e9):
-            w_ent = pesos(entrenamiento, T, 6.0, semivida, temporadas)
+            base_sel = entrenamiento_sel or entrenamiento
+            w_ent = pesos(base_sel, T, 6.0, semivida, temporadas)
             w_val = pesos(validacion, T, 6.0, semivida, temporadas) if validacion else np.array([])
-            modelo = ajustar_logistica_pesada(matriz(entrenamiento), y_ent, w_ent)
+            modelo = ajustar_logistica_pesada(matriz(base_sel), np.array([p["resultado"] for p in base_sel]), w_ent)
             if validacion:
                 prob_val = predecir(modelo, matriz(validacion))
                 error = M.log_loss(prob_val, y_val.tolist())

@@ -49,7 +49,7 @@ def finanzas() -> str:
     perfil = [(f"{h}h", v) for h, v in sorted(p["por_hora"].items())]
     grafico_horas = svg_linea(perfil, unidad=" €", titulo="Precio medio por hora del día (€/MWh)", cada=3, valores=False)
     mejor = min(((k, v["MAE"]) for k, v in m.items() if isinstance(v, dict)), key=lambda kv: kv[1])
-    ahorro_barras = svg_barras([("Factura plana", a["factura_plana_eur"]),
+    ahorro_barras = svg_barras([("Consumo uniforme", a["factura_plana_eur"]),
                                 ("Todo a la hora barata", a["todo_a_la_hora_mas_barata_eur"]),
                                 ("Regla realista", a["regla_2kwh_al_pico_eur"]),
                                 ("Esos 2 kWh al pico", a["mismo_consumo_al_pico_eur"])],
