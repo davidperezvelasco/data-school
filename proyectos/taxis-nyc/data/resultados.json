@@ -221,5 +221,57 @@
  "filas_panel": 2248776,
  "filas_sin_viajes": 1219941,
  "recogidas_totales": 40416525,
- "media_por_zona_hora": 17.97267713636218
+ "media_por_zona_hora": 17.97267713636218,
+ "top_zonas": [
+  {
+   "id": 132,
+   "nombre": "JFK Airport",
+   "recogidas": 1989986
+  },
+  {
+   "id": 237,
+   "nombre": "Upper East Side South",
+   "recogidas": 1915438
+  },
+  {
+   "id": 161,
+   "nombre": "Midtown Center",
+   "recogidas": 1914605
+  },
+  {
+   "id": 236,
+   "nombre": "Upper East Side North",
+   "recogidas": 1729895
+  },
+  {
+   "id": 162,
+   "nombre": "Midtown East",
+   "recogidas": 1418846
+  },
+  {
+   "id": 230,
+   "nombre": "Times Sq/Theatre District",
+   "recogidas": 1391157
+  },
+  {
+   "id": 186,
+   "nombre": "Penn Station/Madison Sq West",
+   "recogidas": 1362156
+  },
+  {
+   "id": 142,
+   "nombre": "Lincoln Square East",
+   "recogidas": 1314690
+  },
+  {
+   "id": 138,
+   "nombre": "LaGuardia Airport",
+   "recogidas": 1295499
+  },
+  {
+   "id": 170,
+   "nombre": "Murray Hill",
+   "recogidas": 1176580
+  }
+ ]
 }

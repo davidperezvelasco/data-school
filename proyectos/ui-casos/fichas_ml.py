@@ -94,6 +94,39 @@ def svg_linea(puntos: list[tuple[str, float]], unidad: str = "", alto: int = 250
     return "".join(partes)
 
 
+def svg_mapa_puntos(celdas: list[dict], titulo: str) -> str:
+    """Mapa de celdas: cada cuadrado es una zona con su precio medio; el tamaño, los anuncios."""
+    ancho, alto = 720, 420
+    lats = [c["lat"] for c in celdas]
+    lons = [c["lon"] for c in celdas]
+    precios = [c["precio"] for c in celdas]
+    min_lat, max_lat = min(lats), max(lats)
+    min_lon, max_lon = min(lons), max(lons)
+    min_p, max_p = min(precios), max(precios)
+    izq, arriba = 30, 40
+    util_w, util_h = ancho - 60, alto - 90
+
+    def xy(c):
+        x = izq + (c["lon"] - min_lon) / (max_lon - min_lon or 1) * util_w
+        y = arriba + (max_lat - c["lat"]) / (max_lat - min_lat or 1) * util_h
+        return x, y
+
+    def color(v):
+        t = (v - min_p) / (max_p - min_p or 1)
+        return f"rgb({int(60 + t*190)},{int(90 - t*40)},{int(140 - t*110)})"
+
+    partes = [f'<svg viewBox="0 0 {ancho} {alto}" role="img" aria-label="{esc(titulo)}" class="grafico">',
+              f'<text x="{izq}" y="20" class="svg-titulo">{esc(titulo)}</text>']
+    for c in celdas:
+        x, y = xy(c)
+        lado = 6 + min(16, (c["n"] ** 0.5) * 1.6)
+        partes.append(f'<rect x="{x - lado/2:.1f}" y="{y - lado/2:.1f}" width="{lado:.1f}" height="{lado:.1f}" fill="{color(c["precio"])}" opacity="0.85" />')
+    partes.append(f'<text x="{izq}" y="{alto - 40}" class="svg-mapa">color: precio medio por noche · tamaño: número de anuncios</text>')
+    partes.append(f'<text x="{izq}" y="{alto - 18}" class="svg-mapa">norte arriba · {len(celdas)} celdas con al menos 12 anuncios</text>')
+    partes.append("</svg>")
+    return "".join(partes)
+
+
 def tabla(cabeceras: list[str], filas: list[list[str]], caption: str = "", numericas: set[int] | None = None) -> str:
     numericas = numericas or set()
     th = "".join(f'<th{" class=\"num\"" if i in numericas else ""}>{esc(c)}</th>' for i, c in enumerate(cabeceras))
@@ -166,6 +199,7 @@ def airbnb() -> str:
                "Shared room": "Hab. compartida", "Hotel room": "Hotel"}
     tipos = [(nombres.get(k, k), v["median"], v["count"]) for k, v in d["por_tipo"].items()]
     tipos.sort(key=lambda x: -x[1])
+    mapa_puntos = svg_mapa_puntos(d.get("mapa", []), "Dónde está caro y dónde hay oferta (Madrid)")
     precio_tipo = svg_barras([(f"{k} ({num(n)})", v) for k, v, n in tipos], unidad=" €",
                              titulo="Precio mediano por tipo de alojamiento (n entre paréntesis)")
     comparacion = svg_barras([(k, v["MAE"]) for k, v in m.items()], unidad=" €",
@@ -197,6 +231,10 @@ def airbnb() -> str:
     cuerpo = f"""
 {kpis}
 {precio_tipo}
+{mapa_puntos}
+<p class="nota">El centro y el barrio de Salamanca se ven más caros y con menos anuncios por celda; el
+extrarradio, más barato y más denso. Es lo que el modelo aprende con <code>lat</code>, <code>lon</code> y
+la distancia al centro.</p>
 <p class="nota">Un piso entero (n = {num(err_tipo['Entire home/apt']['count'])}) se anuncia a una mediana de
 {dec(d['por_tipo']['Entire home/apt']['median'], 0)} €; una habitación privada, a
 {dec(d['por_tipo']['Private room']['median'], 0)} €. La diferencia entre tipos ya es la mitad del trabajo.</p>
@@ -242,6 +280,8 @@ usa una variable y es lo mínimo que hay que batir.</p></div>
 con las mismas variables, incluidos barrio y tipo codificados.</p>
 {tabla_modelos}
 </section>
+
+
 
 <section>
 <h2>5 · Qué mejora y cuánto</h2>
@@ -376,7 +416,14 @@ es la cifra que decide; la desviación dice cuánto depende del mes elegido.</p>
 </section>
 
 <section>
-<h2>5 · Qué mejora y cuánto</h2>
+<h2>5 · Dónde está la demanda</h2>
+{tabla(["zona", "recogidas en 2024"], [[esc(z["nombre"]), num(z["recogidas"])] for z in d.get("top_zonas", [])], "las diez zonas con más recogidas", numericas={1})}
+<p>JFK es a la vez la zona con más recogidas y una de las de mayor error: su demanda depende de las
+llegadas de vuelos. Ese es el patrón que el modelo no puede aprender con una serie suave.</p>
+</section>
+
+<section>
+<h2>6 · Qué mejora y cuánto</h2>
 <p>XGBoost gana en los tres cortes, pero la distancia con el boosting por histogramas es de
 <strong>{dec(m['HistGradientBoosting']['MAE'] - mejor[1]['MAE'], 2)} viajes</strong>, dentro de la
 variación entre cortes (± {dec(mejor[1]['MAE_desviacion'], 2)}). La regresión con retardos se queda en
@@ -391,14 +438,14 @@ llegadas de vuelos, no de una curva suave.</p>
 </section>
 
 <section>
-<h2>6 · Dónde falla</h2>
+<h2>7 · Dónde falla</h2>
 <p>No hay clima, eventos ni huelgas: una tormenta o un concierto rompen la predicción y el modelo no se
 entera. Los aeropuertos concentran el error. Y las zonas con muy pocos viajes tienen series tan planas
 que el modelo acierta casi siempre por defecto: el error medio esconde que ahí no hay nada que predecir.</p>
 </section>
 
 <section>
-<h2>7 · Qué haría con esto</h2>
+<h2>8 · Qué haría con esto</h2>
 <p>Para colocar coches por zona, el modelo sirve: da una previsión por hora y su error esperado. Para
 fijar precios dinámicos haría falta la demanda no servida, que no está en los datos. Antes de producción
 añadiría clima y eventos: son las dos variables que explicarían los picos que hoy se comen el presupuesto
@@ -406,7 +453,7 @@ de error.</p>
 </section>
 
 <section>
-<h2>8 · Reproducirlo</h2>
+<h2>9 · Reproducirlo</h2>
 <p>Descarga los 12 Parquet de 2024 y ejecuta <code>python analisis.py</code> en
 <code>proyectos/taxis-nyc/</code>. El panel se guarda para no repetir la agregación.</p>
 {bloque_codigo(snippet_panel, "Panel completo: rejilla de zonas y horas con cero donde no hubo viajes.")}

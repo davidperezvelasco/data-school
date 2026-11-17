@@ -171,6 +171,16 @@ def main() -> None:
     datos["precio_mediano"] = float(df["precio"].median())
     datos["por_tipo"] = df.groupby("tipo")["precio"].agg(["count", "median", "mean"]).round(2).to_dict(orient="index")
     datos["por_distrito"] = df.groupby("distrito")["precio"].agg(["count", "median", "mean"]).round(2).sort_values("count", ascending=False).head(10).to_dict(orient="index")
+    # Rejilla geográfica para el mapa: precio medio por celda, solo donde hay suficientes anuncios.
+    geo = df.dropna(subset=["lat", "lon"]).copy()
+    geo["lat_c"] = pd.cut(geo["lat"], 26)
+    geo["lon_c"] = pd.cut(geo["lon"], 26)
+    celdas = geo.groupby(["lat_c", "lon_c"], observed=True).agg(precio=("precio", "mean"), n=("precio", "size")).reset_index()
+    datos["mapa"] = [
+        {"lat": float(c.mid), "lon": float(l.mid), "precio": float(r.precio), "n": int(r.n)}
+        for c, l, r in zip(celdas["lat_c"], celdas["lon_c"], celdas.itertuples())
+        if r.n >= 12
+    ]
     SALIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     for nombre, m in datos["modelos"].items():
         print(f"{nombre:22s} MAE {m['MAE']:6.2f} ± {m['MAE_entre_particiones']:.2f} € · RMSE {m['RMSE']:6.2f} · R2 {m['R2']:.3f}")
