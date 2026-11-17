@@ -1,0 +1,127 @@
+{
+ "modelos": {
+  "Mediana por tipo": {
+   "MAE": 83.16355904542779,
+   "RMSE": 149.5533341852234,
+   "R2": 0.020235020526544134,
+   "error_mediano": 45.94999999999999
+  },
+  "Ridge": {
+   "MAE": 63.90378695683546,
+   "RMSE": 123.91237634220008,
+   "R2": 0.3273965600892067,
+   "error_mediano": 34.011964431805694
+  },
+  "Bosque aleatorio": {
+   "MAE": 53.16851456488244,
+   "RMSE": 105.2148399680063,
+   "R2": 0.5150647988220156,
+   "error_mediano": 26.671840888351
+  },
+  "HistGradientBoosting": {
+   "MAE": 52.73525074167198,
+   "RMSE": 102.3049984133365,
+   "R2": 0.5415168086064246,
+   "error_mediano": 27.053944281631573
+  },
+  "XGBoost": {
+   "MAE": 52.003596810346096,
+   "RMSE": 101.19128868538455,
+   "R2": 0.5514447273817759,
+   "error_mediano": 26.621666384263165
+  }
+ },
+ "importancias": {
+  "min_noches": 0.12634364870724507,
+  "capacidad": 0.12626935207075718,
+  "dist_centro_km": 0.08342201961806263,
+  "tipo": 0.08323308019587491,
+  "disponibilidad": 0.04834573341054991,
+  "lat": 0.0364666717796994,
+  "propiedad": 0.036417642214238335,
+  "resenas": 0.032887402592755056,
+  "anuncios_anfitrion": 0.031847019293434684,
+  "dormitorios": 0.03018112725624499
+ },
+ "n": 18689,
+ "recuento": {
+  "filas_totales": 23109,
+  "filas_utiles": 18689
+ },
+ "precio_medio": 185.61106586762267,
+ "precio_mediano": 150.67,
+ "por_tipo": {
+  "Entire home/apt": {
+   "count": 13493,
+   "median": 173.33,
+   "mean": 213.66
+  },
+  "Hotel room": {
+   "count": 29,
+   "median": 162.0,
+   "mean": 174.34
+  },
+  "Private room": {
+   "count": 5032,
+   "median": 74.0,
+   "mean": 114.25
+  },
+  "Shared room": {
+   "count": 135,
+   "median": 27.0,
+   "mean": 44.25
+  }
+ },
+ "por_distrito": {
+  "Embajadores": {
+   "count": 1926,
+   "median": 155.0,
+   "mean": 188.64
+  },
+  "Universidad": {
+   "count": 1543,
+   "median": 171.5,
+   "mean": 212.92
+  },
+  "Palacio": {
+   "count": 1403,
+   "median": 184.18,
+   "mean": 220.87
+  },
+  "Sol": {
+   "count": 1095,
+   "median": 203.0,
+   "mean": 238.7
+  },
+  "Justicia": {
+   "count": 951,
+   "median": 187.33,
+   "mean": 236.04
+  },
+  "Cortes": {
+   "count": 890,
+   "median": 203.0,
+   "mean": 257.46
+  },
+  "Cuatro Caminos": {
+   "count": 386,
+   "median": 132.25,
+   "mean": 146.99
+  },
+  "Trafalgar": {
+   "count": 358,
+   "median": 170.6,
+   "mean": 190.18
+  },
+  "Guindalera": {
+   "count": 331,
+   "median": 162.5,
+   "mean": 182.39
+  },
+  "Palos de Moguer": {
+   "count": 305,
+   "median": 156.75,
+   "mean": 181.75
+  }
+ }
+}
