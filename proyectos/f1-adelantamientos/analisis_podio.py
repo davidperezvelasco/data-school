@@ -89,6 +89,7 @@ def evaluar(df: pd.DataFrame) -> dict:
                                      colsample_bytree=0.9, random_state=SEMILLA, n_jobs=-1, eval_metric="logloss"),
     }
     columnas_logistica = ["parrilla", "temporada"]
+    probabilidades = {}
     for nombre, modelo in modelos.items():
         if nombre.startswith("Logística"):
             modelo.fit(X_tr[columnas_logistica], y_tr)
@@ -97,11 +98,20 @@ def evaluar(df: pd.DataFrame) -> dict:
             modelo.fit(X_tr, y_tr)
             p = modelo.predict_proba(X_te)[:, 1]
         resultados[nombre] = metricas(y_te, p)
-        if nombre == "XGBoost":
-            prob_xgb = p
+        probabilidades[nombre] = p
+
+    # Ablación: el mismo boosting con solo parrilla, para separar efecto de algoritmo y de variables.
+    ablacion = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.08, random_state=SEMILLA)
+    ablacion.fit(X_tr[["parrilla"]], y_tr)
+    p_ablacion = ablacion.predict_proba(X_te[["parrilla"]])[:, 1]
+    resultados["HistGradientBoosting (solo parrilla)"] = metricas(y_te, p_ablacion)
+    probabilidades["HistGradientBoosting (solo parrilla)"] = p_ablacion
+
+    ganador = min(resultados.items(), key=lambda kv: kv[1]["log_loss"])[0]
+    prob = probabilidades[ganador]
 
     # Calibración del ganador en 10 bandas y probabilidad observada por posición de parrilla.
-    test = test.assign(prob=prob_xgb)
+    test = test.assign(prob=prob)
     test["banda"] = pd.cut(test["prob"], bins=np.linspace(0, 1, 11), include_lowest=True)
     calib = test.groupby("banda", observed=True).agg(n=("podio", "size"), predicho=("prob", "mean"), observado=("podio", "mean"))
     por_parrilla = test.groupby("parrilla").agg(n=("podio", "size"), observado=("podio", "mean"), predicho=("prob", "mean"))
@@ -110,7 +120,9 @@ def evaluar(df: pd.DataFrame) -> dict:
     return {
         "corte": corte,
         "modelos": resultados,
-        "ganador": min(resultados.items(), key=lambda kv: kv[1]["log_loss"])[0],
+        "ganador": ganador,
+        "tasa_no_podio": float(1 - y_te.mean()),
+        "temporada_max": int(df["temporada"].max()),
         "calibracion": [
             {"banda": f"{b.left:.1f}-{b.right:.1f}", "n": int(r["n"]), "predicho": float(r["predicho"]), "observado": float(r["observado"])}
             for b, r in calib.iterrows()

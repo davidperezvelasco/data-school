@@ -69,7 +69,15 @@ def comparar_modelos(df: pd.DataFrame) -> dict:
     """Predecir el precio con el calendario: hora, día de la semana y mes. Nada de precios pasados."""
     y = df["precio_eur_mwh"].to_numpy()
     X = pd.get_dummies(df[["hora", "dia_semana", "mes"]].astype("category"), drop_first=False)
-    kf = KFold(n_splits=5, shuffle=True, random_state=SEMILLA)
+    # Corte temporal: dos meses para entrenar y el último mes para probar. Un reparto aleatorio
+    # dejaría horas del mismo día en los dos lados y prometería una precisión que no existe.
+    corte = df["fecha"].max() - pd.Timedelta(days=31)
+    tr_idx = (df["fecha"] <= corte).to_numpy()
+    te_idx = ~tr_idx
+    class _Corte:
+        def split(self, X, y=None, groups=None):
+            yield np.where(tr_idx)[0], np.where(te_idx)[0]
+    kf = _Corte()
 
     resultados = {}
     # Referencia: media por hora del entrenamiento.
@@ -101,7 +109,8 @@ def ahorro(df: pd.DataFrame) -> dict:
     """Tres reglas de desplazamiento, con la misma factura de partida."""
     # El 31 de marzo tiene 23 horas: se recorre cada día con las horas que existen de verdad.
     por_dia = {d: dict(zip(g["hora"], g["precio_eur_mwh"])) for d, g in df.groupby("fecha")}
-    dias = sorted(por_dia)
+    # Fuera el 1 de abril: el fichero trae una sola hora de ese día y no es un día de consumo.
+    dias = sorted(d for d, horas in por_dia.items() if len(horas) >= 20)
     base = 0.0
     mejor = 0.0
     realista = 0.0

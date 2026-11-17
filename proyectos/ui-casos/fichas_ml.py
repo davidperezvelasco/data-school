@@ -66,7 +66,7 @@ def svg_barras(datos: list[tuple[str, float]], unidad: str = "", alto: int = 250
 
 
 def svg_linea(puntos: list[tuple[str, float]], unidad: str = "", alto: int = 250, ancho: int = 720,
-              color: str = VERDE, titulo: str = "", cada: int = 1) -> str:
+              color: str = VERDE, titulo: str = "", cada: int = 1, valores: bool = True) -> str:
     maximo = max(v for _, v in puntos) or 1
     minimo = min(v for _, v in puntos)
     rango = (maximo - minimo) or 1
@@ -86,7 +86,8 @@ def svg_linea(puntos: list[tuple[str, float]], unidad: str = "", alto: int = 250
     for i, ((etiqueta, valor), (x, y)) in enumerate(zip(puntos, coords)):
         if i % cada == 0:
             partes.append(f'<circle cx="{_punto(x)}" cy="{_punto(y)}" r="2.6" fill="{color}" />')
-            partes.append(f'<text x="{_punto(x)}" y="{_punto(y - 8)}" class="svg-valor" text-anchor="middle">{dec(valor)}{unidad}</text>')
+            if valores:
+                partes.append(f'<text x="{_punto(x)}" y="{_punto(y - 8)}" class="svg-valor" text-anchor="middle">{dec(valor)}{unidad}</text>')
             partes.append(f'<text x="{_punto(x)}" y="{alto - margen_inf + 17}" class="svg-etiqueta" text-anchor="middle">{esc(etiqueta)}</text>')
     partes.append(f'<line x1="{margen_izq}" y1="{alto - margen_inf}" x2="{ancho - 10}" y2="{alto - margen_inf}" stroke="{GRIS}" stroke-width="1" />')
     partes.append("</svg>")

@@ -308,8 +308,13 @@ def cambios_entrenador(partidos: list[dict], tecnicos: list[dict]) -> tuple[list
     for p in partidos:
         fecha = date.fromisoformat(p["fecha"][:10])
         def cambio(equipo: str) -> float:
+            # Solo cuentan los cambios ya ocurridos antes del partido. Antes se miraba el último
+            # cambio de toda la temporada, que puede ser posterior: eso era fuga de información.
             fechas = por_equipo.get((p["temporada"], equipo), [])
-            return 1.0 if len(fechas) > 1 and (fecha - date.fromisoformat(fechas[-1])).days <= 30 else 0.0
+            anteriores = [f for f in fechas if date.fromisoformat(f) <= fecha]
+            if len(fechas) < 2 or not anteriores:
+                return 0.0
+            return 1.0 if (fecha - date.fromisoformat(anteriores[-1])).days <= 30 else 0.0
         local.append(cambio(p["local_id"]))
         visitante.append(cambio(p["visitante_id"]))
     return local, visitante
