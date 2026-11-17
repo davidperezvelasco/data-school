@@ -31,14 +31,43 @@
      "acierto": 0.5953
     },
     "poisson": {
-     "log_loss": 0.9087,
-     "brier": 0.5325,
-     "acierto": 0.5894
+     "log_loss": 0.9127,
+     "brier": 0.5347,
+     "acierto": 0.5867
     },
     "dixon_coles": {
-     "log_loss": 0.9102,
-     "brier": 0.5331,
-     "acierto": 0.5888
+     "log_loss": 0.915,
+     "brier": 0.5358,
+     "acierto": 0.5859
+    }
+   },
+   "por_clase": {
+    "local": {
+     "precision": 0.612,
+     "recall": 0.82,
+     "f1": 0.701,
+     "soporte": 1823,
+     "tp": 1494,
+     "fp": 948,
+     "fn": 329
+    },
+    "empate": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "soporte": 642,
+     "tp": 0,
+     "fp": 0,
+     "fn": 642
+    },
+    "visitante": {
+     "precision": 0.564,
+     "recall": 0.574,
+     "f1": 0.569,
+     "soporte": 1256,
+     "tp": 721,
+     "fp": 558,
+     "fn": 535
     }
    }
   },
@@ -67,14 +96,43 @@
      "acierto": 0.5895
     },
     "poisson": {
-     "log_loss": 0.9232,
-     "brier": 0.5413,
-     "acierto": 0.5819
+     "log_loss": 0.9213,
+     "brier": 0.5399,
+     "acierto": 0.5832
     },
     "dixon_coles": {
-     "log_loss": 0.9257,
-     "brier": 0.5421,
-     "acierto": 0.5811
+     "log_loss": 0.9237,
+     "brier": 0.5406,
+     "acierto": 0.5815
+    }
+   },
+   "por_clase": {
+    "local": {
+     "precision": 0.612,
+     "recall": 0.795,
+     "f1": 0.692,
+     "soporte": 2414,
+     "tp": 1919,
+     "fp": 1216,
+     "fn": 495
+    },
+    "empate": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "soporte": 838,
+     "tp": 0,
+     "fp": 0,
+     "fn": 838
+    },
+    "visitante": {
+     "precision": 0.549,
+     "recall": 0.588,
+     "f1": 0.568,
+     "soporte": 1618,
+     "tp": 952,
+     "fp": 783,
+     "fn": 666
     }
    }
   },
@@ -103,14 +161,43 @@
      "acierto": 0.6067
     },
     "poisson": {
-     "log_loss": 0.9067,
-     "brier": 0.5296,
-     "acierto": 0.5964
+     "log_loss": 0.9073,
+     "brier": 0.5295,
+     "acierto": 0.5959
     },
     "dixon_coles": {
-     "log_loss": 0.9076,
-     "brier": 0.53,
-     "acierto": 0.5953
+     "log_loss": 0.9085,
+     "brier": 0.5302,
+     "acierto": 0.5961
+    }
+   },
+   "por_clase": {
+    "local": {
+     "precision": 0.621,
+     "recall": 0.824,
+     "f1": 0.708,
+     "soporte": 1830,
+     "tp": 1508,
+     "fp": 922,
+     "fn": 322
+    },
+    "empate": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "soporte": 593,
+     "tp": 0,
+     "fp": 0,
+     "fn": 593
+    },
+    "visitante": {
+     "precision": 0.58,
+     "recall": 0.577,
+     "f1": 0.578,
+     "soporte": 1264,
+     "tp": 729,
+     "fp": 528,
+     "fn": 535
     }
    }
   },
@@ -139,14 +226,43 @@
      "acierto": 0.5607
     },
     "poisson": {
-     "log_loss": 0.9893,
-     "brier": 0.5834,
-     "acierto": 0.5357
+     "log_loss": 0.9726,
+     "brier": 0.5781,
+     "acierto": 0.5071
     },
     "dixon_coles": {
-     "log_loss": 0.9918,
-     "brier": 0.5849,
-     "acierto": 0.5286
+     "log_loss": 0.9802,
+     "brier": 0.5826,
+     "acierto": 0.4964
+    }
+   },
+   "por_clase": {
+    "local": {
+     "precision": 0.558,
+     "recall": 0.892,
+     "f1": 0.686,
+     "soporte": 130,
+     "tp": 116,
+     "fp": 92,
+     "fn": 14
+    },
+    "empate": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "soporte": 60,
+     "tp": 0,
+     "fp": 0,
+     "fn": 60
+    },
+    "visitante": {
+     "precision": 0.569,
+     "recall": 0.456,
+     "f1": 0.506,
+     "soporte": 90,
+     "tp": 41,
+     "fp": 31,
+     "fn": 49
     }
    }
   }
@@ -168,14 +284,14 @@
    "acierto": 0.5656
   },
   "poisson": {
-   "log_loss": 0.9155,
+   "log_loss": 0.9158,
    "brier": 0.5362,
-   "acierto": 0.5873
+   "acierto": 0.5863
   },
   "dixon_coles": {
-   "log_loss": 0.9173,
-   "brier": 0.5368,
-   "acierto": 0.5864
+   "log_loss": 0.9179,
+   "brier": 0.5371,
+   "acierto": 0.5852
   },
   "ml": {
    "log_loss": 0.8978,
@@ -189,6 +305,23 @@
   -0.0719,
   -0.0463
  ],
+ "por_clase_agregado": {
+  "local": {
+   "precision": 0.613,
+   "recall": 0.813,
+   "soporte": 6197
+  },
+  "empate": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "soporte": 2133
+  },
+  "visitante": {
+   "precision": 0.563,
+   "recall": 0.578,
+   "soporte": 4228
+  }
+ },
  "calibracion_ml": [
   {
    "bin": "0.0-0.1",

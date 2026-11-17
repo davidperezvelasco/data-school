@@ -197,18 +197,21 @@ def main() -> int:
         for p in partidos:
             if p["temporada"] == T:
                 grupos_temporada[p["grupo"]].append(p)
+        # Poisson y Dixon-Coles por FECHA, no por jornada: un aplazado jugado después no puede
+        # entrar en el ajuste de un partido anterior. Se reajusta cada 21 días con lo ya jugado.
+        from datetime import date as _date
         prob_poisson, prob_dc = {}, {}
         for grupo, filas in grupos_temporada.items():
             equipos_grupo = sorted({p["local_id"] for p in filas} | {p["visitante_id"] for p in filas})
             ajuste = dc = None
-            jornada_ajuste = -99
-            for jornada in sorted({p["jornada"] for p in filas}):
-                historial = [p for p in filas if p["jornada"] < jornada]
-                if jornada - jornada_ajuste >= 3 and len(historial) >= 20:
+            fecha_ajuste = None
+            for fecha in sorted({p["fecha"][:10] for p in filas}):
+                historial = [p for p in filas if p["fecha"][:10] < fecha]
+                if len(historial) >= 20 and (fecha_ajuste is None or (_date.fromisoformat(fecha) - _date.fromisoformat(fecha_ajuste)).days >= 21):
                     ajuste = M.ajustar_poisson(historial, equipos_grupo)
                     dc = M.ajustar_poisson(historial, equipos_grupo, dc=True)
-                    jornada_ajuste = jornada
-                for p in [x for x in filas if x["jornada"] == jornada]:
+                    fecha_ajuste = fecha
+                for p in [x for x in filas if x["fecha"][:10] == fecha]:
                     if ajuste is not None:
                         prob_poisson[p["partido"]] = M.predecir_poisson(ajuste, p["local_id"], p["visitante_id"])
                         prob_dc[p["partido"]] = M.predecir_poisson(dc, p["local_id"], p["visitante_id"])
@@ -236,8 +239,22 @@ def main() -> int:
                         "brier": round(M.brier(v, y_pru.tolist()), 4),
                         "acierto": round(M.acierto(v, y_pru.tolist()), 4)}
                     for k, v in prob.items()}
+
+        # Por clase: el acierto global esconde que los empates son minoría.
+        pred_ml = [max(range(3), key=lambda j: fila[j]) for fila in prob["ml"]]
+        por_clase = {}
+        for clase, nombre in enumerate(("local", "empate", "visitante")):
+            tp = sum(1 for p, r in zip(pred_ml, y_pru) if p == clase and r == clase)
+            fp = sum(1 for p, r in zip(pred_ml, y_pru) if p == clase and r != clase)
+            fn = sum(1 for p, r in zip(pred_ml, y_pru) if p != clase and r == clase)
+            precision = tp / (tp + fp) if tp + fp else 0.0
+            recall = tp / (tp + fn) if tp + fn else 0.0
+            por_clase[nombre] = {"precision": round(precision, 3), "recall": round(recall, 3),
+                                 "f1": round(2 * precision * recall / (precision + recall), 3) if precision + recall else 0.0,
+                                 "soporte": int((y_pru == clase).sum()),
+                                 "tp": int(tp), "fp": int(fp), "fn": int(fn)}
         resultados[T] = {
-            "partidos": len(prueba), "semivida_elegida": mejor_semivida,
+            "partidos": len(prueba), "semivida_elegida": mejor_semivida, "por_clase": por_clase,
             "error_validacion": round(mejor_error, 4) if mejor_error else None,
             "metricas": metricas,
             "probabilidades_ml": prob["ml"],
@@ -272,11 +289,21 @@ def main() -> int:
     salida = {
         "prueba": PRUEBA, "cascada": {T: {"partidos": r["partidos"],
                                           "semivida": r["semivida_elegida"],
-                                          "metricas": r["metricas"]} for T, r in resultados.items()},
+                                          "metricas": r["metricas"],
+                                          "por_clase": r["por_clase"]} for T, r in resultados.items()},
         "agregado": agregado,
         "mejor_base": base,
         "mejora_vs_base_pct": round(100 * (1 - agregado["ml"]["log_loss"] / agregado[base]["log_loss"]), 2),
         "intervalo_diferencia_ml_base": [round(intervalo[0], 4), round(intervalo[1], 4)],
+        "por_clase_agregado": {
+            nombre: {
+                "precision": round(sum(r["por_clase"][nombre]["tp"] for r in resultados.values()) /
+                                   max(1, sum(r["por_clase"][nombre]["tp"] + r["por_clase"][nombre]["fp"] for r in resultados.values())), 3),
+                "recall": round(sum(r["por_clase"][nombre]["tp"] for r in resultados.values()) /
+                                max(1, sum(r["por_clase"][nombre]["tp"] + r["por_clase"][nombre]["fn"] for r in resultados.values())), 3),
+                "soporte": int(sum(r["por_clase"][nombre]["soporte"] for r in resultados.values())),
+            } for nombre in ("local", "empate", "visitante")
+        },
         "calibracion_ml": M.calibracion([p for r in resultados.values() for p in r["probabilidades_ml"]],
                                         [y for r in resultados.values() for y in r["reales"]], clase=0),
     }

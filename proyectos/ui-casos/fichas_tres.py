@@ -43,11 +43,45 @@ def svg_doble(puntos: list[tuple[str, float, float]], titulo: str, etiquetas=("o
     return "".join(partes)
 
 
+def svg_mapa(matriz: dict, titulo: str) -> str:
+    """Mapa de calor día × hora: 7 filas y 24 columnas, sin ejes numéricos."""
+    dias = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+    valores = [v for fila in matriz.values() for v in fila.values()]
+    minimo, maximo = min(valores), max(valores)
+    ancho, alto = 720, 230
+    izq, arriba, celda_w, celda_h = 46, 40, (ancho - 60) / 24, (alto - 70) / 7
+
+    def color(v):
+        t = (v - minimo) / (maximo - minimo or 1)
+        r = int(240 - t * 150)
+        g = int(238 - t * 150)
+        b = int(230 - t * 90)
+        return f"rgb({r},{g},{b})"
+
+    partes = [f'<svg viewBox="0 0 {ancho} {alto}" role="img" aria-label="{esc(titulo)}" class="grafico">',
+              f'<text x="{izq}" y="17" class="svg-titulo">{esc(titulo)}</text>']
+    for fila, dia in enumerate(dias):
+        y = arriba + fila * celda_h
+        partes.append(f'<text x="{izq - 8}" y="{y + celda_h * 0.7:.1f}" class="svg-etiqueta" text-anchor="end">{dia}</text>')
+        for h in range(24):
+            v = matriz.get(str(fila), {}).get(str(h)) or matriz.get(fila, {}).get(h)
+            if v is None:
+                continue
+            x = izq + h * celda_w
+            partes.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{celda_w + .4:.1f}" height="{celda_h + .4:.1f}" fill="{color(v)}" />')
+    for h in range(0, 24, 4):
+        x = izq + h * celda_w + celda_w / 2
+        partes.append(f'<text x="{x:.1f}" y="{alto - 26}" class="svg-mapa" text-anchor="middle">{h}h</text>')
+    partes.append("</svg>")
+    return "".join(partes)
+
+
 def finanzas() -> str:
     d = json.loads((RAIZ / "proyectos/finanzas/data/resultados.json").read_text(encoding="utf-8"))
     c, m, a, p = d["control"], d["modelos"], d["ahorro"], d["perfiles"]
     perfil = [(f"{h}h", v) for h, v in sorted(p["por_hora"].items())]
     grafico_horas = svg_linea(perfil, unidad=" €", titulo="Precio medio por hora del día (€/MWh)", cada=3, valores=False)
+    mapa = svg_mapa(p["por_dia_hora"], "Precio medio por día de la semana y hora (€/MWh)")
     mejor = min(((k, v["MAE"]) for k, v in m.items() if isinstance(v, dict)), key=lambda kv: kv[1])
     ahorro_barras = svg_barras([("Consumo uniforme", a["factura_plana_eur"]),
                                 ("Todo a la hora barata", a["todo_a_la_hora_mas_barata_eur"]),
@@ -59,7 +93,7 @@ def finanzas() -> str:
       <div class="kpi"><strong>{num(c['filas'])}</strong><span>precios horarios del trimestre</span></div>
       <div class="kpi"><strong>{dec(c['precio_medio'], 1)} €</strong><span>precio medio por MWh</span></div>
       <div class="kpi"><strong>{dec(c['precio_max'] - c['precio_min'], 0)} €</strong><span>entre la hora más cara y la más barata</span></div>
-      <div class="kpi"><strong>{dec(a['ahorro_realista_pct'], 0)} %</strong><span>sobre los 2 kWh que se mueven</span></div>
+      <div class="kpi"><strong>{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 0)} %</strong><span>de ahorro sobre la factura con la regla realista</span></div>
     </div>"""
 
     codigo = (RAIZ / "proyectos/finanzas/analisis.py").read_text(encoding="utf-8")
@@ -69,6 +103,9 @@ def finanzas() -> str:
 
     cuerpo = f"""
 {kpis}
+{mapa}
+<p class="nota">El fin de semana se paga distinto que el martes a la misma hora. El mapa enseña lo que
+una media por hora esconde.</p>
 {grafico_horas}
 <p class="nota">El precio se hunde de madrugada y sube a las 20:00. La diferencia entre la hora más
 barata y la más cara del trimestre es de {dec(c['precio_max'] - c['precio_min'], 0)} €/MWh; la
@@ -77,14 +114,14 @@ desviación típica, {dec(m['desviacion_precio'], 1)} €.</p>
 <section>
 <h2>1 · La pregunta y la respuesta corta</h2>
 <p>¿Cuánto se ahorra de verdad moviendo el consumo a las horas baratas? Con 9 kWh al día repartidos
-por igual, el trimestre cuesta <strong>{dec(a['factura_plana_eur'], 2)} €</strong>; llevarlo todo a la
-hora más barata de cada día costaría <strong>{dec(a['todo_a_la_hora_mas_barata_eur'], 2)} €</strong>, un
-{dec(a['ahorro_teorico_pct'], 1)} % menos. Mover 2 kWh diarios del pico a la hora barata deja el coste en
-<strong>{dec(a['regla_2kwh_al_pico_eur'], 2)} €</strong> frente a {dec(a['mismo_consumo_al_pico_eur'], 2)} €
-si esos 2 kWh siguen a las 20:00: <strong>{dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} €</strong>
-menos al trimestre, un {dec(a['ahorro_realista_pct'], 1)} % sobre esa parte y un
-{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % sobre
-el total.</p>
+como en una casa (picos al mediodía y a la noche), el trimestre cuesta
+<strong>{dec(a['factura_plana_eur'], 2)} €</strong>; llevarlo todo a la hora más barata costaría
+<strong>{dec(a['todo_a_la_hora_mas_barata_eur'], 2)} €</strong>, un {dec(a['ahorro_teorico_pct'], 1)} %
+menos. Mover 2 kWh diarios de la tarde-noche a la hora barata deja el coste en
+<strong>{dec(a['regla_2kwh_al_pico_eur'], 2)} €</strong>: {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} €
+menos al trimestre, un {dec(a['ahorro_realista_pct'], 1)} % de esos 2 kWh y un
+{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % de la
+factura completa.</p>
 </section>
 
 <section>
@@ -98,8 +135,11 @@ por el cambio de horario: ese día, recorrer el día con 24 horas inventa una qu
 
 <section>
 <h2>3 · Tres decisiones</h2>
-<div class="decision"><p><strong>Dos denominadores, dichos a la vez.</strong> El ahorro de la regla
-realista es un {dec(a['ahorro_realista_pct'], 1)} % sobre los 2 kWh que se mueven y un
+<div class="decision"><p><strong>Perfil de consumo, no consumo plano.</strong> Repartir 9 kWh por igual
+entre 24 horas no es una casa: el perfil con picos cambia la factura de partida de 91,85 a
+{dec(a['factura_plana_eur'], 2)} € y hace que el ahorro se mida sobre lo que de verdad se paga.</p></div>
+<div class="decision"><p><strong>Dos denominadores, dichos a la vez.</strong> La regla ahorra
+{dec(a['ahorro_realista_pct'], 1)} % sobre los 2 kWh que se mueven y
 {dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % sobre la
 factura completa. Publicar solo el primero infla la promesa.</p></div>
 <div class="decision"><p><strong>Añadir una regla realista.</strong> Mover 2 kWh diarios (una lavadora y
@@ -158,7 +198,7 @@ indexada solo tiene sentido si se puede desplazar consumo; si no, se paga el pre
 </section>
 """
     return pagina("¿Cuánto ahorra mover el consumo de la luz?",
-                  f"Con 9 kWh al día repartidos por igual, el trimestre cuesta {dec(a['factura_plana_eur'], 2)} €. Mover 2 kWh diarios del "
+                  f"Con 9 kWh al día y un perfil de casa, el trimestre cuesta {dec(a['factura_plana_eur'], 2)} €. Mover 2 kWh diarios del "
                   f"pico a la hora barata ahorra {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € "
                   f"({dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % de la factura); "
                   f"el {dec(a['ahorro_teorico_pct'], 0)} % teórico exige mover los 9 kWh.",
@@ -342,9 +382,12 @@ decaimiento» en las cuatro, y se publica así.</p>
 
 <section>
 <h2>6 · Dónde falla</h2>
-<p>Los empates son el agujero: son menos frecuentes y el modelo los reparte entre local y visitante. En
-los partidos con debutantes sin historial, el prior manda y la predicción se acerca a la media. Y la
-temporada 2026-27 está en curso: se prueba con aviso y pocos partidos.</p>
+{tabla(["clase", "precisión", "recall", "partidos"], [[esc(k), dec(v['precision'], 2), dec(v['recall'], 2), num(v['soporte'])] for k, v in d.get('por_clase_agregado', {}).items()], "aciertos por clase del modelo ganador", numericas={1, 2, 3})}
+<p>El agujero son los empates: el modelo <strong>no predice ni uno</strong> como clase ganadora
+(precisión 0,00), porque reparte esa probabilidad entre local y visitante. Acierta el local el
+{dec(d['por_clase_agregado']['local']['recall'] * 100, 0)} % de las veces y el visitante el
+{dec(d['por_clase_agregado']['visitante']['recall'] * 100, 0)} %. El log loss castiga esa cobardía menos
+que equivocarse con confianza, pero para un panel de apuestas el empate es justo lo que se quiere ver.</p>
 </section>
 
 <section>

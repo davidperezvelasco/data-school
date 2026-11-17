@@ -26,8 +26,14 @@ DATOS = RAIZ / "data"
 SALIDA = DATOS / "resultados.json"
 SEMILLA = 20261117
 
-# Consumo doméstico de referencia: 270 kWh al mes ≈ 9 kWh al día ≈ 0,375 kW de media.
+# Consumo doméstico de referencia: 270 kWh al mes ≈ 9 kWh al día.
 CONSUMO_DIA_KWH = 9.0
+# Perfil horario de una vivienda (pesos relativos, no medidos): poco de madrugada, picos al
+# mediodía y a la noche. Se usa para no suponer que el consumo es plano, que era el supuesto
+# anterior y el que hacía que mover 2 kWh pareciera un 18 % del total.
+PESOS_HORA = {0: .55, 1: .45, 2: .4, 3: .4, 4: .45, 5: .55, 6: .8, 7: 1.2, 8: 1.35, 9: 1.2,
+              10: 1.0, 11: .95, 12: 1.1, 13: 1.25, 14: 1.2, 15: 1.0, 16: .95, 17: 1.05,
+              18: 1.2, 19: 1.45, 20: 1.6, 21: 1.55, 22: 1.25, 23: .85}
 
 
 def cargar() -> tuple[pd.DataFrame, dict]:
@@ -57,7 +63,9 @@ def perfiles(df: pd.DataFrame) -> dict:
     por_hora = df.groupby("hora")["precio_eur_mwh"].mean().round(2)
     por_hora_finde = df[df["es_finde"] == 1].groupby("hora")["precio_eur_mwh"].mean().round(2)
     por_hora_laborable = df[df["es_finde"] == 0].groupby("hora")["precio_eur_mwh"].mean().round(2)
+    matriz = df.pivot_table(index="dia_semana", columns="hora", values="precio_eur_mwh", aggfunc="mean")
     return {
+        "por_dia_hora": {int(d): {int(h): float(matriz.loc[d, h]) for h in matriz.columns if not pd.isna(matriz.loc[d, h])} for d in matriz.index},
         "por_hora": {int(k): float(v) for k, v in por_hora.items()},
         "por_hora_finde": {int(k): float(v) for k, v in por_hora_finde.items()},
         "por_hora_laborable": {int(k): float(v) for k, v in por_hora_laborable.items()},
@@ -111,27 +119,38 @@ def ahorro(df: pd.DataFrame) -> dict:
     por_dia = {d: dict(zip(g["hora"], g["precio_eur_mwh"])) for d, g in df.groupby("fecha")}
     # Fuera el 1 de abril: el fichero trae una sola hora de ese día y no es un día de consumo.
     dias = sorted(d for d, horas in por_dia.items() if len(horas) >= 20)
-    base = 0.0
-    mejor = 0.0
-    realista = 0.0
-    hora_barata = 0.0
+    base = mejor = realista = hora_barata = 0.0
     for d in dias:
         precios = por_dia[d]
         horas = list(precios)
+        pesos = {h: PESOS_HORA.get(h, 1.0) for h in horas}
+        suma_pesos = sum(pesos.values())
+        consumo = {h: CONSUMO_DIA_KWH * pesos[h] / suma_pesos for h in horas}
         barata = min(precios, key=precios.get)
-        media_dia = sum(precios.values()) / len(horas)
-        base += CONSUMO_DIA_KWH * media_dia / 1000
+
+        coste_perfil = sum(consumo[h] * precios[h] for h in horas) / 1000
+        base += coste_perfil
         mejor += CONSUMO_DIA_KWH * precios[barata] / 1000
 
-        # Regla realista: mover 2 kWh del pico (20:00 si existe) a la hora más barata del día.
-        pico = 20 if 20 in precios else max(precios, key=precios.get)
+        # Regla realista: se quitan 2 kWh de las horas caras de la tarde-noche (19-22) y se
+        # llevan a la hora más barata del día, manteniendo el total diario.
+        pico_horas = [h for h in (20, 21, 19, 22) if h in precios] or [max(precios, key=precios.get)]
         mover = min(2.0, CONSUMO_DIA_KWH)
-        coste = (CONSUMO_DIA_KWH - mover) * media_dia + mover * precios[barata]
-        coste_pico = (CONSUMO_DIA_KWH - mover) * media_dia + mover * precios[pico]
-        realista += coste / 1000
-        hora_barata += coste_pico / 1000
+        retirado, restante = 0.0, mover
+        coste_retirado = 0.0
+        for h in pico_horas:
+            toma = min(consumo[h], restante)
+            coste_retirado += toma * precios[h]
+            retirado += toma
+            restante -= toma
+            if restante <= 0:
+                break
+        coste_regla = coste_perfil - coste_retirado / 1000 + retirado * precios[barata] / 1000
+        realista += coste_regla
+        hora_barata += coste_perfil - coste_retirado / 1000 + retirado * precios[pico_horas[0]] / 1000
     return {
         "consumo_dia_kwh": CONSUMO_DIA_KWH,
+        "perfil": "vivienda con picos al mediodía y a la noche (pesos relativos)",
         "factura_plana_eur": round(base, 2),
         "todo_a_la_hora_mas_barata_eur": round(mejor, 2),
         "ahorro_teorico_pct": round((base - mejor) / base * 100, 1),
