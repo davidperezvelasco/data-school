@@ -98,8 +98,8 @@ def finanzas() -> str:
 
     codigo = (RAIZ / "proyectos/finanzas/analisis.py").read_text(encoding="utf-8")
     from fichas_ml import recorte
-    snippet_ahorro = recorte(codigo, "por_dia = {d: dict(zip(g[\"hora\"]", "hora_barata += coste_pico / 1000")
-    snippet_modelo = recorte(codigo, "y = df[\"precio_eur_mwh\"].to_numpy()", "resultados[nombre] = {\"MAE\": float(mean_absolute_error(y, pred))}")
+    snippet_ahorro = recorte(codigo, "por_dia = {d: dict(zip(g[\"hora\"]", "hora_barata += coste_perfil - coste_retirado / 1000 + retirado * precios[pico_horas[0]] / 1000")
+    snippet_modelo = recorte(codigo, "y = df[\"precio_eur_mwh\"].to_numpy()", "resultados[nombre] = {\"MAE\": float(mean_absolute_error(y[te_idx], pred))}")
 
     cuerpo = f"""
 {kpis}
@@ -119,22 +119,22 @@ como en una casa (picos al mediodía y a la noche), el coste simulado del trimes
 <strong>{dec(a['todo_a_la_hora_mas_barata_eur'], 2)} €</strong>, un {dec(a['ahorro_teorico_pct'], 1)} %
 menos. Mover 2 kWh diarios de la tarde-noche a la hora barata deja el coste en
 <strong>{dec(a['regla_2kwh_al_pico_eur'], 2)} €</strong>: <strong>{dec(a['ahorro_vs_perfil_eur'], 2)} €</strong>
-menos al trimestre, un {dec(a['ahorro_vs_perfil_pct'], 1)} % del coste simulado. Esos 2 kWh, si se quedan
-a las 20:00, cuestan {dec(a['coste_2kwh_pico_eur'], 2)} € más que en la hora barata: el
-{dec(a['ahorro_realista_pct'], 1)} % se refiere a esa diferencia, no a la factura entera.</p>
+menos al trimestre, un {dec(a['ahorro_vs_perfil_pct'], 1)} % del coste simulado. El {dec(a['ahorro_realista_pct'], 1)} % es sobre el
+coste total del escenario con esos 2 kWh a las 20:00 ({dec(a['mismo_consumo_al_pico_eur'], 2)} €), no sobre la
+factura entera.</p>
 </section>
 
 <section>
 <h2>2 · Los datos</h2>
-<p>Precios horarios del PVPC del primer trimestre de 2024: <strong>{num(c['filas'])}</strong> filas,
-<strong>{c['dias']}</strong> días, sin duplicados. El {', '.join(c['dias_de_23_horas'])} tiene 23 horas
+<p>Precios horarios del PVPC del primer trimestre de 2024: <strong>{num(c['filas'])}</strong> filas de 91 días de enero a marzo más la hora 0 del 1 de abril que cierra
+el trimestre, sin duplicados. El {', '.join(c['dias_de_23_horas'])} tiene 23 horas
 por el cambio de horario: ese día, recorrer el día con 24 horas inventa una que no existe. Media
 {dec(c['precio_medio'], 2)} €/MWh, mediana {dec(c['precio_mediano'], 2)}, mínimo
 {dec(c['precio_min'], 2)} y máximo {dec(c['precio_max'], 2)}.</p>
 </section>
 
 <section>
-<h2>3 · Cuatro decisiones</h2>
+<h2>3 · Cinco decisiones</h2>
 <div class="decision"><p><strong>Perfil de consumo, no consumo plano.</strong> Repartir 9 kWh por igual
 entre 24 horas no es una casa: el perfil con picos cambia la factura de partida de 91,85 a
 {dec(a['factura_plana_eur'], 2)} € y hace que el ahorro se mida sobre lo que de verdad se paga.</p></div>
@@ -146,7 +146,7 @@ infla la promesa.</p></div>
 marzo, no en las filas con las que se entrenó. Con el reparto anterior, las filas de entrenamiento entraban
 en la media con predicción cero y las cifras no significaban nada.</p></div>
 <div class="decision"><p><strong>Añadir una regla realista.</strong> Mover 2 kWh diarios (una lavadora y
-un lavavajillas) es lo que una casa puede hacer sin cambiar de vida; el 34,9 % teórico exige mover los
+un lavavajillas) es lo que una casa puede hacer sin cambiar de vida; el 39,4 % teórico exige mover los
 9 kWh.</p></div>
 <div class="decision"><p><strong>Predecir con corte temporal.</strong> Dos meses para entrenar y el último
 para probar. Un reparto aleatorio dejaría horas del mismo día a los dos lados y daría una precisión que no
@@ -169,7 +169,9 @@ medio, no lo predice.</p>
 {ahorro_barras}
 <p>La regla realista cuesta {dec(a['regla_2kwh_al_pico_eur'], 2)} € frente a
 {dec(a['mismo_consumo_al_pico_eur'], 2)} € si esos 2 kWh se quedan a las 20:00: {dec(a['ahorro_realista_pct'], 1)} %
-menos. En euros, unos {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € al trimestre.</p>
+menos, {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € al trimestre. Frente al perfil
+doméstico ({dec(a['factura_plana_eur'], 2)} €), el ahorro es {dec(a['ahorro_vs_perfil_eur'], 2)} €,
+{dec(a['ahorro_vs_perfil_pct'], 1)} %.</p>
 </section>
 
 <section>
@@ -202,10 +204,9 @@ puede desplazar consumo; si no, se paga el precio medio.</p>
 </section>
 """
     return pagina("¿Cuánto ahorra mover el consumo de la luz?",
-                  f"Con 9 kWh al día y un perfil de casa, el trimestre cuesta {dec(a['factura_plana_eur'], 2)} €. Mover 2 kWh diarios del "
-                  f"pico a la hora barata ahorra {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € "
-                  f"({dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % de la factura); "
-                  f"el {dec(a['ahorro_teorico_pct'], 0)} % teórico exige mover los 9 kWh.",
+                  f"Con 9 kWh al día y un perfil de casa, el coste simulado del trimestre es {dec(a['factura_plana_eur'], 2)} €. Mover 2 kWh "
+                  f"diarios del pico a la hora barata ahorra {dec(a['ahorro_vs_perfil_eur'], 2)} € "
+                  f"({dec(a['ahorro_vs_perfil_pct'], 1)} %); el {dec(a['ahorro_teorico_pct'], 0)} % teórico exige mover los 9 kWh.",
                   cuerpo, "finanzas")
 
 
@@ -216,7 +217,8 @@ def f1() -> str:
     por_parrilla = d["por_parrilla"]
     puntos = [(str(r["parrilla"]), r["observado"], r["predicho"]) for r in por_parrilla]
     grafico = svg_doble(puntos, "Podio por posición de salida: lo que pasa y lo que dice el modelo", ("observado", "probabilidad media"))
-    comparacion = svg_barras([(k.replace("HistGradientBoosting", "HistGB"), v["log_loss"]) for k, v in m.items()], titulo="Log loss (4 decimales): menor es mejor", color=VERDE)
+    comparacion = svg_barras([(k.replace("HistGradientBoosting", "HistGB"), v["log_loss"]) for k, v in m.items()],
+                             titulo="Log loss: menor es mejor", color=VERDE, decimales=4)
 
     kpis = f"""<div class="kpis">
       <div class="kpi"><strong>{num(c['filas_totales'])}</strong><span>filas piloto-carrera</span></div>
@@ -232,7 +234,7 @@ def f1() -> str:
     banda = [b for b in d["calibracion"] if b["n"] > 0]
     import re as _re
     elegida = next((b for b in banda if float(_re.findall(r"-?\d+\.\d+", b["banda"])[0]) >= 0.5), banda[-1])
-    calib_txt = f"en la banda {elegida['banda']} predice {dec(elegida['predicho'], 2)} y ocurre {dec(elegida['observado'], 2)}"
+    calib_txt = f"en la banda {elegida['banda'].replace('.', ',')} predice {dec(elegida['predicho'], 2)} y ocurre {dec(elegida['observado'], 2)}"
     codigo = (RAIZ / "proyectos/f1-adelantamientos/analisis_podio.py").read_text(encoding="utf-8")
     from fichas_ml import recorte
     snippet = recorte(codigo, "corte = 2014", 'resultados["Frecuencia por bloque"] = metricas(y_te, pred)')
@@ -262,7 +264,7 @@ pequeña. Añadir circuito, escudería y época empeora el log loss
 </section>
 
 <section>
-<h2>3 · Cuatro decisiones</h2>
+<h2>3 · Tres decisiones</h2>
 <div class="decision"><p><strong>Cortar por temporada, no al azar.</strong> Se entrena hasta 2013 y se
 prueba desde 2014: el modelo no ve el futuro y la prueba cae en la era híbrida, con menos abandonos.</p></div>
 <div class="decision"><p><strong>Incluir escudería y circuito.</strong> Son información previa a la
@@ -365,7 +367,7 @@ de la temporada anterior.</p>
 </section>
 
 <section>
-<h2>3 · Cuatro decisiones</h2>
+<h2>3 · Tres decisiones</h2>
 <div class="decision"><p><strong>Validación en cascada.</strong> Para cada temporada se elige la semivida
 con la anterior, se reentrena con todo lo previo y se prueba una sola vez. Nada de mirar la temporada de
 examen para elegir hiperparámetros.</p></div>

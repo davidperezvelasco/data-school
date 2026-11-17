@@ -45,7 +45,7 @@ def _punto(v: float) -> str:
 
 
 def svg_barras(datos: list[tuple[str, float]], unidad: str = "", alto: int = 250, ancho: int = 720,
-               color: str = AZUL, titulo: str = "") -> str:
+               color: str = AZUL, titulo: str = "", decimales: int = 2) -> str:
     maximo = max(v for _, v in datos) or 1
     margen_izq, margen_sup, margen_inf = 58, (48 if titulo else 24), 52
     ancho_barra = (ancho - margen_izq - 20) / len(datos)
@@ -58,7 +58,7 @@ def svg_barras(datos: list[tuple[str, float]], unidad: str = "", alto: int = 250
         altura = max(2.0, alto_util * valor / maximo)
         y = alto - margen_inf - altura
         partes.append(f'<rect x="{_punto(x)}" y="{_punto(y)}" width="{_punto(ancho_barra * 0.7)}" height="{_punto(altura)}" fill="{color}" rx="2" />')
-        partes.append(f'<text x="{_punto(x + ancho_barra * 0.35)}" y="{_punto(y - 6)}" class="svg-valor" text-anchor="middle">{dec(valor)}{unidad}</text>')
+        partes.append(f'<text x="{_punto(x + ancho_barra * 0.35)}" y="{_punto(y - 6)}" class="svg-valor" text-anchor="middle">{dec(valor, decimales)}{unidad}</text>')
         partes.append(f'<text x="{_punto(x + ancho_barra * 0.35)}" y="{alto - margen_inf + 17}" class="svg-etiqueta" text-anchor="middle">{esc(etiqueta)}</text>')
     partes.append(f'<line x1="{margen_izq}" y1="{alto - margen_inf}" x2="{ancho - 10}" y2="{alto - margen_inf}" stroke="{GRIS}" stroke-width="1" />')
     partes.append("</svg>")
@@ -121,7 +121,12 @@ def svg_mapa_puntos(celdas: list[dict], titulo: str) -> str:
         x, y = xy(c)
         lado = 6 + min(16, (c["n"] ** 0.5) * 1.6)
         partes.append(f'<rect x="{x - lado/2:.1f}" y="{y - lado/2:.1f}" width="{lado:.1f}" height="{lado:.1f}" fill="{color(c["precio"])}" opacity="0.85" />')
-    partes.append(f'<text x="{izq}" y="{alto - 40}" class="svg-mapa">color: precio medio por noche · tamaño: número de anuncios</text>')
+    escala_y = alto - 62
+    for i, frac in enumerate((0, 0.5, 1)):
+        x = izq + i * 90
+        partes.append(f'<rect x="{x}" y="{escala_y}" width="90" height="10" fill="{color(min_p + (max_p - min_p) * frac)}" />')
+        partes.append(f'<text x="{x + 45}" y="{escala_y + 26}" class="svg-mapa" text-anchor="middle">{dec(min_p + (max_p - min_p) * frac, 0)} €</text>')
+    partes.append(f'<text x="{izq + 290}" y="{escala_y + 26}" class="svg-mapa">color: precio medio · tamaño: anuncios</text>')
     partes.append(f'<text x="{izq}" y="{alto - 18}" class="svg-mapa">norte arriba · {len(celdas)} celdas con al menos 12 anuncios</text>')
     partes.append("</svg>")
     return "".join(partes)
@@ -216,7 +221,13 @@ def airbnb() -> str:
     tabla_modelos = tabla(["modelo", "MAE (€)", "± entre particiones", "RMSE (€)", "R²"], filas,
                           "5 particiones agrupadas por anfitrión; mismo reparto para todos", numericas={1, 2, 3, 4})
 
-    imp = list(d["importancias"].items())[:8]
+    etiquetas_var = {"min_noches": "Estancia mínima", "capacidad": "Capacidad", "dist_centro_km": "Distancia al centro",
+                     "tipo": "Tipo de alojamiento", "dormitorios": "Dormitorios", "disponibilidad": "Disponibilidad",
+                     "propiedad": "Tipo de propiedad", "lat": "Latitud", "resenas": "Reseñas", "nota": "Nota media",
+                     "lon": "Longitud", "servicios": "Servicios", "descripcion_larga": "Texto de descripción",
+                     "titulo_largo": "Longitud del título", "anuncios_anfitrion": "Anuncios del anfitrión",
+                     "superanfitrion": "Superanfitrión", "reserva_instantanea": "Reserva instantánea", "camas": "Camas"}
+    imp = [(etiquetas_var.get(k, k), v) for k, v in list(d["importancias"].items())[:8]]
     imp_barras = svg_barras([(k, v) for k, v in imp], unidad=" €",
                             titulo="Cuánto sube el error al desordenar cada variable (euros de MAE)", color=AZUL)
 
@@ -338,8 +349,8 @@ comparables concretos, no la predicción.</p>
 """
     return pagina("El precio de un Airbnb en Madrid",
                   f"Con {num(d['recuento']['filas_utiles'])} anuncios y cinco métodos, el precio por noche se predice con un error de "
-                  f"{dec(mejor[1]['MAE'], 0)} €, un {dec(mejora, 0)} % menos que la mediana por tipo. Capacidad y distancia "
-                  f"pesan más que el barrio, y el lujo es donde todos fallan.",
+                  f"{dec(mejor[1]['MAE'], 0)} €, un {dec(mejora, 0)} % menos que la mediana por tipo. Pesan la estancia mínima, "
+                  f"la capacidad y la distancia; el barrio importa menos. El lujo es donde todos fallan.",
                   cuerpo, "airbnb-madrid")
 
 
@@ -384,10 +395,11 @@ la mayoría de las horas. Ese cero es información, no un hueco.</p>
 <h2>1 · La pregunta y la respuesta corta</h2>
 <p>¿Cuántas recogidas habrá en cada zona dentro de una hora? El mejor modelo se equivoca
 <strong>{dec(mejor[1]['MAE'], 1)} viajes</strong> por celda, un <strong>{dec(mejora, 0)} %</strong> menos
-que la referencia de «la misma hora de la semana anterior» ({dec(base, 1)}). Sobre una demanda media de
-{dec(d['media_por_zona_hora'], 1)} recogidas, es un error del {dec(mejor[1]['MAE_relativo'] * 100, 1)} %.
-El peor momento es las 21:00 ({dec(ph[21], 1)} de error); el mejor, las 3 y las 4
-({dec(ph[3], 1)}).</p>
+que la referencia de «la misma hora de la semana anterior» ({dec(base, 1)}). El error relativo de la tabla
+({dec(mejor[1]['MAE_relativo'] * 100, 1)} %) es la media del error de cada corte dividido por la demanda media
+de ese corte; en el último corte, {dec(mejor[1]['MAE'], 1)} viajes sobre
+{dec(d['media_por_zona_hora'], 1)} recogidas son un {dec(mejor[1]['MAE'] / d['media_por_zona_hora'] * 100, 1)} %.
+El peor momento es las 21:00 ({dec(ph[21], 1)} de error); el mejor, las 3 y las 4 ({dec(ph[3], 1)}).</p>
 </section>
 
 <section>
