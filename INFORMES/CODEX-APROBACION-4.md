@@ -1,0 +1,6 @@
+- **Finanzas — MEJORAR.** En §3, indicar que el 18,5 % se calcula sobre el coste total del escenario de 100,89 €, no sobre lo que cuestan los 2 kWh.
+- **F1 — APROBADO.**
+- **Fútbol — APROBADO.**
+- **Airbnb Madrid — APROBADO.**
+- **Taxis NYC — APROBADO.**
+- **Porfolio — APROBADO.**
