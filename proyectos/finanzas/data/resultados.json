@@ -283,16 +283,16 @@
  },
  "modelos": {
   "Media por hora": {
-   "MAE": 95.68795254608779
+   "MAE": 40.338858834244085
   },
   "Ridge (calendario)": {
-   "MAE": 91.787350976657
+   "MAE": 53.0882992752472
   },
   "HistGradientBoosting": {
-   "MAE": 89.68829847576374
+   "MAE": 55.926617902881986
   },
   "XGBoost": {
-   "MAE": 89.73273674315148
+   "MAE": 55.968161859724255
   },
   "varianza_precio": 2465.8584029595863,
   "desviacion_precio": 49.65741035293309
@@ -305,6 +305,9 @@
   "ahorro_teorico_pct": 39.4,
   "regla_2kwh_al_pico_eur": 82.24,
   "mismo_consumo_al_pico_eur": 100.89,
-  "ahorro_realista_pct": 18.5
+  "ahorro_realista_pct": 18.5,
+  "ahorro_vs_perfil_eur": 16.17,
+  "ahorro_vs_perfil_pct": 16.4,
+  "coste_2kwh_pico_eur": 2.48
  }
 }

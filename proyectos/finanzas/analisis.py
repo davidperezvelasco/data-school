@@ -88,12 +88,13 @@ def comparar_modelos(df: pd.DataFrame) -> dict:
     kf = _Corte()
 
     resultados = {}
+    # Solo se mide en la prueba: las filas de entrenamiento no tienen predicción.
+    tr_idx, te_idx = next(iter(kf.split(X)))
     # Referencia: media por hora del entrenamiento.
-    pred = np.zeros_like(y)
-    for tr, te in kf.split(X):
-        media_hora = df.iloc[tr].groupby("hora")["precio_eur_mwh"].mean()
-        pred[te] = df.iloc[te]["hora"].map(media_hora).to_numpy()
-    resultados["Media por hora"] = {"MAE": float(mean_absolute_error(y, pred))}
+    pred = np.zeros(len(te_idx))
+    media_hora = df.iloc[tr_idx].groupby("hora")["precio_eur_mwh"].mean()
+    pred = df.iloc[te_idx]["hora"].map(media_hora).to_numpy()
+    resultados["Media por hora"] = {"MAE": float(mean_absolute_error(y[te_idx], pred))}
 
     modelos = {
         "Ridge (calendario)": Ridge(alpha=1.0),
@@ -101,11 +102,11 @@ def comparar_modelos(df: pd.DataFrame) -> dict:
         "XGBoost": xgb.XGBRegressor(n_estimators=300, learning_rate=0.06, max_depth=5, random_state=SEMILLA, n_jobs=-1),
     }
     for nombre, modelo in modelos.items():
-        pred = np.zeros_like(y)
+        pred = np.zeros(len(te_idx))
         for tr, te in kf.split(X):
             modelo.fit(X.iloc[tr], y[tr])
-            pred[te] = modelo.predict(X.iloc[te])
-        resultados[nombre] = {"MAE": float(mean_absolute_error(y, pred))}
+            pred = modelo.predict(X.iloc[te])
+        resultados[nombre] = {"MAE": float(mean_absolute_error(y[te_idx], pred))}
     # Cuánto explica el calendario de la variación total.
     var_total = float(np.var(y))
     resultados["varianza_precio"] = var_total
@@ -157,6 +158,9 @@ def ahorro(df: pd.DataFrame) -> dict:
         "regla_2kwh_al_pico_eur": round(realista, 2),
         "mismo_consumo_al_pico_eur": round(hora_barata, 2),
         "ahorro_realista_pct": round((hora_barata - realista) / hora_barata * 100, 1),
+        "ahorro_vs_perfil_eur": round(base - realista, 2),
+        "ahorro_vs_perfil_pct": round((base - realista) / base * 100, 1),
+        "coste_2kwh_pico_eur": round(hora_barata - base, 2),
     }
 
 

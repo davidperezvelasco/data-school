@@ -220,7 +220,9 @@ def airbnb() -> str:
     imp_barras = svg_barras([(k, v) for k, v in imp], unidad=" €",
                             titulo="Cuánto sube el error al desordenar cada variable (euros de MAE)", color=AZUL)
 
-    err_tipo = d["por_tipo_error"]
+    nombres_tipo = {"Entire home/apt": "Piso entero", "Private room": "Habitación privada",
+                    "Shared room": "Habitación compartida", "Hotel room": "Hotel"}
+    err_tipo = {nombres_tipo.get(k, k): v for k, v in d["por_tipo_error"].items()}
     err_cuartil = d["por_cuartil_error"]
 
     codigo = (RAIZ / "proyectos/airbnb-madrid/analisis.py").read_text(encoding="utf-8")
@@ -232,10 +234,11 @@ def airbnb() -> str:
 {kpis}
 {precio_tipo}
 {mapa_puntos}
-<p class="nota">El centro y el barrio de Salamanca se ven más caros y con menos anuncios por celda; el
-extrarradio, más barato y más denso. Es lo que el modelo aprende con <code>lat</code>, <code>lon</code> y
-la distancia al centro.</p>
-<p class="nota">Un piso entero (n = {num(err_tipo['Entire home/apt']['count'])}) se anuncia a una mediana de
+<p class="nota">Cada cuadrado es una celda de unos 800 m: color = precio medio, tamaño = número de
+anuncios. El centro y Salamanca salen caros y con celdas grandes (mucha oferta); el extrarradio, más
+barato y con celdas pequeñas. Es lo que el modelo aprende con <code>lat</code>, <code>lon</code> y la
+distancia al centro.</p>
+<p class="nota">Un piso entero (n = {num(err_tipo['Piso entero']['count'])}) se anuncia a una mediana de
 {dec(d['por_tipo']['Entire home/apt']['median'], 0)} €; una habitación privada, a
 {dec(d['por_tipo']['Private room']['median'], 0)} €. La diferencia entre tipos ya es la mitad del trabajo.</p>
 
@@ -294,8 +297,8 @@ no es una recta: se paga la cercanía, no cada kilómetro.</p>
 {imp_barras}
 <p class="nota">Desordenar <code>min_noches</code> empeora el error en {dec(d['importancias']['min_noches'], 1)} €;
 desordenar <code>capacidad</code>, {dec(d['importancias']['capacidad'], 1)} €; la distancia al centro,
-{dec(d['importancias']['dist_centro_km'], 1)} €. La longitud del texto no entra en las diez primeras:
-no es lo que paga el alquiler.</p>
+{dec(d['importancias']['dist_centro_km'], 1)} €. La longitud del texto no entra en las ocho primeras
+que muestra el gráfico: no es lo que paga el alquiler.</p>
 </section>
 
 <section>
@@ -303,9 +306,10 @@ no es lo que paga el alquiler.</p>
 {tabla(["segmento", "anuncios", "error medio (€)", "error mediano (€)"], [[esc(k), num(v['count']), dec(v['mean'], 1), dec(v['median'], 1)] for k, v in err_tipo.items()], "error del ganador por tipo de alojamiento", numericas={1, 2, 3})}
 {tabla(["cuartil de precio", "anuncios", "error medio (€)"], [[esc(k), num(v['count']), dec(v['mean'], 1)] for k, v in err_cuartil.items()], "el cuartil más caro concentra el error", numericas={1, 2})}
 <p>El error se dispara en el cuartil más caro ({dec(err_cuartil['Q4 caro']['mean'], 0)} € frente a
-{dec(err_cuartil['Q1 barato']['mean'], 0)} € del barato): el modelo acierta el mercado normal y se queda
-corto con los pisos de lujo, que son pocos y muy distintos entre sí. Los hoteles (n = {num(err_tipo['Hotel room']['count'])}) tampoco
-son su problema.</p>
+{dec(err_cuartil['Q1 barato']['mean'], 0)} € del barato). No son pocos anuncios: son
+{num(err_cuartil['Q4 caro']['count'])} (una cuarta parte de la muestra), pero son muy distintos entre sí y el
+modelo se queda corto con ellos. Los hoteles tampoco ayudan: con solo
+{num(err_tipo['Hotel']['count'])} anuncios, su error medio es de {dec(err_tipo['Hotel']['mean'], 0)} €.</p>
 </section>
 
 <section>
@@ -370,10 +374,11 @@ def taxis() -> str:
 
     cuerpo = f"""
 {kpis}
-<p><strong>{num(d['recogidas_totales'])}</strong> recogidas de taxi amarillo en 2024, agregadas a
-<strong>{num(d['filas_panel'])}</strong> celdas de zona y hora. De ellas,
-<strong>{num(d['filas_sin_viajes'])}</strong> están a cero: la mayoría de la ciudad, la mayoría de las
-horas. Ese cero es información, no un hueco.</p>
+<p><strong>{num(d['recogidas_totales'])}</strong> recogidas de taxi amarillo en 2024. El panel completo
+—<strong>{num(d['zonas'])}</strong> zonas × <strong>{num(d['horas_completas'] if d.get('horas_completas') else 8784)}</strong>
+horas— tiene {num(d['zonas'] * 8784)} celdas; tras los retardos quedan <strong>{num(d['filas_panel'])}</strong>
+utilizables. De ellas, <strong>{num(d['filas_sin_viajes'])}</strong> están a cero: la mayoría de la ciudad,
+la mayoría de las horas. Ese cero es información, no un hueco.</p>
 
 <section>
 <h2>1 · La pregunta y la respuesta corta</h2>
@@ -440,8 +445,10 @@ llegadas de vuelos, no de una curva suave.</p>
 <section>
 <h2>7 · Dónde falla</h2>
 <p>No hay clima, eventos ni huelgas: una tormenta o un concierto rompen la predicción y el modelo no se
-entera. Los aeropuertos concentran el error. Y las zonas con muy pocos viajes tienen series tan planas
-que el modelo acierta casi siempre por defecto: el error medio esconde que ahí no hay nada que predecir.</p>
+entera. Los aeropuertos concentran el error: JFK, la zona con más recogidas, tiene
+{dec(d['peores_zonas'].get('132', 0), 1)} viajes de error medio. Y las zonas con muy pocos viajes tienen
+series tan planas que el modelo acierta casi siempre por defecto: el error medio esconde que ahí no hay nada
+que predecir.</p>
 </section>
 
 <section>

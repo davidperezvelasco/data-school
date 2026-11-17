@@ -79,21 +79,21 @@ def svg_mapa(matriz: dict, titulo: str) -> str:
 def finanzas() -> str:
     d = json.loads((RAIZ / "proyectos/finanzas/data/resultados.json").read_text(encoding="utf-8"))
     c, m, a, p = d["control"], d["modelos"], d["ahorro"], d["perfiles"]
-    perfil = [(f"{h}h", v) for h, v in sorted(p["por_hora"].items())]
+    perfil = [(f"{int(h)}h", p["por_hora"][h]) for h in sorted(p["por_hora"], key=lambda x: int(x))]
     grafico_horas = svg_linea(perfil, unidad=" €", titulo="Precio medio por hora del día (€/MWh)", cada=3, valores=False)
     mapa = svg_mapa(p["por_dia_hora"], "Precio medio por día de la semana y hora (€/MWh)")
     mejor = min(((k, v["MAE"]) for k, v in m.items() if isinstance(v, dict)), key=lambda kv: kv[1])
-    ahorro_barras = svg_barras([("Consumo uniforme", a["factura_plana_eur"]),
-                                ("Todo a la hora barata", a["todo_a_la_hora_mas_barata_eur"]),
+    ahorro_barras = svg_barras([("Perfil doméstico", a["factura_plana_eur"]),
+                                ("Sin mover nada (2 kWh al pico)", a["mismo_consumo_al_pico_eur"]),
                                 ("Regla realista", a["regla_2kwh_al_pico_eur"]),
-                                ("Esos 2 kWh al pico", a["mismo_consumo_al_pico_eur"])],
-                               unidad=" €", titulo="Coste del trimestre con 9 kWh al día (€)", color=VERDE)
+                                ("Todo a la hora más barata", a["todo_a_la_hora_mas_barata_eur"])],
+                               unidad=" €", titulo="Coste simulado del trimestre (€)", color=VERDE)
 
     kpis = f"""<div class="kpis">
       <div class="kpi"><strong>{num(c['filas'])}</strong><span>precios horarios del trimestre</span></div>
       <div class="kpi"><strong>{dec(c['precio_medio'], 1)} €</strong><span>precio medio por MWh</span></div>
-      <div class="kpi"><strong>{dec(c['precio_max'] - c['precio_min'], 0)} €</strong><span>entre la hora más cara y la más barata</span></div>
-      <div class="kpi"><strong>{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 0)} %</strong><span>de ahorro sobre la factura con la regla realista</span></div>
+      <div class="kpi"><strong>{dec(c['precio_max'] - c['precio_min'], 0)} €/MWh</strong><span>entre la hora más cara y la más barata</span></div>
+      <div class="kpi"><strong>{dec(a['ahorro_vs_perfil_pct'], 0)} %</strong><span>de ahorro sobre el coste simulado</span></div>
     </div>"""
 
     codigo = (RAIZ / "proyectos/finanzas/analisis.py").read_text(encoding="utf-8")
@@ -114,14 +114,14 @@ desviación típica, {dec(m['desviacion_precio'], 1)} €.</p>
 <section>
 <h2>1 · La pregunta y la respuesta corta</h2>
 <p>¿Cuánto se ahorra de verdad moviendo el consumo a las horas baratas? Con 9 kWh al día repartidos
-como en una casa (picos al mediodía y a la noche), el trimestre cuesta
+como en una casa (picos al mediodía y a la noche), el coste simulado del trimestre es
 <strong>{dec(a['factura_plana_eur'], 2)} €</strong>; llevarlo todo a la hora más barata costaría
 <strong>{dec(a['todo_a_la_hora_mas_barata_eur'], 2)} €</strong>, un {dec(a['ahorro_teorico_pct'], 1)} %
 menos. Mover 2 kWh diarios de la tarde-noche a la hora barata deja el coste en
-<strong>{dec(a['regla_2kwh_al_pico_eur'], 2)} €</strong>: {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} €
-menos al trimestre, un {dec(a['ahorro_realista_pct'], 1)} % de esos 2 kWh y un
-{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % de la
-factura completa.</p>
+<strong>{dec(a['regla_2kwh_al_pico_eur'], 2)} €</strong>: <strong>{dec(a['ahorro_vs_perfil_eur'], 2)} €</strong>
+menos al trimestre, un {dec(a['ahorro_vs_perfil_pct'], 1)} % del coste simulado. Esos 2 kWh, si se quedan
+a las 20:00, cuestan {dec(a['coste_2kwh_pico_eur'], 2)} € más que en la hora barata: el
+{dec(a['ahorro_realista_pct'], 1)} % se refiere a esa diferencia, no a la factura entera.</p>
 </section>
 
 <section>
@@ -134,14 +134,17 @@ por el cambio de horario: ese día, recorrer el día con 24 horas inventa una qu
 </section>
 
 <section>
-<h2>3 · Tres decisiones</h2>
+<h2>3 · Cuatro decisiones</h2>
 <div class="decision"><p><strong>Perfil de consumo, no consumo plano.</strong> Repartir 9 kWh por igual
 entre 24 horas no es una casa: el perfil con picos cambia la factura de partida de 91,85 a
 {dec(a['factura_plana_eur'], 2)} € y hace que el ahorro se mida sobre lo que de verdad se paga.</p></div>
 <div class="decision"><p><strong>Dos denominadores, dichos a la vez.</strong> La regla ahorra
-{dec(a['ahorro_realista_pct'], 1)} % sobre los 2 kWh que se mueven y
-{dec((a['factura_plana_eur'] - a['regla_2kwh_al_pico_eur']) / a['factura_plana_eur'] * 100, 1)} % sobre la
-factura completa. Publicar solo el primero infla la promesa.</p></div>
+{dec(a['ahorro_vs_perfil_eur'], 2)} € sobre el coste simulado ({dec(a['ahorro_vs_perfil_pct'], 1)} %) y el
+{dec(a['ahorro_realista_pct'], 1)} % sobre lo que cuestan esos 2 kWh a las 20:00. Publicar solo el segundo
+infla la promesa.</p></div>
+<div class="decision"><p><strong>Comparar la predicción solo en la prueba.</strong> El error se mide en
+marzo, no en las filas con las que se entrenó. Con el reparto anterior, las filas de entrenamiento entraban
+en la media con predicción cero y las cifras no significaban nada.</p></div>
 <div class="decision"><p><strong>Añadir una regla realista.</strong> Mover 2 kWh diarios (una lavadora y
 un lavavajillas) es lo que una casa puede hacer sin cambiar de vida; el 34,9 % teórico exige mover los
 9 kWh.</p></div>
@@ -152,11 +155,12 @@ existe cuando el precio cambia de nivel, como en marzo.</p></div>
 
 <section>
 <h2>4 · ¿Se puede predecir el precio con el calendario?</h2>
-<p>Se prueban tres métodos usando solo hora, día de la semana y mes, entrenando con enero y febrero y
-probando marzo. La media por hora se equivoca {dec(m['Media por hora']['MAE'], 1)} €/MWh; la regresión
-lineal, {dec(m['Ridge (calendario)']['MAE'], 1)}; el boosting, {dec(m['HistGradientBoosting']['MAE'], 1)}.
-La mejora sobre la media es de {dec(m['Media por hora']['MAE'] - mejor[1], 1)} €: el calendario aporta
-poco cuando el nivel del precio se mueve entre meses.</p>
+<p>Tres métodos con las mismas variables (hora, día de la semana y mes), entrenando con enero y febrero
+y probando marzo. En la prueba, la media por hora se equivoca {dec(m['Media por hora']['MAE'], 1)} €/MWh;
+la regresión lineal, {dec(m['Ridge (calendario)']['MAE'], 1)}; el boosting,
+{dec(m['HistGradientBoosting']['MAE'], 1)}. <strong>Gana la media por hora</strong>: con un mes de por medio,
+los modelos flexibles se ajustan a enero y febrero y fallan en marzo. El calendario describe el precio
+medio, no lo predice.</p>
 {tabla(["modelo", "error medio (€/MWh)"], [[esc(k), dec(v["MAE"], 2)] for k, v in m.items() if isinstance(v, dict)], "solo variables de calendario; nada de precios pasados", numericas={1})}
 </section>
 
@@ -170,18 +174,18 @@ menos. En euros, unos {dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pic
 
 <section>
 <h2>6 · Dónde falla</h2>
-<p>El calendario no basta para anticipar el precio: con corte temporal, el error del mejor modelo es de
-{dec(mejor[1], 1)} €/MWh sobre una desviación de {dec(m['desviacion_precio'], 1)} €. Lo que falta no está
-en la tabla: viento, sol, demanda y gas. Y el ahorro depende de poder mover consumo: una casa con
+<p>El calendario no basta para anticipar el precio: incluso el mejor método se queda en
+{dec(mejor[1], 1)} €/MWh de error sobre una desviación de {dec(m['desviacion_precio'], 1)} €. Lo que falta no
+está en la tabla: viento, sol, demanda y gas. Y el ahorro depende de poder mover consumo: una casa con
 calefacción eléctrica no puede apagar a las 20:00.</p>
 </section>
 
 <section>
 <h2>7 · Qué haría con esto</h2>
 <p>Programar los electrodomésticos para la madrugada y mover 2 kWh diarios del pico ahorra
-{dec(a['mismo_consumo_al_pico_eur'] - a['regla_2kwh_al_pico_eur'], 2)} € al trimestre en esta simulación:
-un {dec(a['ahorro_realista_pct'], 1)} % de esos 2 kWh, no de la factura entera. Contratar una tarifa
-indexada solo tiene sentido si se puede desplazar consumo; si no, se paga el precio medio.</p>
+{dec(a['ahorro_vs_perfil_eur'], 2)} € al trimestre en esta simulación: un {dec(a['ahorro_vs_perfil_pct'], 1)} %
+del coste, no el 39 % que promete moverlo todo. Contratar una tarifa indexada solo tiene sentido si se
+puede desplazar consumo; si no, se paga el precio medio.</p>
 </section>
 
 <section>
@@ -212,7 +216,7 @@ def f1() -> str:
     por_parrilla = d["por_parrilla"]
     puntos = [(str(r["parrilla"]), r["observado"], r["predicho"]) for r in por_parrilla]
     grafico = svg_doble(puntos, "Podio por posición de salida: lo que pasa y lo que dice el modelo", ("observado", "probabilidad media"))
-    comparacion = svg_barras([(k, v["log_loss"]) for k, v in m.items()], titulo="Log loss: cuánto se equivoca cada método (menor es mejor)", color=VERDE)
+    comparacion = svg_barras([(k.replace("HistGradientBoosting", "HistGB"), v["log_loss"]) for k, v in m.items()], titulo="Log loss (4 decimales): menor es mejor", color=VERDE)
 
     kpis = f"""<div class="kpis">
       <div class="kpi"><strong>{num(c['filas_totales'])}</strong><span>filas piloto-carrera</span></div>
@@ -223,7 +227,7 @@ def f1() -> str:
 
     filas = [[esc(k), dec(v["log_loss"], 4), dec(v["brier"], 4), dec(v["auc"], 3)] for k, v in m.items()]
     tabla_modelos = tabla(["modelo", "log loss", "Brier", "AUC"], filas,
-                          "prueba: temporadas 2014-2024; entrenamiento: todo lo anterior", numericas={1, 2, 3})
+                          f"prueba: temporadas {d['corte']}-{d['temporada_max']}; entrenamiento: todo lo anterior", numericas={1, 2, 3})
 
     banda = [b for b in d["calibracion"] if b["n"] > 0]
     import re as _re
@@ -237,12 +241,16 @@ def f1() -> str:
 {kpis}
 <section>
 <h2>1 · La pregunta y la respuesta corta</h2>
-<p>¿Cuánta información da la posición de salida sobre acabar en el podio? Casi toda. El mejor modelo es
-un boosting que solo mira la parrilla: <strong>{dec(mejor[1]['log_loss'], 4)}</strong> de log loss, frente a
-{dec(m['Frecuencia por bloque']['log_loss'], 4)} de la frecuencia histórica y
-{dec(m['Logística (parrilla y época)']['log_loss'], 4)} de la regresión logística. Añadir circuito,
-escudería y época <em>empeora</em> ({dec(m['HistGradientBoosting']['log_loss'], 4)}): con 25.000 filas, más
-variables solo añaden ruido.</p>
+<p>¿Cuánta información da la posición de salida sobre acabar en el podio? Mucha, pero no toda. Salir
+primero acaba en podio el <strong>{dec(por_parrilla[0]['observado'] * 100, 0)} %</strong> de las veces en la
+prueba; el mejor modelo estima el {dec(por_parrilla[0]['predicho'] * 100, 0)} %. En log loss, el boosting con
+solo parrilla queda en <strong>{dec(mejor[1]['log_loss'], 4)}</strong>, frente a
+{dec(m['Frecuencia por bloque']['log_loss'], 4)} de la frecuencia y
+{dec(m['Logística (parrilla y época)']['log_loss'], 4)} de la logística: la mejora sobre la referencia es del
+{dec((m['Frecuencia por bloque']['log_loss'] - mejor[1]['log_loss']) / m['Frecuencia por bloque']['log_loss'] * 100, 1)} %,
+pequeña. Añadir circuito, escudería y época empeora el log loss
+({dec(m['HistGradientBoosting']['log_loss'], 4)}) aunque mejora algo el Brier
+({dec(m['HistGradientBoosting']['brier'], 4)} frente a {dec(m['Frecuencia por bloque']['brier'], 4)}).</p>
 </section>
 
 <section>
@@ -254,14 +262,14 @@ variables solo añaden ruido.</p>
 </section>
 
 <section>
-<h2>3 · Tres decisiones</h2>
+<h2>3 · Cuatro decisiones</h2>
 <div class="decision"><p><strong>Cortar por temporada, no al azar.</strong> Se entrena hasta 2013 y se
 prueba desde 2014: el modelo no ve el futuro y la prueba cae en la era híbrida, con menos abandonos.</p></div>
 <div class="decision"><p><strong>Incluir escudería y circuito.</strong> Son información previa a la
 carrera; si mejoran, se quedan; si no, se dice. Empeoran: la parrilla ya contiene la fuerza del coche.</p></div>
 <div class="decision"><p><strong>Medir log loss y Brier, no acierto.</strong> El podio es raro: en la
 prueba, el {dec(d['tasa_no_podio'] * 100, 1)} % de las filas no son podio, así que decir «nunca» acierta
-casi todo. El acierto esconde el desastre.</p></div>
+casi todo. El acierto esconde el desastre; el log loss castiga la confianza mal puesta.</p></div>
 </section>
 
 <section>
@@ -320,8 +328,8 @@ def futbol() -> str:
     orden = ["siempre_local", "frecuencias", "elo", "poisson", "dixon_coles", "ml"]
     etiquetas = {"siempre_local": "Siempre gana el local", "frecuencias": "Frecuencias de la liga",
                  "elo": "Elo", "poisson": "Poisson (Maher)", "dixon_coles": "Dixon-Coles", "ml": "ML con variables"}
-    comparacion = svg_barras([(etiquetas[k], ag[k]["log_loss"]) for k in orden],
-                             titulo="Log loss por método (menor es mejor)", color=VERDE)
+    comparacion = svg_barras([(etiquetas[k], ag[k]["log_loss"]) for k in orden if k != "siempre_local"],
+                             titulo="Log loss por método (menor es mejor); «siempre local» (2,34) queda fuera de escala", color=VERDE)
 
     filas = [[esc(etiquetas[k]), dec(ag[k]["log_loss"], 4), dec(ag[k]["brier"], 4), dec(ag[k]["acierto"] * 100, 1) + " %"] for k in orden]
     tabla_modelos = tabla(["método", "log loss", "Brier", "acierto"], filas,
@@ -342,20 +350,22 @@ def futbol() -> str:
 aficionado de Castilla y León, el modelo con variables (Elo, forma, descanso, cambio de entrenador e
 impacto de jugadores) da un log loss de <strong>{dec(ag['ml']['log_loss'], 4)}</strong>; las frecuencias
 de la liga se quedan en {dec(ag['frecuencias']['log_loss'], 4)} y Elo en
-{dec(ag['elo']['log_loss'], 4)}. La mejora sobre Elo es del <strong>{dec(d['mejora_vs_base_pct'], 1)} %</strong>
-y el intervalo no toca el cero.</p>
+{dec(ag['elo']['log_loss'], 4)}. La mejora sobre Elo es del <strong>{dec(d['mejora_vs_base_pct'], 1)} %</strong>:
+reduce el error probabilístico, no aumenta el acierto en la misma proporción. El intervalo de la diferencia
+(IC 95 %, bootstrap por temporada y grupo) es <strong>[{dec(d['intervalo_diferencia_ml_base'][0], 4)};
+{dec(d['intervalo_diferencia_ml_base'][1], 4)}]</strong> y no incluye el cero.</p>
 </section>
 
 <section>
 <h2>2 · Los datos</h2>
-<p>49.500 partidos de la categoría aficionados, de 2012-13 a 2026-27, con 11 temporadas de
-entrenamiento y 4 de prueba (12.558 partidos). Cada variable se calcula solo con lo anterior al partido:
+<p>49.500 partidos de la categoría aficionados, de 2012-13 a 2026-27 (esta última, en curso y con aviso),
+con 11 temporadas de entrenamiento y 4 de prueba (12.558 partidos). Cada variable se calcula solo con lo anterior al partido:
 Elo previo, forma de los últimos cinco, días de descanso, cambio de entrenador y efecto de los jugadores
 de la temporada anterior.</p>
 </section>
 
 <section>
-<h2>3 · Tres decisiones</h2>
+<h2>3 · Cuatro decisiones</h2>
 <div class="decision"><p><strong>Validación en cascada.</strong> Para cada temporada se elige la semivida
 con la anterior, se reentrena con todo lo previo y se prueba una sola vez. Nada de mirar la temporada de
 examen para elegir hiperparámetros.</p></div>
@@ -394,8 +404,8 @@ que equivocarse con confianza, pero para un panel de apuestas el empate es justo
 <h2>7 · Qué haría con esto</h2>
 <p>Para una porra o un panel, el modelo con variables gana, pero Poisson se queda a un pelo y es mucho
 más fácil de explicar. Si hay que elegir uno solo para producción, empezaría por Poisson y añadiría
-variables solo si el mantenimiento compensa. Y no lo usaría para apostar sin una casa de por medio:
-la ganancia sobre Elo es del {dec(d['mejora_vs_base_pct'], 1)} %.</p>
+variables solo si el mantenimiento compensa. No sirve para apostar: una mejora del
+{dec(d['mejora_vs_base_pct'], 1)} % en log loss no cubre el margen de una casa de apuestas.</p>
 </section>
 
 <section>
