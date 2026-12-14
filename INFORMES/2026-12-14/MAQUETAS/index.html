@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquetas de Data School v2</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); line-height: 1.5; }
+  main { max-width: 860px; margin: 0 auto; padding: var(--e-6) var(--e-4) var(--e-7); }
+  h1 { font-family: var(--serif); font-size: var(--t-2xl); margin: 0 0 var(--e-2); }
+  p.intro { color: var(--texto-suave); margin: 0 0 var(--e-5); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); }
+  li a { display: block; padding: var(--e-4); background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); color: inherit; text-decoration: none; }
+  li a:hover, li a:focus-visible { border-color: var(--acento); outline: none; box-shadow: var(--foco-anillo); }
+  li strong { font-family: var(--serif); font-size: var(--t-lg); display: block; }
+  li span { color: var(--texto-suave); font-size: var(--t-xs); }
+  footer { margin-top: var(--e-6); color: var(--texto-suave); font-size: var(--t-xs); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Maquetas de Data School v2</h1>
+  <p class="intro">Cinco pantallas sobre la paleta única «papel y cuaderno». Cada una abre con doble clic, sin red; en cada una hay un interruptor de tema y, donde corresponde, un interruptor «Ver como» con datos de ejemplo.</p>
+  <ol>
+    <li><a href="01-portada.html"><strong>Portada</strong><span>Qué es, por dónde empezar y una consulta SQL real con su resultado ejecutado.</span></a></li>
+    <li><a href="02-ruta.html"><strong>Ruta de aprendizaje</strong><span>Tronco común y cuatro salidas con la secuencia de conceptos reales.</span></a></li>
+    <li><a href="03-leccion.html"><strong>Lección con ejercicio</strong><span>«SQL: consultas y filtros» con ejecutar, ejercicio y comprobación.</span></a></li>
+    <li><a href="04-proyecto.html"><strong>Proyecto guiado</strong><span>«La factura de la luz: dónde se va el dinero» con sus ocho bloques y rúbrica.</span></a></li>
+    <li><a href="05-progreso.html"><strong>Progreso</strong><span>Avance por tronco y salida, repaso espaciado y copia de seguridad.</span></a></li>
+  </ol>
+  <footer>Informes de decisiones y mediciones: 01-portada.md … 05-progreso.md. Capturas en la carpeta capturas.</footer>
+</main>
+</body>
+</html>
