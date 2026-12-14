@@ -25,7 +25,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const USER_AGENT =
-  "Mozilla/5.0 (compatible; DataSchoolLinkChecker/1.0; +https://github.com/ErDeivih/data-school)";
+  "Mozilla/5.0 (compatible; DataSchoolLinkChecker/1.0; +https://github.com/davidperezvelasco/data-school)";
 const DEFAULT_TIMEOUT_MS = 20000;
 const DEFAULT_CONCURRENCY = 6;
 const RETRY_DELAY_MS = 700;
