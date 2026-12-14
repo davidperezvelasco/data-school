@@ -1,0 +1,5 @@
+/* Vista: casos (`#/casos`) — CONTRATO CONGELADO (andamiaje; Ola 1 la rellena).
+   Objetivo (ap. 4): ver analisis reales. Indice nuevo + plantilla comun
+   con modo oscuro, leyendas y ejes. Solo var(--*) de tokens.css. */
+.casos-indice { background: var(--fondo); color: var(--texto); }
+.casos-figura { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }

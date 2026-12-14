@@ -33,7 +33,7 @@ Las cifras de la ficha son de antes de la ampliación. Valores actuales:
 | 1.925 ficheros de evidencia (929 .py, 33 .sql, 962 salidas) | **1.950** ficheros (942 .py, 33 .sql, 975 salidas) en `conceptos/verificacion/` | recuento de ficheros |
 | 459 conceptos en 13 fases | 464 conceptos en 13 fases | `CIFRAS.md` |
 
-La demo en línea muestra 464 desde el despliegue del 14/12 (`data-school-site@4552276`).
+La demo en línea muestra 464 desde el despliegue del 14/12 (`data-school-site@e339b45`).
 Las cifras de puertas automáticas («68 comprobaciones de usabilidad, 21 de espaciado…») deben volver a medirse
 antes de repetirlas: hoy `npm run test:usabilidad` da 119/132 y `npm run test:tipografia` 65/70 (fallos
 previos conocidos, registrados en `PAQUETES/HF-1.md`).

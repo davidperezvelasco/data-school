@@ -1,0 +1,8 @@
+/* Vista: leccion (`#/c/:id`) — CONTRATO CONGELADO (andamiaje; Ola 2 la rellena).
+   Objetivo (ap. 4): leer, probar y comprobar. Boton "Ejecutar en navegador"
+   en bloques SQL y Python; navegacion anterior/siguiente sin h2.
+   Solo var(--*) de tokens.css. */
+.leccion-cuerpo { background: var(--fondo); color: var(--texto); font-size: var(--t-base); }
+.leccion-codigo { font-family: var(--mono); background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio); }
+.leccion-ejecutar { border: 1px solid var(--borde-control); border-radius: var(--radio); }
+.leccion-nav { color: var(--texto-suave); }

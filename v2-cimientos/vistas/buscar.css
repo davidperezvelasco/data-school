@@ -1,0 +1,5 @@
+/* Vista: buscar (`#/buscar`) — CONTRATO CONGELADO (andamiaje; Ola 2 la rellena).
+   Objetivo (ap. 4): encontrar. Resultados agrupados; indice cargado SOLO
+   al enfocar el buscador (nunca en carga inicial). Solo var(--*) de tokens.css. */
+.buscar-campo { border: 1px solid var(--borde-control); border-radius: var(--radio); background: var(--fondo-panel); }
+.buscar-grupos { background: var(--fondo); color: var(--texto); }

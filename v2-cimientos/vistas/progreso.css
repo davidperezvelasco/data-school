@@ -1,0 +1,6 @@
+/* Vista: progreso (`#/progreso`) — CONTRATO CONGELADO (andamiaje; Ola 2 la rellena).
+   Objetivo (ap. 4): saber que llevas. Avance por tronco y salida, exportar
+   e importar (perfil local, D4); sin restos de otros proyectos. Estado ficticio
+   siempre rotulado "Datos de ejemplo". Solo var(--*) de tokens.css. */
+.progreso-avance { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.progreso-acciones { border: 1px solid var(--borde-control); border-radius: var(--radio); }

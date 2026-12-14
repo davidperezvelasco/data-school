@@ -1,0 +1,6 @@
+/* Vista: temario (`#/temario`) — CONTRATO CONGELADO (andamiaje; Ola 2 la rellena).
+   Objetivo (ap. 4): entrar por nivel. Tres columnas (basico, intermedio,
+   avanzado); el arbol de fases, secundario. Solo var(--*) de tokens.css. */
+.temario-columnas { background: var(--fondo); color: var(--texto); }
+.temario-columna { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.temario-fases { color: var(--texto-suave); }

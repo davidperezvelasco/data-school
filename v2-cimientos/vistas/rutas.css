@@ -1,0 +1,5 @@
+/* Vista: rutas (`#/rutas`) — CONTRATO CONGELADO (andamiaje; Ola 1 la rellena).
+   Objetivo (ap. 4): elegir camino. Tronco + 4 salidas (D1) con secuencia
+   pedagogica revisada a mano. Solo var(--*) de tokens.css. */
+.rutas-tronco { background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio); }
+.rutas-salida { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }

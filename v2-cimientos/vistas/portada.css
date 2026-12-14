@@ -1,0 +1,13 @@
+/* Vista: portada (`#/`) — CONTRATO CONGELADO (andamiaje; la Ola 1 la rellena).
+   Objetivo (ap. 4): en 5 segundos que es, por donde empezar, y prueba real.
+   Contrato: titular serif + 1 accion principal (tronco comun) + 1 secundaria (rutas);
+   prueba real GROUP BY a la derecha en primera pantalla; franja de cifras sobria
+   (464 / 23 / 63 / 7, de tools/cifras.py); bloque "Como se verifica"; sin
+   aria-current (la portada no es destino de navegacion); sin SQL/Pyodide/indice
+   en carga inicial. Solo var(--*) de tokens.css. */
+.portada-hero { background: var(--fondo); color: var(--texto); }
+.portada-titular { font-family: var(--serif); font-size: var(--t-2xl); }
+.portada-prueba { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.portada-rutas { background: var(--fondo-panel); }
+.portada-cifras { border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+.portada-verificacion { color: var(--texto-suave); }

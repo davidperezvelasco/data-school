@@ -1,0 +1,6 @@
+/* Vista: proyectos (`#/proyectos`) — CONTRATO CONGELADO (andamiaje; Ola 1 la rellena).
+   Objetivo (ap. 4): elegir que construir. Miniatura real del entregable,
+   filtros visibles, filtros conservados al volver. Solo var(--*) de tokens.css. */
+.proyectos-filtros { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.proyectos-lista { background: var(--fondo); color: var(--texto); }
+.proyectos-tarjeta { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }

@@ -1,0 +1,6 @@
+/* Vista: proyecto-detalle (`#/proyectos/:id`) — CONTRATO CONGELADO (andamiaje; Ola 1 la rellena).
+   Objetivo (ap. 4): un encargo claro. Una sola pregunta, indice de los 8 bloques,
+   "Abrir datos en SQL", rubrica plegada por defecto (D8.5). Solo var(--*) de tokens.css. */
+.detalle-encargo { background: var(--fondo); color: var(--texto); }
+.detalle-indice { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.detalle-rubrica { border: 1px solid var(--borde); border-radius: var(--radio); }
