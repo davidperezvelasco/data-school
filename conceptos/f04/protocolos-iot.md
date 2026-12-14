@@ -95,7 +95,7 @@ CoAP = 4 + tkl + Σ (1 + |valor_opción|) + [1 + |carga| si hay carga]
 | `delta` | Diferencia entre números de opción consecutivos de CoAP | número | Permite codificar opciones conocidas en un solo byte; un delta grande cuesta bytes extra |
 | `varint` | Longitud restante de MQTT en base 128 | bytes | Un payload grande puede necesitar 2–4 bytes de longitud; el mínimo es 1 |
 | `duty cycle` | Fracción de tiempo que un nodo LoRaWAN puede transmitir | porcentaje | Limita mensajes por hora; con 1 % (864 s al día) y tramas de 50 ms, el tope teórico ronda 17.280 al día y en la práctica se queda en cientos por las ventanas de recepción |
-| `MTU` / payload | Tamaño máximo de la carga útil | bytes | LoRaWAN ronda 51 bytes en EU868; por encima hay que trocear o cambiar de red |
+| `MTU` / payload | Tamaño máximo de la carga útil | bytes | En LoRaWAN EU868 depende de la velocidad: 51 bytes en el caso peor (DR0, SF12) y hasta 222 en el mejor (DR5, SF7); por encima hay que trocear o cambiar de red |
 :::
 
 Un detalle que decide el coste real: el **overhead** de cada mensaje. Una publicación MQTT típica
@@ -314,7 +314,7 @@ print(f"  consumidos {consumido} de {len(trama)} bytes")
 assert consumido == len(trama), "quedan bytes sin parsear"
 
 mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 4     # PUBLISH QoS 0 con carga de 4 bytes
-print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN tope ~51 bytes")
+print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN 51 bytes (caso peor; hasta 222)")
 print(f"carga de 4 bytes: {'cabe' if 4 <= 51 else 'no cabe'} en LoRaWAN EU868")
 ```
 
@@ -324,7 +324,7 @@ print(f"carga de 4 bytes: {'cabe' if 4 <= 51 else 'no cabe'} en LoRaWAN EU868")
 - Las opciones usan `delta` y `longitud` en cuatro bits cada uno: `(delta << 4) | len(parte)`. La primera opción Uri-Path (número 11) tiene delta 11 y las siguientes delta 0; un delta mayor de 12 obliga a usar bytes extendidos, y por eso el parser los maneja.
 - `assert consumido == len(trama)` es la prueba de que no hay opciones ni relleno sin leer: en CoAP, una trama corta sin payload termina justo después de la última opción. Si el parser se quedara corto, el protocolo rechazaría la trama.
 - La comparación de overhead es la decisión de diseño: CoAP ahorra cabecera y una conexión TCP, pero no ofrece broker ni fan-out; MQTT gasta más bytes por mensaje y a cambio desacopla publicador y suscriptores.
-- El payload LoRaWAN de 51 bytes es un límite real de la radio, no del software: con él, un JSON con nombre de campo largo no cabe y hay que ir a binario compacto o a otro protocolo.
+- El payload LoRaWAN es un límite real de la radio, no del software: en EU868 va de 51 bytes (caso peor, DR0/SF12) a 222 (DR5/SF7), y con 51 bytes un JSON con nombre de campo largo no cabe y hay que ir a binario compacto o a otro protocolo.
 :::
 
 ## Errores típicos

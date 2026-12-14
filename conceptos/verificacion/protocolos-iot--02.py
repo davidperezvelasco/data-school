@@ -54,5 +54,5 @@ print(f"  consumidos {consumido} de {len(trama)} bytes")
 assert consumido == len(trama), "quedan bytes sin parsear"
 
 mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 4     # PUBLISH QoS 0 con carga de 4 bytes
-print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN tope ~51 bytes")
+print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN 51 bytes (caso peor; hasta 222)")
 print(f"carga de 4 bytes: {'cabe' if 4 <= 51 else 'no cabe'} en LoRaWAN EU868")
