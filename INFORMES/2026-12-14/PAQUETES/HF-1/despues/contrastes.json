@@ -1,0 +1,854 @@
+{
+  "claro-1280": {
+    "portada": {
+      "activo": "BODY",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "contraste": 16.07,
+          "texto": "AprendeEl temario va por niveles y cada "
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(255, 255, 255)",
+          "contraste": 5.7,
+          "texto": "El temario va por niveles y cada ficha t"
+        },
+        {
+          "sel": ".portada-pasos li::before",
+          "color": "rgb(251, 250, 247)",
+          "fondo": "rgb(31, 111, 84)",
+          "contraste": 5.81,
+          "texto": "AprendeEl temario va por niveles y cada "
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "proyectos": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "p20": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "color": "rgb(35, 33, 29)",
+        "fondo": "rgb(255, 255, 255)",
+        "contraste": 16.07,
+        "texto": "dim_equipo20 filas"
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "color": "rgb(107, 102, 94)",
+        "fondo": "rgb(255, 255, 255)",
+        "contraste": 5.7,
+        "texto": "20 filas"
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "KPIpuntos = 3·victorias + empates1026"
+      }
+    },
+    "focoTrasRuta": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "casoTitulo": "¿Cuánto ahorra mover el consumo de la luz? · proyecto de datos (Data School)"
+  },
+  "claro-390": {
+    "portada": {
+      "activo": "BODY",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "contraste": 16.07,
+          "texto": "AprendeEl temario va por niveles y cada "
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(255, 255, 255)",
+          "contraste": 5.7,
+          "texto": "El temario va por niveles y cada ficha t"
+        },
+        {
+          "sel": ".portada-pasos li::before",
+          "color": "rgb(251, 250, 247)",
+          "fondo": "rgb(31, 111, 84)",
+          "contraste": 5.81,
+          "texto": "AprendeEl temario va por niveles y cada "
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "proyectos": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "p20": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "color": "rgb(35, 33, 29)",
+        "fondo": "rgb(255, 255, 255)",
+        "contraste": 16.07,
+        "texto": "dim_equipo20 filas"
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "color": "rgb(107, 102, 94)",
+        "fondo": "rgb(255, 255, 255)",
+        "contraste": 5.7,
+        "texto": "20 filas"
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "KPIpuntos = 3·victorias + empates1026"
+      }
+    },
+    "focoTrasRuta": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(35, 33, 29)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(251, 250, 247)",
+        "fondo": "rgb(31, 111, 84)",
+        "contraste": 5.81,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "casoTitulo": "¿Cuánto ahorra mover el consumo de la luz? · proyecto de datos (Data School)"
+  },
+  "oscuro-1280": {
+    "portada": {
+      "activo": "BODY",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "contraste": 12.75,
+          "texto": "AprendeEl temario va por niveles y cada "
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(29, 32, 37)",
+          "contraste": 5.85,
+          "texto": "El temario va por niveles y cada ficha t"
+        },
+        {
+          "sel": ".portada-pasos li::before",
+          "color": "rgb(22, 24, 28)",
+          "fondo": "rgb(87, 195, 155)",
+          "contraste": 8.2,
+          "texto": "AprendeEl temario va por niveles y cada "
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "proyectos": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "p20": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "color": "rgb(230, 227, 221)",
+        "fondo": "rgb(29, 32, 37)",
+        "contraste": 12.75,
+        "texto": "dim_equipo20 filas"
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "color": "rgb(160, 154, 144)",
+        "fondo": "rgb(29, 32, 37)",
+        "contraste": 5.85,
+        "texto": "20 filas"
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "KPIpuntos = 3·victorias + empates1026"
+      }
+    },
+    "focoTrasRuta": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 33.2,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "casoTitulo": "¿Cuánto ahorra mover el consumo de la luz? · proyecto de datos (Data School)"
+  },
+  "oscuro-390": {
+    "portada": {
+      "activo": "BODY",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "contraste": 12.75,
+          "texto": "AprendeEl temario va por niveles y cada "
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(29, 32, 37)",
+          "contraste": 5.85,
+          "texto": "El temario va por niveles y cada ficha t"
+        },
+        {
+          "sel": ".portada-pasos li::before",
+          "color": "rgb(22, 24, 28)",
+          "fondo": "rgb(87, 195, 155)",
+          "contraste": 8.2,
+          "texto": "AprendeEl temario va por niveles y cada "
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "proyectos": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "p20": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "ausente": true
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "ausente": true
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "color": "rgb(230, 227, 221)",
+        "fondo": "rgb(29, 32, 37)",
+        "contraste": 12.75,
+        "texto": "dim_equipo20 filas"
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "color": "rgb(160, 154, 144)",
+        "fondo": "rgb(29, 32, 37)",
+        "contraste": 5.85,
+        "texto": "20 filas"
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "KPIpuntos = 3·victorias + empates1026"
+      }
+    },
+    "focoTrasRuta": {
+      "activo": "principal",
+      "principalOutline": "none 3px rgb(230, 227, 221)",
+      "logo": {
+        "alto": 44,
+        "interlineado": "33.235px",
+        "lineasAprox": 1,
+        "nowrap": "nowrap",
+        "texto": "DS Data School"
+      },
+      "pasos": [
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li p",
+          "ausente": true
+        },
+        {
+          "sel": ".portada-pasos li",
+          "ausente": true
+        }
+      ],
+      "pastilla": {
+        "sel": ".proyectos-colecciones .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "pastillaRol": {
+        "sel": ".proyectos-filtro .boton.activo",
+        "color": "rgb(22, 24, 28)",
+        "fondo": "rgb(87, 195, 155)",
+        "contraste": 8.2,
+        "texto": "Todos (63)"
+      },
+      "biNodo": {
+        "sel": ".bi-nodo",
+        "ausente": true
+      },
+      "biNodoSpan": {
+        "sel": ".bi-nodo span",
+        "ausente": true
+      },
+      "biKpi": {
+        "sel": ".bi-kpi",
+        "ausente": true
+      }
+    },
+    "casoTitulo": "¿Cuánto ahorra mover el consumo de la luz? · proyecto de datos (Data School)"
+  }
+}

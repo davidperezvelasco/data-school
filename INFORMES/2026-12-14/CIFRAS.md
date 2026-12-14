@@ -7,14 +7,14 @@ Generado por `tools/cifras.py`. Cada cifra sale de un recuento de ficheros.
 | Medida | Valor |
 |---|---|
 | Conceptos en el archivo (`conceptos/f00..f12`) | 464 |
-| Conceptos en el producto (`aprender/contenido`) | 459 |
-| Con evidencia ejecutada, en el archivo | 459 |
-| Con evidencia ejecutada, en el producto | 454 |
+| Conceptos en el producto (`aprender/contenido`) | 464 |
+| Con evidencia ejecutada, en el archivo | 462 |
+| Con evidencia ejecutada, en el producto | 462 |
 
-- Solo en el archivo (sin llevar al producto): `benchmark-de-modelos-locales`, `deteccion-de-texto-ia`, `evaluacion-de-rag`, `protocolos-iot`, `rate-limit-y-cache-de-api`
+- Solo en el archivo (sin llevar al producto): ninguno
 - Solo en el producto: ninguno
-- Sin evidencia ejecutada: `certificaciones-de-datos`, `fuentes-y-canales`, `iam-y-permisos-cloud`, `rutas-de-aprendizaje`, `terminal-y-shell`
-- De esos, presentes en el producto: `certificaciones-de-datos`, `fuentes-y-canales`, `iam-y-permisos-cloud`, `rutas-de-aprendizaje`, `terminal-y-shell`
+- Sin evidencia ejecutada: `fuentes-y-canales`, `rutas-de-aprendizaje`
+- De esos, presentes en el producto: `fuentes-y-canales`, `rutas-de-aprendizaje`
 
 ## Datasets
 
