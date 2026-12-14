@@ -14,7 +14,7 @@ fuentes: ["Dosovitskiy et al. (2021), 'An Image is Worth 16x16 Words: Transforme
 
 Un modelo multimodal es un modelo de lenguaje al que se le ha enseñado a convertir imágenes, audio o
 vídeo en el mismo tipo de número que ya usaba para el texto, de modo que todo entra por la misma
-ventana de contexto y se paga por tokens, exactamente igual que una frase.
+ventana de contexto y se paga por tokens, igual que una frase.
 
 ## La idea
 
@@ -139,9 +139,9 @@ aparece al mirar cuántas caben y qué cuesta cada una:
 
 Con un precio de entrada de 2,50 € por millón de tokens, la misma factura cuesta **diez veces más** a
 1.008 píxeles que a 224. Y aquí viene la parte que decide: si a 224 píxeles el número de factura se
-lee, no hay ninguna razón para mandar 1.008. La resolución no es una decisión de calidad abstracta;
-es una decisión que se mide con el conjunto de facturas reales y se comprueba con la tasa de acierto
-por campo.
+lee, no hay ninguna razón para mandar 1.008. La resolución es una decisión que se mide con el
+conjunto de facturas reales y se comprueba con la tasa de acierto
+por campo, no una cuestión de calidad abstracta.
 
 El segundo número que sorprende es el del audio:
 
@@ -152,15 +152,15 @@ El segundo número que sorprende es el del audio:
 | 1 hora | 50 | 180.000 | No: ni siquiera cabe sin texto |
 
 Una reunión de una hora no se manda entera. Se trocea por turnos, se transcribe a texto y se resume,
-o se le pasa al modelo solo lo que se necesita. El codificador de audio no es caro por segundo; es
-que **hay muchos segundos**.
+o se le pasa al modelo solo lo que se necesita. El codificador de audio es barato por segundo; el
+problema es que **hay muchos segundos**.
 
 Y el detalle fino de la ingeniería: no todas las imágenes cuestan igual aunque tengan el mismo
 tamaño. Si el modelo sube la resolución interna cuando la imagen trae texto pequeño (algunos
 sistemas ajustan el troceado a la resolución nativa), la misma factura puede consumir 3.969 tokens en
 un caso y varias veces más en otro. Por eso la primera métrica que hay que instrumentar en un sistema
-multimodal no es la latencia: es **tokens por documento**, con la resolución y el número de parches
-al lado.
+multimodal es **tokens por documento**, con la resolución y el número de parches
+al lado, no la latencia.
 
 ## Código
 

@@ -44,10 +44,10 @@ con suerte). Entre los proyectos exitosos, la correlación entre talento y suert
 si un proyecto exitoso no tuvo talento, es casi seguro que tuvo suerte; y si tuvo talento, ya no
 necesitaba suerte. Nadie ha creado esa relación en el mundo: la ha creado el filtro.
 
-De ahí sale la herramienta: **dibuja el grafo antes de estimar nada**. El DAG no sale de los
+Eso lleva a la herramienta: **dibuja el grafo antes de estimar nada**. El DAG no sale de los
 datos (ningún algoritmo deduce la dirección de las flechas de una tabla de correlaciones). Sale de
 tu conocimiento del dominio y del orden temporal. Una vez dibujado, el criterio de la puerta
-trasera te dice exactamente qué conjunto de variables ajustar.
+trasera te dice qué conjunto de variables ajustar.
 
 :::figura
 fichero: dag-tres-papeles-de-z
@@ -99,7 +99,7 @@ E[Y | do(T = t)] = Σ_c E[Y | T = t, C = c] · P(C = c)
 | `T`, `Y`, `Z` | Tratamiento, resultado y la tercera variable de turno | — | El papel de `Z` (confusor, mediador o colisionador) decide si entra en `C`; su nombre o su correlación con `Y` no lo deciden |
 :::
 
-El efecto causal medio es la diferencia entre `t = 1` y `t = 0` de esa expresión. En la práctica se
+El efecto causal medio se obtiene restando esa expresión en `t = 0` de la de `t = 1`. En la práctica se
 calcula estandarizando: se estima el efecto dentro de cada estrato y se promedia ponderando por el
 tamaño del estrato (o se ajusta por regresión con `C` como covariables, que es una versión
 paramétrica de la misma suma).
@@ -216,7 +216,7 @@ print(f"solo los exitosos  {np.corrcoef(talento[exito], suerte[exito])[0, 1]:+.3
   después de la intervención es jugar a la ruleta: puede ser un mediador (bloqueas parte del
   efecto) o un colisionador (creas sesgo). La regla es mecánica: nada que venga después de `T`.
 - **Deducir el DAG de los datos.** Ninguna tabla de correlaciones te dice la dirección de las
-  flechas: `T → Y` e `Y → T` generan exactamente la misma matriz. Las flechas salen del
+  flechas: `T → Y` e `Y → T` generan la misma matriz. Las flechas salen del
   conocimiento del dominio y del orden temporal.
 - **Elegir el conjunto de ajuste probando combinaciones hasta que el resultado sea significativo.**
   Con suficientes combinaciones siempre hay una que da un p-valor bonito. Eso es
@@ -229,7 +229,7 @@ print(f"solo los exitosos  {np.corrcoef(talento[exito], suerte[exito])[0, 1]:+.3
   lectura causal si el conjunto de ajuste cumple el criterio de la puerta trasera. Si no lo has
   argumentado, tienes una descripción condicional, no un efecto.
 - **Confundir el criterio con «bloquear todos los caminos».** Hay que bloquear los traseros y
-  **dejar abiertos** los delanteros: los caminos causales `T → … → Y` son exactamente lo que
+  **dejar abiertos** los delanteros: los caminos causales `T → … → Y` son lo que
   quieres medir.
 
 ## Comprueba que lo sabes

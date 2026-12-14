@@ -143,7 +143,7 @@ print(f"mediana   {mediana:,.0f}")        # -> mediana   1,210,000
 print(f"MAD       {mad:,.0f}")            # -> MAD       15,000
 print(f"z robusto {z:.1f}")               # -> z robusto -35.1
 
-# La misma formula con una caida del 5 %: no deberia disparar.
+# La misma fórmula con una caída del 5 %: no debería disparar.
 z_suave = 0.6745 * (0.95 * mediana - mediana) / mad
 print(f"caida del 5 % -> z {z_suave:.2f}")   # -> caida del 5 % -> z -2.72
 ```

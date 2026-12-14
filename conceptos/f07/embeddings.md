@@ -1,6 +1,6 @@
 ---
 id: embeddings
-titulo: Embeddings
+titulo: Vectores semánticos (embeddings)
 fase: 7
 nivel: intermedio
 rutas: [ds]

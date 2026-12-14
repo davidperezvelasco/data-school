@@ -12,7 +12,7 @@ sucios = ["  juan   pérez ", "MARIA gomez", " marta  ruiz-", "luis"]
 print([normalizar(s) for s in sucios])
 # -> ['Juan Perez', 'Maria Gomez', 'Marta Ruiz-', 'Luis']
 
-# fullmatch exige que el patron cubra TODA la cadena; search habria dejado pasar basura.
+# fullmatch exige que el patrón cubra TODA la cadena; search habría dejado pasar basura.
 CORREO = re.compile(r"[^@\s]+@[^@\s]+\.[a-z]{2,}")
 candidatos = ["ana@x.com", "ANA@X.COM", "ana@x", "no-es-un-email", "ana@x.com "]
 print([(c.strip().lower(), bool(CORREO.fullmatch(c.strip().lower()))) for c in candidatos])

@@ -12,9 +12,8 @@ fuentes: ["Goodfellow, Bengio y Courville (2016), 'Deep Learning', cap. 8", "Kar
 
 ## En una frase
 
-Depurar una red no es leer el código entero con lupa: es ir descartando sospechosos con
-comprobaciones que cuestan segundos, empezando por la que más descarta, que es intentar
-memorizar un lote de ocho ejemplos.
+Depurar una red es ir descartando sospechosos con comprobaciones que cuestan segundos. Se empieza
+por la que más descarta: intentar memorizar un lote de ocho ejemplos.
 
 ## La idea
 
@@ -49,8 +48,7 @@ La escalera de comprobaciones, de más barata y más informativa a más específ
 5. **Solo entonces mira los datos.** Errores de etiquetado, clases desbalanceadas, variables sin
    escalar y duplicados se ven mucho mejor después de saber que el código está bien.
 
-Para las pérdidas NaN hay un triaje propio, porque no es lo mismo un NaN desde el primer paso
-que uno en la época 4.000:
+Para las pérdidas NaN hay un triaje propio: el origen cambia según cuándo aparece.
 
 - **NaN en el primer lote:** casi siempre `log(0)` o `sqrt` de un número negativo, división por
   una desviación de cero, o una pérdida que recibe logits en vez de probabilidades.
@@ -251,8 +249,7 @@ print("hay NaN en la perdida:", bool((~np.isfinite(perdidas)).any()))   # -> Tru
 
 - **Depurar leyendo código en vez de hacer experimentos.** Pasar cuatro horas revisando el
   modelo capa por capa rinde menos que dos minutos de «memoriza 8 ejemplos». Cada comprobación
-  debe tener un resultado esperado escrito de antemano; si no lo tiene, no es una comprobación,
-  es una impresión.
+  debe tener un resultado esperado escrito de antemano; sin él es una impresión, no una comprobación.
 - **Cambiar tres cosas a la vez.** Si tocas la tasa de aprendizaje, la inicialización y el
   número de capas en la misma iteración y la pérdida mejora, no sabes qué lo arregló ni qué
   romperá la próxima vez. Un cambio, una ejecución.

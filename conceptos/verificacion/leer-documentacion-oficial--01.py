@@ -10,7 +10,7 @@ print("obligatorios:", [p.name for p in firma.parameters.values()
 print("resumen     :", inspect.getdoc(pd.DataFrame.merge).splitlines()[0])
 
 # No todo tiene firma inspeccionable: en las funciones escritas en C, la firma suele estar
-# escrita a mano en la primera linea de la docstring.
+# escrita a mano en la primera línea de la docstring.
 try:
     inspect.signature(dict.update)
 except ValueError as error:

@@ -212,8 +212,8 @@ def test_rechaza_importes_negativos():
         limpia_pedidos(df)
 
 
-# La conexion tambien es una fixture: si no estuviera declarada, pytest no ejecutaria el test,
-# abortaria con «fixture 'conexion' not found». El alcance de modulo la abre una sola vez.
+# La conexión también es una fixture: si no estuviera declarada, pytest no ejecutaría el test,
+# abortaría con «fixture 'conexion' not found». El alcance de módulo la abre una sola vez.
 @pytest.fixture(scope="module")
 def conexion():
     con = sqlite3.connect(":memory:")
@@ -241,7 +241,7 @@ pipeline/limpieza.py           14      2    86%   21-22
 ---------------------------------------------------------
 TOTAL                          14      2    86%
 
-# Las lineas 21-22 son el camino de error: el test que falta esta ahi.
+# Las líneas 21-22 son el camino de error: el test que falta está ahí.
 ```
 
 ## Errores típicos

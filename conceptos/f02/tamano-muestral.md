@@ -6,7 +6,7 @@ nivel: intermedio
 rutas: [ds, de]
 prerequisitos: [errores-tipo-i-ii-y-potencia, intervalos-de-confianza, test-t, tamano-del-efecto]
 tags: [inferencia, potencia, diseno, experimentos]
-resumen: Cuantas observaciones necesitas para detectar el efecto que te importa, y por qué calcularlo después de ver los datos no sirve de nada.
+resumen: Cuántas observaciones necesitas para detectar el efecto que te importa, y por qué calcularlo después de ver los datos no sirve de nada.
 fuentes: ["Cohen (1988), 'Statistical Power Analysis for the Behavioral Sciences'", "Chow, Shao, Wang y Lokhnygina (2017), 'Sample Size Calculations in Clinical Research'"]
 ---
 
@@ -77,17 +77,17 @@ fuente: figuras/tamano-muestral-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `n` | Observaciones necesarias por grupo | observaciones | Es el resultado de la formula. Se redondea SIEMPRE hacia arriba y nunca a la baja: 52,2 son 53, no 52. Ademas es el mínimo para la potencia que pediste, no un objetivo que se pueda analizar antes de alcanzar |
+| `n` | Observaciones necesarias por grupo | observaciones | Es el resultado de la fórmula. Se redondea SIEMPRE hacia arriba y nunca a la baja: 52,2 son 53, no 52. Además es el mínimo para la potencia que pediste, no un objetivo que se pueda analizar antes de alcanzar |
 | `delta` | Diferencia de medias que quieres ser capaz de detectar (MDE) | las de la variable | Es la palanca que manda: `n` va con `1/delta^2`. Partirlo por la mitad cuadruplica la muestra, y fijarlo mirando el presupuesto en vez del negocio es la trampa circular que describe la página |
 | `sigma` | Desviación típica de la respuesta | las de la variable | Entra al cuadrado en la versión de medias: duplicar la variabilidad duplica la gente necesaria. Se estima de datos previos, y si la estimación es optimista el estudio sale infrapotenciado |
 | `d` | Efecto estandarizado `delta / sigma` | adimensional | Es la versión que se usa en `statsmodels`: `solve_power(effect_size=d, ...)`. Pasarle `delta` en segundos en vez de `d` no da error, da un número absurdo. La regla de andar por casa es `n ≈ 16/d^2` por grupo con alpha 0,05 y potencia 0,80 |
-| `p` | Tasa esperada cuando la métrica es una proporción | tanto por uno | Sustituye a `sigma^2` por `p(1-p)`, que vale como maximo 0,25 en `p = 0,5`. Cuanto mas cerca de 0 o de 1 este la tasa, menos gente hace falta para el mismo delta absoluto |
-| `alpha` | Riesgo de falso positivo aceptado | probabilidad | Baja a traves de `z_(1-alpha/2)`: pasar de 0,05 a 0,01 sube ese cuantil de 1,96 a 2,58 y engorda `n`. Usar una cola para «ganar» potencia solo es legitimo si se decide antes de ver los datos |
-| `1 - beta` | Potencia | probabilidad | `z_(1-beta)` vale 0,842 con 0,80 y 1,282 con 0,90: subir la potencia cuesta un 34 % mas de muestra con los demas números fijos. La potencia calculada después, con el efecto observado, es una función monotona del p-valor y no informa |
-| `r` | Fracción de unidades que se espera perder | tanto por uno | Divide: se recluta `n / (1 - r)`. Con un 15 % de abandonos el factor es 1/0,85 = 1,176, un 17,6 % mas. Un 20 % de perdidas sobre 200 sujetos deja 160 y el estudio pierde la potencia que creia tener |
+| `p` | Tasa esperada cuando la métrica es una proporción | tanto por uno | Sustituye a `sigma^2` por `p(1-p)`, que vale como máximo 0,25 en `p = 0,5`. Cuanto más cerca de 0 o de 1 esté la tasa, menos gente hace falta para el mismo delta absoluto |
+| `alpha` | Riesgo de falso positivo aceptado | probabilidad | Baja a través de `z_(1-alpha/2)`: pasar de 0,05 a 0,01 sube ese cuantil de 1,96 a 2,58 y engorda `n`. Usar una cola para «ganar» potencia solo es legítimo si se decide antes de ver los datos |
+| `1 - beta` | Potencia | probabilidad | `z_(1-beta)` vale 0,842 con 0,80 y 1,282 con 0,90: subir la potencia cuesta un 34 % más de muestra con los demás números fijos. La potencia calculada después, con el efecto observado, es una función monótona del p-valor y no informa |
+| `r` | Fracción de unidades que se espera perder | tanto por uno | Divide: se recluta `n / (1 - r)`. Con un 15 % de abandonos el factor es 1/0,85 = 1,176, un 17,6 % más. Un 20 % de pérdidas sobre 200 sujetos deja 160 y el estudio pierde la potencia que creía tener |
 | `DEFF` | Efecto de diseño por conglomerados: `1 + (m - 1)·rho` | multiplicador, mayor o igual que 1 | Nunca baja de 1: si rho es 0 vuelve a 1 y no hay penalización. Con `m = 20` y `rho = 0,05` vale 1,95 y casi duplica el presupuesto. Ignorarlo es la causa habitual de que un ensayo por conglomerados acabe sin potencia |
-| `rho` | Correlación intraclase: cuanto se parecen las unidades del mismo grupo | adimensional, de 0 a 1 | Es el parámetro que decide el encarecimiento por conglomerados. Cuanto mas alto, mas se parece la gente de la misma tienda o el mismo equipo y menos información aporta cada unidad extra |
-| `m` | Unidades por conglomerado | unidades | Multiplica el efecto de diseño a traves de `(m - 1)`: pasar de tiendas de 20 a tiendas de 50 con el mismo rho lleva el DEFF de 1,95 a 3,45. Conviene usar conglomerados pequeños y muchos |
+| `rho` | Correlación intraclase: cuanto se parecen las unidades del mismo grupo | adimensional, de 0 a 1 | Es el parámetro que decide el encarecimiento por conglomerados. Cuanto más alto, más se parece la gente de la misma tienda o el mismo equipo y menos información aporta cada unidad extra |
+| `m` | Unidades por conglomerado | unidades | Multiplica el efecto de diseño a través de `(m - 1)`: pasar de tiendas de 20 a tiendas de 50 con el mismo rho lleva el DEFF de 1,95 a 3,45. Conviene usar conglomerados pequeños y muchos |
 :::
 
 Para una proporción se sustituye `σ²` por `p·(1 − p)`, con `p` la tasa esperada:

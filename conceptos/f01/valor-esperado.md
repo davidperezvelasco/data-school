@@ -61,11 +61,11 @@ fuente: figuras/valor-esperado-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `X` | La variable aleatoria cuya media teorica quieres | las de sus valores | Desplazar todos los valores desplaza `E[X]` lo mismo: `E[X + c] = E[X] + c` |
-| `x` | Cada valor del soporte por el que suma la formula | las de `X` | Es el índice de la suma, no un mando. Aparece obligatoriamente en el ejemplo: `np.arange(1, 7)` |
-| `p(x)` | Función de masa: el peso de cada valor | probabilidad, entre 0 y 1 | Los pesos tienen que sumar 1. Repartirlos de otra forma mantiene `E[X]` acotado entre el mínimo y el maximo de `x` |
+| `X` | La variable aleatoria cuya media teórica quieres | las de sus valores | Desplazar todos los valores desplaza `E[X]` lo mismo: `E[X + c] = E[X] + c` |
+| `x` | Cada valor del soporte por el que suma la fórmula | las de `X` | Es el índice de la suma, no un mando. Aparece obligatoriamente en el ejemplo: `np.arange(1, 7)` |
+| `p(x)` | Función de masa: el peso de cada valor | probabilidad, entre 0 y 1 | Los pesos tienen que sumar 1. Repartirlos de otra forma mantiene `E[X]` acotado entre el mínimo y el máximo de `x` |
 | `f(x)` | Función de densidad en el caso continuo | inversa de las unidades de `X` | Desplazar la densidad hacia la derecha sube `E[X]`; ensancharla sin moverla no lo cambia, solo cambia la varianza |
-| `E[X]`, `mu` | El valor esperado y su notación habitual | las de `X` | Es el centro de gravedad: siempre cae entre el mínimo y el maximo, y no tiene por qué ser un valor posible (3,5 con un dado) |
+| `E[X]`, `mu` | El valor esperado y su notación habitual | las de `X` | Es el centro de gravedad: siempre cae entre el mínimo y el máximo, y no tiene por qué ser un valor posible (3,5 con un dado) |
 | `E[X*Y]` | Media del producto de dos variables | producto de las unidades de las dos | Solo coincide con `E[X] * E[Y]` si la covarianza es cero. Si la dependencia es positiva, `E[X*Y]` es mayor |
 | `a`, `b`, `c` | Constantes de la linealidad | las de `X` e `Y` | Escalan y desplazan la esperanza directamente: `E[aX + bY + c] = aE[X] + bE[Y] + c`. No hace falta independencia para esto |
 | `g` | Una función cualquiera aplicada a `X` | la que devuelva `g` | Con LOTUS se promedia `g(x)`, no se aplica `g` a la media. Si `g` es convexa, `E[g(X)]` es mayor o igual que `g(E[X])` |
@@ -121,12 +121,12 @@ print(f"E[3X + 10] = {(3 * x + 10).mean():.4f}")  # -> 20.5000
 print(f"3E[X] + 10 = {3 * x.mean() + 10:.4f}")    # -> 20.5000
 ```
 :::claves
-- En el primer bloque, `x` es un `np.array` de NumPy, no una lista. `x.mean()` es entonces un método del array y no una función de la libreria estandar: sobre una lista de Python no existe y tendrias que escribir `sum(x) / len(x)`.
-- `y = x.copy()` hace una copia **independiente**. Si escribieras `y = x`, las dos variables serian el mismo objeto: cualquier cambio en una apareceria en la otra y el ejemplo perderia el sentido. Se comprueba con `y is x` (da `False` con `copy`) y con `np.shares_memory(x, y)`.
+- En el primer bloque, `x` es un `np.array` de NumPy, no una lista. `x.mean()` es entonces un método del array y no una función de la librería estándar: sobre una lista de Python no existe y tendrías que escribir `sum(x) / len(x)`.
+- `y = x.copy()` hace una copia **independiente**. Si escribieras `y = x`, las dos variables serían el mismo objeto: cualquier cambio en una aparecería en la otra y el ejemplo perdería el sentido. Se comprueba con `y is x` (da `False` con `copy`) y con `np.shares_memory(x, y)`.
 - `(x ** 2).mean()` y `(x * x).mean()` dan lo mismo, pero el orden de las operaciones sí importa: `x ** 2` se calcula elemento a elemento y **antes** de promediar. Escribir `x.mean() ** 2` es otra cosa —12,25 frente a 15,1667— y es justo el error que la página denuncia.
-- En el segundo bloque, `probabilidades = np.array([1 / 6, 5 / 6])` usa división con barra. Con `1 // 6` en Python 3 obtendrias `0`, el array entero valdria 0 y la esperanza saldria 0,0000 sin ningun error. Es un fallo silencioso, no una excepción.
+- En el segundo bloque, `probabilidades = np.array([1 / 6, 5 / 6])` usa división con barra. Con `1 // 6` en Python 3 obtendrías `0`, el array entero valdría 0 y la esperanza saldría 0,0000 sin ningún error. Es un fallo silencioso, no una excepción.
 - `(beneficios * probabilidades).sum()` multiplica **posición a posición** y luego suma. Funciona porque los dos arrays tienen la misma longitud; con longitudes distintas NumPy lanza un `ValueError` (o emite un aviso si uno mide 1). El orden en que se emparejan los elementos es el del array, no el de tu cabeza.
-- `100 * esperado` se imprime con `:.2f`, que redondea a dos decimales al mostrar. Si el resultado fuera a usarse en otro calculo, conviene no redondear nunca en el medio.
+- `100 * esperado` se imprime con `:.2f`, que redondea a dos decimales al mostrar. Si el resultado fuera a usarse en otro cálculo, conviene no redondear nunca en el medio.
 :::
 
 

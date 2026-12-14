@@ -16,14 +16,15 @@ ks = [1, 2, 3, 4, 5]
 gap, s = {}, {}
 for k in ks:
     real = np.log(w_k(X, k, 5))              # tus datos, con varios arranques
-    ref = np.array([np.log(w_k(azar.uniform(minimo, maximo, X.shape), k)) for _ in range(10)])
+    # 6 referencias bastan para orientar la regla; con mas, el bloque se hace eterno.
+    ref = np.array([np.log(w_k(azar.uniform(minimo, maximo, X.shape), k)) for _ in range(6)])
     gap[k], s[k] = ref.mean() - real, ref.std(ddof=1) * np.sqrt(1 + 1 / len(ref))
     print(f"k={k}  logW {real:7.3f}  gap {gap[k]:6.3f}  s {s[k]:5.3f}")
-# -> k=1  logW   1.746  gap -0.398  s 0.109
-# -> k=2  logW   1.088  gap  0.455  s 0.141
-# -> k=3  logW  -0.374  gap  1.763  s 0.129
-# -> k=4  logW  -0.311  gap  1.549  s 0.131
-# -> k=5  logW  -0.226  gap  1.468  s 0.079
+# -> k=1  logW   1.746  gap -0.398  s 0.117
+# -> k=2  logW   1.088  gap  0.427  s 0.162
+# -> k=3  logW  -0.374  gap  1.795  s 0.071
+# -> k=4  logW  -0.311  gap  1.559  s 0.145
+# -> k=5  logW  -0.226  gap  1.468  s 0.105
 
 # Regla de Tibshirani: el k mas pequeno que ya no mejora lo suficiente.
 elegido = min(k for k in ks[:-1] if gap[k] >= gap[k + 1] - s[k + 1])

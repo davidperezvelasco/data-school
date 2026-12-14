@@ -102,7 +102,7 @@ mercado:
 | 09-feb | 103,0 | — | 1,0000 | 103,000 | +3,00 % | +3,00 % |
 | 16-feb | 75,0 | split 1:2 | 0,5000 | 150,000 | −27,18 % | +45,63 % |
 | 15-mar | 69,0 | — | 0,5000 | 138,000 | −8,00 % | −8,00 % |
-| 22-mar | 74,0 | dividendo 1,50 | 0,5000 | 148,000 | +7,25 % | +9,42 % |
+| 22-mar | 74,0 | dividendo 1,50 | 0,5000 | 148,000 | +7,25 % | +7,25 % |
 | 26-abr | 78,0 | — | 0,5000 | 156,000 | +5,41 % | +5,41 % |
 | 03-may | 117,0 | contrasplit 3:2 | 0,7500 | 156,000 | +50,00 % | +0,00 % |
 
@@ -114,21 +114,18 @@ Lee las tres fechas de evento, que es donde está todo:
 
 Y la cuenta que de verdad importa. Desde el 5 de enero hasta el 3 de mayo:
 
-- La serie **bruta** va de 100,0 a 117,0: **+17,00 %**. Ese número ignora que en el camino se
-  repartieron 1,5 puntos por acción, y no es la rentabilidad del accionista.
-- La serie **ajustada** va de 100,000 a 97,898: **−2,10 %**. Sale negativa porque lo repartido
-  (3,0 puntos sobre 200 acciones, un 3 % de la posición) pesa más que la subida del precio. La
-  rentabilidad de verdad es esta, y la bruta se la inventa.
+- La serie **bruta** va de 100,0 a 117,0: **+17,00 %**. Ese número mezcla el movimiento real con dos saltos mecánicos: el split del 16 de febrero resta de golpe (la bruta cae un 27,18 % el día que el valor sube un 45,63 %) y el contrasplit del 3 de mayo suma otro tanto (+50,00 % con el ajustado plano). Además no cuenta el dividendo de 1,5 puntos.
+- La serie **ajustada** va de 100,000 a 156,000: **+56,00 %**. Sin los saltos mecánicos, el valor subió más de lo que dice la bruta: la diferencia entera (39 puntos) es mecánica, no rentabilidad. La rentabilidad de verdad del accionista aún sumaría el dividendo cobrado; la bruta se queda corta en las dos cosas.
 
 La volatilidad también cambia: sobre los seis saltos brutos de la tabla sale **0,2545** y sobre los
-ajustados, **0,0460** (desviación típica muestral). Esa diferencia no es cosmética. Si calculas la
+ajustados, **0,1878** (desviación típica muestral). Esa diferencia no es cosmética. Si calculas la
 desviación típica de los retornos brutos, el split y el contrasplit meten dos saltos enormes que
-hacen parecer el activo casi seis veces más nervioso de lo que es, y cualquier modelo que use esa
+hacen parecer el activo un 36 % más nervioso de lo que es, y cualquier modelo que use esa
 volatilidad —tamaño de posición, bandas, un GARCH— arranca con el dato mal.
 
 :::figura
 fichero: datos-de-mercado-acciones-bruto-ajustado-acumulada
-pie: Arriba, el precio bruto de la serie del ejemplo: el split de febrero hunde la línea un 27 % y el contrasplit de mayo la dispara un 50 %, sin que nadie gane ni pierda un céntimo. En el centro, el mismo valor ya ajustado y normalizado a 100 en enero: los dos saltos mecánicos dejan el índice plano y lo único que se mueve de verdad es el día del dividendo, que cae un 1,99 %. Abajo, las dos lecturas del mismo periodo: la línea de puntos, que solo mira el precio, sube de 100 a 117 (+17 %); la línea continua, que cobra el dividendo, baja a 97,9 (−2,1 %). Los 19 puntos de diferencia son exactamente las dos veces que se repartieron 1,5 puntos por acción.
+pie: Arriba, el precio bruto de la serie del ejemplo: el split de febrero hunde la línea un 27 % y el contrasplit de mayo la dispara un 50 %, sin que nadie gane ni pierda un céntimo. En el centro, el mismo valor ajustado por los dos eventos y normalizado a 100 en enero: los saltos mecánicos desaparecen (el 16 de febrero sube un 45,63 % y el 3 de mayo se queda plano) y la serie termina en 156. Abajo, las dos lecturas del mismo periodo: la línea de puntos, que solo mira el precio, sube de 100 a 117 (+17 %); la línea continua, que quita los saltos mecánicos, sube a 156 (+56 %). La diferencia, 39 puntos, es mecánica.
 fuente: figuras/datos-de-mercado-y-acciones-corporativas-1.py
 :::
 
@@ -148,8 +145,8 @@ bruto = np.array([100.0, 103.0, 75.0, 69.0, 74.0, 78.0, 117.0])
 # (posicion de la fecha ex, dividendo por accion, factor de precio del evento)
 eventos = {2: (0.0, 0.5), 4: (1.5, 1.0), 6: (0.0, 1.5)}
 
-# DIVISOR: el indice ajustado es bruto / divisor, y el divisor se ajusta en cada evento para
-# que el indice no salte por un cambio de formato del precio.
+# DIVISOR: el índice ajustado es bruto / divisor, y el divisor se ajusta en cada evento para
+# que el índice no salte por un cambio de formato del precio.
 divisor = np.ones(len(bruto))
 d = 1.0
 for i in range(len(bruto)):
@@ -161,20 +158,20 @@ ajustado = bruto / divisor
 print(np.round(divisor, 4).tolist())
 print(np.round(ajustado, 3).tolist())
 
-# El salto del dia del split: bruto contra ajustado. El bruto se hunde un 27,18 %; el ajustado
-# sube un 45,63 %, que es el movimiento real del dia.
+# El salto del día del split: bruto contra ajustado. El bruto se hunde un 27,18 %; el ajustado
+# sube un 45,63 %, que es el movimiento real del día.
 print(round(bruto[2] / bruto[1] - 1, 4))
 print(round(ajustado[2] / ajustado[1] - 1, 4))
-# El salto del dia del split: bruto contra ajustado.
+# El salto del día del split: bruto contra ajustado.
 print(round(bruto[2] / bruto[1] - 1, 4))          # -> -0.2718  (el precio parece hundirse)
-print(round(indice[2] / indice[1] - 1, 4))        # -> 0.0      (no paso nada)
+print(round(ajustado[2] / ajustado[1] - 1, 4))    # -> 0.4563   (el movimiento real)
 
-# El salto del dia del dividendo: el precio SUBE y la rentabilidad del accionista baja.
+# El salto del día del dividendo: el precio SUBE y la rentabilidad del accionista baja.
 print(round(bruto[4] / bruto[3] - 1, 4))          # -> 0.0725
 print(round((bruto[4] + 1.5) / bruto[3] - 1, 4))  # -> 0.0942  el salto real, (74 + 1,5) / 69
 
 # Rentabilidad del periodo: 100 invertidos el 5 de enero.
-print(round(indice[-1] - 100, 4))                 # -> -2.1023 % con el dividendo cobrado
+print(round(ajustado[-1] - 100, 4))               # -> 56.0 % sin los saltos mecánicos
 print(round(bruto[-1] / bruto[0] * 100 - 100, 4))  # -> 17.0 % solo con el precio
 ```
 
@@ -182,7 +179,7 @@ print(round(bruto[-1] / bruto[0] * 100 - 100, 4))  # -> 17.0 % solo con el preci
 - El bucle va **de derecha a izquierda** y el bloque de cada evento llega hasta la fecha ex, ambos incluidos: `factor[j:fin + 1]`. Si el corte se queda en `j` en vez de `j + 1`, el día de la fecha ex recibe el factor del evento siguiente y el split deja un salto del 118 % que parece una subida histórica.
 - `acumulado` se multiplica **después** de escribir el bloque. Al revés, cada día llevaría también su propio salto: el día del split dividiría su precio por 0,5 dos veces y el índice saldría plano pero con la escala rota un factor 2.
 - El divisor del split entra en la cuenta de **su** evento, no en la de los demás: `(bruto[j] + div) / bruto[i]` divide el precio de antes con el `accion` de ese split. Aplicarlo a un dividendo posterior mezcla unidades y desplaza toda la serie.
-- `indice` es un `np.ndarray`, no una `Series` de pandas: no tiene índice de fechas. Para buscar por fecha hace falta `pd.Series(indice, index=fechas)` o quedarse con las posiciones, como aquí.
+- `ajustado` es un `np.ndarray`, no una `Series` de pandas: no tiene índice de fechas. Para buscar por fecha hace falta `pd.Series(ajustado, index=fechas)` o quedarse con las posiciones, como aquí.
 - Normalizar a 100 al principio **no cambia ninguna rentabilidad** (es multiplicar todo por la misma constante), pero sí cambia la lectura: con el índice en 100, la última cifra ya es el porcentaje acumulado y no hay que restar.
 - La división `bruto[i]` usa el último día **antes** de la fecha ex, no el día anterior del calendario natural. Si entre los dos hay un fin de semana o un festivo, el precio que hay que usar es el de la última sesión, que es justo lo que da sentido al calendario.
 :::
@@ -224,7 +221,7 @@ print(round(float(np.unique(np.round(factor_nuevo, 5)).size), 0))          # -> 
 ```python verificable
 import pandas as pd
 
-# El calendario: no todos los dias naturales tienen precio.
+# El calendario: no todos los días naturales tienen precio.
 dias = pd.date_range("2024-07-01", "2024-07-07", freq="D")
 print(len(dias))                                     # -> 7
 print(dias.day_name().tolist())
@@ -233,7 +230,7 @@ print(dias.day_name().tolist())
 laborables = pd.bdate_range("2024-07-01", "2024-07-07")
 print(len(laborables))                               # -> 5
 
-# La sesion se ancla a la plaza, no al portatil: la misma apertura en tres relojes.
+# La sesión se ancla a la plaza, no al portátil: la misma apertura en tres relojes.
 apertura = pd.Timestamp("2024-07-01 09:30", tz="America/New_York")
 print(apertura.tz_convert("UTC").strftime("%H:%M"))        # -> 13:30
 print(apertura.tz_convert("Europe/Madrid").strftime("%H:%M"))  # -> 15:30
@@ -309,12 +306,12 @@ e: El factor tiene que hacer que la rentabilidad del día ex sea cero cuando el 
 :::
 
 :::quiz
-p: Una serie bruta sube un 17 % en cuatro meses y la ajustada del mismo periodo baja un 2,1 %. ¿Cómo puede ser?
-o: Es un error de cálculo: la ajustada siempre es mayor que la bruta
-o: Porque la serie bruta ignora los dividendos repartidos, que son dinero que el accionista cobró y que la bruta no cuenta
-o: Porque el split cambió el número de acciones y alteró la rentabilidad
+p: Una serie bruta sube un 17 % en cuatro meses y la ajustada del mismo periodo sube un 56 %. ¿Cómo puede ser?
+o: Es un error de cálculo: la ajustada nunca puede superar a la bruta
+o: Porque el split y el contrasplit movieron el precio sin mover el valor: la bruta cuenta esos saltos mecánicos como rentabilidad y la ajustada los quita
+o: Porque el dividendo se suma dos veces en la serie ajustada
 a: 2
-e: El split no cambia nada (reparte acciones, no dinero): su efecto desaparece al ajustar. Lo que separa las dos cifras es el dividendo. En el ejemplo se repartieron 3,0 puntos por acción, más que la subida del precio, así que la rentabilidad de verdad del accionista es negativa aunque el precio termine más alto.
+e: El split 1:2 partió el precio por la mitad y el contrasplit 3:2 lo multiplicó por 1,5: la bruta registra un −27,18 % y un +50,00 % que nadie ganó ni perdió. Al quitarlos, el +17 % se convierte en +56 %. El dividendo de 1,5 puntos también falta en la bruta; sumarlo daría la rentabilidad total del accionista.
 :::
 
 :::quiz

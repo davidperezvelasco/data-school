@@ -1,4 +1,4 @@
-# Servidor simulado: el ETag cambia cuando cambia la version del recurso.
+# Servidor simulado: el ETag cambia cuando cambia la versión del recurso.
 versiones = {
     "precios": [(0.0, "v1"), (2.0, "v2"), (5.0, "v3")],
     "cartera": [(0.0, "a1"), (4.0, "a2")],

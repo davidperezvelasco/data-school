@@ -94,14 +94,14 @@ fuente: figuras/jacobiano-y-hessiano-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `F` | La función vectorial: recibe `n` números y devuelve `m` | las de las salidas | Al crecer `m`, el jacobiano gana filas: cada salida anade su propio gradiente |
+| `F` | La función vectorial: recibe `n` números y devuelve `m` | las de las salidas | Al crecer `m`, el jacobiano gana filas: cada salida añade su propio gradiente |
 | `J_F(x)` | Jacobiano de `F` en `x`: matriz `m × n` | unidades de salida por unidad de entrada | No es un número ni un vector: no existe «la derivada» de una función vectorial |
-| `fᵢ` | La i-esima salida de `F` | las de esa salida | Un cambio en una sola salida cambia una sola fila del jacobiano |
-| `xⱼ` | La j-esima variable de entrada | las de la entrada | Mas entradas son mas columnas; confundir filas y columnas rompe el encadenado de capas |
-| `H_f(x)` | Hessiano: matriz `n × n` de segundas derivadas | unidades de `f` por unidad de variable al cuadrado | Con `n` parámetros ocupa `n²`: con un millon de pesos no cabe en memoria |
-| `∂²f/(∂xᵢ ∂xⱼ)` | Segunda derivada cruzada | las de las segundas derivadas | Si la matriz no sale simetrica, hay un error de derivada, no una rareza matemática |
+| `fᵢ` | La i-ésima salida de `F` | las de esa salida | Un cambio en una sola salida cambia una sola fila del jacobiano |
+| `xⱼ` | La j-ésima variable de entrada | las de la entrada | Más entradas son más columnas; confundir filas y columnas rompe el encadenado de capas |
+| `H_f(x)` | Hessiano: matriz `n × n` de segundas derivadas | unidades de `f` por unidad de variable al cuadrado | Con `n` parámetros ocupa `n²`: con un millón de pesos no cabe en memoria |
+| `∂²f/(∂xᵢ ∂xⱼ)` | Segunda derivada cruzada | las de las segundas derivadas | Si la matriz no sale simétrica, hay un error de derivada, no una rareza matemática |
 | `D` | Determinante del hessiano en dos variables | unidades de curvatura al cuadrado | Si es negativo, el punto es silla; si vale cero, el criterio no decide y hay que mirar la función |
-| `h` | Paso de la diferencia finita en el calculo numérico | las de las variables | Bajar de `1e-7` lo estropea: al dividir por `h²` el error de redondeo se amplifica |
+| `h` | Paso de la diferencia finita en el cálculo numérico | las de las variables | Bajar de `1e-7` lo estropea: al dividir por `h²` el error de redondeo se amplifica |
 :::
 
 ## Ejemplo
@@ -164,10 +164,10 @@ print("menores principales", round(H[0, 0], 3), round(float(np.linalg.det(H)), 3
 
 :::claves
 - `def hessiano_numerico(v, h=1e-4)` recibe una **lista** `[1.0, 2.0]`, y dentro la descompone con `x, y = v`. Pasarle una tupla funciona igual; pasarle dos números sueltos, no.
-- Cada diferencia dividida usa un denominador distinto: las segundas puras dividen por `h**2` y la cruzada por `4 * h**2`. Ese 4 no es decorativo: si lo quitas, `f_xy` sale al doble y la matriz deja de ser simetrica.
-- El paso `h = 1e-4` no es un capricho. Con `h = 1e-8` el hessiano numérico sale `[[0.0, 4.441], [4.441, 0.0]]`: la resta de cuatro números casi iguales se come los digitos significativos y al dividir por `h**2` el ruido se multiplica por `10¹⁶`.
-- `np.linalg.eigvalsh` es solo para matrices **simetricas** y devuelve los autovalores **ordenados de menor a mayor**: por eso la salida es `[6, 18]` y no `[18, 6]`. Con una matriz no simetrica hay que usar `np.linalg.eigvals`, que devuelve números complejos.
-- `np.round(H, 3).tolist()` devuelve una lista de listas de `float` de Python, lista para imprimir. Sin `.tolist()` verias `[[12. 6.] [ 6. 12.]]`, que se lee mucho peor aunque sea el mismo contenido.
+- Cada diferencia dividida usa un denominador distinto: las segundas puras dividen por `h**2` y la cruzada por `4 * h**2`. Ese 4 no es decorativo: si lo quitas, `f_xy` sale al doble y la matriz deja de ser simétrica.
+- El paso `h = 1e-4` no es un capricho. Con `h = 1e-8` el hessiano numérico sale `[[0.0, 4.441], [4.441, 0.0]]`: la resta de cuatro números casi iguales se come los dígitos significativos y al dividir por `h**2` el ruido se multiplica por `10¹⁶`.
+- `np.linalg.eigvalsh` es solo para matrices **simétricas** y devuelve los autovalores **ordenados de menor a mayor**: por eso la salida es `[6, 18]` y no `[18, 6]`. Con una matriz no simétrica hay que usar `np.linalg.eigvals`, que devuelve números complejos.
+- `np.round(H, 3).tolist()` devuelve una lista de listas de `float` de Python, lista para imprimir. Sin `.tolist()` verías `[[12. 6.] [ 6. 12.]]`, que se lee mucho peor aunque sea el mismo contenido.
 - `np.round` devuelve una **copia**, no redondea `H` en el sitio. Si después comparas `H` con la matriz analítica, sigue teniendo los valores sin redondear y la comparación debe hacerse con tolerancia.
 :::
 

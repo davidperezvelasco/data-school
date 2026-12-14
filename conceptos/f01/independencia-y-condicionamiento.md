@@ -78,7 +78,7 @@ condicionar (confusor). Ninguna implica la otra.
 | `C` | El suceso en el que condicionas | ninguna | Confusor: puede hacer desaparecer una asociación real. Colisionador: puede crear una que no existe. Elegirlo mal es el error de fondo |
 | `P(A / C)`, `P(B / C)` | Las dos condicionales por separado | probabilidad, entre 0 y 1 | Su producto es lo que hay que comparar con `P(A ∩ B / C)`; que cada una sea razonable no dice nada de la conjunta |
 | `A independiente de B dado C` | Independencia condicional: la conjunta factoriza dentro de cada estrato | ninguna | Se decide antes de mirar los datos, con el grafo causal. Mirando la tabla solo se comprueba, y con muchos estratos siempre se encuentra algo |
-| `r` de Pearson | Correlación lineal entre dos variables | adimensional, entre -1 y 1 | Vale 0 tanto si son independientes como si la relación es simetrica y no lineal. Un cero no demuestra nada por si solo |
+| `r` de Pearson | Correlación lineal entre dos variables | adimensional, entre -1 y 1 | Vale 0 tanto si son independientes como si la relación es simétrica y no lineal. Un cero no demuestra nada por sí solo |
 :::
 
 **Extensión a variables aleatorias.** Para variables, `X ⫫ Y` significa que su función de
@@ -90,7 +90,7 @@ correlación es cero.
 
 :::figura
 fichero: independencia-condicionar-cambia-la-relacion
-pie: Los tres paneles usan los mismos datos generados. En el primero, helados y ahogamientos parecen ir juntos; en el segundo, al mirar dentro de cada grupo de temperatura, la relación casi desaparece: la asociación venia del confusor. En el tercero pasa lo contrario, dos enfermedades independientes (r cerca de cero) muestran r = -0,89 entre los ingresados solo por haber condicionado en un efecto comun. Compara los dos ultimos paneles antes de decidir que variables controlar.
+pie: Los tres paneles usan los mismos datos generados. En el primero, helados y ahogamientos parecen ir juntos; en el segundo, al mirar dentro de cada grupo de temperatura, la relación casi desaparece: la asociación venía del confusor. En el tercero pasa lo contrario, dos enfermedades independientes (r cerca de cero) muestran r = -0,89 entre los ingresados solo por haber condicionado en un efecto común. Compara los dos últimos paneles antes de decidir qué variables controlar.
 fuente: figuras/independencia-y-condicionamiento-1.py
 :::
 
@@ -160,12 +160,12 @@ print("P(A y B dado C)  ", p_ab_c)             # salida: 0.5
 print("P(A|C)*P(B|C)    ", p_a_c * p_b_c)      # salida: 0.25  -> no cond. independientes
 ```
 :::claves
-- `P = lambda pred: sum(1 for c in casos if pred(*c)) / n` no estima ninguna probabilidad: cuenta casos y divide. La parte que enganna es `pred(*c)`, que desempaqueta cada pareja `(a, b)` en los dos argumentos de la lambda. Si cambiaras `casos` por tuplas de tres elementos, esa misma línea seguiria funcionando y las lambdas de abajo no.
-- `pred(*c)` dentro de un generador devuelve lo que devuelva el predicado. Aqui son comparaciones (`a == 1`), que dan `True` o `False`, y `sum` los cuenta como 1 y 0 porque en Python `bool` es una subclase de `int`. Ese detalle es el que permite escribir la cuenta sin un `if`.
-- Cuidado con `and` en esos predicados: no devuelve `True` ni `False`, devuelve el ultimo operando evaluado. Funciona porque se usa dentro de un `if`, pero `x = a == 1 and b == 1` puede guardar `False` en vez del valor que esperas si lo encadenas con números.
-- `p_c` se calcula una vez y se reutiliza como denominador en las tres líneas siguientes. Si se recalculara en cada línea con otra condición, los tres números dejarian de ser comparables y la conclusión de que no hay independencia condicional sería casualidad.
-- En el bloque de NumPy, `np.corrcoef(X, Y)` devuelve una **matriz 2x2**, no un número: `[0, 1]` y `[1, 0]` son la correlación (la matriz es simetrica) y `[0, 0]` y `[1, 1]` valen 1 siempre. Casi todos los errores con esta función son un índice mal puesto.
-- `np.mean((X - X.mean()) * (Y - Y.mean()))` es la covarianza con divisor `n`, mientras que `np.cov` usa `n - 1` por defecto. Con estos tres puntos, `X` e `Y` simetricos, las dos dan 0; con datos reales darian números distintos y el de `np.cov` sería el de la muestra.
+- `P = lambda pred: sum(1 for c in casos if pred(*c)) / n` no estima ninguna probabilidad: cuenta casos y divide. La parte que engaña es `pred(*c)`, que desempaqueta cada pareja `(a, b)` en los dos argumentos de la lambda. Si cambiaras `casos` por tuplas de tres elementos, esa misma línea seguiría funcionando y las lambdas de abajo no.
+- `pred(*c)` dentro de un generador devuelve lo que devuelva el predicado. Aquí son comparaciones (`a == 1`), que dan `True` o `False`, y `sum` los cuenta como 1 y 0 porque en Python `bool` es una subclase de `int`. Ese detalle es el que permite escribir la cuenta sin un `if`.
+- Cuidado con `and` en esos predicados: no devuelve `True` ni `False`, devuelve el último operando evaluado. Funciona porque se usa dentro de un `if`, pero `x = a == 1 and b == 1` puede guardar `False` en vez del valor que esperas si lo encadenas con números.
+- `p_c` se calcula una vez y se reutiliza como denominador en las tres líneas siguientes. Si se recalculara en cada línea con otra condición, los tres números dejarían de ser comparables y la conclusión de que no hay independencia condicional sería casualidad.
+- En el bloque de NumPy, `np.corrcoef(X, Y)` devuelve una **matriz 2x2**, no un número: `[0, 1]` y `[1, 0]` son la correlación (la matriz es simétrica) y `[0, 0]` y `[1, 1]` valen 1 siempre. Casi todos los errores con esta función son un índice mal puesto.
+- `np.mean((X - X.mean()) * (Y - Y.mean()))` es la covarianza con divisor `n`, mientras que `np.cov` usa `n - 1` por defecto. Con estos tres puntos, `X` e `Y` simétricos, las dos dan 0; con datos reales darían números distintos y el de `np.cov` sería el de la muestra.
 - `itertools.product([0, 1], [0, 1])` genera las cuatro combinaciones en orden: `(0,0)`, `(0,1)`, `(1,0)`, `(1,1)`. El orden importa si luego indexas la lista por posición en vez de buscar por valor.
 :::
 
@@ -233,7 +233,7 @@ print("son independientes:", bool(abs(p_ab_dado_ingreso - p_a_dado_ingreso**2) <
 :::practica
 enunciado: En una población, el 60 % lee prensa deportiva (A) y el 40 % va al gimnasio (B). Si condicionas a ser socio de un club (C), resulta P(A|C) = 0,6, P(B|C) = 0,4 y P(A ∩ B|C) = 0,25. Decide si A y B son condicionalmente independientes dado C.
 pista: Compara la probabilidad conjunta condicionada con el producto de las dos condicionales.
-solucion: El producto vale 0,6 · 0,4 = 0,24 y la conjunta condicionada 0,25. Como 0,25 no es 0,24, A y B no son condicionalmente independientes dado C: entre los socios hay una asociación leve que no existia en la población, el patron del colisionador. La diferencia es pequeña, así que el efecto es débil.
+solucion: El producto vale 0,6 · 0,4 = 0,24 y la conjunta condicionada 0,25. Como 0,25 no es 0,24, A y B no son condicionalmente independientes dado C: entre los socios hay una asociación leve que no existía en la población, el patrón del colisionador. La diferencia es pequeña, así que el efecto es débil.
 :::
 
 ## Comprueba que lo sabes

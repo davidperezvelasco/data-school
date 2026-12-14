@@ -116,7 +116,7 @@ print(f"se llevan           {serie.std() / np.std(serie) - 1:.1%}")   # -> 6.9%
 ```
 
 ```python verificable
-# Antes de pegar codigo, tres preguntas de defensa: ¿y si la lista esta vacia?, ¿y si
+# Antes de pegar código, tres preguntas de defensa: ¿y si la lista está vacía?, ¿y si
 # falta un dato?, ¿y si llega un texto? Lo que no sepas contestar, no lo pegues.
 def ticket_medio(importes):
     return sum(importes) / len(importes)

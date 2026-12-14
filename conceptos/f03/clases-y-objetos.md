@@ -20,10 +20,10 @@ de saber sobre cuál de ellos está trabajando.
 
 Piensa en un formulario en blanco. El formulario define qué casillas hay que rellenar —nombre,
 fecha, importe— y qué trámites se pueden hacer con él: firmarlo, sellarlo, archivarlo. El
-formulario en blanco no es ningún trámite concreto, es la plantilla. Cada formulario relleno sí:
+formulario en blanco es la plantilla, no un trámite concreto. Cada formulario relleno sí:
 tiene su nombre, su fecha y su importe, y firmar uno no cambia los demás.
 
-Eso es exactamente una clase y eso son los objetos. La clase es el formulario en blanco; los
+Eso es una clase y eso son los objetos. La clase es el formulario en blanco; los
 objetos son los formularios rellenos. Los datos que guarda cada objeto se llaman **atributos** y
 las acciones que sabe hacer se llaman **métodos**.
 
@@ -36,8 +36,8 @@ recibe datos: es una acción pegada a unos datos concretos.
 
 Y aquí aparece `self`, la palabra que más confunde al principio. Cuando escribes `ana.ingresar(50)`,
 Python lo traduce internamente a `Cuenta.ingresar(ana, 50)`: el objeto va como primer argumento.
-Por eso el primer parámetro de todo método se llama `self` y por eso vale exactamente el objeto que
-recibe la llamada. No es una palabra mágica: es un parámetro más, con un nombre acordado. Si lo
+Por eso el primer parámetro de todo método se llama `self` y por eso vale el objeto que
+recibe la llamada. Es un parámetro más, con un nombre acordado. Si lo
 olvidas al definir el método, Python pasa el objeto igualmente y te salta un `TypeError` que habla
 de «argumentos posicionales» y que no menciona la palabra self por ningún lado.
 
@@ -47,12 +47,12 @@ que `ana` lleva dentro. Esa memoria es lo que hace útil a un objeto y también 
 método pueda mentirte con un `return`: si el método muta y no devuelve nada, la llamada vale `None`
 aunque el trabajo esté hecho.
 
-De ahí sale la única trampa que de verdad cuesta cara: **dónde se crea el atributo**. Si escribes
+La única trampa que de verdad cuesta cara es **dónde se crea el atributo**. Si escribes
 `movimientos = []` en el cuerpo de la clase, esa lista se crea una sola vez, cuando Python lee la
 clase, y todos los objetos la comparten: un `append` desde un objeto aparece en el otro. Si escribes
-`self.movimientos = []` dentro de `__init__`, cada objeto que nace estrena su propia lista. La
-diferencia entre esas dos líneas es la diferencia entre dos cuentas independientes y una lista
-común que nadie pidió. Es el mismo problema de compartir que ya viste con las listas en
+`self.movimientos = []` dentro de `__init__`, cada objeto que nace estrena su propia lista. Esas dos
+líneas separan dos cuentas independientes de una lista común que nadie pidió. Es el mismo problema
+de compartir que ya viste con las listas en
 [[tipos-y-estructuras-python]] y con los nombres que apuntan al mismo objeto en [[vistas-y-copias]].
 
 ## Definición formal

@@ -70,7 +70,7 @@ fuente: figuras/chi-cuadrado-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `chi2` | Suma de las desviaciones al cuadrado, ponderadas por lo esperado | adimensional | Es el resultado de la formula. Crece cuando alguna casilla se aleja de lo esperado, y crece mas si la casilla que se aleja es pequeña: la misma desviación de 10 pesa el triple en una casilla de 50 que en una de 150 |
+| `chi2` | Suma de las desviaciones al cuadrado, ponderadas por lo esperado | adimensional | Es el resultado de la fórmula. Crece cuando alguna casilla se aleja de lo esperado, y crece más si la casilla que se aleja es pequeña: la misma desviación de 10 pesa el triple en una casilla de 50 que en una de 150 |
 | `O_ij` | Recuento observado en la casilla (fila i, columna j) | observaciones (recuentos, nunca porcentajes) | Es el dato. Si le pasas proporciones o medias en vez de recuentos, el estadístico y los grados de libertad salen mal y el p-valor no significa nada |
 | `E_ij` | Recuento que se esperaría si las dos variables fueran independientes | observaciones | No es un parámetro que muevas: sale de los marginales. Si alguna casilla baja de 5, la aproximación chi-cuadrado deja de ser fiable y toca el test exacto de Fisher |
 | `N` | Total de observaciones de la tabla | observaciones | Multiplica la tabla entera sin cambiar las proporciones: `chi2` se multiplica por ese factor y el p-valor baja. Con N enorme, una asociación irrelevante sale significativa |

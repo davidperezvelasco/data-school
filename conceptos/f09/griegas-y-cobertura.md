@@ -19,14 +19,14 @@ sola cosa, y cubrir es elegir posiciones que sumen cero en esas derivadas a la v
 
 El precio de una opción se mueve por cinco motivos: el precio del subyacente, su curvatura, la
 volatilidad, el paso del tiempo y los tipos. Cada uno tiene su derivada, y a esas derivadas se
-les llama griegas porque se nombran con letras griegas. No son un adorno académico: son la lista
-de riesgos que asume quien vende una opción.
+les llama griegas porque se nombran con letras griegas. Son la lista de riesgos que asume quien
+vende una opción.
 
-La delta es la más conocida y la más engañosa. Una cartera con delta cero **no es una cartera sin
-riesgo**: es una cartera que no gana ni pierde si el precio se mueve un poco. Si se mueve mucho,
+La delta es la más conocida y la más engañosa. Una cartera con delta cero **no está libre de
+riesgo**: no gana ni pierde si el precio se mueve un poco. Si se mueve mucho,
 la delta cambia —eso es la gamma— y la cobertura se descompone. Vender opciones y cubrir la delta
 es, en la práctica, estar corto de gamma: ganas poco muchas veces y pierdes mucho de golpe cuando
-el precio se mueve de verdad. Esa asimetría es la razón de que exista el oficio.
+el precio se mueve de verdad. Por esa asimetría existe el oficio.
 
 Cubrir varias sensibilidades a la vez es un problema de álgebra, no de intuición. Si tienes dos
 riesgos (gamma y vega) y dos instrumentos de cobertura, necesitas que la combinación de ambos
@@ -74,8 +74,8 @@ w_S = −( Δ_cartera + Σ w_i · Δ_i )
 **Cuándo el sistema no tiene solución.** Si el determinante de `G` es cero, los dos instrumentos
 cubren lo mismo y no se pueden anular dos riesgos con uno. Si es casi cero, la solución existe
 pero es enorme: pequeños errores en las griegas producen pesos absurdos. Eso se mide con el número
-de condición y es la razón de que en la práctica se use una tercera opción o se regularice el
-sistema en lugar de invertirlo tal cual.
+de condición, y por eso en la práctica se usa una tercera opción o se regulariza el
+sistema en vez de invertirlo tal cual.
 
 ## Ejemplo
 
@@ -96,8 +96,8 @@ Queda la delta. Si la cartera arrastra +12 de delta y las dos calls tienen delta
 `12 + (−41,43 · 0,45) + (28,57 · 0,55) = 12 − 18,64 + 15,71 = +9,07`.
 
 Para dejarla en cero hay que vender 9,07 acciones. Y ese es el punto: la cobertura de las griegas
-no es un número, es una posición que hay que recalcular cada vez que el precio o la volatilidad
-se mueven.
+es una posición viva, no un número fijo: hay que recalcularla cada vez que el precio o la
+volatilidad se mueven.
 
 ## Código
 

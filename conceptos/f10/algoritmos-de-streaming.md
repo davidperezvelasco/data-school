@@ -1,6 +1,6 @@
 ---
 id: algoritmos-de-streaming
-titulo: Algoritmos de streaming
+titulo: Algoritmos de flujo (streaming)
 fase: 10
 nivel: experto
 rutas: [alg, de]

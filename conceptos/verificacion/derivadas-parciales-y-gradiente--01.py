@@ -18,4 +18,4 @@ for _ in range(250):
 
 print("gradiente en (1,2):", grad(np.array([1.0, 2.0])))   # -> [ 6. 14.]
 print("norma             :", round(float(np.linalg.norm(grad([1.0, 2.0]))), 2))  # -> 15.23
-print("mínimo encontrado :", np.round(p, 8), "f =", round(float(f(p)), 8))       # salida: [ 0. -0.] f = 0.0
+print("minimo encontrado :", np.round(p, 8), "f =", round(float(f(p)), 8))       # salida: [ 0. -0.] f = 0.0

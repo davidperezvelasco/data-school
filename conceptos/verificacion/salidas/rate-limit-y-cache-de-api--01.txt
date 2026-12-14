@@ -12,5 +12,5 @@ llegada  inicio  espera
     2.5     3.0    0.50
     3.0     3.5    0.50
 
-peticiones: 12 · sin espera: 6 · con espera: 6
-espera total: 2.90 s · espera media por peticion: 0.24 s
+peticiones: 12 - sin espera: 6 - con espera: 6
+espera total: 2.90 s - espera media por peticion: 0.24 s

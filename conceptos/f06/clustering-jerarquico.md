@@ -1,6 +1,6 @@
 ---
 id: clustering-jerarquico
-titulo: Clustering jerárquico
+titulo: Agrupamiento jerárquico (clustering)
 fase: 6
 nivel: intermedio
 rutas: [ds]

@@ -165,8 +165,8 @@ print("retraso en segundos:", int(retraso))                              # -> re
 
 :::quiz
 p: ¿Qué decides primero al elegir entre proceso por lotes y proceso en flujo?
-o: Que tecnología usa el resto de la empresa
-o: Cuanto retraso puede tolerar la decisión que se va a tomar con el dato
+o: Qué tecnología usa el resto de la empresa
+o: Cuánto retraso puede tolerar la decisión que se va a tomar con el dato
 o: Si el volumen supera el millón de eventos al día
 a: 2
 e: La latencia tolerable la fija el uso, no el volumen ni la moda. Con el requisito de latencia claro, el volumen solo decide si el motor elegido aguanta; sin él, cualquier discusión técnica es prematura.

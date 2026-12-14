@@ -101,7 +101,7 @@ trabajo.
 
 ```python verificable
 # El portal programa el repaso con un SM-2 simplificado. Esto lo reproduce tal cual:
-# acierto -> 1 dia, 6 dias y luego intervalo x facilidad; fallo -> vuelve a 1 dia y
+# acierto -> 1 día, 6 días y luego intervalo x facilidad; fallo -> vuelve a 1 día y
 # penaliza la facilidad, que nunca baja de 1,3.
 def redondear(v):            # redondeo a la mitad hacia arriba, como Math.round en JS
     return int(v + 0.5)
@@ -111,7 +111,7 @@ def programar(secuencia, ef=2.5):
     for acierto in secuencia:
         calidad = 4 if acierto else 1
         if calidad < 3:
-            reps, intervalo = 0, 1                  # fallo: la tarjeta vuelve a 1 dia
+            reps, intervalo = 0, 1                  # fallo: la tarjeta vuelve a 1 día
         else:
             reps += 1
             intervalo = 1 if reps == 1 else 6 if reps == 2 else redondear(intervalo * ef)

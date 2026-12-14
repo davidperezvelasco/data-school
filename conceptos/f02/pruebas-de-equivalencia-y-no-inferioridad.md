@@ -34,17 +34,19 @@ está en el que afirma la igualdad.
 El truco de las pruebas de equivalencia es invertir las hipótesis. Se fija de antemano un margen
 `Δ` que marca la frontera de lo que se considera irrelevante: un 0,5 % en un ensayo de
 bioequivalencia, 2 puntos en una escala clínica, 10 milisegundos en una latencia. Ese margen no
-sale de los datos: sale del contexto, y hay que justificarlo. Con el margen ya fijado, la
+sale de los datos: sale del contexto, y hay que justificarlo.
+
+Con el margen ya fijado, la
 hipótesis nula pasa a ser «la diferencia es mayor que el margen» y lo que hay que rechazar es esa.
 Rechazarla es afirmar la equivalencia, y solo se consigue con datos que la demuestren.
 
 En la práctica se hace con dos contrastes de una cola, y de ahí el nombre de TOST, del inglés
 *two one-sided tests*. Uno comprueba que la diferencia no es demasiado negativa (no está por
 debajo de `−Δ`) y el otro que no es demasiado positiva (no está por encima de `+Δ`). Hay que
-rechazar los dos, y el p-valor que se informa es el mayor de los dos. No es un p-valor al uso: es
-un p-valor que solo es pequeño cuando los datos están **dentro** de la zona de equivalencia.
+rechazar los dos, y el p-valor que se informa es el mayor de los dos. Es un p-valor poco habitual:
+solo es pequeño cuando los datos están **dentro** de la zona de equivalencia.
 
-De ahí sale la regla que más se repite en la práctica: la equivalencia se decide mirando un
+Eso deja la regla que más se repite en la práctica: la equivalencia se decide mirando un
 intervalo de confianza, y no es el del 95 %. Como el TOST son dos contrastes de una cola con
 `α = 0,05` cada uno, el intervalo que le corresponde es el de **dos colas al 90 %**. Si todo ese
 intervalo cae dentro de `(−Δ, +Δ)`, la equivalencia queda establecida al 5 %. Este detalle es el
@@ -164,7 +166,7 @@ p_TOST = max(0,00057; 0,07943) = 0,07943       ->  no se rechaza al 5 %
 
 Fíjate en que el contraste bilateral clásico de «hay diferencia» da `p = 0,347`: con el mismo
 experimento, no se detecta diferencia y tampoco se demuestra equivalencia. Son dos preguntas
-distintas y ninguna de las dos tiene respuesta con estos datos. Es exactamente la situación que
+distintas y ninguna de las dos tiene respuesta con estos datos. Es la situación que
 esta página existe para describir.
 
 Si el límite del 95 % se hubiera usado en lugar del 90 %, el intervalo sería `(−0,218; +0,618)`,

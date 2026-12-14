@@ -1,5 +1,5 @@
-# Buscar en texto plano es lo unico que encuentra una nota que no recuerdas haber escrito.
-# Fijate en la segunda busqueda: la nota existe, pero con otras palabras, y no aparece.
+# Buscar en texto plano es lo único que encuentra una nota que no recuerdas haber escrito.
+# Fíjate en la segunda búsqueda: la nota existe, pero con otras palabras, y no aparece.
 notas = [
     ("bom-en-la-primera-columna",
      "El nombre de la primera columna sale con caracteres raros: el CSV empieza con BOM. Abrir con utf-8-sig."),

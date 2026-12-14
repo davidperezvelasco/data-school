@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-# La fecha logica marca el INICIO del intervalo de datos, no el dia del disparo.
-inicio_dag = datetime(2024, 3, 1, 3, 0)      # start_date de la programacion "0 3 * * *"
+# La fecha lógica marca el INICIO del intervalo de datos, no el día del disparo.
+inicio_dag = datetime(2024, 3, 1, 3, 0)      # start_date de la programación "0 3 * * *"
 
 for desplazamiento in (0, 12, 13):
     logical_date = inicio_dag + timedelta(days=desplazamiento)

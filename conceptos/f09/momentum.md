@@ -19,9 +19,9 @@ siguen peor.
 ## La idea
 
 Estás en una cola de embarque y ves que una cola avanza más rápido que la otra. Cambiarte a
-la que avanza no es adivinar el futuro: es aprovechar una diferencia que ya está ocurriendo y
-que, por lo general, tarda en corregirse. Momentum es eso: no predice el giro, se sube a lo
-que ya se está moviendo. Y funciona porque la información se difunde despacio: cuando una
+la que avanza aprovecha una diferencia que ya está ocurriendo; no adivinas el futuro. Y esa
+diferencia, por lo general, tarda en corregirse. Momentum es eso: no predice el giro, se sube a lo
+que ya se está moviendo. Funciona porque la información se difunde despacio: cuando una
 empresa mejora sus resultados, el mercado no lo incorpora todo el primer día, lo va asimilando
 durante semanas o meses.
 
@@ -120,8 +120,8 @@ su acumulado cae del 16,04 % al 9,08 % y baja del tercer puesto al cuarto: el ac
 adelanta. Y el activo 2, que era el peor con un −1,05 %, pasa a +2,91 %. En la versión
 «12-0», sin saltarse nada, el activo 2 sigue siendo el último de la lista, pero su momentum
 ya es positivo: la señal te está contando algo muy distinto sobre él, y encima te deja corto
-en un activo que acaba de girar. Saltarse el último mes no es un capricho: es quitar de la
-señal un componente que va en sentido contrario.
+en un activo que acaba de girar. Saltarse el último mes quita de la señal un componente que va en
+sentido contrario. Es una decisión de diseño, no una manía.
 
 Ese componente contrario se puede medir. En una serie con tendencia persistente y un rebote de
 corto plazo, la correlación entre el retorno de los doce meses y el mes siguiente es
@@ -198,7 +198,7 @@ está exagerada a propósito para que se vea; en datos reales es más débil, pe
   plazo en la señal y tu cartera compra justo después de un pico. El ejemplo de arriba
   muestra cómo cambia la pata corta solo por incluir ese mes.
 - **Rebalancear con datos del propio periodo de operación.** Decidir el día 31 con el cierre
-  del día 31 y ejecutar al cierre del día 31 no es operar, es leer el periódico de mañana.
+  del día 31 y ejecutar al cierre del día 31 es leer el periódico de mañana, no operar.
   Separa siempre el instante de decisión del de ejecución.
 - **Ignorar el giro.** Momentum rota la cartera cada mes, y en los deciles extremos la
   composición cambia mucho. Si tu backtest no cobra [[slippage-y-comisiones|comisiones ni

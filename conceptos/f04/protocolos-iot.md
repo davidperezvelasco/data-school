@@ -5,8 +5,8 @@ fase: 4
 nivel: intermedio
 rutas: [de]
 prerequisitos: [streaming-tiempo-real, kafka-y-colas]
-tags: [iot, mqtt, coap, amqp, lorawan, zigbee, qos]
-resumen: Elegir protocolo IoT es elegir el compromiso entre consumo, latencia y garantía de entrega; MQTT, CoAP, AMQP, LoRaWAN y Zigbee no son intercambiables y el QoS de MQTT se paga en bytes y en latencia.
+tags: [iot, mqtt, coap, lorawan, qos]
+resumen: Elegir protocolo IoT es elegir entre consumo, latencia y garantía de entrega: MQTT, CoAP, AMQP, LoRaWAN y Zigbee no son intercambiables.
 fuentes: ["OASIS (2019), 'MQTT Version 5.0'", "RFC 7252, 'The Constrained Application Protocol (CoAP)'", "LoRa Alliance (2020), 'LoRaWAN 1.0.4 Specification'", "Zigbee Alliance, 'Zigbee Specification'"]
 ---
 
@@ -94,7 +94,7 @@ CoAP = 4 + tkl + Σ (1 + |valor_opción|) + [1 + |carga| si hay carga]
 | `tkl` | Longitud del token de CoAP (0–8) | bytes | Más token es más identificación de la petición y más bytes por trama |
 | `delta` | Diferencia entre números de opción consecutivos de CoAP | número | Permite codificar opciones conocidas en un solo byte; un delta grande cuesta bytes extra |
 | `varint` | Longitud restante de MQTT en base 128 | bytes | Un payload grande puede necesitar 2–4 bytes de longitud; el mínimo es 1 |
-| `duty cycle` | Fracción de tiempo que un nodo LoRaWAN puede transmitir | porcentaje | Limita mensajes por hora; con 1 % y una trama de 50 ms, no caben más de ~720 al día |
+| `duty cycle` | Fracción de tiempo que un nodo LoRaWAN puede transmitir | porcentaje | Limita mensajes por hora; con 1 % (864 s al día) y tramas de 50 ms, el tope teórico ronda 17.280 al día y en la práctica se queda en cientos por las ventanas de recepción |
 | `MTU` / payload | Tamaño máximo de la carga útil | bytes | LoRaWAN ronda 51 bytes en EU868; por encima hay que trocear o cambiar de red |
 :::
 
@@ -207,9 +207,9 @@ def parsear_connect(paquete):
 paquete = construir_connect("sensor-17", keepalive=30)
 tipo, flags, largo, nombre, nivel, banderas, keepalive, client_id, consumido = parsear_connect(paquete)
 print(f"CONNECT: {len(paquete)} bytes")
-print(f"  tipo {tipo} (1 = CONNECT) · flags {flags:04b} · remaining length {largo}")
-print(f"  protocolo {nombre} nivel {nivel} · clean session {bool(banderas & 0x02)} · keepalive {keepalive} s")
-print(f"  client id {client_id} · consumidos {consumido} de {len(paquete)} bytes")
+print(f"  tipo {tipo} (1 = CONNECT) | flags {flags:04b} | remaining length {largo}")
+print(f"  protocolo {nombre} nivel {nivel} | clean session {bool(banderas & 0x02)} | keepalive {keepalive} s")
+print(f"  client id {client_id} | consumidos {consumido} de {len(paquete)} bytes")
 assert consumido == len(paquete) == largo + 2, "el paquete no cuadra"
 
 
@@ -222,8 +222,8 @@ def construir_publish(tema, carga, qos, packet_id=1):
 
 tema, carga = "planta/sensor/17", b"x" * 40
 ACK = {0: 0, 1: 4, 2: 12}          # PUBACK = 4 bytes; QoS2: PUBREC + PUBREL + PUBCOMP
-CONTROL = {0: 1, 1: 2, 2: 4}       # paquetes totales por publicacion
-print("\nQoS  paquetes  bytes por 1.000  garantia")
+CONTROL = {0: 1, 1: 2, 2: 4}       # paquetes totales por publicación
+print("\nQoS  paquetes  bytes por 1.000  entrega")
 for qos in (0, 1, 2):
     bytes_publicacion = len(construir_publish(tema, carga, qos))
     total = (bytes_publicacion + ACK[qos]) * 1000
@@ -239,7 +239,7 @@ def qos_recomendado(critico, admite_duplicados):
 
 for descripcion, critico, admite in [
     ("temperatura de un invernadero", False, True),
-    ("orden de cerrar una valvula", True, False),
+    ("orden de parada remota", True, False),
     ("lectura de un contador cada minuto", True, True),
 ]:
     print(f"{descripcion:36s} -> QoS {qos_recomendado(critico, admite)}")
@@ -307,14 +307,14 @@ def parsear_coap(trama):
 trama = construir_coap(tipo=0, codigo=1, mid=0x1234, token=b"\xaa\xbb", ruta="/sensor/temp")
 version, tipo, tkl, codigo, mid, token, opciones, consumido = parsear_coap(trama)
 ruta = "/".join(v.decode() for n, v in opciones if n == 11)
-print(f"CoAP: {len(trama)} bytes · version {version} · tipo {TIPO[tipo]} · tkl {tkl}")
-print(f"  codigo {codigo} ({CODIGO.get(codigo, 'otro')}) · message id 0x{mid:04x} · token {token.hex()}")
-print(f"  opciones {[(n, v.decode()) for n, v in opciones]} · ruta /{ruta}")
+print(f"CoAP: {len(trama)} bytes | version {version} | tipo {TIPO[tipo]} | tkl {tkl}")
+print(f"  codigo {codigo} ({CODIGO.get(codigo, 'otro')}) | message id 0x{mid:04x} | token {token.hex()}")
+print(f"  opciones {[(n, v.decode()) for n, v in opciones]} | ruta /{ruta}")
 print(f"  consumidos {consumido} de {len(trama)} bytes")
 assert consumido == len(trama), "quedan bytes sin parsear"
 
-mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 2 + 4     # PUBLISH QoS 0 con carga de 4 bytes
-print(f"\noverhead de cabecera: CoAP {len(trama)} bytes · PUBLISH MQTT {mqtt} bytes · payload LoRaWAN maximo ~51 bytes")
+mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 4     # PUBLISH QoS 0 con carga de 4 bytes
+print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN tope ~51 bytes")
 print(f"carga de 4 bytes: {'cabe' if 4 <= 51 else 'no cabe'} en LoRaWAN EU868")
 ```
 
@@ -364,17 +364,19 @@ e: «Al menos una vez» puede duplicar: dos cierres pueden no ser inocuos. Si el
 :::quiz
 p: ¿Qué ventaja da CoAP frente a MQTT en un dispositivo muy limitado?
 o: Que tiene un broker central que reparte los mensajes
+o: Que cifra el tráfico por defecto, así que no necesita TLS
 o: Que su cabecera es de 4 bytes, va sobre UDP y evita mantener una conexión TCP; a cambio no hay broker ni fan-out
-a: 2
-e: CoAP es REST sobre UDP: cabecera mínima, token y opciones compactas, ideal con pérdidas y dispositivos con poca memoria. MQTT brilla en fan-out y desacoplo con broker, pero necesita conexión TCP viva y gasta más cabecera por mensaje.
+a: 3
+e: CoAP es REST sobre UDP: cabecera mínima, token y opciones compactas, ideal con pérdidas y dispositivos con poca memoria. MQTT brilla en fan-out y desacoplo con broker, pero necesita conexión TCP viva y gasta más cabecera por mensaje. Ninguno de los dos cifra por defecto: CoAP necesitaría DTLS y MQTT, TLS.
 :::
 
 :::quiz
 p: ¿Qué significa el ciclo de trabajo del 1 % en LoRaWAN?
 o: Que solo se puede usar el 1 % de los dispositivos de la red
-o: Que un nodo solo puede transmitir el 1 % del tiempo; con tramas de 50 ms, no caben más de ~720 mensajes al día por nodo
+o: Que un nodo solo puede transmitir el 1 % del tiempo; con tramas de 50 ms, el tope teórico ronda 17.280 mensajes al día y en la práctica son cientos por las ventanas de recepción
+o: Que cada mensaje debe durar como máximo el 1 % de una hora
 a: 2
-e: Es una limitación regulatoria de la radio, no de la aplicación. El tiempo de aire es el recurso escaso: más mensajes o más payload implican menos margen. Por eso LoRaWAN se usa para telemetría lenta y de bajo volumen, no para control en tiempo real.
+e: Es una limitación regulatoria de la radio, no de la aplicación. El 1 % de un día son 864 segundos de aire; con tramas de 50 ms el tope teórico es 864 / 0,05 = 17.280 mensajes, pero las ventanas de recepción obligatorias lo dejan en cientos. Por eso LoRaWAN se usa para telemetría lenta y de bajo volumen, no para control en tiempo real.
 :::
 
 :::aviso

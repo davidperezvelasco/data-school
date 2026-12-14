@@ -2,8 +2,8 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 
-# Dos predictores casi identicos (correlacion 0,99) y 20 observaciones:
-# el diseno esta mal condicionado y OLS paga por ello con enorme varianza.
+# Dos predictores casi idénticos (correlación 0,99) y 20 observaciones:
+# el diseño está mal condicionado y OLS paga por ello con enorme varianza.
 n = 20
 z = rng.normal(0, 1, size=n)
 X = np.column_stack([z, z + 0.2 * rng.normal(0, 1, size=n)])

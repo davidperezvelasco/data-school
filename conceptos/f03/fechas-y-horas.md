@@ -155,9 +155,9 @@ print("mismo instante con dos nombres:", medianoche == medianoche.astimezone(utc
 registro = {"medido_en": instante.astimezone(utc).isoformat(), "zona": "Europe/Madrid"}
 # -> {"medido_en": "2026-07-15T06:00:00+00:00", "zona": "Europe/Madrid"}
 
-# Un log o un CSV con este formato se puede volver a leer sin ambiguedad:
+# Un log o un CSV con este formato se puede volver a leer sin ambigüedad:
 #   dt.datetime.fromisoformat("2026-07-15T06:00:00+00:00")
-# Lo que NO se guarda es "2026-07-15 08:00" a secas: no dice de que reloj salio.
+# Lo que NO se guarda es "2026-07-15 08:00" a secas: no dice de qué reloj salió.
 ```
 
 ## Errores típicos

@@ -68,11 +68,11 @@ para la función y `x` en minúscula para un valor concreto.
 | --- | --- | --- | --- |
 | `X` | La variable aleatoria: la función que traduce un resultado a un número | las del número que devuelve | No es un parámetro que se mueva: es mayuscula porque es la función, no un dato |
 | `x` | Un valor concreto del soporte o una realización ya observada | las de `X` | Sustituir un valor por otro cambia la probabilidad, pero `x` no es un mando |
-| `p(x)` | Función de masa (solo discreta): probabilidad de ese valor exacto | probabilidad, entre 0 y 1 | Todas las masas tienen que sumar exactamente 1. Con mas valores en el soporte, cada uno pesa menos |
-| `f(x)` | Función de densidad (solo continua): probabilidad por unidad de `x` | inversa de las unidades de `X` | Puede pasar de 1 sin problema: no esta acotada, solo su integral lo esta. Si estrechas el soporte, la densidad sube aunque la probabilidad del intervalo no cambie |
+| `p(x)` | Función de masa (solo discreta): probabilidad de ese valor exacto | probabilidad, entre 0 y 1 | Todas las masas tienen que sumar exactamente 1. Con más valores en el soporte, cada uno pesa menos |
+| `f(x)` | Función de densidad (solo continua): probabilidad por unidad de `x` | inversa de las unidades de `X` | Puede pasar de 1 sin problema: no está acotada, solo su integral lo está. Si estrechas el soporte, la densidad sube aunque la probabilidad del intervalo no cambie |
 | `F(x)` | Función de distribución: probabilidad acumulada hasta `x` | probabilidad, entre 0 y 1 | Nunca baja, empieza en 0 y termina en 1. Su pendiente es la densidad |
-| `dx` | La anchura del intervalo con el que aproximas la integral | las de `X` | En la integral no es un parámetro; al calcularlo a mano con una suma, cuanto mas pequeño, mas exacto el área. Con `x = np.linspace(0, 2, 20001)` el paso ya es despreciable |
-| `lam` | Tasa de la exponencial: sucesos por unidad de tiempo | inversa del tiempo (por hora) | Mas tasa, mas densidad cerca de 0 y menos cola: la media cae como `1 / lam`. `lam = 0,5` por hora da una media de 2 horas |
+| `dx` | La anchura del intervalo con el que aproximas la integral | las de `X` | En la integral no es un parámetro; al calcularlo a mano con una suma, cuanto más pequeño, más exacto el área. Con `x = np.linspace(0, 2, 20001)` el paso ya es despreciable |
+| `lam` | Tasa de la exponencial: sucesos por unidad de tiempo | inversa del tiempo (por hora) | Más tasa, más densidad cerca de 0 y menos cola: la media cae como `1 / lam`. `lam = 0,5` por hora da una media de 2 horas |
 | `a`, `b` | Los extremos del intervalo cuya probabilidad quieres | las de `X` | `P(a < X <= b) = F(b) - F(a)`: al ensanchar el intervalo la probabilidad sube, y con `a = b` vale 0 exactamente |
 :::
 
@@ -119,15 +119,15 @@ print(f"P(X = 7)   = {resultados[7] / total:.4f}")     # -> 0.1667
 print(f"P(X <= 4)  = {sum(v for k, v in resultados.items() if k <= 4) / total:.4f}")  # -> 0.1667
 print(f"P(X >= 11) = {sum(v for k, v in resultados.items() if k >= 11) / total:.4f}")  # -> 0.0833
 
-# La masa suma 1: es la comprobacion de que la distribucion esta completa.
+# La masa suma 1: es la comprobación de que la distribución está completa.
 print("suma de la masa =", sum(resultados.values()) / total)   # -> 1.0
 ```
 :::claves
-- `Counter` no es un diccionario normal: cuando pides una clave que no existe devuelve `0` en vez de lanzar `KeyError`. Por eso `resultados[7]` funciona y también funcionaria `resultados[99]`. Y es una subclase de `dict`, así que conserva el orden de inserción al iterar.
-- `Counter(a + b for a, b in product(range(1, 7), repeat=2))` recorre las 36 parejas **sin simular nada**: `product` genera el producto cartesiano y `repeat=2` es lo que hace que sean dos dados y no uno. Si cambiaras `repeat=2` por `repeat=3`, el soporte pasaria de 2..12 a 3..18 y todas las cuentas de abajo serian otras.
+- `Counter` no es un diccionario normal: cuando pides una clave que no existe devuelve `0` en vez de lanzar `KeyError`. Por eso `resultados[7]` funciona y también funcionaría `resultados[99]`. Y es una subclase de `dict`, así que conserva el orden de inserción al iterar.
+- `Counter(a + b for a, b in product(range(1, 7), repeat=2))` recorre las 36 parejas **sin simular nada**: `product` genera el producto cartesiano y `repeat=2` es lo que hace que sean dos dados y no uno. Si cambiaras `repeat=2` por `repeat=3`, el soporte pasaría de 2..12 a 3..18 y todas las cuentas de abajo serían otras.
 - `sum(resultados.values()) / total` vale 1,0 por construcción: `Counter` no normaliza nada. La comprobación útil es comparar el conteo de una rama concreta con el total, no confiar en que la suma de la masa sea 1.
-- En el bloque de NumPy, `np.trapezoid` no es una integral simbolica: aproxima el área sumando trapecios sobre los puntos de `x`. Si reduces `np.linspace(0, 2, 20001)` a 20 puntos, el resultado cambia y el `# -> 0.6321` deja de cumplirse. La versión `np.trapz` es el nombre antiguo y esta en desuso.
-- `lam * np.exp(-lam * x)` se calcula **elemento a elemento** porque `x` es un array: el resultado tiene la misma forma que `x`. Si `x` fuera una lista de Python, esa línea multiplicaria números por una lista y fallaria; el array es lo que hace que la operación vectorial funcione.
+- En el bloque de NumPy, `np.trapezoid` no es una integral simbólica: aproxima el área sumando trapecios sobre los puntos de `x`. Si reduces `np.linspace(0, 2, 20001)` a 20 puntos, el resultado cambia y el `# -> 0.6321` deja de cumplirse. La versión `np.trapz` es el nombre antiguo y está en desuso.
+- `lam * np.exp(-lam * x)` se calcula **elemento a elemento** porque `x` es un array: el resultado tiene la misma forma que `x`. Si `x` fuera una lista de Python, esa línea multiplicaría números por una lista y fallaría; el array es lo que hace que la operación vectorial funcione.
 - El `print` con `f"P(X <= 2) por integral = {area:.4f}"` redondea al imprimir, no al calcular: `area` sigue siendo el número completo. Y `{0.0:.4f}` imprime `0.0000`, que es la forma de dejar claro que la probabilidad de un valor exacto es cero y no simplemente pequeña.
 :::
 

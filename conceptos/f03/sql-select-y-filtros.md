@@ -177,7 +177,7 @@ WHERE (ciudad = 'Madrid' OR ciudad = 'Sevilla')
   AND fecha >= DATE '2024-01-06'
 ORDER BY fecha, id;
 
--- Los nulos se ordenan siempre al final, y ademas lo decimos explicitamente.
+-- Los nulos se ordenan siempre al final, y además lo decimos explícitamente.
 SELECT id, importe
 FROM pedidos
 ORDER BY importe ASC NULLS LAST

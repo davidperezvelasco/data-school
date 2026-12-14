@@ -1,5 +1,5 @@
 class TokenBucket:
-    """Cubeta de fichas: capacidad maxima y fichas que se reponen por segundo."""
+    """Cubeta de fichas: capacidad máxima y fichas que se reponen por segundo."""
 
     def __init__(self, capacidad, fichas_por_segundo):
         self.capacidad = capacidad
@@ -8,8 +8,8 @@ class TokenBucket:
         self.ultimo = 0.0
 
     def pedir(self, llegada):
-        # El cliente no manda antes de terminar la espera anterior: la peticion empieza en
-        # max(llegada, ultimo) y desde ahi se recargan las fichas que falten.
+        # El cliente no manda antes de terminar la espera anterior: la petición empieza en
+        # max(llegada, último) y desde ahí se recargan las fichas que falten.
         ahora = max(llegada, self.ultimo)
         self.fichas = min(self.capacidad, self.fichas + (ahora - self.ultimo) * self.recarga)
         self.ultimo = ahora
@@ -35,5 +35,5 @@ for t in llegadas:
     print(f"{t:7.1f}  {inicio:6.1f}  {espera:6.2f}")
 
 print()
-print(f"peticiones: {len(llegadas)} · sin espera: {evitadas} · con espera: {len(llegadas) - evitadas}")
-print(f"espera total: {total_espera:.2f} s · espera media por peticion: {total_espera / len(llegadas):.2f} s")
+print(f"peticiones: {len(llegadas)} - sin espera: {evitadas} - con espera: {len(llegadas) - evitadas}")
+print(f"espera total: {total_espera:.2f} s - espera media por peticion: {total_espera / len(llegadas):.2f} s")

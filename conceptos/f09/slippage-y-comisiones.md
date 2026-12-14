@@ -12,8 +12,8 @@ fuentes: ["Harris (2003), 'Trading and Exchanges: Market Microstructure for Prac
 
 ## En una frase
 
-Operar cuesta dinero cada vez que entras y cada vez que sales, y ese coste no es un detalle
-administrativo: es una resta que se aplica a la ventaja bruta de cada operación, así que una
+Operar cuesta dinero cada vez que entras y cada vez que sales, y ese coste es una resta que se
+aplica a la ventaja bruta de cada operación, no un detalle administrativo: una
 estrategia con poco margen puede pasar de ganar a perder solo por el precio de ejecutar.
 
 ## La idea
@@ -24,7 +24,7 @@ de compra y el de venta no son el mismo. Si cambias 100 euros pierdes poco; si c
 la diferencia es un viaje entero. Y si intentas cambiar un millón de golpe en una ventanilla
 pequeña, el propio mostrador se queda sin billetes y te aplica un precio peor para el resto.
 
-En el mercado pasa exactamente lo mismo, con tres costes que conviene separar porque se
+En el mercado pasa lo mismo, con tres costes que conviene separar porque se
 comportan de forma distinta:
 
 1. **Comisiones y tasas.** Lo que te cobra el bróker y, en su caso, la bolsa y la cámara. Es
@@ -38,8 +38,8 @@ comportan de forma distinta:
    la ejecución acaba peor que el precio que tenías en pantalla cuando decidiste.
 
 El deslizamiento se define como la diferencia entre el precio que esperabas y el precio al que
-acabas ejecutado. No es un fallo técnico: es la consecuencia de que el precio es una cola de
-órdenes que cambia, y tú no eres el único que la usa.
+acabas ejecutado. Sale de que el precio es una cola de órdenes que cambia, y tú no eres el único
+que la usa. No hay ningún fallo técnico detrás.
 
 :::figura
 fichero: slippage-coste-y-tamano
@@ -125,7 +125,7 @@ impacto ≈ k · σ · √( Q / V )
 - `k` — constante de proporcionalidad que depende del mercado y del activo; **no es un número
   universal** y hay que estimarla con datos propios.
 
-La consecuencia práctica de esa raíz: dividir una orden en trozos reduce el impacto (la raíz
+Esa raíz tiene una consecuencia directa: dividir una orden en trozos reduce el impacto (la raíz
 de la suma es menor que la suma de raíces), pero alarga el tiempo de ejecución y con él el
 riesgo de que el precio se mueva.
 
@@ -152,7 +152,7 @@ tan fino que cualquier empeoramiento lo borra:
 
 Ahora cambia el tamaño. Con órdenes de 250.000 EUR, diez veces mayores, el impacto crece con
 la raíz del tamaño: si con 25.000 era 1 pb, con 250.000 ronda los 3 pb (raíz de 10 es 3,16).
-El coste pasa a 8 + 4 + 3 = **15 pb**, exactamente la ventaja bruta: la estrategia se queda en
+El coste pasa a 8 + 4 + 3 = **15 pb**, que es la ventaja bruta entera: la estrategia se queda en
 cero **sin haber cambiado la señal ni el modelo**, solo por operar más grande.
 
 Ese es el motivo de que muchas estrategias funcionen en un backtest con nominales pequeños y no

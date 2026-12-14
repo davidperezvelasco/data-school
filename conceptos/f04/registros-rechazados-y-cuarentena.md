@@ -1,6 +1,6 @@
 ---
 id: registros-rechazados-y-cuarentena
-titulo: Registros rechazados, cuarentena y parada del pipeline
+titulo: Registros rechazados, cuarentena y parada del flujo de datos (pipeline)
 fase: 4
 nivel: avanzado
 rutas: [de]

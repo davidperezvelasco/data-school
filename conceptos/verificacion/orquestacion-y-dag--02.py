@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-# Reintentos con espera exponencial: el fallo de red no deberia despertar a nadie.
+# Reintentos con espera exponencial: el fallo de red no debería despertar a nadie.
 base = timedelta(minutes=5)
 t0 = datetime(2024, 3, 15, 3, 0)
 minutos_extraccion = 35

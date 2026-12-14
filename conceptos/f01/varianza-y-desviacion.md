@@ -77,14 +77,14 @@ fuente: figuras/varianza-y-desviacion-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `Var(X)`, `sigma^2` | Dispersión media al cuadrado respecto a la media | las de `X` al cuadrado | Es el resultado de la formula. Crece con el cuadrado de cualquier cambio de escala, y siempre es mayor o igual que 0 |
+| `Var(X)`, `sigma^2` | Dispersión media al cuadrado respecto a la media | las de `X` al cuadrado | Es el resultado de la fórmula. Crece con el cuadrado de cualquier cambio de escala, y siempre es mayor o igual que 0 |
 | `sigma` | Desviación típica: la raíz de la varianza | las de `X` | Vuelve a las unidades originales y es lo que se comunica. Se multiplica por `a` cuando los datos se multiplican por `a`, no por `a^2` |
 | `mu` | La media de `X`, `E[X]` | las de `X` | Desplaza la distribución sin cambiar la dispersión: `Var(X + b) = Var(X)`. Sumar una constante no reduce el riesgo |
 | `E[X^2]` | Media de los cuadrados | las de `X` al cuadrado | Entra en la versión corta `Var = E[X^2] - mu^2`. Es mayor o igual que `mu^2`, y la diferencia es justo la varianza |
 | `a`, `b` | Constantes de un cambio de escala y un desplazamiento | adimensionales | `Var(aX + b) = a^2 · Var(X)`. Duplicar `a` cuadruplica la varianza y solo duplica la desviación. Si `a` es negativo, la varianza no cambia de signo |
 | `Cov(X, Y)` | Covarianza entre las dos variables que se suman | producto de las unidades de las dos | Con covarianza positiva, `Var(X + Y)` sube por encima de la suma de varianzas; con covarianza negativa, baja. Es lo que hace que diversificar funcione |
-| `s^2` | Varianza muestral, calculada con `n - 1` | las de los datos al cuadrado | Con `ddof=0` (dividir por `n`) sale sistematicamente mas pequeña; con seis datos, un 17 % menos. El divisor correcto al estimar de una muestra es `n - 1` |
-| `n` | Numero de datos de la muestra | observaciones | Mas datos no cambian el valor esperado del estimador, solo su precisión: la varianza muestral sigue fluctuando alrededor de `sigma^2`, pero cada vez menos |
+| `s^2` | Varianza muestral, calculada con `n - 1` | las de los datos al cuadrado | Con `ddof=0` (dividir por `n`) sale sistemáticamente más pequeña; con seis datos, un 17 % menos. El divisor correcto al estimar de una muestra es `n - 1` |
+| `n` | Número de datos de la muestra | observaciones | Más datos no cambian el valor esperado del estimador, solo su precisión: la varianza muestral sigue fluctuando alrededor de `sigma^2`, pero cada vez menos |
 :::
 
 El divisor es `n − 1` porque la media se estima con los propios datos y eso consume un grado de
@@ -126,12 +126,12 @@ print(f"Desv. tipica = {np.sqrt(var):.4f}")      # -> 1.7078
 print(f"Var(3X + 10) = {(3 * x + 10).var():.4f}")  # -> 26.2500
 ```
 :::claves
-- `x = np.arange(1, 7, dtype=float)` importa: sin `dtype=float` el array sería de enteros, `x ** 2` seguiria siendo exacto pero `x.mean()` también devolveria un `float`, y en un array de enteros una división entera te daria un resultado truncado sin avisar.
-- `(3 * x + 10).var()` no lleva `ddof`: NumPy divide por `n` por defecto. Aqui da igual porque los seis valores son la población entera del dado, pero en el bloque siguiente, con las alturas de seis personas, la diferencia entre `ddof=0` y `ddof=1` es el 17 % que la página senala.
-- `alturas.var(ddof=1)` y `alturas.std(ddof=1)` son métodos del array y **no** modifican nada: devuelven un número nuevo. `sort()` si modifica en el sitio; `var` no. Para comprobarlo, imprime `alturas` después y veras el mismo orden.
+- `x = np.arange(1, 7, dtype=float)` importa: sin `dtype=float` el array sería de enteros, `x ** 2` seguiría siendo exacto pero `x.mean()` también devolvería un `float`, y en un array de enteros una división entera te daría un resultado truncado sin avisar.
+- `(3 * x + 10).var()` no lleva `ddof`: NumPy divide por `n` por defecto. Aquí da igual porque los seis valores son la población entera del dado, pero en el bloque siguiente, con las alturas de seis personas, la diferencia entre `ddof=0` y `ddof=1` es el 17 % que la página señala.
+- `alturas.var(ddof=1)` y `alturas.std(ddof=1)` son métodos del array y **no** modifican nada: devuelven un número nuevo. `sort()` sí modifica en el sitio; `var` no. Para comprobarlo, imprime `alturas` después y verás el mismo orden.
 - `np.array([a + b for a, b in product(range(1, 7), repeat=2)], dtype=float)` construye los 36 resultados con una lista intermedia de Python. NumPy tiene formas sin bucle (`np.add.outer`), pero esta deja claro que hay 36 sumas y no un modelo.
 - `suma.var()` sale 5,8333 y `dado.var()` 2,9167, el doble. Al sumar variables independientes las varianzas se suman. La prueba de que no se suman las desviaciones es que `1,7078 + 1,7078 = 3,4156` no es `2,4152`.
-- Los `print` con `:.5f` y `:.4f` muestran decimales distintos a proposito: con `ddof=0` y `ddof=1` los dos valores difieren en el tercer decimal, así que redondear a dos los igualaria y ocultaria el sesgo que se quiere ensenar.
+- Los `print` con `:.5f` y `:.4f` muestran decimales distintos a propósito: con `ddof=0` y `ddof=1` los dos valores difieren en el tercer decimal, así que redondear a dos los igualaría y ocultaría el sesgo que se quiere enseñar.
 :::
 
 

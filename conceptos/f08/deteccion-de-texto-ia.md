@@ -6,7 +6,7 @@ nivel: avanzado
 rutas: [ds]
 prerequisitos: [evaluacion-de-llms, alucinaciones-y-limites, matriz-de-confusion]
 tags: [llm, deteccion, texto, metricas, falsos-positivos]
-resumen: Un detector de texto de IA es un clasificador con dos errores caros y sin separación limpia; se mide con matriz de confusión y prevalencia, y se comunica como probabilidad, nunca como veredicto.
+resumen: Un detector de texto de IA es un clasificador sin frontera limpia: se mide con matriz de confusión y prevalencia, y se comunica como probabilidad, nunca como veredicto.
 fuentes: ["Solaiman et al. (2019), 'Release Strategies and the Social Impacts of Language Models'", "Liang et al. (2023), 'GPT detectors are biased against non-native English writers'", "Sadasivan et al. (2023), 'Can AI-Generated Text be Reliably Detected?'"]
 ---
 
@@ -301,8 +301,9 @@ e: Es el coeficiente de variación de la longitud de las frases. Un generador ti
 p: ¿Por qué un detector no es una prueba de autoría?
 o: Porque los detectores solo funcionan en inglés
 o: Porque es un clasificador con falsos positivos y falsos negativos que cambia con el modelo, el corpus y el umbral; el veredicto exige una persona que revise el caso
+o: Porque la ley prohíbe usar detectores automáticos en evaluaciones académicas
 a: 2
-e: La frontera entre humano y máquina no es limpia: traducciones, textos editados con IA y estilos uniformes se cruzan. Un detector prioriza la revisión y una marca no equivale a culpabilidad. Además, el corpus con el que se validó envejece.
+e: La frontera entre humano y máquina no es limpia: traducciones, textos editados con IA y estilos uniformes se cruzan. Un detector prioriza la revisión y una marca no equivale a culpabilidad. Además, el corpus con el que se validó envejece. Ninguna ley los prohíbe en general: el motivo es estadístico, no legal.
 :::
 
 :::trampa

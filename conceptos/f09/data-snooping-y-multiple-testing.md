@@ -47,8 +47,8 @@ El resultado es que un backtest con un aspecto espectacular puede no contener ni
 Con 1.000 estrategias sin ninguna habilidad, cada una medida sobre 250 días, el mejor estadístico
 `t` observado fue 3,14 en nuestra simulación, con un p-valor sin ajustar de 0,0017. Y el máximo
 esperado por puro azar con 1.000 intentos es `√(2 · ln 1000) = 3,72`. Es decir: el «descubrimiento»
-está **por debajo** de lo que produce el ruido cuando buscas mucho. El data snooping no es un matiz
-estadístico: es la diferencia entre un resultado y una casualidad bien peinada.
+está **por debajo** de lo que produce el ruido cuando buscas mucho. El data snooping decide si lo
+que tienes es un resultado o una casualidad bien peinada. No es un matiz estadístico.
 
 Las defensas, en orden de eficacia:
 
@@ -135,15 +135,15 @@ Veinte p-valores de veinte variantes de una misma idea, en orden creciente: 0,00
   (0,0180) cumple `0,0180 ≤ 0,05 · 8 / 20 = 0,0200`, y el noveno (0,0245) no cumple
   `0,0245 ≤ 0,0225`. Así que se rechazan los ocho primeros.
 
-Tres cifras para los mismos datos: 11, 3 y 8. La diferencia entre ellas no es estadística
-avanzada, es decidir qué error estás dispuesto a tolerar. Si buscas ideas para explorar después,
+Tres cifras para los mismos datos: 11, 3 y 8. Elegir entre ellas es decidir qué error estás dispuesto
+a tolerar, no hacer estadística avanzada. Si buscas ideas para explorar después,
 8 es razonable. Si vas a publicar «esta señal funciona», 3 es más defendible.
 
 Y el caso de la simulación, que es el que más escuece: 1.000 estrategias sin ninguna habilidad,
 250 días cada una. La mejor da `t = 3,14`, con un p-valor sin ajustar de 0,0017. El máximo
 esperado por azar es 3,72 y el umbral que exige Bonferroni para 1.000 pruebas es 4,06. La
-conclusión no es que la estrategia sea mala: es que este experimento no aporta ninguna evidencia a
-su favor.
+conclusión es que este experimento no aporta ninguna evidencia a favor de la estrategia, no que sea
+mala.
 
 ## Código
 
@@ -209,7 +209,7 @@ print(f"t exigido por Bonferroni: {Z.inv_cdf(1 - 0.025 / m):.2f}")       # -> 4.
   y necesitan dos respuestas ([[tamano-del-efecto|tamaño del efecto]] y
   [[slippage-y-comisiones|costes]]).
 - **Validar sobre los datos de la búsqueda.** Elegir la mejor variante y reportar su rendimiento en
-  la misma muestra no es validar: es describir el máximo de la muestra. Sin datos apartados no hay
+  la misma muestra describe el máximo de la muestra; no valida nada. Sin datos apartados no hay
   confirmación posible.
 - **Creer que el número de intentos es 1 porque solo has entrenado un modelo.** El modelo es uno,
   pero la arquitectura, las variables, el preprocesado y la etiqueta los has elegido tú mirando

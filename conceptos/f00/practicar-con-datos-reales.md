@@ -93,7 +93,7 @@ volver al principio.
 import io
 import pandas as pd
 
-# Los datos van escritos aqui, pero el patron es el mismo con un CSV de 2 GB: antes
+# Los datos van escritos aquí, pero el patrón es el mismo con un CSV de 2 GB: antes
 # de analizar nada, mira tipos, duplicados, nulos y rangos.
 crudo = """ciudad,anyo,precio_m2,operaciones
 Madrid,2023,4200,185

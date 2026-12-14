@@ -12,7 +12,7 @@ fuentes: ["Snyder (1987), 'Map Projections: A Working Manual', USGS Professional
 
 ## En una frase
 
-Una latitud y una longitud no son dos números cualesquiera: son ángulos, así que hay que proyectarlos
+Una latitud y una longitud son ángulos, no dos números cualesquiera: hay que proyectarlos
 o medir sobre la esfera, y unir tablas por cercanía exige un índice espacial en vez de una igualdad.
 
 ## La idea
@@ -44,15 +44,17 @@ Tres decisiones, en este orden:
    calcula la distancia de verdad. Es el mismo truco que un índice de base de datos, pero en dos
    dimensiones ([[sql-indices-y-planes]]).
 
-Ese filtro en dos fases es la razón de que existan funciones como `ST_DWithin` en PostGIS o
+Ese filtro en dos fases explica que existan funciones como `ST_DWithin` en PostGIS o
 `sjoin_nearest` en GeoPandas: la lógica de la consulta es «a menos de 500 metros», pero por debajo se
-ejecuta «caja primero, distancia después». En pandas puro no hay índice espacial, así que la misma
+ejecuta «caja primero, distancia después».
+
+En pandas puro no hay índice espacial, así que la misma
 consulta de cercanía recorre todos los pares; con dos tablas grandes eso no termina.
 
-Y una distinción que se confunde mucho: unir por **cercanía** no es lo mismo que unir por
+Y una distinción que se confunde mucho: unir por **cercanía** no es igual que unir por
 **contención**. Lo primero asigna a cada punto su vecino más próximo o todo lo que esté a menos de
 un radio; lo segundo comprueba si un punto cae dentro de un polígono (barrio, provincia, área de
-servicio). Son operaciones distintas y se equivocan de formas distintas.
+servicio). Se equivocan de formas distintas.
 
 ## Definición formal
 
@@ -111,7 +113,7 @@ factor que falta es `1 / cos φ − 1`, que vale 0,32 a 40,9° y exactamente 1,0
 distancia este-oeste se multiplica por dos en Helsinki, y la norte-sur (28 km en ese par) se queda
 igual: por eso el error total sale del 100,8 % y no del 100 % clavado.
 
-La lección práctica es que el error no es un detalle de precisión: en Madrid el método plano pone
+La lección práctica es que el error no es pequeño ni teórico: en Madrid el método plano pone
 Barcelona un 31 % más lejos de lo que está, y en Helsinki duplica la distancia. Cualquier umbral del
 tipo «a menos de 600 km» cambia de significado según dónde mires el mapa.
 

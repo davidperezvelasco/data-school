@@ -158,7 +158,7 @@ from scipy import stats
 
 simetrico = np.array([2, 3, 4, 5, 6, 7, 8], dtype=float)
 con_extremo = np.array([1, 1, 1, 2, 2, 3, 5, 9, 20], dtype=float)
-# 19 dias planos y un dia de panico: el patron tipico de los retornos reales
+# 19 días planos y un día de pánico: el patrón típico de los retornos reales
 retornos = np.array([0.004] * 19 + [-0.08])
 
 # bias=False aplica la correccion de sesgo: es lo mismo que pandas .skew() y .kurt()

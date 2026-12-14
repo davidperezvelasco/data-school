@@ -1,6 +1,6 @@
 ---
 id: particionado-y-clustering
-titulo: Particionado y clustering
+titulo: Particionado y agrupamiento (clustering)
 fase: 4
 nivel: avanzado
 rutas: [de]

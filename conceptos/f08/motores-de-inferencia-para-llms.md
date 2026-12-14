@@ -73,8 +73,7 @@ operativo con la memoria virtual.
 
 Y el lote continuo: en lugar de esperar a que terminen todas las peticiones del lote, el motor mete
 una nueva en cuanto se libera un hueco, token a token. Con eso la tarjeta no se queda esperando a la
-petición más larga del grupo. Es la diferencia entre una utilización del 10 % y una del 60 %, y no
-consiste en cambiar de tarjeta.
+petición más larga del grupo: la utilización pasa del 10 % al 60 %, sin cambiar de tarjeta.
 
 Conviene ver las dos caras del trade-off antes de escribir código, porque se mueven en direcciones
 opuestas:
@@ -143,10 +142,10 @@ de ancho de banda. La cuenta de capacidad, término a término:
 | Secuencias simultáneas a 16.000 tokens | 1 | 2 |
 
 La última fila es la que decide el producto: en 16 bits y contexto largo, **una** conversación. Con el
-modelo cuantizado a 4 bits, dos. No es una mejora de rendimiento, es la diferencia entre un servicio
-que atiende una conversación larga y uno que atiende dos con la misma tarjeta. Y fíjate en la fila
-del margen: 8,96 GiB de 24 no son un error de suma, son los 13,04 GiB de pesos y los 2 GiB de
-activaciones que ya estaban gastados antes de guardar un solo token de contexto.
+modelo cuantizado a 4 bits, dos. Eso decide el producto: un servicio atiende una conversación larga
+y el otro, dos, con la misma tarjeta. Y fíjate en la fila
+del margen: 8,96 GiB de 24 son los 13,04 GiB de pesos y los 2 GiB de
+activaciones que ya estaban gastados antes de guardar un solo token de contexto, no un error de suma.
 
 Y ahora la velocidad, con el mismo modelo:
 

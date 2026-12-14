@@ -30,8 +30,9 @@ Ese es el trading de pares, y tiene dos trampas que se llevan por delante a la m
 
 1. **Correlación no es cointegración.** Dos series pueden correlacionarse un 0,9 en una muestra
    y separarse para siempre. La correlación mide si se mueven juntas en los cambios; la
-   cointegración mide si la **diferencia** entre ellas es estable. Puedes tener la primera sin
-   la segunda, y la primera no sirve para operar un diferencial.
+   cointegración mide si la **diferencia** entre ellas es estable.
+
+   Puedes tener la primera sin la segunda, y la primera no sirve para operar un diferencial.
 2. **La relación puede romperse de verdad.** Una fusión, un cambio de regulación, un escándalo
    contable o la entrada de un competidor cambian la relación entre las dos empresas. En ese
    caso el diferencial no se cierra porque ya no hay relación que cerrar, y la posición que
@@ -216,9 +217,9 @@ for etiqueta, stop in (("con stop 2,5", 2.5), ("sin stop", 99.0)):
 # -> sin stop     operaciones  12  bruto +0.2395  neto +0.2347  peor racha -0.0229
 ```
 
-El bloque de la regla de espera (`bloqueado`) no es un adorno: sin él, el algoritmo vuelve a
+El bloque de la regla de espera (`bloqueado`) hace un trabajo concreto: sin él, el algoritmo vuelve a
 entrar en la misma dirección al día siguiente de saltar el stop, porque el z-score sigue
-fuera de la banda. Ese bucle de reentradas es exactamente lo que convierte un stop razonable
+fuera de la banda. Ese bucle de reentradas convierte un stop razonable
 en una sangría de comisiones.
 
 ## Errores típicos

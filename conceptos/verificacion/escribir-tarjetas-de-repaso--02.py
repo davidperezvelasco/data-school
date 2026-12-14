@@ -8,7 +8,7 @@ def programar(secuencia, ef=2.5):
     for acierto in secuencia:
         calidad = 4 if acierto else 1
         if calidad < 3:
-            reps, intervalo = 0, 1                 # fallo: la tarjeta vuelve a 1 dia
+            reps, intervalo = 0, 1                 # fallo: la tarjeta vuelve a 1 día
         else:
             reps += 1
             intervalo = 1 if reps == 1 else 6 if reps == 2 else redondear(intervalo * ef)

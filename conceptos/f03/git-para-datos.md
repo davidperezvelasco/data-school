@@ -215,9 +215,9 @@ print("referencia.csv con 'datos/*':",
 ```text
 # .gitignore de un proyecto de datos: ignora el contenido, no la carpeta
 datos/*
-!datos/referencia.csv          # este si: es pequeno y cambia poco
+!datos/referencia.csv          # este sí: es pequeño y cambia poco
 *.parquet
-*.csv                          # ojo: esto ignora tambien referencia.csv
+*.csv                          # ojo: esto ignora también referencia.csv
 .env
 .venv/
 __pycache__/

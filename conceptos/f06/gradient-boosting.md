@@ -1,6 +1,6 @@
 ---
 id: gradient-boosting
-titulo: Gradient boosting
+titulo: Potenciación por gradiente (gradient boosting)
 fase: 6
 nivel: avanzado
 rutas: [ds, quant]

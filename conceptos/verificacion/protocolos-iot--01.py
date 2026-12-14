@@ -53,9 +53,9 @@ def parsear_connect(paquete):
 paquete = construir_connect("sensor-17", keepalive=30)
 tipo, flags, largo, nombre, nivel, banderas, keepalive, client_id, consumido = parsear_connect(paquete)
 print(f"CONNECT: {len(paquete)} bytes")
-print(f"  tipo {tipo} (1 = CONNECT) · flags {flags:04b} · remaining length {largo}")
-print(f"  protocolo {nombre} nivel {nivel} · clean session {bool(banderas & 0x02)} · keepalive {keepalive} s")
-print(f"  client id {client_id} · consumidos {consumido} de {len(paquete)} bytes")
+print(f"  tipo {tipo} (1 = CONNECT) | flags {flags:04b} | remaining length {largo}")
+print(f"  protocolo {nombre} nivel {nivel} | clean session {bool(banderas & 0x02)} | keepalive {keepalive} s")
+print(f"  client id {client_id} | consumidos {consumido} de {len(paquete)} bytes")
 assert consumido == len(paquete) == largo + 2, "el paquete no cuadra"
 
 
@@ -68,8 +68,8 @@ def construir_publish(tema, carga, qos, packet_id=1):
 
 tema, carga = "planta/sensor/17", b"x" * 40
 ACK = {0: 0, 1: 4, 2: 12}          # PUBACK = 4 bytes; QoS2: PUBREC + PUBREL + PUBCOMP
-CONTROL = {0: 1, 1: 2, 2: 4}       # paquetes totales por publicacion
-print("\nQoS  paquetes  bytes por 1.000  garantia")
+CONTROL = {0: 1, 1: 2, 2: 4}       # paquetes totales por publicación
+print("\nQoS  paquetes  bytes por 1.000  entrega")
 for qos in (0, 1, 2):
     bytes_publicacion = len(construir_publish(tema, carga, qos))
     total = (bytes_publicacion + ACK[qos]) * 1000
@@ -85,7 +85,7 @@ def qos_recomendado(critico, admite_duplicados):
 
 for descripcion, critico, admite in [
     ("temperatura de un invernadero", False, True),
-    ("orden de cerrar una valvula", True, False),
+    ("orden de parada remota", True, False),
     ("lectura de un contador cada minuto", True, True),
 ]:
     print(f"{descripcion:36s} -> QoS {qos_recomendado(critico, admite)}")

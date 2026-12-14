@@ -65,14 +65,14 @@ P(Hᵢ | E) = P(E | Hᵢ) · P(Hᵢ) / Σⱼ P(E | Hⱼ) · P(Hⱼ)
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `H` | La hipotesis que quieres evaluar (estar enfermo, ser spam) | ninguna | No es una magnitud que se mueva: es la opcion sobre la que calculas |
-| `E` | La evidencia observada (el test positivo, la palabra rara) | ninguna | Cuanta mas evidencia, mas se separa el posterior de la previa |
-| `P(H)` | Previa: lo creible que era `H` antes de mirar el dato | probabilidad, entre 0 y 1 | El posterior sube en la misma proporción; con previas muy pequenas hace falta mucha evidencia. Si vale 0 o 1, la evidencia no cambia nada |
-| `P(E / H)` | Verosimilitud: probabilidad de ver el dato si `H` es cierta (la sensibilidad del test) | probabilidad, entre 0 y 1 | Sube el posterior y de forma fuerte: es el único termino del numerador. Cerca de 1 es un test que casi siempre acierta en los enfermos |
+| `H` | La hipótesis que quieres evaluar (estar enfermo, ser spam) | ninguna | No es una magnitud que se mueva: es la opción sobre la que calculas |
+| `E` | La evidencia observada (el test positivo, la palabra rara) | ninguna | Cuanta más evidencia, más se separa el posterior de la previa |
+| `P(H)` | Previa: lo creíble que era `H` antes de mirar el dato | probabilidad, entre 0 y 1 | El posterior sube en la misma proporción; con previas muy pequeñas hace falta mucha evidencia. Si vale 0 o 1, la evidencia no cambia nada |
+| `P(E / H)` | Verosimilitud: probabilidad de ver el dato si `H` es cierta (la sensibilidad del test) | probabilidad, entre 0 y 1 | Sube el posterior y de forma fuerte: es el único término del numerador. Cerca de 1 es un test que casi siempre acierta en los enfermos |
 | `P(E / Hc)` | Probabilidad de la evidencia cuando `H` es falsa (la tasa de falsos positivos) | probabilidad, entre 0 y 1 | Baja el posterior, y manda cuando la previa es pequeña: el denominador se llena de sanos y el resultado se hunde |
-| `P(E)` | Probabilidad total de la evidencia, sumando todas las hipotesis | probabilidad, entre 0 y 1 | Es el denominador: si sube por falsos positivos, el posterior baja. Tiene que ser mayor que 0 para poder dividir |
-| `P(H / E)` | Posterior: lo creible que es `H` después de ver `E` | probabilidad, entre 0 y 1 | Es el resultado. Sobre una partición, los posteriores suman 1: eso sirve de comprobación |
-| `P(E / H) / P(E / Hc)` | Razon de verosimilitud: cuanto inclina el test a favor de `H` | adimensional, mayor o igual que 0 | Multiplica las odds previas. Vale 1 cuando el test no informa; por debajo de 1, la evidencia va en contra de `H` |
+| `P(E)` | Probabilidad total de la evidencia, sumando todas las hipótesis | probabilidad, entre 0 y 1 | Es el denominador: si sube por falsos positivos, el posterior baja. Tiene que ser mayor que 0 para poder dividir |
+| `P(H / E)` | Posterior: lo creíble que es `H` después de ver `E` | probabilidad, entre 0 y 1 | Es el resultado. Sobre una partición, los posteriores suman 1: eso sirve de comprobación |
+| `P(E / H) / P(E / Hc)` | Razón de verosimilitud: cuánto inclina el test a favor de `H` | adimensional, mayor o igual que 0 | Multiplica las odds previas. Vale 1 cuando el test no informa; por debajo de 1, la evidencia va en contra de `H` |
 | `odds(p) = p / (1 - p)` | La razón entre que ocurra y que no | adimensional, mayor o igual que 0 | Conversión que hace la actualización una multiplicación en vez de una división. Pasa de 0 a infinito mientras `p` va de 0 a 1 |
 :::
 
@@ -133,12 +133,12 @@ print("falsos positivos     ", round((1 - especificidad) * (1 - prevalencia), 4)
 print("verdaderos positivos ", round(sensibilidad * prevalencia, 4))               # salida: 0.009
 ```
 :::claves
-- El primer bloque no usa ninguna libreria: son cuentas con `float`. Eso significa que `0.90 * 0.01` no da exactamente `0.009`, sino un número a un pelo de distancia. Nunca compares resultados así con `==`: usa `abs(a - b) < 1e-9` o redondea al imprimir. Es el mismo motivo por el que la página avisa de que redondear a mitad de calculo ensucia el resultado.
+- El primer bloque no usa ninguna librería: son cuentas con `float`. Eso significa que `0.90 * 0.01` no da exactamente `0.009`, sino un número a un pelo de distancia. Nunca compares resultados así con `==`: usa `abs(a - b) < 1e-9` o redondea al imprimir. Es el mismo motivo por el que la página avisa de que redondear a mitad de cálculo ensucia el resultado.
 - `round(x, 4)` devuelve otro `float`, no un texto: sirve para leer, no para comparar. Y ojo, no es lo mismo que el formato `f"{x:.4f}"`, que si devuelve una cadena y rellena con ceros.
-- El segundo bloque reutiliza la variable `p` como acumulador: en cada vuelta el posterior de hoy pasa a ser la previa de mañana. Si en vez de eso escribieras `p = sensibilidad * prevalencia / (...)`, estarias usando siempre la previa original y los cuatro tests darian el mismo 0,1538.
-- `range(1, 5)` genera 1, 2, 3 y 4: el extremo final nunca entra. Es el motivo de que el bucle imprima cuatro líneas y no cinco, y la trampa clasica al pasarlo a `range(1, len(tests))`.
-- `sensibilidad, especificidad = 0.90, 0.95` es desempaquetado de una tupla, no dos asignaciones magicas. Si pones tres valores a la izquierda y dos a la derecha, Python lanza `ValueError` en la misma línea.
-- En la formula se usa `(1 - especificidad)` en lugar de un número escrito a mano. Es a proposito: la especificidad es `P(negativo / sano)`, así que la tasa de falsos positivos es su complementario. Tocar solo la especificidad en una línea y olvidarse de la otra rama es el error que hace que los dos posteriores dejen de sumar 1.
+- El segundo bloque reutiliza la variable `p` como acumulador: en cada vuelta el posterior de hoy pasa a ser la previa de mañana. Si en vez de eso escribieras `p = sensibilidad * prevalencia / (...)`, estarías usando siempre la previa original y los cuatro tests darían el mismo 0,1538.
+- `range(1, 5)` genera 1, 2, 3 y 4: el extremo final nunca entra. Es el motivo de que el bucle imprima cuatro líneas y no cinco, y la trampa clásica al pasarlo a `range(1, len(tests))`.
+- `sensibilidad, especificidad = 0.90, 0.95` es desempaquetado de una tupla, no dos asignaciones mágicas. Si pones tres valores a la izquierda y dos a la derecha, Python lanza `ValueError` en la misma línea.
+- En la fórmula se usa `(1 - especificidad)` en lugar de un número escrito a mano. Es a propósito: la especificidad es `P(negativo / sano)`, así que la tasa de falsos positivos es su complementario. Tocar solo la especificidad en una línea y olvidarse de la otra rama es el error que hace que los dos posteriores dejen de sumar 1.
 :::
 
 
@@ -184,9 +184,9 @@ for test in range(1, 5):
   completa y redondea al imprimir.
 
 :::practica
-enunciado: Un filtro marca como spam el 96 % del correo basura y también el 3 % del correo legitimo. Si el 20 % del correo que llega es basura, calcula la probabilidad de que un mensaje marcado sea realmente spam.
-pista: El denominador es la probabilidad total de ser marcado: suma la rama del spam y la del correo legitimo.
-solucion: P(marcado) = 0,96 · 0,20 + 0,03 · 0,80 = 0,192 + 0,024 = 0,216. P(spam | marcado) = 0,192 / 0,216 = 0,8889, un 88,9 %. La tasa base importa: de cada 1.000 mensajes, 192 spam y 24 legitimos quedan marcados.
+enunciado: Un filtro marca como spam el 96 % del correo basura y también el 3 % del correo legítimo. Si el 20 % del correo que llega es basura, calcula la probabilidad de que un mensaje marcado sea realmente spam.
+pista: El denominador es la probabilidad total de ser marcado: suma la rama del spam y la del correo legítimo.
+solucion: P(marcado) = 0,96 · 0,20 + 0,03 · 0,80 = 0,192 + 0,024 = 0,216. P(spam | marcado) = 0,192 / 0,216 = 0,8889, un 88,9 %. La tasa base importa: de cada 1.000 mensajes, 192 spam y 24 legítimos quedan marcados.
 :::
 
 ## Comprueba que lo sabes

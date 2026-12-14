@@ -47,12 +47,12 @@ def parsear_coap(trama):
 trama = construir_coap(tipo=0, codigo=1, mid=0x1234, token=b"\xaa\xbb", ruta="/sensor/temp")
 version, tipo, tkl, codigo, mid, token, opciones, consumido = parsear_coap(trama)
 ruta = "/".join(v.decode() for n, v in opciones if n == 11)
-print(f"CoAP: {len(trama)} bytes · version {version} · tipo {TIPO[tipo]} · tkl {tkl}")
-print(f"  codigo {codigo} ({CODIGO.get(codigo, 'otro')}) · message id 0x{mid:04x} · token {token.hex()}")
-print(f"  opciones {[(n, v.decode()) for n, v in opciones]} · ruta /{ruta}")
+print(f"CoAP: {len(trama)} bytes | version {version} | tipo {TIPO[tipo]} | tkl {tkl}")
+print(f"  codigo {codigo} ({CODIGO.get(codigo, 'otro')}) | message id 0x{mid:04x} | token {token.hex()}")
+print(f"  opciones {[(n, v.decode()) for n, v in opciones]} | ruta /{ruta}")
 print(f"  consumidos {consumido} de {len(trama)} bytes")
 assert consumido == len(trama), "quedan bytes sin parsear"
 
-mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 2 + 4     # PUBLISH QoS 0 con carga de 4 bytes
-print(f"\noverhead de cabecera: CoAP {len(trama)} bytes · PUBLISH MQTT {mqtt} bytes · payload LoRaWAN maximo ~51 bytes")
+mqtt = 1 + 1 + 2 + len("planta/sensor/17") + 4     # PUBLISH QoS 0 con carga de 4 bytes
+print(f"\noverhead de cabecera: CoAP {len(trama)} bytes | PUBLISH MQTT {mqtt} bytes | payload LoRaWAN tope ~51 bytes")
 print(f"carga de 4 bytes: {'cabe' if 4 <= 51 else 'no cabe'} en LoRaWAN EU868")

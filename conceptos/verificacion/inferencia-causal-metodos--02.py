@@ -7,7 +7,7 @@ t = (u + rng.normal(0, 0.5, n) > 0).astype(float)   # el tratamiento depende de 
 y = 2.0 * t + 3.0 * u + rng.normal(0, 0.5, n)       # efecto causal real: 2,0
 
 ingenuo = y[t == 1].mean() - y[t == 0].mean()
-# Aqui u SI se observa (es una simulacion); en la vida real no lo tendrias
+# Aquí u sí se observa (es una simulación); en la vida real no lo tendrías
 diseno = np.column_stack([np.ones(n), t, u])
 ajustado = np.linalg.lstsq(diseno, y, rcond=None)[0][1]
 

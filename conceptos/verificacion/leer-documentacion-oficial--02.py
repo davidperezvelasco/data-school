@@ -1,7 +1,7 @@
 import pandas as pd
 
-# El valor por defecto viene en la firma: how="inner". Comprobarlo cuesta una linea y
-# evita suponer lo que hace la funcion cuando la clave esta repetida o falta.
+# El valor por defecto viene en la firma: how="inner". Comprobarlo cuesta una línea y
+# evita suponer lo que hace la función cuando la clave está repetida o falta.
 izquierda = pd.DataFrame({"id": [1, 2, 3], "importe": [10.0, 20.0, 30.0]})
 derecha = pd.DataFrame({"id": [1, 2, 4], "pais": ["ES", "FR", "IT"]})
 

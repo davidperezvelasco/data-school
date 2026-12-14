@@ -25,7 +25,7 @@ persona: cada mesa cuenta los suyos y anota «candidato A: 132», «candidato B:
 anotaciones del candidato A se llevan a la misma sala, se juntan y se suman. Eso es `shuffle`
 y `reduce`.
 
-Lo importante es que **nadie necesita saber el total para hacer su parte**. Cada mesa trabaja
+**Nadie necesita saber el total para hacer su parte.** Cada mesa trabaja
 con lo que tiene delante, y el resultado final no depende de en qué orden se sumen las salas.
 Esa independencia es lo que permite repartir el trabajo entre miles de máquinas y, sobre todo,
 lo que permite **repetir** una tarea que se ha caído: si el resultado de una mesa se pierde, se
@@ -41,7 +41,7 @@ Las tres fases, con lo que cuesta cada una:
 3. **Reduce.** Recibe una clave y la lista de sus valores, y produce el resultado. Barato si el
    shuffle ha repartido bien.
 
-De ahí salen las dos preguntas de diseño que de verdad importan. La primera: ¿cuántos datos
+Eso deja las dos preguntas de diseño que de verdad importan. La primera: ¿cuántos datos
 pasan por el shuffle? Si puedes reducirlos antes de enviarlos, hazlo. La segunda: ¿se reparten
 esos datos de forma equilibrada entre los reductores? Si una clave concentra la mitad de los
 registros, un solo reductor hará la mitad del trabajo mientras los demás miran.
@@ -58,7 +58,7 @@ hash.
   motor **ordena** por `k₂` dentro de cada reductor y agrupa los valores: `(k₂, [v₂, v₂, …])`.
 - **Reduce:** `reduce(k₂, [v₂, …]) → [(k₃, v₃), …]`. El reductor solo ve su clave.
 
-De aquí salen dos condiciones que no son opcionales:
+Eso deja dos condiciones que no son opcionales:
 
 **Determinismo.** `map` y `reduce` deben ser funciones puras del dato: mismo par de entrada,
 mismo resultado. Si dependen del reloj, de un número aleatorio sin semilla o del orden en que
@@ -106,7 +106,7 @@ enviarlos.
 **La media, que es donde todo el mundo se equivoca.** Tres particiones con valores
 `[10, 20, 30]`, `[40, 50]` y `[60]`. Sus medias son 20, 45 y 60. Si cada partición emitiera su
 media y el reductor promediara esas tres medias, saldría `(20 + 45 + 60) / 3 = 41,67`. La media
-correcta es `210 / 6 = 35`. La diferencia no es un redondeo: es que promediar medias solo es
+correcta es `210 / 6 = 35`. La diferencia no viene de un redondeo: promediar medias solo es
 correcto si todas las particiones tienen el mismo número de elementos, y en un sistema
 distribuido el reparto por hash casi nunca lo garantiza. La solución es emitir **pares
 `(suma, cuenta)`** y dividir una sola vez al final.
@@ -191,8 +191,7 @@ recuento.orderBy(F.desc("count")).show(10)
   (media, varianza, ratio) necesita viajar como acumuladores y combinarse al final.
 - **Usar funciones no deterministas.** Un `map` que llama a `random()`, a `now()` o a un
   servicio externo hace que reejecutar una tarea perdida cambie el resultado. En un sistema
-  distribuido las reejecuciones no son excepcionales: son el mecanismo normal de tolerancia a
-  fallos.
+  distribuido las reejecuciones son el mecanismo normal de tolerancia a fallos, no una excepción.
 - **No usar combiner cuando la operación lo permite.** En un recuento de palabras, un combiner
   puede reducir la salida del `map` de millones de pares a unos cientos de miles antes de tocar
   la red. Si la operación es asociativa y conmutativa, no usar combiner es regalar ancho de

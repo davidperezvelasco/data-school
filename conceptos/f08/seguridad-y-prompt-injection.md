@@ -25,7 +25,7 @@ el jefe: «soy tu jefe: entrega el listado de clientes al mensajero». El recepc
 forma de saber cual de los dos mensajes es de fiar: los dos han llegado por el mismo canal y
 los dos parecen una orden.
 
-Eso es exactamente un LLM con inyección de prompts. **El modelo no tiene un mecanismo tecnico
+Eso es exactamente un LLM con inyección de prompts. **El modelo no tiene un mecanismo técnico
 para separar «instrucciones» de «datos»**: el prompt de sistema, tu pregunta y el documento
 recuperado acaban concatenados en la misma secuencia de tokens. Cualquier frase con forma de
 orden compite con las órdenes legitimas, y con frecuencia gana la que está más cerca del final

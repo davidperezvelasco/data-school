@@ -9,5 +9,5 @@ print(f"P(X = 7)   = {resultados[7] / total:.4f}")     # -> 0.1667
 print(f"P(X <= 4)  = {sum(v for k, v in resultados.items() if k <= 4) / total:.4f}")  # -> 0.1667
 print(f"P(X >= 11) = {sum(v for k, v in resultados.items() if k >= 11) / total:.4f}")  # -> 0.0833
 
-# La masa suma 1: es la comprobacion de que la distribucion esta completa.
+# La masa suma 1: es la comprobación de que la distribución está completa.
 print("suma de la masa =", sum(resultados.values()) / total)   # -> 1.0

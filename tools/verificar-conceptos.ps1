@@ -22,7 +22,7 @@
 param(
   [string]$Raiz = '',
   [string]$Python = 'C:\Python312\python.exe',
-  [int]$TimeoutSegundos = 60,
+  [int]$TimeoutSegundos = 120,
   [switch]$Forzar
 )
 

@@ -90,14 +90,14 @@ fuente: figuras/anova-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `F` | Cociente entre el cuadrado medio de entre grupos y el de dentro | adimensional | Es el resultado de la formula. Cerca de 1 significa que las diferencias entre medias son del tamaño del ruido; grande, que las medias se separan mas de lo que el ruido de dentro explica. No es una diferencia de medias: es un cociente de variabilidades |
-| `k` | Numero de grupos que comparas | grupos | Sube el numerador `k - 1`, que es bueno (mas señal), pero cada grupo extra añade su propio ruido y baja `N - k`, que es malo. Tambien sube la tentación de mirar los pares, que es lo que el ANOVA evita |
-| `N` | Total de observaciones, `suma de n_i` | observaciones | Con las medias y las varianzas fijas, mas datos bajan `SS_dentro` en proporción y `F` sube: detecta diferencias cada vez mas pequeñas. Con `N` enorme, una diferencia irrelevante sale significativa |
-| `n_i` | Observaciones de cada grupo | observaciones | Si los grupos no tienen el mismo tamaño, `SS_entre` pesa cada media por su `n_i`: un grupo con muchos datos tira mas de la media general. Con tamaños muy desiguales y varianzas distintas, la F clasica se desvia y toca la versión de Welch |
+| `F` | Cociente entre el cuadrado medio de entre grupos y el de dentro | adimensional | Es el resultado de la fórmula. Cerca de 1 significa que las diferencias entre medias son del tamaño del ruido; grande, que las medias se separan más de lo que el ruido de dentro explica. No es una diferencia de medias: es un cociente de variabilidades |
+| `k` | Número de grupos que comparas | grupos | Sube el numerador `k - 1`, que es bueno (más señal), pero cada grupo extra añade su propio ruido y baja `N - k`, que es malo. También sube la tentación de mirar los pares, que es lo que el ANOVA evita |
+| `N` | Total de observaciones, `suma de n_i` | observaciones | Con las medias y las varianzas fijas, más datos bajan `SS_dentro` en proporción y `F` sube: detecta diferencias cada vez más pequeñas. Con `N` enorme, una diferencia irrelevante sale significativa |
+| `n_i` | Observaciones de cada grupo | observaciones | Si los grupos no tienen el mismo tamaño, `SS_entre` pesa cada media por su `n_i`: un grupo con muchos datos tira más de la media general. Con tamaños muy desiguales y varianzas distintas, la F clásica se desvía y toca la versión de Welch |
 | `SS_entre` | Suma de cuadrados entre grupos: `suma n_i (media_i - media_general)^2` | las de la variable al cuadrado | Es la señal. Sube cuando las medias de grupo se alejan de la general, y su `gl` es `k - 1` |
-| `SS_dentro` | Suma de cuadrados dentro de los grupos: `suma (x_ij - media_i)^2` | las de la variable al cuadrado | Es el ruido. No cambia al mover una media de grupo, solo cuando los datos se dispersan mas alrededor de la suya. Sus `gl` son `N - k` |
-| `eta2` | Proporción de la variabilidad total que explica el grupo: `SS_entre / (SS_entre + SS_dentro)` | adimensional, de 0 a 1 | Es el tamaño del efecto que hay que mirar junto al p. Esta sesgado al alza con muestras pequeñas; con muchas observaciones y `eta2` de 0,01 el p puede ser minusculo e irrelevante |
-| `alpha` | Riesgo de falso positivo que aceptas | probabilidad | Es el liston del p-valor, no del estadístico. Bajarlo reduce los falsos positivos y sube los falsos negativos: con el mismo `N`, detectas menos |
+| `SS_dentro` | Suma de cuadrados dentro de los grupos: `suma (x_ij - media_i)^2` | las de la variable al cuadrado | Es el ruido. No cambia al mover una media de grupo, solo cuando los datos se dispersan más alrededor de la suya. Sus `gl` son `N - k` |
+| `eta2` | Proporción de la variabilidad total que explica el grupo: `SS_entre / (SS_entre + SS_dentro)` | adimensional, de 0 a 1 | Es el tamaño del efecto que hay que mirar junto al p. Está sesgado al alza con muestras pequeñas; con muchas observaciones y `eta2` de 0,01 el p puede ser minúsculo e irrelevante |
+| `alpha` | Riesgo de falso positivo que aceptas | probabilidad | Es el listón del p-valor, no del estadístico. Bajarlo reduce los falsos positivos y sube los falsos negativos: con el mismo `N`, detectas menos |
 :::
 
 **Supuestos:** independencia entre observaciones, normalidad dentro de cada grupo y varianzas

@@ -96,8 +96,8 @@ p2, n2 = 0.85, 11_400     # marzo
 diferencia = p2 - p1
 ee_intervalo = np.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)   # sin agrupar
 
-# Para contrastar la igualdad de proporciones se usa la proporcion agrupada,
-# que es mas conservadora que el error tipico del intervalo.
+# Para contrastar la igualdad de proporciones se usa la proporción agrupada,
+# que es más conservadora que el error típico del intervalo.
 p_comun = (n1 * p1 + n2 * p2) / (n1 + n2)
 ee_test = np.sqrt(p_comun * (1 - p_comun) * (1 / n1 + 1 / n2))
 z = diferencia / ee_test

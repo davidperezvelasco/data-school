@@ -159,7 +159,7 @@ Salida:  data/plata/ventas_diarias.parquet (12.402 filas, 16 descartadas
          por pedido duplicado y fecha nula)
 
 ## Datos y licencia
-Los datos de ejemplo son sinteticos. Licencia MIT.
+Los datos de ejemplo son sintéticos. Licencia MIT.
 ```
 
 ```text

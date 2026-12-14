@@ -6,7 +6,7 @@ nivel: intermedio
 rutas: [core, ds]
 prerequisitos: [derivadas-y-reglas, escalares-vectores-matrices, producto-punto-y-similitud, regla-de-la-cadena]
 tags: [calculo, optimizacion, gradiente]
-resumen: La derivada parcial mide como cambia una función al mover una sola variable; el gradiente las junta en un vector que apunta al maximo crecimiento.
+resumen: La derivada parcial mide como cambia una función al mover una sola variable; el gradiente las junta en un vector que apunta al máximo crecimiento.
 fuentes: ["Stewart (2015), 'Calculus: Early Transcendentals'", "Boyd y Vandenberghe (2004), 'Convex Optimization'"]
 ---
 
@@ -136,7 +136,7 @@ for _ in range(250):
 
 print("gradiente en (1,2):", grad(np.array([1.0, 2.0])))   # -> [ 6. 14.]
 print("norma             :", round(float(np.linalg.norm(grad([1.0, 2.0]))), 2))  # -> 15.23
-print("mínimo encontrado :", np.round(p, 8), "f =", round(float(f(p)), 8))       # salida: [ 0. -0.] f = 0.0
+print("minimo encontrado :", np.round(p, 8), "f =", round(float(f(p)), 8))       # salida: [ 0. -0.] f = 0.0
 ```
 
 :::claves

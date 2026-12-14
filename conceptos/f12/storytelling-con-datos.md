@@ -28,8 +28,8 @@ mucha prisa, y va a construir su propio relato con lo que le des. Si no le das e
 inventará otro, y normalmente será el que más le convenga a sus ideas previas. La estructura
 que funciona se llama **pirámide**: la conclusión arriba, los tres o cuatro argumentos que la
 sostienen debajo, y los datos detrás de cada argumento. Es lo contrario del orden en que
-trabajaste (datos, análisis, conclusión), y eso confunde a mucha gente buena: el informe no es
-el diario de tu investigación, es el resumen de lo que has averiguado.
+trabajaste (datos, análisis, conclusión), y eso confunde a mucha gente buena: el informe es el
+resumen de lo que has averiguado, no el diario de tu investigación.
 
 Tres piezas hacen que un análisis con datos aguante:
 
@@ -42,13 +42,13 @@ Tres piezas hacen que un análisis con datos aguante:
    métrica. Comparar febrero con enero y sorprenderse de que baje la venta es un clásico
    (febrero tiene menos días).
 3. **La incertidumbre.** Cuántos datos sostienen la afirmación, qué no has podido medir y qué
-   cambiaría tu conclusión. Un informe que oculta sus límites no es más convincente: es más
-   frágil, porque el primero que note el hueco desconfiará de todo lo demás.
+   cambiaría tu conclusión. Un informe que oculta sus límites es más frágil, no más
+   convincente: el primero que note el hueco desconfiará de todo lo demás.
 
 Una advertencia sobre la palabra «historia»: no significa adornar ni exagerar. Significa
 **estructurar**. El dato no cambia; cambia el orden en que se presenta y qué se pone al lado de
-qué. Si para que la historia funcione necesitas exagerar, lo que falta no es narrativa, es
-evidencia.
+qué. Si para que la historia funcione necesitas exagerar, lo que falta es evidencia, no
+narrativa.
 
 ## Definición formal
 
@@ -66,7 +66,7 @@ muestra del mismo tamaño; `± 2` errores típicos dan un intervalo aproximado d
 
 La regla práctica que sale de ahí y que resuelve la mitad de las discusiones de una reunión:
 **si la diferencia entre dos periodos es menor que dos veces el error típico, no puedes afirmar
-que haya cambiado nada.** No es que no haya cambio, es que tu muestra no lo distingue del
+que haya cambiado nada.** Puede que no haya cambio; tu muestra no lo distingue del
 ruido.
 
 ## Ejemplo
@@ -131,7 +131,7 @@ print("La conversion sube 0,3 puntos, dentro del margen de error de 400 visitas;
   sobre 10.000 peticiones».
 - **Comparar cosas que no son comparables.** Enero contra febrero (31 días contra 28), esta
   semana contra la semana de un puente, usuarios nuevos contra todos los usuarios. Si las
-  bases no son iguales, el número no es un cambio, es un artefacto del calendario.
+  bases no son iguales, el número es un artefacto del calendario, no un cambio.
 - **Confundir correlación con causa.** Que dos series suban juntas no significa que una cause
   la otra. Si has hecho un experimento, dilo; si es observacional, usa «asociado a» y explica
   qué confusores podrían explicarlo ([[sesgo-y-etica-en-datos]]).

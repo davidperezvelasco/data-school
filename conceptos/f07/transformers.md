@@ -1,6 +1,6 @@
 ---
 id: transformers
-titulo: Transformers
+titulo: Transformadores (transformers)
 fase: 7
 nivel: experto
 rutas: [ds]

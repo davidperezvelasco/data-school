@@ -19,16 +19,16 @@ para carteras.
 
 ## La idea
 
-Antes de elegir librería, decide qué tienes que modelar. Porque la librería no es un detalle de
-estilo: cada una impone una forma de pensar, y esa forma decide qué errores vas a poder cometer
-y cuáles te va a impedir el propio código.
+Antes de elegir librería, decide qué tienes que modelar. Cada librería impone una forma de pensar,
+y esa forma decide qué errores vas a poder cometer y cuáles te va a impedir el propio código.
 
 **VectorBT** piensa en arrays. Le das una serie de precios, una serie de entradas y otra de
 salidas, y te devuelve un objeto `Portfolio` con las métricas calculadas, la curva de capital y
 los gráficos. Su función estrella es el barrido de parámetros: en vez de un array de longitud
 `n`, le pasas uno de forma `(n, 30)` con 30 combinaciones de parámetros y obtiene los 30
-backtests en la misma llamada, más un mapa de calor con el resultado de cada combinación. Está
-construido sobre NumPy, pandas y Numba, así que hereda la velocidad de los arrays y también sus
+backtests en la misma llamada, más un mapa de calor con el resultado de cada combinación.
+
+Está construido sobre NumPy, pandas y Numba, así que hereda la velocidad de los arrays y también sus
 trampas: todo lo que dice [[backtesting-vectorizado]] sobre desplazamientos y `NaN` se aplica
 tal cual.
 
@@ -77,7 +77,7 @@ produce un resultado malo con mucha elegancia.
 ## Definición formal
 
 Las tres calculan lo mismo —una curva de capital a partir de una regla y unos datos— pero
-parametrizan cosas distintas. Vale la pena escribir qué entra en cada una:
+parametrizan cosas distintas. Aquí va qué entra en cada una:
 
 :::formula
 C_t = C_0 · Π (1 + pos_s · r_s − coste_s)      s = 1 … t
@@ -128,11 +128,11 @@ en tanto por uno:
   medias dan la misma señal en todas las posiciones menos una y esa una cae donde la posición
   era cero.
 
-Lo interesante del barrido no es el número, es lo que dice de la regla: las tres variantes
-pierden y dos son idénticas, así que el parámetro no discrimina nada aquí. Eso es exactamente lo
+Lo interesante del barrido es lo que dice de la regla, no el número: las tres variantes
+pierden y dos son idénticas, así que el parámetro no discrimina nada aquí. Eso es lo
 que quieres saber antes de dedicarle una semana al sistema. El caso peligroso es el contrario:
-si `w = 2` gana mucho, `w = 3` empata y `w = 4` pierde, lo que tienes no es una estrategia, es
-un número ajustado al ruido, que es lo que describe
+si `w = 2` gana mucho, `w = 3` empata y `w = 4` pierde, lo que tienes es un número ajustado al
+ruido, no una estrategia, y es lo que describe
 [[data-snooping-y-multiple-testing]].
 
 ## Código

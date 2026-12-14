@@ -6,7 +6,8 @@ nivel: avanzado
 rutas: [ds]
 prerequisitos: [rag-arquitectura, evaluacion-de-llms, reranking, metricas-de-ranking]
 tags: [rag, evaluacion, retrieval, metricas, fidelidad]
-resumen: Medir un RAG son dos evaluaciones: si el recuperador trae el fragmento correcto (precision@k, recall@k, MRR) y si el generador se apoya de verdad en lo recuperado. Un número alto en una no arregla la otra.
+
+resumen: Medir un RAG son dos evaluaciones: si el recuperador trae el fragmento correcto y si el generador se apoya en lo recuperado. Un número alto en una no arregla la otra.
 fuentes: ["Es et al. (2023), 'RAGAS: Automated Evaluation of Retrieval Augmented Generation'", "Manning, Raghavan y Schütze (2008), 'Introduction to Information Retrieval', capítulo 8", "Gao et al. (2023), 'Retrieval-Augmented Generation for Large Language Models: A Survey'"]
 ---
 

@@ -35,8 +35,10 @@ mano.
 De ahí se sigue lo que **no** se puede decir: una vez calculado `[172,2 , 174,6]`, no hay ninguna
 probabilidad asociada. O `μ` está ahí dentro (probabilidad 1) o no está (probabilidad 0).
 Cualquier frase del estilo «hay un 95 % de probabilidad de que la media esté entre estos valores»
-es incorrecta en la interpretación frecuentista, y es exactamente la frase que se lee en la mitad
-de los informes. Para decir eso hace falta un enfoque bayesiano y un **intervalo creíble**, que es
+es incorrecta en la interpretación frecuentista, y es la frase que se lee en la mitad
+de los informes.
+
+Para decir eso hace falta un enfoque bayesiano y un **intervalo creíble**, que es
 otro objeto ([[estimacion-bayesiana-map]]).
 
 Segunda pieza de la intuición: **de dónde sale la anchura**. La media muestral varía alrededor del
@@ -46,9 +48,9 @@ normal hay que alejarse 1,96 errores típicos a cada lado. De ahí la fórmula: 
 tres ingredientes son los tres que se pueden manipular: la variabilidad de los datos (`σ`), el
 tamaño de muestra (`n`) y el nivel de confianza (el 1,96).
 
-Y de ahí sale la ley que más se usa en la práctica: **para reducir la anchura a la mitad, hay que
+Y eso deja la ley que más se usa en la práctica: **para reducir la anchura a la mitad, hay que
 multiplicar la muestra por cuatro**. Porque el ancho va con `1/√n`, no con `1/n`. Duplicar la
-muestra solo reduce el intervalo un 29 %. Es la razón de que conseguir precisión sea caro.
+muestra solo reduce el intervalo un 29 %. Por eso conseguir precisión es caro.
 
 :::figura
 fichero: intervalos-cobertura-y-anchura

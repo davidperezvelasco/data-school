@@ -80,12 +80,12 @@ fuente: figuras/probabilidad-axiomas-1.py
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
 | `Ω` | Espacio muestral: todos los resultados posibles | el conjunto de resultados | Si te dejas resultados fuera, todo lo que calcules encima deja de sumar 1 |
-| `A`, `B` | Sucesos: subconjuntos de `Ω` | subconjuntos | Cuantos mas sucesos anadas a la union, mas pares de solapes hay que corregir |
+| `A`, `B` | Sucesos: subconjuntos de `Ω` | subconjuntos | Cuantos más sucesos añadas a la unión, más pares de solapes hay que corregir |
 | `P(A)` | Probabilidad del suceso `A` | adimensional, entre 0 y 1 | Nunca puede pasar de 1; si tu cuenta lo supera, has contado algo dos veces |
-| `A ∪ B` | Union: ocurre `A`, o `B`, o los dos | subconjunto de `Ω` | Crece al crecer cualquiera de los dos sucesos, pero menos que la suma de los dos |
-| `A ∩ B` | Intersección: ocurren los dos a la vez | subconjunto de `Ω` | Es el termino que se resta en la regla de la suma; si es vacio, la resta no hace falta |
-| `Aᶜ` | Complementario: no ocurre `A` | subconjunto de `Ω` | `P(Aᶜ) = 1 − P(A)`: cuanto mas probable es `A`, menos lo es su contrario |
-| `∅` | Suceso imposible | subconjunto vacio | `P(∅) = 0`, pero el reciproco no vale: con variables continuas hay sucesos posibles de probabilidad cero |
+| `A ∪ B` | Unión: ocurre `A`, o `B`, o los dos | subconjunto de `Ω` | Crece al crecer cualquiera de los dos sucesos, pero menos que la suma de los dos |
+| `A ∩ B` | Intersección: ocurren los dos a la vez | subconjunto de `Ω` | Es el término que se resta en la regla de la suma; si es vacío, la resta no hace falta |
+| `Aᶜ` | Complementario: no ocurre `A` | subconjunto de `Ω` | `P(Aᶜ) = 1 − P(A)`: cuanto más probable es `A`, menos lo es su contrario |
+| `∅` | Suceso imposible | subconjunto vacío | `P(∅) = 0`, pero el recíproco no vale: con variables continuas hay sucesos posibles de probabilidad cero |
 :::
 
 ## Ejemplo
@@ -134,12 +134,12 @@ print("regla de la suma ", round(p_e + p_p - p_interseccion, 10))  # salida: 0.7
 ```
 
 :::claves
-- Los conjuntos se construyen con `set(range(0, 20)) | set(range(50, 80))`. La barra vertical no es «o lógico» aquí: es el operador de **union** de conjuntos, y `&` es la **intersección**. Cambiar `|` por `&` daria el suceso contrario al que quieres.
-- `range(0, 100, 4)` en el segundo bloque lleva un tercer argumento: el paso. Genera `0, 4, 8, …, 96`, es decir 25 elementos. Sin ese 4 tendrias los 100 índices y `P(C)` sería 1 en vez de 0,25.
-- Dividir entre 100 con la barra normal produce un `float` aunque el resultado sea entero: `len(estadistica) / 100` da `0.5`, no `0`. Con `//` obtendrias `0` y el ejemplo entero se caeria sin avisar.
+- Los conjuntos se construyen con `set(range(0, 20)) | set(range(50, 80))`. La barra vertical no es «o lógico» aquí: es el operador de **unión** de conjuntos, y `&` es la **intersección**. Cambiar `|` por `&` daría el suceso contrario al que quieres.
+- `range(0, 100, 4)` en el segundo bloque lleva un tercer argumento: el paso. Genera `0, 4, 8, …, 96`, es decir 25 elementos. Sin ese 4 tendrías los 100 índices y `P(C)` sería 1 en vez de 0,25.
+- Dividir entre 100 con la barra normal produce un `float` aunque el resultado sea entero: `len(estadistica) / 100` da `0.5`, no `0`. Con `//` obtendrías `0` y el ejemplo entero se caería sin avisar.
 - La resta `p_e + p_p - p_interseccion` se redondea a 10 decimales porque la suma en coma flotante deja un residuo del orden de `1e-17`. Ese residuo es la razón de comparar con tolerancia y no con `==` cuando compruebas el axioma 2.
-- El error que ilustra el bloque no es un fallo del código sino de la formula: `p_e + p_p` vale 0,9 y ese número no es «la probabilidad de algo». Los estudiantes que aprueban las dos asignaturas están dentro de los dos conjuntos y se cuentan dos veces.
-- En el bloque de inclusion-exclusion, `p(A & B & C)` es la intersección **triple**, que entra sumando al final. Si te olvidas de ella, con tres sucesos el resultado sale 0,75 en vez de 0,81: la formula corta sobreestima la union.
+- El error que ilustra el bloque no es un fallo del código sino de la fórmula: `p_e + p_p` vale 0,9 y ese número no es «la probabilidad de algo». Los estudiantes que aprueban las dos asignaturas están dentro de los dos conjuntos y se cuentan dos veces.
+- En el bloque de inclusion-exclusion, `p(A & B & C)` es la intersección **triple**, que entra sumando al final. Si te olvidas de ella, con tres sucesos el resultado sale 0,75 en vez de 0,81: la fórmula corta sobreestima la unión.
 :::
 
 ```python verificable
@@ -207,8 +207,8 @@ print("complementario       :", round(1 - p_par, 4))                  # salida: 
 
 :::practica
 enunciado: En un gimnasio con 500 socios, 275 hacen yoga, 200 hacen spinning y 75 practican las dos cosas. Calcula la probabilidad de que un socio elegido al azar no haga ninguna de las dos.
-pista: Primero la union con la regla de la suma; el complementario sale de que todo el espacio suma 1.
-solucion: P(Y ∪ S) = 275/500 + 200/500 − 75/500 = 0,55 + 0,40 − 0,15 = 0,80. Ninguna de las dos: 1 − 0,80 = 0,20, es decir 100 socios. Comprobación: 0,55 + 0,40 − 0,15 = 0,80 y 0,80 + 0,20 = 1. Sumar sin restar la intersección daria 0,95 y el resultado sería imposible.
+pista: Primero la unión con la regla de la suma; el complementario sale de que todo el espacio suma 1.
+solucion: P(Y ∪ S) = 275/500 + 200/500 − 75/500 = 0,55 + 0,40 − 0,15 = 0,80. Ninguna de las dos: 1 − 0,80 = 0,20, es decir 100 socios. Comprobación: 0,55 + 0,40 − 0,15 = 0,80 y 0,80 + 0,20 = 1. Sumar sin restar la intersección daría 0,95 y el resultado sería imposible.
 :::
 
 ## Comprueba que lo sabes

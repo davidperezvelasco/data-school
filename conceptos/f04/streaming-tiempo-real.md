@@ -1,6 +1,6 @@
 ---
 id: streaming-tiempo-real
-titulo: "Streaming: ventanas y marcas de agua"
+titulo: Datos en flujo (streaming): ventanas y marcas de agua
 fase: 4
 nivel: experto
 rutas: [de]

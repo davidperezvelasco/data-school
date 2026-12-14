@@ -12,43 +12,43 @@ fuentes: ["Reglamento (UE) 2016/679 (RGPD), articulos 5, 6 y 28", "AEPD (2021), 
 
 ## En una frase
 
-Usar un modelo alojado significa mandar tu texto a la maquina de otro: si ese texto lleva datos
-de personas, tienes una cesion de datos con obligaciones legales, y hay categorias de
+Usar un modelo alojado significa mandar tu texto a la máquina de otro: si ese texto lleva datos
+de personas, tienes una cesión de datos con obligaciones legales, y hay categorías de
 información que simplemente no deben salir de tu infraestructura.
 
 ## La idea
 
-Piensa en la diferencia entre escribir un informe en tu portatil y dictarselo por telefono a una
+Piensa en la diferencia entre escribir un informe en tu portátil y dictárselo por teléfono a una
 empresa para que lo redacte. En el primer caso el texto no sale de casa. En el segundo, alguien
-lo está oyendo, decidiendo si lo guarda, y quiza usandolo para mejorar su servicio. No es
-irrelevante quien escucha: si el informe lleva nombres de clientes, diagnosticos o nominas,
-acabas de hacer una cesion de datos personales sin haberlo decidido conscientemente.
+lo está oyendo, decidiendo si lo guarda, y quizá usándolo para mejorar su servicio. No es
+irrelevante quien escucha: si el informe lleva nombres de clientes, diagnósticos o nóminas,
+acabas de hacer una cesión de datos personales sin haberlo decidido conscientemente.
 
-Eso es exactamente lo que ocurre cada vez que llamas a un LLM alojado. Hay tres categorias de
+Eso es exactamente lo que ocurre cada vez que llamas a un LLM alojado. Hay tres categorías de
 exposición que conviene separar porque se arreglan de forma distinta:
 
-1. **Lo que envias en el prompt.** La pregunta, el fragmento recuperado, el historial de la
+1. **Lo que envías en el prompt.** La pregunta, el fragmento recuperado, el historial de la
    conversación y los ejemplos que uses. Todo eso viaja al proveedor en cada llamada.
-2. **Lo que envias al indexar.** Menos evidente y más olvidado: si calculas los vectores con el
-   *embedding* del proveedor, le estas enviando los documentos enteros, uno a uno. Mucha gente
+2. **Lo que envías al indexar.** Menos evidente y más olvidado: si calculas los vectores con el
+   *embedding* del proveedor, le estás enviando los documentos enteros, uno a uno. Mucha gente
    cree que «solo subo vectores» cuando en realidad ya subió el texto.
 3. **Lo que el proveedor hace con ello.** Retención para abuso, registro de peticiones,
-   entrenamiento con datos de clientes, subencargados y ubicación fisica del tratamiento. Esto
-   no lo decides tu: lo decide el contrato.
+   entrenamiento con datos de clientes, subencargados y ubicación física del tratamiento. Esto
+   no lo decides tú: lo decide el contrato.
 
 Sobre el tercer punto hay una base legal concreta en Europa. Los datos personales se rigen por el
 RGPD, y el proveedor que trata datos por tu cuenta es un **encargado del tratamiento**, lo que
 exige un contrato de encargo con sus garantías. Además, si el tratamiento sale del Espacio
 Economico Europeo, entran en juego las garantías de transferencia internacional. Y hay una
-categoria que no admite matices: los datos de categorias especiales (salud, ideologia, religion,
-orientación sexual, biometria) tienen un régimen mucho más estricto. Si tu caso de uso los toca,
-el proveedor externo deja de ser una opcion razonable.
+categoría que no admite matices: los datos de categorías especiales (salud, ideología, religión,
+orientación sexual, biometría) tienen un régimen mucho más estricto. Si tu caso de uso los toca,
+el proveedor externo deja de ser una opción razonable.
 
 Un matiz que se confunde constantemente: **anonimizar no es lo mismo que seudonimizar**. Si
 eliminas los identificadores de un texto, pero conservas una tabla que permite volver a
 identificar a la persona, no has anonimizado: has seudonimizado, y el dato sigue siendo
 personal. La prueba es sencilla: si con información adicional razonablemente disponible se puede
-volver a la persona, no es anonimo.
+volver a la persona, no es anónimo.
 
 :::aviso
 El texto que se envia al calcular un embedding también es tu documento. Si indexas con el
@@ -57,23 +57,23 @@ primer paso es calcular los vectores en local con un modelo abierto; el detalle 
 en [[bases-de-datos-vectoriales|las bases de datos vectoriales]].
 :::
 
-Antes de elegir proveedor, cuatro preguntas concretas, con respuesta escrita y no de oidas:
+Antes de elegir proveedor, cuatro preguntas concretas, con respuesta escrita y no de oídas:
 
 - ¿Se usan mis datos para entrenar? Que la respuesta sea no, por contrato.
 - ¿Cuánto tiempo se retienen las peticiones y los registros? Hay modalidades de retención cero.
-- ¿Dónde se procesan y quienes son los subencargados?
-- ¿Se pueden borrar mis datos y los de mis usuarios si lo pido? En que plazo.
+- ¿Dónde se procesan y quiénes son los subencargados?
+- ¿Se pueden borrar mis datos y los de mis usuarios si lo pido? En qué plazo.
 
 Las técnicas que reducen el riesgo, de menos a más coste: **minimizar** (no mandar campos que no
 hacen falta y quitar identificadores antes de enviar), **seudonimizar** (sustituir nombres por
 referencias que se resuelven en tu sistema), **elegir la configuración sin retención ni
 entrenamiento**, **desplegar modelos abiertos en tu propia infraestructura** y, si el dato es
 especialmente sensible, **no usar el modelo para ese flujo en absoluto**. La última es una
-opcion legitima y a veces la única correcta.
+opción legítima y a veces la única correcta.
 
 ## Definición formal
 
-Sea `T` el texto que se envia al proveedor en una llamada. Define la exposición como el conjunto
+Sea `T` el texto que se envía al proveedor en una llamada. Define la exposición como el conjunto
 de información identificable que contiene:
 
 :::formula
@@ -94,7 +94,7 @@ expuesto(T) = { c en T : c es dato personal }  más  los metadatos de la llamada
 - `c` — cada fragmento de información que permite identificar a una persona, directa o
   indirectamente.
 - **metadatos** — dirección IP, identificador de usuario, hora y traza de la petición; también
-  son datos personales aunque no los escribas tu.
+  son datos personales aunque no los escribas tú.
 
 El principio de minimización se escribe entonces como una condición sobre esa exposición:
 
@@ -113,11 +113,11 @@ expuesto(T) contenido en lo_necesario(objetivo)   y   retención <= plazo_justif
 :::
 
 - `lo_necesario(objetivo)` — el conjunto mínimo de datos para cumplir la finalidad declarada.
-- `retencion` — el tiempo que el proveedor guarda `T` y sus registros.
+- `retención` — el tiempo que el proveedor guarda `T` y sus registros.
 - `plazo_justificado` — el plazo que puedes defender ante la autoridad de control.
 
-Y una condición previa que suele olvidarse: tiene que existir base juridica para ese tratamiento
-(consentimiento, ejecución de contrato, interes legitimo, obligación legal) y hay que informar
+Y una condición previa que suele olvidarse: tiene que existir base jurídica para ese tratamiento
+(consentimiento, ejecución de contrato, interés legítimo, obligación legal) y hay que informar
 al titular de que sus datos se tratan así.
 
 ## Ejemplo
@@ -126,24 +126,24 @@ Una empresa de software quiere un asistente que clasifique tickets de soporte. C
 el nombre del cliente, su correo, el número de pedido y, a veces, el texto libre donde el
 usuario cuenta cosas personales.
 
-Comparación de dos disenos sobre 1.000 tickets al día:
+Comparación de dos diseños sobre 1.000 tickets al día:
 
-- **Diseno A: enviar el ticket tal cual.** Cada ticket son unos 300 tokens; 1.000 tickets al día
+- **Diseño A: enviar el ticket tal cual.** Cada ticket son unos 300 tokens; 1.000 tickets al día
   son 300.000 tokens diarios de texto con identificadores directos enviados a un tercero, unos
-  9 millones de tokens al mes. Coste de modelo: a 1 dolar por millon de tokens de entrada,
-  unos **9 dolares al mes**, más el coste de cumplimiento: registros de tratamiento, contrato de
-  encargo y respuesta a cualquier petición de acceso que incluya esos envios.
-- **Diseno B: minimizar antes de enviar.** Sustituyes nombre y correo por un identificador
+  9 millones de tokens al mes. Coste de modelo: a 1 dólar por millón de tokens de entrada,
+  unos **9 dólares al mes**, más el coste de cumplimiento: registros de tratamiento, contrato de
+  encargo y respuesta a cualquier petición de acceso que incluya esos envíos.
+- **Diseño B: minimizar antes de enviar.** Sustituyes nombre y correo por un identificador
   interno (`cli-8823`), quitas el número de pedido y recortas el texto libre a los primeros 200
-  caracteres. Cada ticket baja a unos 120 tokens: 3,6 millones al mes, unos **3,6 dolares**.
+  caracteres. Cada ticket baja a unos 120 tokens: 3,6 millones al mes, unos **3,6 dólares**.
   Además el identificador se resuelve en tu base de datos, así que el proveedor no ve nunca a
   quien pertenece.
-- **Diseno C: modelo local.** No se envia nada. Necesitas una maquina con GPU y asumir tu el
+- **Diseño C: modelo local.** No se envía nada. Necesitas una máquina con GPU y asumir tú el
   mantenimiento; para una tarea de clasificación acotada suele ser viable, y el coste por
   ticket deja de depender de un proveedor externo.
 
 El diseño B cuesta un tercio que el A y, más importante, reduce el alcance del tratamiento a lo
-estrictamente necesario. El C elimina la cesion por completo. La elección depende de la
+estrictamente necesario. El C elimina la cesión por completo. La elección depende de la
 sensibilidad del texto y de si el flujo necesita un modelo grande: casi nunca la decisión se
 decide por el precio.
 
@@ -211,12 +211,12 @@ for f in FLUJOS:
 
 ## Errores típicos
 
-- **Creer que no envias datos porque el prompt no lleva nombres.** Un historial de conversación,
+- **Creer que no envías datos porque el prompt no lleva nombres.** Un historial de conversación,
   un número de pedido o el propio texto libre identifican a menudo a una persona concreta. Y los
   metadatos de la llamada (IP, identificador de sesión) ya son datos personales.
 - **Confundir seudonimizar con anonimizar.** Cambiar el nombre por `cli-8823` no convierte el
-  dato en anonimo si tu tienes la tabla que lo resuelve. Sigue siendo dato personal y sigue
-  necesitando base juridica.
+  dato en anónimo si tú tienes la tabla que lo resuelve. Sigue siendo dato personal y sigue
+  necesitando base jurídica.
 - **Olvidar el paso de indexación.** El corpus entero pasa por el proveedor cuando vectorizas
   con su modelo de embeddings. Si el corpus es sensible, la fuga ocurre antes de la primera
   consulta, no durante las respuestas.
@@ -225,33 +225,33 @@ for f in FLUJOS:
   modalidades de retención cero: se piden por escrito y quedan en el contrato.
 - **Guardar la clave de API en el cliente.** En una aplicación web, la clave en el navegador
   permite a cualquiera usar tu cuenta; y si el proxy no filtra, también enviar lo que quiera.
-  La clave vive en el servidor y el servidor decide que se reenvia.
-- **Mandar datos de salud por comodidad.** Es la categoria que más rapido convierte un
+  La clave vive en el servidor y el servidor decide que se reenvía.
+- **Mandar datos de salud por comodidad.** Es la categoría que más rápido convierte un
   experimento en un incidente. Para eso, modelo local o nada.
 
 ## Comprueba que lo sabes
 
 :::quiz
-p: Sustituyes los nombres de tus clientes por identificadores internos antes de enviar el texto a un proveedor de LLM. ¿Que has hecho?
+p: Sustituyes los nombres de tus clientes por identificadores internos antes de enviar el texto a un proveedor de LLM. ¿Qué has hecho?
 o: Anonimizar: el dato ya no es personal y no aplica el RGPD
-o: Seudonimizar: el dato sigue siendo personal porque tu puedes revertir la sustitución
+o: Seudonimizar: el dato sigue siendo personal porque tú puedes revertir la sustitución
 o: Nada relevante: el proveedor no conserva el texto
 a: 2
-e: La seudonimización reduce el riesgo pero no saca el dato del ambito del RGPD: mientras exista una tabla que permita volver a la persona, sigue siendo dato personal. Solo la anonimización real, irreversible con medios razonables, queda fuera.
+e: La seudonimización reduce el riesgo pero no saca el dato del ámbito del RGPD: mientras exista una tabla que permita volver a la persona, sigue siendo dato personal. Solo la anonimización real, irreversible con medios razonables, queda fuera.
 :::
 
 :::quiz
-p: ¿Que exposición se pasa por alto con más frecuencia al montar un RAG con un proveedor externo?
-o: Los documentos que se envian al calcular los embeddings durante la indexación
+p: ¿Qué exposición se pasa por alto con más frecuencia al montar un RAG con un proveedor externo?
+o: Los documentos que se envían al calcular los embeddings durante la indexación
 o: Las respuestas que devuelve el modelo
 o: Las etiquetas de la interfaz de usuario
 a: 1
-e: La indexación envia el corpus completo, fragmento a fragmento, al servicio de embeddings. Es una transferencia de datos tan real como la consulta, y ocurre una sola vez, antes de que el sistema este en producción, por lo que nadie la revisa. Calcular los vectores en local con un modelo abierto lo evita.
+e: La indexación envía el corpus completo, fragmento a fragmento, al servicio de embeddings. Es una transferencia de datos tan real como la consulta, y ocurre una sola vez, antes de que el sistema esté en producción, por lo que nadie la revisa. Calcular los vectores en local con un modelo abierto lo evita.
 :::
 
 :::trampa
 La frase «tranquilo, el proveedor no entrena con nuestros datos» no resuelve el problema por si
 sola. Sigue habiendo comunicación de datos a un tercero, con su contrato de encargo, su
 retención y su ubicación. La privacidad no es una casilla que se marca: es una lista de
-decisiones sobre que sale, hacia donde y por cuanto tiempo.
+decisiones sobre qué sale, hacia dónde y por cuánto tiempo.
 :::

@@ -107,6 +107,24 @@ $ shellcheck cargar.sh           # el analizador que encuentra el 90 % de los fa
 $ echo $?                        # 0 si el comando anterior fue bien
 ```
 
+La misma idea —el código de salida— comprobada desde Python, que es lo que hace el
+orquestador cuando lanza un paso y decide si sigue o aborta:
+
+```python verificable
+import subprocess
+import sys
+
+# Toda orden termina con un código: 0 es éxito y otra cosa es fallo.
+ok = subprocess.run([sys.executable, "-c", "pass"])
+roto = subprocess.run([sys.executable, "-c", "raise SystemExit(3)"])
+print("codigo de exito:", ok.returncode)      # -> codigo de exito: 0
+print("codigo de fallo:", roto.returncode)    # -> codigo de fallo: 3
+
+# El encadenado de la shell ("haz B solo si A sale bien") es un if sobre ese código.
+if roto.returncode != 0:
+    print("A fallo, B no se ejecuta")
+```
+
 ## Errores típicos
 
 - **No mirar el código de salida.** Un comando que falla y sigue adelante produce un fichero

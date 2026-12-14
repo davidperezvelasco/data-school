@@ -6,7 +6,7 @@ nivel: experto
 rutas: [quant, ds]
 prerequisitos: [estacionariedad, maxima-verosimilitud, garch-volatilidad]
 tags: [regimenes, series-temporales, estados-latentes]
-resumen: Un modelo de estados ocultos que cambian con una cadena de Markov: estima en qué régimen estas, cuanto dura y cuando es probable que cambie.
+resumen: Un modelo de estados ocultos que cambian con una cadena de Markov: estima en qué régimen estás, cuánto dura y cuándo es probable que cambie.
 fuentes: ["Hamilton (1989), 'A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle'", "Rabiner (1989), 'A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition'", "Tsay (2010), 'Analysis of Financial Time Series', cap. 4"]
 ---
 

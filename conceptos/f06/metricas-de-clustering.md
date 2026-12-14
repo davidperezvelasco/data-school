@@ -121,7 +121,7 @@ DBCV = Σ_i (n_i / n) · (DSPC_i − DSC_i) / max(DSPC_i, DSC_i)
 | `M_ij` | Distancia entre los centroides de los grupos `i` y `j` | las de las variables | Está en el denominador: si dos grupos están pegados, `M_ij` es pequeño y Davies-Bouldin se dispara. Es la señal de que sobra un grupo, o de que los dos que tienes son en realidad uno |
 | `tr(B)` y `tr(W)` | Dispersión entre grupos y dentro de los grupos | unidades² | Calinski-Harabasz es su cociente corregido por grados de libertad. Al añadir variables que no informan, `tr(W)` crece y el índice baja: es una forma cómoda de detectar ruido mal escalado |
 | `W_k` | Dispersión interna agrupada con `k` grupos | unidades² | Baja siempre al subir `k` y vale 0 con `k = n`, por eso el gap no la minimiza: la compara en escala logarítmica con la del ruido uniforme |
-| `B` | Cuántos conjuntos de ruido uniforme se generan | conjuntos (entero) | Más referencias dan un gap y una `s` más estables a cambio de tiempo de cómputo: con 10 el resultado ya orienta, con 50 apenas se mueve |
+| `B` | Cuántos conjuntos de ruido uniforme se generan | conjuntos (entero) | Más referencias dan un gap y una `s` más estables a cambio de tiempo de cómputo: con 6 el resultado ya orienta, con 50 apenas se mueve |
 | `DSC_i` y `DSPC_i` | Densidad interna y separación del grupo `i` según DBCV | las de las variables | Si `DSC_i` supera a `DSPC_i`, el grupo es más ancho que la distancia al vecino y su validez es negativa: DBCV está diciendo que ese grupo no está separado de nada |
 :::
 
@@ -213,14 +213,15 @@ ks = [1, 2, 3, 4, 5]
 gap, s = {}, {}
 for k in ks:
     real = np.log(w_k(X, k, 5))              # tus datos, con varios arranques
-    ref = np.array([np.log(w_k(azar.uniform(minimo, maximo, X.shape), k)) for _ in range(10)])
+    # 6 referencias bastan para orientar la regla; con mas, el bloque se hace eterno.
+    ref = np.array([np.log(w_k(azar.uniform(minimo, maximo, X.shape), k)) for _ in range(6)])
     gap[k], s[k] = ref.mean() - real, ref.std(ddof=1) * np.sqrt(1 + 1 / len(ref))
     print(f"k={k}  logW {real:7.3f}  gap {gap[k]:6.3f}  s {s[k]:5.3f}")
-# -> k=1  logW   1.746  gap -0.398  s 0.109
-# -> k=2  logW   1.088  gap  0.455  s 0.141
-# -> k=3  logW  -0.374  gap  1.763  s 0.129
-# -> k=4  logW  -0.311  gap  1.549  s 0.131
-# -> k=5  logW  -0.226  gap  1.468  s 0.079
+# -> k=1  logW   1.746  gap -0.398  s 0.117
+# -> k=2  logW   1.088  gap  0.427  s 0.162
+# -> k=3  logW  -0.374  gap  1.795  s 0.071
+# -> k=4  logW  -0.311  gap  1.559  s 0.145
+# -> k=5  logW  -0.226  gap  1.468  s 0.105
 
 # Regla de Tibshirani: el k mas pequeno que ya no mejora lo suficiente.
 elegido = min(k for k in ks[:-1] if gap[k] >= gap[k + 1] - s[k + 1])

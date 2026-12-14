@@ -6,7 +6,7 @@ nivel: intermedio
 rutas: [ds]
 prerequisitos: [tokenizacion, atencion, transformers]
 tags: [llm, generacion, probabilidad, tokens]
-resumen: Un LLM solo predice el siguiente token; todo lo demas (chat, código, resumenes) es repetir esa predicción dentro de una ventana de contexto.
+resumen: Un LLM solo predice el siguiente token; todo lo demás (chat, código, resúmenes) es repetir esa predicción dentro de una ventana de contexto.
 fuentes: ["Jurafsky y Martin (2025), 'Speech and Language Processing'", "Bengio et al. (2003), 'A Neural Probabilistic Language Model'"]
 ---
 

@@ -59,13 +59,13 @@ fuente: figuras/probabilidad-condicional-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| La probabilidad de `A` sabiendo `B` | Condicional: la parte de `A` que cae dentro de `B`, reescalada | adimensional, entre 0 y 1 | Sube si crece la parte de `A` que cae dentro de `B`, o si `P(B)` se hace mas pequeña |
+| La probabilidad de `A` sabiendo `B` | Condicional: la parte de `A` que cae dentro de `B`, reescalada | adimensional, entre 0 y 1 | Sube si crece la parte de `A` que cae dentro de `B`, o si `P(B)` se hace más pequeña |
 | `A ∩ B` | Los dos sucesos a la vez | subconjunto de `Ω` | Es el numerador del cociente: nunca puede superar a `P(B)` |
-| `P(B)` | Probabilidad del suceso que ya sabes cierto | adimensional, entre 0 y 1 | Es el denominador: cuanto mas raro es `B`, mas se agranda todo lo condicionado a el |
+| `P(B)` | Probabilidad del suceso que ya sabes cierto | adimensional, entre 0 y 1 | Es el denominador: cuanto más raro es `B`, más se agranda todo lo condicionado a él |
 | `P(A)` | Probabilidad de `A` sin información | adimensional, entre 0 y 1 | Es la referencia: condicionar la sube, la baja o la deja igual, pero no la «corrige» |
-| P(B dado A) | La condición leida al reves | adimensional, entre 0 y 1 | No tiene por qué parecerse a la de arriba; solo coinciden si los dos sucesos son independientes |
+| P(B dado A) | La condición leída al revés | adimensional, entre 0 y 1 | No tiene por qué parecerse a la de arriba; solo coinciden si los dos sucesos son independientes |
 | La tasa de A dentro del grupo i | Tasa dentro del grupo `i` de la partición | adimensional, entre 0 y 1 | En la probabilidad total cada tasa pesa por el tamaño del grupo, no por su valor |
-| `P(Bᵢ)` | Peso del grupo `i` en la partición | adimensional, suman 1 | Si un grupo pesa mas, su tasa manda mas en el promedio; los pesos deben sumar 1 sin huecos |
+| `P(Bᵢ)` | Peso del grupo `i` en la partición | adimensional, suman 1 | Si un grupo pesa más, su tasa manda más en el promedio; los pesos deben sumar 1 sin huecos |
 :::
 
 De la definición salen tres fórmulas que se usan continuamente:
@@ -175,7 +175,7 @@ print("promedio ingenuo   ", round((p_def_m1 + p_def_m2) / 2, 4))  # salida: 0.0
 :::practica
 enunciado: Un ayuntamiento revisa 400 expedientes. El 65 % los tramita la oficina A y el 35 % la oficina B. La A comete un error en el 4 % de sus expedientes y la B en el 10 %. Calcula la probabilidad de que un expediente tenga error.
 pista: Es una partición: pondera cada tasa de error por el peso de su oficina.
-solucion: P(error) = 0,65 · 0,04 + 0,35 · 0,10 = 0,026 + 0,035 = 0,061, un 6,1 %: unos 24 expedientes con error. La oficina B, con menos carga, aporta mas errores (0,035 frente a 0,026). Promediar las dos tasas (0,07) o sumarlas sería incorrecto.
+solucion: P(error) = 0,65 · 0,04 + 0,35 · 0,10 = 0,026 + 0,035 = 0,061, un 6,1 %: unos 24 expedientes con error. La oficina B, con menos carga, aporta más errores (0,035 frente a 0,026). Promediar las dos tasas (0,07) o sumarlas sería incorrecto.
 :::
 
 ## Comprueba que lo sabes

@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-# Un bug activo del 1 de enero al 30 de junio de 2024: lo ya calculado esta mal.
+# Un bug activo del 1 de enero al 30 de junio de 2024: lo ya calculado está mal.
 bug_desde, bug_hasta = date(2024, 1, 1), date(2024, 6, 30)
 hoy = date(2024, 7, 12)
 

@@ -13,8 +13,8 @@ fuentes: ["Wiggins (2011), 'The Twelve-Factor App'", "OWASP, 'Secrets Management
 ## En una frase
 
 Un secreto es cualquier dato que permite actuar en tu nombre —una clave, un token, una
-contraseña, un certificado— y su sitio no es el repositorio: es un gestor que lo entrega con
-vida corta, con los permisos justos y dejando rastro de quién lo pidió.
+contraseña, un certificado— y su sitio es un gestor que lo entrega con
+vida corta, con los permisos justos y dejando rastro de quién lo pidió; nunca el repositorio.
 
 ## La idea
 
@@ -28,8 +28,8 @@ Hay que separar dos cosas que a menudo van juntas:
 
 Los dos van fuera del código, pero solo el secreto necesita custodia, rotación y auditoría.
 
-**Por qué nunca en Git.** Un repositorio no es un sitio con puerta: es un objeto que se clona
-entero, con toda su historia, en cada máquina y en cada caché de integración. Un secreto
+**Por qué nunca en Git.** Un repositorio es un objeto que se clona
+entero, con toda su historia, en cada máquina y en cada caché de integración. No tiene puerta. Un secreto
 empujado una vez deja de ser privado en ese instante, aunque el repositorio sea privado: está
 en los clones de tus compañeros, en el sistema de integración y, si algún día el repositorio se
 abre o se filtra, en Internet. Y borrarlo en un commit posterior **no lo borra**: el commit que
@@ -125,7 +125,7 @@ anuncia como sensible.
 **Fuerza real.** Una contraseña de 8 letras minúsculas tiene 8 · log₂(26) = 37,6 bits, unas 208
 mil millones de combinaciones: a mil millones de intentos por segundo se agota en 209 segundos.
 Un token de 32 caracteres alfanuméricos tiene 190,5 bits y no se agota con nada que exista.
-La diferencia entre esas dos cifras no es de grado, es de naturaleza.
+La diferencia entre esas dos cifras es de naturaleza, no de grado.
 
 :::figura
 fichero: secretos-longitud-y-alfabeto
@@ -247,7 +247,7 @@ print("el historial esta limpio:", all(not patron.search(l) for _, l in historia
   que se añadan ficheros nuevos: lo que ya está en el índice y en la historia sigue ahí. Y en
   general, si el secreto llegó al repositorio, el `.gitignore` ya no arregla nada.
 - **Borrar el secreto en un commit posterior y darlo por resuelto.** El valor sigue en la
-  historia y en los clones. Primero se rota (se invalida), después se decide si merece la pena
+  historia y en los clones. Primero se rota (se invalida), después se decide si conviene
   reescribir la historia, y se asume que el valor antiguo ya es público.
 - **Meter secretos en la URL o en la cadena de consulta.** Las direcciones acaban en registros
   de acceso, en servidores intermedios, en el historial del navegador y en los informes de

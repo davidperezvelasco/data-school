@@ -13,13 +13,13 @@ fuentes: ["Fabozzi (2015), 'Bond Markets, Analysis and Strategies'", "Hull (2018
 ## En una frase
 
 La curva de tipos es el tipo de interés para cada plazo, el factor de descuento convierte un euro
-futuro en su valor de hoy, y de ahí sale todo lo demás: un punto porcentual de subida mueve un
+futuro en su valor de hoy, y eso fija todo lo demás: un punto porcentual de subida mueve un
 0,96 % un bono a un año y un 9,21 % uno a diez.
 
 ## La idea
 
 Mil euros dentro de un año no valen mil euros hoy. Y mil euros dentro de diez años valen bastante
-menos. Lo segundo es lo que casi nadie tiene interiorizado, y es justo lo que decide si una
+menos. Lo segundo es lo que casi nadie tiene interiorizado, y decide si una
 inversión o un proyecto sale o no sale.
 
 La razón es que el dinero se puede prestar. Si hoy tienes 1.000 € y los prestas a un año al 3 %,
@@ -48,10 +48,10 @@ simplificación cómoda: un solo número para todos los plazos. Funciona bien pa
 retornos diarios o mensuales, donde el numerito se cancela. **Se rompe en cuanto valoras algo a
 varios años**, y ahí es donde aparece el error caro.
 
-**La segunda sorpresa: lo que mueve el precio no es el nivel del tipo, es su cambio multiplicado
-por el plazo.** Un tipo que sube del 3 % al 4 % es un punto porcentual, el mismo para todos. Pero
-el precio de un pago a un año cae un 0,96 % y el de un pago a diez años cae un 9,21 %. Nueve veces
-y media más, con el mismo movimiento de tipos. Esa es la razón por la que la deuda a largo plazo
+**La segunda sorpresa: lo que mueve el precio es el cambio del tipo multiplicado
+por el plazo, no su nivel.** Un tipo que sube del 3 % al 4 % es un punto porcentual, el mismo para
+todos. Pero el precio de un pago a un año cae un 0,96 % y el de un pago a diez años cae un 9,21 %.
+Nueve veces y media más, con el mismo movimiento de tipos. Por eso la deuda a largo plazo
 asusta: no se equivoca más, pero cada error cuesta mucho más.
 
 ## Definición formal
@@ -109,7 +109,7 @@ ponderado de sus flujos:
 D = Σ t_i · VA(C_i) / P        y        ΔP / P ≈ − D_mod · Δy        con D_mod = D / (1 + y)
 :::
 
-Para un bono cupón cero (un solo pago al final), `D` es exactamente el plazo. Por eso un cero a
+Para un bono cupón cero (un solo pago al final), `D` coincide con el plazo. Por eso un cero a
 10 años con una subida de un punto pierde alrededor de un 9,1 %, y uno a 1 año, un 0,97 %.
 
 :::parametros

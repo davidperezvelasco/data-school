@@ -145,7 +145,7 @@ print(f"round(0.5) round(1.5)  {round(0.5)} {round(1.5)}")   # -> 0 2
 factura = Decimal("2.675").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 print(f"Decimal HALF_UP     {factura}")               # -> 2.68
 
-# Tres lineas de factura tampoco suman exacto en coma flotante.
+# Tres líneas de factura tampoco suman exacto en coma flotante.
 total = 0.0
 for precio in [0.1, 0.2, 0.3]:
     total += precio

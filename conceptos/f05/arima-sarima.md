@@ -128,7 +128,7 @@ En general, con `B` el operador de retardo (`B·y_t = y_{t−1}`), `φ(B) = 1 �
 Para comparar modelos ajustados a la **misma** serie diferenciada se usan los criterios de
 información `AIC = −2·log L + 2k` y `BIC = −2·log L + k·log(n)`, donde `L` es la verosimilitud
 maximizada, `k` el número de parámetros y `n` el número de observaciones. Penalizan la
-complejidad, que es justo lo que hace falta cuando comparas docenas de combinaciones.
+complejidad, que es lo que hace falta cuando comparas docenas de combinaciones.
 
 ## Ejemplo
 
@@ -145,14 +145,14 @@ acaba pronosticando la media; lo que cambia entre modelos es la velocidad.
 
 **MA(1) a mano.** Con `μ = 10` y `θ = 0,6`, si el shock del último periodo fue `ε = −2`, el
 pronóstico para el siguiente es `10 + 0,6 · (−2) = 8,8`. Y para el siguiente, 10: un MA(1) olvida
-el shock después de un paso. Esa es la diferencia práctica entre AR y MA: el AR arrastra el nivel
+el shock después de un paso. La diferencia práctica entre AR y MA: el AR arrastra el nivel
 durante muchos periodos; el MA arrastra el shock durante uno o dos.
 
 **Un ARIMA(1,1,0) completo.** Simulamos 300 puntos con `φ = 0,6` y una raíz unitaria (la serie es
 la suma acumulada de un AR(1)), y ajustamos por mínimos cuadrados la regresión de `Δy_t` sobre
 `Δy_{t−1}`. El coeficiente estimado es **0,56**, cerca del 0,6 simulado. El último valor es 61,15 y
 los pronósticos a uno, dos y tres pasos son **59,9**, **59,14** y **58,65**: cada paso encadena la
-diferencia pronosticada y la suma al nivel anterior. Ese es exactamente el mecanismo de la I de
+diferencia pronosticada y la suma al nivel anterior. Ese es el mecanismo de la I de
 ARIMA.
 
 **Con estacionalidad.** Si ajustas un SARIMA(0,1,1)(0,1,1)_4 a la serie de ventas trimestrales
@@ -247,7 +247,7 @@ print(res.forecast(4))        # los cuatro trimestres siguientes
   incertidumbre de la pendiente domina por completo al pronóstico.
 - **Suponer que la varianza es constante.** Los residuos de un ARIMA sobre retornos financieros
   tienen heterocedasticidad: hay tramos tranquilos y tramos violentos. El modelo acierta la media
-  y falla la incertidumbre, que es justo lo que hace falta para dimensionar posiciones.
+  y falla la incertidumbre, que es lo que hace falta para dimensionar posiciones.
 
 :::practica
 enunciado: Comparas dos modelos ajustados a la misma serie de n = 400. El ARIMA(1,0,0) tiene log L = −520 y 3 parámetros; el ARIMA(1,1,1), log L = −514 y 4 parámetros. Calcula AIC y BIC de cada uno con ln 400 = 5,99 y decide cuál eliges.

@@ -12,8 +12,8 @@ fuentes: ["Pineau et al. (2021), 'Improving Reproducibility in Machine Learning 
 
 ## En una frase
 
-Reproducir un entrenamiento no es que salga un número parecido: es poder volver a obtener el
-mismo número, o saber exactamente por qué no puedes.
+Reproducir un entrenamiento es volver a obtener el mismo número, no uno parecido. Si no puedes,
+sabes con precisión por qué.
 
 ## La idea
 
@@ -22,7 +22,7 @@ receta y otra cocina, parecidos pero no iguales. Y si la receta dice «sal al gu
 medio», no hay forma de repetir nada. Entrenar una red tiene las tres cosas: receta
 (hiperparámetros), cocina (hardware y versiones) y una lista larga de «al gusto» (semillas).
 
-Merece la pena separar tres niveles, porque se piden en momentos distintos:
+Conviene separar tres niveles, porque se piden en momentos distintos:
 
 - **Bit a bit.** Dos ejecuciones producen exactamente los mismos pesos. Exige el mismo hardware,
   las mismas versiones, algoritmos deterministas y todas las semillas fijadas. Es lento, frágil,
@@ -69,7 +69,7 @@ reproducible a cambio de velocidad y de algunas operaciones menos.
 
 La regla práctica: fija todo lo que puedas, **registra el entorno junto con la semilla**, y no
 persigas el bit a bit más allá de la depuración. Cuando dos ejecuciones del mismo código con la
-misma semilla difieren, no es el azar: es un bug o un worker de más.
+misma semilla difieren, el culpable es un bug o un worker de más, no el azar.
 
 :::trampa
 Fijar la semilla global al principio del script y dar por hecho que todo queda determinista. El
@@ -93,7 +93,7 @@ Un entrenamiento es una función de tres entradas más el entorno:
 :::
 
 Decimos que el entrenamiento es determinista bit a bit cuando dos ejecuciones con el mismo
-`θ₀`, el mismo `D`, la misma `ξ` y el mismo entorno producen exactamente el mismo `θ_T`. Y es
+`θ₀`, el mismo `D`, la misma `ξ` y el mismo entorno producen el mismo `θ_T`. Y es
 reproducible a nivel estadístico cuando la distribución de `M(θ_T)` es la misma, aunque los
 pesos no coincidan.
 
@@ -141,8 +141,8 @@ distancia entre los dos pesos: 0.0725
 ```
 
 Una llamada de más separa los pesos 0,0725 en un modelo de tres parámetros. En una red real esa
-separación se amplifica época tras época: no es que los resultados «se parezcan menos», es que
-dejan de estar relacionados.
+separación se amplifica época tras época: los resultados dejan de estar relacionados, no de
+parecerse menos.
 
 **2. Lo que cabe esperar de la próxima ejecución.** Cuatro semillas de la misma configuración,
 misma partición, mismo número de épocas:

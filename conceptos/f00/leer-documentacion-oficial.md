@@ -126,7 +126,7 @@ print("obligatorios:", [p.name for p in firma.parameters.values()
 print("resumen     :", inspect.getdoc(pd.DataFrame.merge).splitlines()[0])
 
 # No todo tiene firma inspeccionable: en las funciones escritas en C, la firma suele estar
-# escrita a mano en la primera linea de la docstring.
+# escrita a mano en la primera línea de la docstring.
 try:
     inspect.signature(dict.update)
 except ValueError as error:
@@ -137,8 +137,8 @@ except ValueError as error:
 ```python verificable
 import pandas as pd
 
-# El valor por defecto viene en la firma: how="inner". Comprobarlo cuesta una linea y
-# evita suponer lo que hace la funcion cuando la clave esta repetida o falta.
+# El valor por defecto viene en la firma: how="inner". Comprobarlo cuesta una línea y
+# evita suponer lo que hace la función cuando la clave está repetida o falta.
 izquierda = pd.DataFrame({"id": [1, 2, 3], "importe": [10.0, 20.0, 30.0]})
 derecha = pd.DataFrame({"id": [1, 2, 4], "pais": ["ES", "FR", "IT"]})
 

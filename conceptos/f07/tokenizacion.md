@@ -49,10 +49,11 @@ lugar de caracteres. Como cualquier texto en UTF-8 se puede escribir byte a byte
 palabra desconocida**: puede gastar más tokens, pero nunca se queda sin representación. Es el
 motivo por el que los modelos actuales manejan emojis y alfabetos raros sin romperse.
 
-Y un detalle que se cobra caro: **tokenizar no es lo mismo que normalizar**. Pasar a minúsculas o
+Y un detalle que se cobra caro: **tokenizar y normalizar son cosas distintas**. Pasar a minúsculas o
 quitar acentos cambia lo que el modelo ve: a veces interesa (búsqueda insensible a mayúsculas) y a
-veces destruye información que el modelo usa (nombres propios, signos de interrogación). Lo
-importante es que la decisión sea consciente y **la misma** en entrenamiento y en producción.
+veces destruye información que el modelo usa (nombres propios, signos de interrogación).
+
+La decisión tiene que ser consciente y **la misma** en entrenamiento y en producción.
 
 ## Definición formal
 
@@ -135,7 +136,7 @@ Resultado sobre las tres palabras:
 - «bajo» (3 veces) → **1 token**: `bajo</w>`.
 - «bajada» (2 veces) → **4 tokens**: `baj`, `a`, `d`, `a</w>`.
 
-Eso es exactamente el compromiso: lo frecuente se comprime, lo raro se fragmenta. Y el
+Ese es el compromiso: lo frecuente se comprime, lo raro se fragmenta. Y el
 tokenizador nunca ha visto morfología: ha descubierto que «baj-» es una raíz útil solo contando
 pares.
 

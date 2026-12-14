@@ -10,7 +10,7 @@ vistos_por_marca = [1, 2, 4]
 print("filas que ve updated_at:", len(vistos_por_marca))   # -> filas que ve updated_at: 3
 print("la fila 3 sigue en el destino:", 3 in destino)      # -> la fila 3 sigue en el destino: True
 
-# 2) Con CDC, el log trae la operacion y el borrado tambien se aplica.
+# 2) Con CDC, el log trae la operación y el borrado también se aplica.
 for op, clave, valor in cambios:
     if op == "D":
         destino.pop(clave, None)

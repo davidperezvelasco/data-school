@@ -1,6 +1,6 @@
 ---
 id: pipelines-de-ml
-titulo: Pipelines de machine learning
+titulo: Flujos de aprendizaje automático (pipelines de machine learning)
 fase: 6
 nivel: intermedio
 rutas: [ds]

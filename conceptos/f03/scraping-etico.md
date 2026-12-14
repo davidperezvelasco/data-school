@@ -1,6 +1,6 @@
 ---
 id: scraping-etico
-titulo: Web scraping responsable
+titulo: Raspado ético de la web (web scraping)
 fase: 3
 nivel: intermedio
 rutas: [de, ds]

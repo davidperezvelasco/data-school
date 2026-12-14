@@ -1,6 +1,6 @@
 ---
 id: feature-store
-titulo: Feature store
+titulo: Almacén de características (feature store)
 fase: 4
 nivel: experto
 rutas: [de, ds]

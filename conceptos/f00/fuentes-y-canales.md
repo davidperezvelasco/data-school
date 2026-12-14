@@ -79,10 +79,10 @@ FICHA DE FUENTE (rellenar antes de añadirla a la lista activa)
   nombre:       Data with Zach
   enlace:       https://www.youtube.com/c/datawithzach
   fase:         F04, F12
-  cubre:        entrevista tecnica de data engineering e idempotencia
-  aporta:       el "como lo harias en produccion", con casos reales
+  cubre:        entrevista técnica de data engineering e idempotencia
+  aporta:       el "como lo harías en producción", con casos reales
   le falta:     los videos buenos son de 2022 y usa versiones antiguas
-  complemento:  la documentacion oficial para las versiones actuales
+  complemento:  la documentación oficial para las versiones actuales
   fecha:        2026-11-02
 ```
 

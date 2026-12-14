@@ -65,11 +65,11 @@ fuente: figuras/convexidad-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `f` | La función que estas minimizando | las de la magnitud que mides | Si deja de ser convexa, un mínimo local puede no ser el global: se pierde la garantia |
-| `x`, `y` | Dos puntos cualesquiera del dominio | las de la variable de entrada | Nada: la desigualdad tiene que cumplirse para todos los pares, no solo para los comodos |
+| `f` | La función que estás minimizando | las de la magnitud que mides | Si deja de ser convexa, un mínimo local puede no ser el global: se pierde la garantía |
+| `x`, `y` | Dos puntos cualesquiera del dominio | las de la variable de entrada | Nada: la desigualdad tiene que cumplirse para todos los pares, no solo para los cómodos |
 | `θ` | Peso del punto intermedio, dentro de `[0, 1]` | adimensional | Recorre el segmento entero; fuera de ese rango ya no es una mezcla y la desigualdad no dice nada |
-| `f''(x)` | Segunda derivada: la curvatura en una variable | unidades de `f` partido por las de `x` al cuadrado | Si se hace negativa en algun tramo, la función deja de ser convexa ahi |
-| `H` | Matriz hessiana: la curvatura en cada dirección | las de las segundas derivadas | Si algun autovalor se vuelve negativo, hay una dirección que baja: silla o maximo |
+| `f''(x)` | Segunda derivada: la curvatura en una variable | unidades de `f` partido por las de `x` al cuadrado | Si se hace negativa en algún tramo, la función deja de ser convexa ahí |
+| `H` | Matriz hessiana: la curvatura en cada dirección | las de las segundas derivadas | Si algún autovalor se vuelve negativo, hay una dirección que baja: silla o máximo |
 | `v` | Una dirección cualquiera donde probar la curvatura | la de las variables | `vᵀHv` debe ser mayor o igual que cero en TODAS las direcciones, no solo en los ejes |
 | `∇f(x)` | Gradiente: la pendiente en el punto | unidades de `f` por unidad de `x` | Con convexidad, anularlo ya es suficiente para el mínimo global; sin ella, es solo necesario |
 :::
@@ -143,10 +143,10 @@ print("derivada en x=-1                     :", round(float(df(-1.0)), 8))   # s
 ```
 
 :::claves
-- `rng.uniform(-5, 5, size=200)` devuelve un array de 200 números, pero `rng.uniform(-5, 5)` sin `size` devolveria **un solo número**, no un array de uno. Ese detalle cambia el tipo de todo lo que venga después.
-- Las tres líneas de `rng.uniform` se llaman una detras de otra sobre el **mismo generador**, así que consumen números distintos: `x`, `y` y `theta` no se repiten. Si necesitas reproducir la figura, no cambies el orden de esas tres líneas.
+- `rng.uniform(-5, 5, size=200)` devuelve un array de 200 números, pero `rng.uniform(-5, 5)` sin `size` devolvería **un solo número**, no un array de uno. Ese detalle cambia el tipo de todo lo que venga después.
+- Las tres líneas de `rng.uniform` se llaman una detrás de otra sobre el **mismo generador**, así que consumen números distintos: `x`, `y` y `theta` no se repiten. Si necesitas reproducir la figura, no cambies el orden de esas tres líneas.
 - La comparación es `cuerda.max() <= 1e-6`, con tolerancia, y no `cuerda.max() <= 0`. La diferencia siempre sale con error de redondeo del orden de `1e-14`, así que exigir cero exacto haría fallar una función que si es convexa.
-- `bool(...)` esta ahi porque `cuerda.max() <= 1e-6` devuelve un `numpy.bool_`, no un `bool` de Python. Al imprimirlo se ve igual, pero si lo usas en un `if` con arrays de mas de un elemento, NumPy lanza un error de ambiguedad.
+- `bool(...)` está ahí porque `cuerda.max() <= 1e-6` devuelve un `numpy.bool_`, no un `bool` de Python. Al imprimirlo se ve igual, pero si lo usas en un `if` con arrays de más de un elemento, NumPy lanza un error de ambigüedad.
 - Cambia `size=200` por `size=1`: el código sigue funcionando y la comprobación sigue diciendo `True`, porque has probado un solo par de puntos. La convexidad se comprueba con muchos pares justamente por eso: un par que cumple no demuestra nada.
 :::
 

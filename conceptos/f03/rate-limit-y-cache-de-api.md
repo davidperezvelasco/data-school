@@ -5,8 +5,8 @@ fase: 3
 nivel: intermedio
 rutas: [de, ds]
 prerequisitos: [apis-y-peticiones-http]
-tags: [http, rate-limit, cache, etag, backoff, ttl]
-resumen: Respetar el límite de una API y cachear sus respuestas: token bucket para repartir las peticiones, backoff con jitter para reintentar, ETag/If-None-Match para revalidar y TTL para no servir datos caducados.
+tags: [rate-limit, cache, etag, backoff, ttl]
+resumen: Respetar el límite de una API y cachear sus respuestas: token bucket para repartir las peticiones, backoff ante el 429 y caché con ETag y TTL.
 fuentes: ["RFC 9110, 'HTTP Semantics'", "RFC 9111, 'HTTP Caching'", "RFC 6585, 'Additional HTTP Status Codes' (429 Too Many Requests)"]
 ---
 
@@ -119,7 +119,7 @@ Las seis primeras salen sin esperar; a partir de ahí, el cliente se pone en col
 | 3,0 | 3,5 | 0,50 |
 
 Resultado: **6 peticiones sin espera, 6 en cola y 2,90 s de espera total** (0,24 s de media por
-petición). La cubeta no ha rechazado nada: ha convertido una ráfaga de 12 peticiones en 5,5 segundos
+petición). La cubeta no ha rechazado nada: ha convertido una ráfaga de 12 peticiones en 3,5 segundos
 de tráfico ordenado. Sin cubeta, las seis últimas habrían chocado contra el `429`.
 
 Caché con TTL de 1 segundo, 10 peticiones a dos recursos y ETags que cambian cuando cambia el
@@ -142,7 +142,7 @@ cubeta está vacía se retrasa lo justo, y el cliente no manda dos cosas a la ve
 
 ```python verificable
 class TokenBucket:
-    """Cubeta de fichas: capacidad maxima y fichas que se reponen por segundo."""
+    """Cubeta de fichas: capacidad máxima y fichas que se reponen por segundo."""
 
     def __init__(self, capacidad, fichas_por_segundo):
         self.capacidad = capacidad
@@ -151,8 +151,8 @@ class TokenBucket:
         self.ultimo = 0.0
 
     def pedir(self, llegada):
-        # El cliente no manda antes de terminar la espera anterior: la peticion empieza en
-        # max(llegada, ultimo) y desde ahi se recargan las fichas que falten.
+        # El cliente no manda antes de terminar la espera anterior: la petición empieza en
+        # max(llegada, último) y desde ahí se recargan las fichas que falten.
         ahora = max(llegada, self.ultimo)
         self.fichas = min(self.capacidad, self.fichas + (ahora - self.ultimo) * self.recarga)
         self.ultimo = ahora
@@ -178,8 +178,8 @@ for t in llegadas:
     print(f"{t:7.1f}  {inicio:6.1f}  {espera:6.2f}")
 
 print()
-print(f"peticiones: {len(llegadas)} · sin espera: {evitadas} · con espera: {len(llegadas) - evitadas}")
-print(f"espera total: {total_espera:.2f} s · espera media por peticion: {total_espera / len(llegadas):.2f} s")
+print(f"peticiones: {len(llegadas)} - sin espera: {evitadas} - con espera: {len(llegadas) - evitadas}")
+print(f"espera total: {total_espera:.2f} s - espera media por peticion: {total_espera / len(llegadas):.2f} s")
 ```
 
 :::claves
@@ -194,7 +194,7 @@ Segundo bloque: la caché con ETag y TTL. Cuenta las peticiones que se evitan y 
 red» y «revalidación barata», que son dos ahorros distintos.
 
 ```python verificable
-# Servidor simulado: el ETag cambia cuando cambia la version del recurso.
+# Servidor simulado: el ETag cambia cuando cambia la versión del recurso.
 versiones = {
     "precios": [(0.0, "v1"), (2.0, "v2"), (5.0, "v3")],
     "cartera": [(0.0, "a1"), (4.0, "a2")],

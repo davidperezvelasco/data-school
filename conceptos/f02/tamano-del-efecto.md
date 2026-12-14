@@ -6,7 +6,7 @@ nivel: intermedio
 rutas: [ds, core]
 prerequisitos: [contraste-de-hipotesis, p-valor, medidas-de-dispersion]
 tags: [inferencia, efecto, practica, d-cohen]
-resumen: Cuanto de grande es una diferencia, en una unidad que no depende de cuántos datos tengas; la d de Cohen y la diferencia relativa.
+resumen: Cuánto de grande es una diferencia, en una unidad que no depende de cuántos datos tengas; la d de Cohen y la diferencia relativa.
 fuentes: ["Cohen (1988), 'Statistical Power Analysis for the Behavioral Sciences'", "Cumming (2012), 'Understanding the New Statistics'"]
 ---
 

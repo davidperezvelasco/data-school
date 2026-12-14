@@ -190,13 +190,13 @@ import matplotlib.pyplot as plt
 df = sns.load_dataset("tips")      # necesita la red la primera vez
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
 
-# Distribucion del gasto por dia: la forma importa mas que la media.
+# Distribución del gasto por día: la forma importa más que la media.
 sns.violinplot(data=df, x="day", y="total_bill", inner="quart", cut=0, ax=ax1)
 
-# Relacion entre dos variables numericas, con una recta de regresion.
+# Relación entre dos variables numéricas, con una recta de regresión.
 sns.regplot(data=df, x="total_bill", y="tip", ax=ax2)
 
-# Matriz de correlacion: cada celda es un coeficiente de Pearson.
+# Matriz de correlación: cada celda es un coeficiente de Pearson.
 sns.heatmap(df[["total_bill", "tip", "size"]].corr(), vmin=-1, vmax=1, annot=True)
 plt.show()
 ```

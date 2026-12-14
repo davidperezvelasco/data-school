@@ -19,11 +19,11 @@ ningún punto.
 ## La idea
 
 Mira un grano de polen en un vaso de agua. No se mueve en línea recta ni se queda quieto: recibe
-golpes de moléculas por todos lados, miles por segundo, cada uno de tamaño diminuto e
-independiente del anterior. El resultado no es un vaivén ordenado, es un camino que cambia de
-dirección en cada instante. Eso es el movimiento browniano.
+golpes de moléculas por todos lados, miles por segundo. Cada golpe es diminuto e independiente del
+anterior. El resultado es un camino que cambia de dirección en cada instante, sin orden alguno. Eso
+es el movimiento browniano.
 
-De ahí salen tres consecuencias que cuesta aceptar al principio, y las tres importan para modelar
+Eso deja tres consecuencias que cuestan de aceptar al principio. Las tres importan al modelar
 precios:
 
 - **La incertidumbre crece con la raíz del tiempo, no con el tiempo.** Al año, la desviación
@@ -33,7 +33,7 @@ precios:
   no se puede escribir «la velocidad del precio»: lo que existe es el cambio por unidad de tiempo
   y su tamaño típico, que es la volatilidad.
 - **La suma de muchos golpes pequeños da una normal.** Ese es el teorema central del límite
-  actuando dentro de un proceso, y es la razón de que la campana aparezca en todas partes.
+  actuando dentro de un proceso, y por eso la campana aparece en todas partes.
 
 Para pasar de un paseo a un precio hay dos variantes. El **aritmético** (ABM) suma el ruido
 directamente: `dS = μ dt + σ dW`. El **geométrico** (GBM) lo multiplica por el nivel: `dS = μ S dt +
@@ -67,10 +67,10 @@ El GBM tiene solución cerrada, que es lo que lo hace tan cómodo:
 S_t = S_0 · exp( (μ − σ²/2) · t + σ · W_t )
 :::
 
-Ese `−σ²/2` no es un adorno: es lo que hace que la media de `S_t` sea `S_0 · e^{μt}` mientras la
-media del **logaritmo** crece a `μ − σ²/2`. La diferencia entre las dos es el arrastre de
-volatilidad que aparece al componer retornos, y es la razón de que un activo apalancado rinda
-menos de lo que sugiere su media aritmética.
+Ese `−σ²/2` hace que la media de `S_t` sea `S_0 · e^{μt}`, mientras la media del **logaritmo**
+crece a `μ − σ²/2`. La diferencia entre las dos es el arrastre de volatilidad que aparece al
+componer retornos, y por eso un activo apalancado rinde menos de lo que sugiere su media
+aritmética.
 
 :::parametros
 | Símbolo | Qué es | Unidades | Si sube... |
@@ -126,7 +126,7 @@ print(f"log GBM desviacion {np.log(gbm / 100).std():.4f}")           # -> log GB
 
 La última línea es la que hay que mirar dos veces: la desviación del logaritmo del precio sale
 0,1987, es decir, `σ` con error de simulación. El modelo está bien montado. La del nivel sale
-21,05 porque el GBM es multiplicativo: un 20 % de 100 no es lo mismo que un 20 % de 120.
+21,05 porque el GBM es multiplicativo: el 20 % de 100 son 20 euros y el 20 % de 120 son 24.
 
 :::claves
 - `np.cumsum(..., axis=1)` acumula **dentro de cada fila** para construir el browniano paso a
@@ -146,12 +146,12 @@ La última línea es la que hay que mirar dos veces: la desviación del logaritm
 ## Errores típicos
 
 - **Usar ABM para precios.** Un modelo aditivo permite niveles negativos. En una acción es
-  absurdo; en un tipo de interés o en un spread de crédito puede ser exactamente lo que quieres.
+  absurdo; en un tipo de interés o en un spread de crédito puede ser lo que buscas.
 - **Confundir σ anual con diaria.** La conversión es `σ_diaria = σ_anual / √252`. Dividir por 252
   da un número 15 veces más pequeño que parece razonable y arruina cualquier cálculo de opciones.
 - **Olvidar el `−σ²/2`.** Entonces la media del logaritmo sale igual a `μ` y los precios simulados
-  se van sistemáticamente por encima de los reales en plazos largos. No es un detalle de
-  notación: es la diferencia entre un modelo que respeta la media y uno que la infla.
+  se van sistemáticamente por encima de los reales en plazos largos. Ese olvido separa un modelo
+  que respeta la media de otro que la infla.
 - **Creer que la trayectoria simulada predice el precio.** El browniano genera futuros posibles,
   no un futuro. Cambiar la semilla cambia el resultado y ninguno es «el» resultado.
 - **Suponer que un camino suave se puede derivar.** La rugosidad no es un artefacto del gráfico:

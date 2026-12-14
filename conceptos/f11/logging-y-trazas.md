@@ -53,7 +53,7 @@ debería hacer quien lo lee:
 - `WARNING` — algo raro que se resolvió solo: un reintento que funcionó, un valor por defecto
   aplicado. No requiere que nadie se levante.
 - `ERROR` — una operación falló y alguien debería mirarlo. Si tu sistema reintenta y casi
-  siempre acierta, eso no es un error: es un aviso.
+  siempre acierta, eso es un aviso, no un error.
 - `CRITICAL` — el proceso no puede seguir.
 
 Cuando se marca todo como error, el nivel deja de significar nada y las alertas se ignoran.
@@ -68,8 +68,8 @@ atraviesen cinco servicios.
 
 **Y una cuenta que casi nadie hace: el registro cuesta dinero.** Cada línea se escribe, se
 transporta, se indexa y se guarda. Activar el nivel de depuración en producción sin pensar
-multiplica el volumen por decenas y la factura con él. La solución no es registrar menos
-siempre, es muestrear: guardar el 100 % de los errores y una fracción de los casos que salen
+multiplica el volumen por decenas y la factura con él. La solución es muestrear, no registrar menos
+siempre: guardar el 100 % de los errores y una fracción de los casos que salen
 bien.
 
 ## Definición formal
@@ -156,13 +156,13 @@ tramos es:
 Los hijos directos ocupan 220 ms, así que el tiempo propio del padre es de 20 ms: el código de
 la petición no es el problema. El hijo más lento es «leer carrito», con 180 ms, y dentro de él
 la consulta se lleva 170 ms. La conclusión —hay que mirar esa consulta— sale del árbol, no de
-una corazonada. Es exactamente lo que hace un perfilador ([[rendimiento-y-perfilado]]), pero
+una corazonada. Es lo que hace un perfilador ([[rendimiento-y-perfilado]]), pero
 entre servicios y sin necesidad de reproducir el caso.
 
 **La factura del registro.** Con 200 peticiones por segundo, líneas de 250 bytes y el nivel de
 información en 3 líneas por petición, salen 13,0 GB al día. Con el nivel de depuración en 40
-líneas por petición, **172,8 GB al día**, unos 5,2 TB al mes. La diferencia entre esas dos
-cifras no es un ajuste fino: es la mitad del presupuesto de observabilidad. Y de esas 40 líneas,
+líneas por petición, **172,8 GB al día**, unos 5,2 TB al mes. Entre esas dos
+cifras cabe la mitad del presupuesto de observabilidad; no es un ajuste fino. Y de esas 40 líneas,
 en un día normal, probablemente no se lee ninguna.
 
 :::figura

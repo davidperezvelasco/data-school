@@ -149,7 +149,7 @@ ventas.repartition(800, "pais").write.parquet("s3://lago/plata/ventas_por_pais/"
 ventas.coalesce(20).write.parquet("s3://lago/oro/resumen/")
 
 # Con AQE activado (por defecto desde Spark 3.2), Spark fusiona particiones
-# pequenas al final de cada etapa y evita el clasico "200 tareas de 100 KB".
+# pequeñas al final de cada etapa y evita el clásico "200 tareas de 100 KB".
 spark.conf.set("spark.sql.adaptive.enabled", "true")
 spark.conf.set("spark.sql.adaptive.coalescePartitions.enabled", "true")
 ```

@@ -1,0 +1,3 @@
+codigo de exito: 0
+codigo de fallo: 3
+A fallo, B no se ejecuta

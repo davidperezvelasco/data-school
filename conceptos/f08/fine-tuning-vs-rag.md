@@ -18,13 +18,13 @@ es que le falta un dato, búscalo; si es que no se comporta como quieres, entré
 
 ## La idea
 
-Imagina que contratas a un becario muy listo que ha leido medio internet. Le pides que atienda
-el telefono de tu tienda. Sabe redactar perfectamente, pero no se sabe las politicas de tu
+Imagina que contratas a un becario muy listo que ha leído medio internet. Le pides que atienda
+el teléfono de tu tienda. Sabe redactar perfectamente, pero no se sabe las políticas de tu
 empresa: cuando le preguntan por el plazo de devolución, improvisa, y acierta la mitad de las
 veces.
 
-Tienes dos formas de arreglarlo. La primera es darle una carpeta con las politicas y una regla:
-«antes de contestar, busca en la carpeta y cita el parrafo». La segunda es mandarlo tres meses a
+Tienes dos formas de arreglarlo. La primera es darle una carpeta con las políticas y una regla:
+«antes de contestar, busca en la carpeta y cita el párrafo». La segunda es mandarlo tres meses a
 una academia donde le enseñan a hablar como tu empresa. La carpeta resuelve el problema hoy y se
 actualiza cambiando una hoja; la academia cuesta meses, se queda obsoleta y no le permite citar
 nada. La carpeta es RAG (*Retrieval-Augmented Generation*: recuperar, aumentar el prompt,
@@ -38,18 +38,18 @@ es lo que el ajuste fino hace peor.
 Lo segundo (que conteste en tres líneas con el tono de
 la marca) es lo que el ajuste fino hace mejor.
 
-RAG, en concreto, monta una tuberia: partes los documentos en fragmentos, calculas un vector por
+RAG, en concreto, monta una tubería: partes los documentos en fragmentos, calculas un vector por
 fragmento, guardas esos vectores en un índice, y en cada consulta buscas los fragmentos más
-parecidos, los pegas en el prompt y dejas que el modelo responda apoyandose en ellos. Tres
+parecidos, los pegas en el prompt y dejas que el modelo responda apoyándose en ellos. Tres
 consecuencias prácticas: actualizar el conocimiento es reindexar un documento, puedes citar la
 fuente y puedes medir por separado si el fallo está en la búsqueda o en la redacción. Nada de
 eso lo da el ajuste fino.
 
 El ajuste fino entrena el modelo con pares de entrada y salida para fijar un formato, un tono o
-una decisión. Sirve, por ejemplo, para que un modelo pequeño clasifique tickets en 12 categorias
-con la misma exactitud que uno grande, a una decima parte del coste por consulta. Lo que no hace
+una decisión. Sirve, por ejemplo, para que un modelo pequeño clasifique tickets en 12 categorías
+con la misma exactitud que uno grande, a una décima parte del coste por consulta. Lo que no hace
 es meter hechos nuevos de forma fiable: el modelo puede repetir con total seguridad un dato que
-solo vio de refilón, y no hay manera de citar de donde lo sacó.
+solo vio de refilón, y no hay manera de citar de dónde lo sacó.
 
 :::truco
 Antes de decidir, hazte una sola pregunta: ¿el problema es que le falta información o que no se
@@ -84,7 +84,7 @@ respuesta = LLM( prompt(q, top_k( Retriever(q), I ) ) )
 
 - `q` — la consulta del usuario, el texto que hay que responder.
 - `I` — el índice de fragmentos ya vectorizados; se construye a partir de los documentos.
-- `Retriever(q)` — función que puntua cada fragmento de `I` segun su similitud con `q`.
+- `Retriever(q)` — función que puntúa cada fragmento de `I` según su similitud con `q`.
 - `top_k` — devuelve los `k` fragmentos con mayor puntuación (`k` suele estar entre 3 y 20).
 - `prompt(q, ...)` — plantilla que inserta la consulta y los fragmentos en el contexto.
 - `LLM(...)` — el modelo, que no ha cambiado: solo ha leído más cosas en esta llamada.

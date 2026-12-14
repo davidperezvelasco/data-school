@@ -77,9 +77,9 @@ fuente: figuras/covarianza-y-correlacion-1.py
 | `rho` | Correlación de Pearson: la covarianza sin unidades | adimensional, entre -1 y 1 | No cambia al multiplicar por constantes positivas. Con `rho = 1` los puntos caen en una recta creciente; con 0 no hay relación lineal, que no es lo mismo que no haber relación |
 | `r` | La correlación calculada con datos (la estimación de `rho`) | adimensional, entre -1 y 1 | Con pocos datos salta mucho: con `n = 10` y `rho = 0` es fácil ver 0,3 por puro azar. Sin intervalo de confianza, una `r` aislada no es evidencia |
 | `mu_X`, `mu_Y` | Las medias de cada variable | las de cada variable | Desplazar una variable no cambia la covarianza ni la correlación: `Cov(aX + b, cY + d) = a·c·Cov(X, Y)` |
-| `sigma_X`, `sigma_Y` | Las desviaciones típicas de cada variable | las de cada variable | Son el divisor de `rho`. Si una es 0 (variable constante), la correlación no esta definida, no vale 0 |
+| `sigma_X`, `sigma_Y` | Las desviaciones típicas de cada variable | las de cada variable | Son el divisor de `rho`. Si una es 0 (variable constante), la correlación no está definida, no vale 0 |
 | `a`, `c` | Factores de escala de cada variable | adimensionales | Multiplican la covarianza por `a·c`. Si `a·c` es negativo, la covarianza y la correlación cambian de signo; si ambos son positivos, `rho` no se mueve |
-| `w1`, `w2` | Los pesos de cada activo en la cartera | fracción del total, suman 1 | La varianza de la cartera es cuadrática en los pesos: bajar `w1` reduce el termino `w1^2·Var1` pero también el termino cruzado. Pasarse de concentración sube el riesgo |
+| `w1`, `w2` | Los pesos de cada activo en la cartera | fracción del total, suman 1 | La varianza de la cartera es cuadrática en los pesos: bajar `w1` reduce el término `w1^2·Var1` pero también el término cruzado. Pasarse de concentración sube el riesgo |
 :::
 
 **Propiedades.**
@@ -132,12 +132,12 @@ print(f"cov * 100   = {np.cov(horas, notas_nuevas, ddof=1)[0, 1]:.2f}")       # 
 print(f"corr igual  = {np.corrcoef(horas, notas_nuevas)[0, 1]:.4f}")         # -> 0.9787
 ```
 :::claves
-- `np.cov(horas, notas, ddof=1)` devuelve una **matriz de covarianzas 2x2**, no un número: `[0, 0]` es la varianza de las horas, `[1, 1]` la de las notas y las dos esquinas `[0, 1]` y `[1, 0]` son la covarianza. El `ddof=1` es el de la varianza muestral; `np.cov` ya lo usa por defecto, así que escribirlo es explicito pero no cambia nada.
+- `np.cov(horas, notas, ddof=1)` devuelve una **matriz de covarianzas 2x2**, no un número: `[0, 0]` es la varianza de las horas, `[1, 1]` la de las notas y las dos esquinas `[0, 1]` y `[1, 0]` son la covarianza. El `ddof=1` es el de la varianza muestral; `np.cov` ya lo usa por defecto, así que escribirlo es explícito pero no cambia nada.
 - `np.corrcoef(horas, notas)[0, 1]` construye la misma matriz que `np.cov`, pero normalizada: cada covarianza se divide entre las dos desviaciones típicas, así que el resultado ya no depende de las unidades. Con dos arrays, el número que buscas es siempre la esquina `[0, 1]`.
-- En el segundo bloque, `y = x ** 2` con `x = np.arange(-3, 4, dtype=float)` da correlación exactamente 0 por simetria. Si cambiaras el rango a `np.arange(0, 4)`, la simetria desaparece y la correlación daria claramente positiva: el cero de antes era un artefacto de los datos, no una propiedad de la relación.
+- En el segundo bloque, `y = x ** 2` con `x = np.arange(-3, 4, dtype=float)` da correlación exactamente 0 por simetría. Si cambiaras el rango a `np.arange(0, 4)`, la simetría desaparece y la correlación daría claramente positiva: el cero de antes era un artefacto de los datos, no una propiedad de la relación.
 - `np.corrcoef(np.arange(6.0), w)` con `w = -np.arange(6.0)` da -1,0000 exacto. La correlación se calcula dividiendo por las desviaciones típicas, y esas nunca son negativas: el signo solo puede venir del numerador, es decir, de la covarianza.
-- El tercer panel no es una grafica de datos sino de una formula evaluada en 200 puntos de `rho`. Es útil precisamente porque ahi no hay nada que estimar: separa la relación matemática entre correlación y varianza de cartera de la incertidumbre de medirla con datos.
-- Fijate en que `ingenua = (pesos * sigmas).sum()` es una línea fuera de la grafica: la media ponderada de volatilidades (16 %) no depende de `rho`. En cuanto una cartera tiene correlación por debajo de 1, la volatilidad real queda por debajo de ese 16 %, y esa brecha es todo el argumento de la diversificación.
+- El tercer panel no es una gráfica de datos sino de una fórmula evaluada en 200 puntos de `rho`. Es útil precisamente porque ahí no hay nada que estimar: separa la relación matemática entre correlación y varianza de cartera de la incertidumbre de medirla con datos.
+- Fíjate en que `ingenua = (pesos * sigmas).sum()` es una línea fuera de la gráfica: la media ponderada de volatilidades (16 %) no depende de `rho`. En cuanto una cartera tiene correlación por debajo de 1, la volatilidad real queda por debajo de ese 16 %, y esa brecha es todo el argumento de la diversificación.
 :::
 
 

@@ -114,6 +114,20 @@ todavía.
 
 ## Código
 
+La regla de la ficha en forma ejecutable: contar cuántas ofertas de tu ciudad nombran cada
+plataforma y solo pagar el examen de las que lleguen a diez. Los números son un ejemplo
+escrito a mano, la regla es la de la ficha.
+
+```python verificable
+# Ofertas que nombran cada plataforma en tu ciudad (ejemplo escrito a mano).
+ofertas = {"AWS": 23, "Azure": 31, "Databricks": 12, "GCP": 4, "Snowflake": 2}
+
+for plataforma, n in ofertas.items():
+    # 10 es el umbral de la ficha: por debajo, todavia no es tu certificacion.
+    decision = "candidata" if n >= 10 else "todavia no"
+    print(plataforma, n, "ofertas ->", decision)
+```
+
 ```text
 PLAN DE SEIS SEMANAS PARA UNA CERTIFICACION DE PLATAFORMA
 

@@ -6,7 +6,7 @@ nivel: avanzado
 rutas: [core, quant, ds]
 prerequisitos: [derivadas-parciales-y-gradiente, jacobiano-y-hessiano, convexidad]
 tags: [optimizacion, lagrange, carteras, kkt]
-resumen: Multiplicadores de Lagrange y condiciones KKT: como maximizar o minimizar cuando hay restricciones, y por qué la cartera de maximo Sharpe sale de ahi.
+resumen: Multiplicadores de Lagrange y condiciones KKT: como maximizar o minimizar cuando hay restricciones, y por qué la cartera de máximo Sharpe sale de ahí.
 fuentes: ["Boyd y Vandenberghe (2004), 'Convex Optimization'", "Markowitz (1952), 'Portfolio Selection'"]
 ---
 
@@ -98,12 +98,12 @@ fuente: figuras/optimizacion-con-restricciones-1.py
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
 | `f` | Función objetivo que se minimiza | las de la magnitud objetivo | Si deja de ser convexa, KKT solo da candidatos y hay que compararlos todos |
-| `x` | Vector de variables de decisión | las de cada variable | Cada variable nueva anade una componente a las condiciones de estacionariedad |
-| `gᵢ(x) ≤ 0` | Restricciones de desigualdad | las de cada restricción | Cuantas mas haya, mas multiplicadores que deben salir no negativos |
+| `x` | Vector de variables de decisión | las de cada variable | Cada variable nueva añade una componente a las condiciones de estacionariedad |
+| `gᵢ(x) ≤ 0` | Restricciones de desigualdad | las de cada restricción | Cuantas más haya, más multiplicadores que deben salir no negativos |
 | `hⱼ(x) = 0` | Restricciones de igualdad | las de cada restricción | Su multiplicador es de signo libre: puede ser positivo o negativo |
-| `λᵢ` | Multiplicador de la i-esima desigualdad | unidades de `f` por unidad de la restricción | Es el precio sombra: cuanto vale relajar esa restricción una unidad; debe ser mayor o igual que cero |
-| `νⱼ` | Multiplicador de la j-esima igualdad | unidades de `f` por unidad de la restricción | Mide lo que mejora `f` al aflojar la igualdad; sin signo obligado |
-| `μ` | Vector de retornos esperados por activo | tanto por uno en el periodo | Al subir un activo, sube su peso relativo: entra mas cantidad de el |
+| `λᵢ` | Multiplicador de la i-ésima desigualdad | unidades de `f` por unidad de la restricción | Es el precio sombra: cuanto vale relajar esa restricción una unidad; debe ser mayor o igual que cero |
+| `νⱼ` | Multiplicador de la j-ésima igualdad | unidades de `f` por unidad de la restricción | Mide lo que mejora `f` al aflojar la igualdad; sin signo obligado |
+| `μ` | Vector de retornos esperados por activo | tanto por uno en el periodo | Al subir un activo, sube su peso relativo: entra más cantidad de él |
 | `Σ` | Matriz de covarianzas de los retornos | retorno al cuadrado | Al subir la covarianza entre dos activos, `Σ⁻¹` se acerca a singular y los pesos se disparan |
 | `w` | Pesos de la cartera | fracción del capital, suman 1 | Sin la restricción `wᵀ1 = 1` el problema tiene infinitas soluciones equivalentes |
 :::
@@ -157,11 +157,11 @@ print("Sharpe           ", round(retorno / riesgo, 4)) # salida: 1.0414
 ```
 
 :::claves
-- `np.linalg.solve(Sigma, mu)` resuelve el sistema y **no** calcula la inversa. Es mas rapido y mas estable que `np.linalg.inv(Sigma) @ mu`, y da el mismo resultado hasta el ultimo decimal. Explicar la formula como `Σ⁻¹μ` no obliga a invertir nada en el código.
-- El orden de los argumentos es `solve(A, b)` para `Ax = b`, es decir `solve(Sigma, mu)`. Si los intercambias, NumPy resuelve otro sistema distinto sin quejarse, y los pesos salen mal sin ningun error.
-- `w @ mu` es el **producto escalar** y `w @ Sigma @ w` es la forma cuadrática de la varianza. El operador `@` no es `*`: con `*` NumPy multiplicaria elemento a elemento y la varianza saldria mal (o directamente fallaria por las formas).
+- `np.linalg.solve(Sigma, mu)` resuelve el sistema y **no** calcula la inversa. Es más rápido y más estable que `np.linalg.inv(Sigma) @ mu`, y da el mismo resultado hasta el último decimal. Explicar la fórmula como `Σ⁻¹μ` no obliga a invertir nada en el código.
+- El orden de los argumentos es `solve(A, b)` para `Ax = b`, es decir `solve(Sigma, mu)`. Si los intercambias, NumPy resuelve otro sistema distinto sin quejarse, y los pesos salen mal sin ningún error.
+- `w @ mu` es el **producto escalar** y `w @ Sigma @ w` es la forma cuadrática de la varianza. El operador `@` no es `*`: con `*` NumPy multiplicaría elemento a elemento y la varianza saldría mal (o directamente fallaría por las formas).
 - `z / z.sum()` es la restricción presupuestaria en una línea: normaliza para que los pesos sumen 1. Si quitas la normalización, los pesos no suman 1 pero el Sharpe es identico (1,0414), porque el cociente es invariante a escala. Ese es justo el motivo de que la restricción sea necesaria.
-- Con covarianza cero, la componente `i` de `Σ⁻¹μ` vale `mu_i / sigma_i²`, es decir el cociente entre retorno y varianza. Por eso el activo de menos volatilidad (0,15) recibe mas peso que el de mas retorno (0,20): manda el cociente, no el retorno.
+- Con covarianza cero, la componente `i` de `Σ⁻¹μ` vale `mu_i / sigma_i²`, es decir el cociente entre retorno y varianza. Por eso el activo de menos volatilidad (0,15) recibe más peso que el de más retorno (0,20): manda el cociente, no el retorno.
 - `float(w @ mu)` convierte un `np.float64` en `float` de Python. No cambia el número, pero `round()` sobre un `np.float64` puede devolver otro `np.float64` en versiones antiguas, y al imprimirlo se nota.
 :::
 

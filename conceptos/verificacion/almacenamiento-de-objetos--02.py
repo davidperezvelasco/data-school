@@ -1,7 +1,7 @@
 import json
 
-# Respuesta tipica de un listado de objetos (formato de S3 y compatibles).
-# Fijate en IsTruncated y NextContinuationToken: el listado NO devuelve todo el prefijo.
+# Respuesta típica de un listado de objetos (formato de S3 y compatibles).
+# Fíjate en IsTruncated y NextContinuationToken: el listado NO devuelve todo el prefijo.
 respuesta = json.dumps({
     "Name": "datos-ventas",
     "Prefix": "ventas/2026/",
@@ -18,7 +18,7 @@ respuesta = json.dumps({
 print(respuesta)
 
 # Con IsTruncated en True hay que repetir la llamada pasando el token; sin ese bucle
-# te quedas con las primeras claves y crees que el prefijo esta vacio o incompleto.
+# te quedas con las primeras claves y crees que el prefijo está vacío o incompleto.
 peticion = {"Bucket": "datos-ventas", "Prefix": "ventas/2026/",
             "ContinuationToken": "1ueGcxLPRx1Tr/XYExHnhbYLgveDs2J/wm36Hy4vbOwM="}
 print("siguiente llamada:", peticion["ContinuationToken"][:12] + "...")  # -> 1ueGcxLPRx1T...

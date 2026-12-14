@@ -111,14 +111,14 @@ fuente: figuras/multiplicidad-y-fdr-1.py
 :::parametros
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
-| `m` | Numero de contrastes de la familia | contrastes | Es el divisor de Bonferroni y el que fija la pendiente de BH: al subir, los umbrales se hacen mas estrictos y sobreviven menos hallazgos. Elegir `m` a posteriori (corregir por los 10 p mas pequeños habiendo mirado 100) deja el FDR real en el 50 %, no en el 5 % |
-| `m0` | Cuantas de las hipotesis nulas son de verdad ciertas | contrastes | Nunca lo sabes y por eso se estima. Si `m0` es mucho menor que `m` (casi todo tiene efecto real), las correcciones son demasiado conservadoras y te quedas corto declarando hallazgos |
-| `R` | Hipotesis rechazadas: los hallazgos que declaras | hallazgos | Sube cuando bajas el liston. El FDR se define sobre lo que declaras, no sobre lo que miraste: por eso BH con `R = 0` no tiene denominador y el cociente se define como 0 |
-| `V` | Rechazos que eran falsos positivos | hallazgos | Es lo que no ves nunca. Bonferroni limita `P(V >= 1)`; BH limita la media de `V / max(R, 1)`. Es la diferencia entre prometer que casi no habra ningun falso positivo y prometer que una fracción conocida de tus hallazgos lo será |
+| `m` | Número de contrastes de la familia | contrastes | Es el divisor de Bonferroni y el que fija la pendiente de BH: al subir, los umbrales se hacen más estrictos y sobreviven menos hallazgos. Elegir `m` a posteriori (corregir por los 10 p más pequeños habiendo mirado 100) deja el FDR real en el 50 %, no en el 5 % |
+| `m0` | Cuántas de las hipótesis nulas son de verdad ciertas | contrastes | Nunca lo sabes y por eso se estima. Si `m0` es mucho menor que `m` (casi todo tiene efecto real), las correcciones son demasiado conservadoras y te quedas corto declarando hallazgos |
+| `R` | Hipótesis rechazadas: los hallazgos que declaras | hallazgos | Sube cuando bajas el listón. El FDR se define sobre lo que declaras, no sobre lo que miraste: por eso BH con `R = 0` no tiene denominador y el cociente se define como 0 |
+| `V` | Rechazos que eran falsos positivos | hallazgos | Es lo que no ves nunca. Bonferroni limita `P(V >= 1)`; BH limita la media de `V / max(R, 1)`. Es la diferencia entre prometer que casi no habrá ningún falso positivo y prometer que una fracción conocida de tus hallazgos lo será |
 | `alpha` | Nivel que controlas | probabilidad | Con Bonferroni es el FWER; con BH es el FDR. El mismo 0,05 significa cosas muy distintas: en el ejemplo, 1 hallazgo frente a 4. Bajarlo reduce los falsos positivos y aumenta los falsos negativos |
-| `p_i` | El p-valor de cada contraste | probabilidad, de 0 a 1 | Un p-valor mas pequeño entra antes en la lista ordenada. Lo que decide no es su valor suelto sino su puesto `k`: el mismo 0,019 se rechaza en el puesto 4 y no se rechazaria en el puesto 20 |
+| `p_i` | El p-valor de cada contraste | probabilidad, de 0 a 1 | Un p-valor más pequeño entra antes en la lista ordenada. Lo que decide no es su valor suelto sino su puesto `k`: el mismo 0,019 se rechaza en el puesto 4 y no se rechazaría en el puesto 20 |
 | `k` | Puesto que ocupa un p-valor al ordenarlos | posición | Sube el umbral de BH (`k·alpha/m`) y no toca el de Bonferroni. Por eso BH es un procedimiento *step-up*: busca el mayor `k` que cumple y rechaza todo lo anterior, aunque algunos de esos p-valores no cumplieran su propio umbral |
-| `q` | q-valor: el FDR mas pequeño al que esa hipotesis se rechaza | probabilidad, de 0 a 1 | Es el p-valor ajustado que se publica. Nunca es menor que el p-valor original, y no es una probabilidad condicional por hallazgo: es el FDR de un procedimiento, no la probabilidad de que un hallazgo concreto sea falso |
+| `q` | q-valor: el FDR más pequeño al que esa hipótesis se rechaza | probabilidad, de 0 a 1 | Es el p-valor ajustado que se publica. Nunca es menor que el p-valor original, y no es una probabilidad condicional por hallazgo: es el FDR de un procedimiento, no la probabilidad de que un hallazgo concreto sea falso |
 :::
 
 ## Ejemplo

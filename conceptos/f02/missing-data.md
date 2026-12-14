@@ -32,16 +32,16 @@ Ese es el problema, y la forma de razonarlo tiene tres casos:
 - **MAR** (*missing at random*): la probabilidad de que falte depende de **cosas que sí observas**,
   pero no del valor que falta. Los hombres contestan menos la pregunta de ingresos que las mujeres:
   el sexo lo observas, así que dentro de cada sexo el hueco es aleatorio y puedes corregirlo con un
-  modelo. Ojo con el nombre: MAR no significa «falta al azar», significa «falta al azar **dado lo
+  modelo. El nombre engaña: MAR quiere decir «falta al azar **dado lo
   observado**». Es el supuesto que necesitan la imputación múltiple y los métodos de
   verosimilitud.
 - **MNAR** (*missing not at random*): la probabilidad de que falte depende del propio valor que
   falta. Los que más ganan no dicen cuánto ganan; los pacientes más graves no vuelven a la revisión.
-  Aquí ningún método estándar lo arregla, porque la información que necesitas es exactamente la que
+  Aquí ningún método estándar lo arregla, porque la información que necesitas es la que
   no tienes. Solo puedes hacer análisis de sensibilidad: «si los ausentes ganaran entre un 20 % y un
   60 % más que los observados, el efecto estaría entre X e Y».
 
-La segunda idea es que **borrar filas no es neutral, es un filtro**. Al hacer análisis de casos
+La segunda idea es que **borrar filas es un filtro, no una operación neutral**. Al hacer análisis de casos
 completos estás condicionando en «este dato está observado», y si eso correlaciona con el resultado,
 cambias la población de la que hablas. Por eso el primer diagnóstico no es contar nulos, sino
 comparar: ¿los registros con nulos se parecen a los completos en el resto de variables? Si el
@@ -94,7 +94,7 @@ el condicionante `X` incluye todo lo observado, no solo las variables del modelo
 | `Var_observada` | Varianza calculada solo con los que responden | al cuadrado, las de `Y` | Sube con la dispersión real, pero al rellenar con la media queda multiplicada por `n_obs / n` y el intervalo sale demasiado estrecho |
 :::
 
-El sesgo del análisis de casos completos es la diferencia entre la media de los observados y la
+El sesgo del análisis de casos completos compara la media de los observados con la
 media de todos:
 
 :::formula
@@ -206,8 +206,8 @@ print(f"media con MNAR  {mnar.mean():.2f}")  # -> 44.96
   correlaciones y hace que los intervalos de confianza sean demasiado estrechos. Si la media te vale
   como estimador puntual, no la uses para nada que dependa de la dispersión.
 - **Confundir ausente con cero o con «no aplica».** Un ingreso de 0 y un ingreso desconocido son
-  cosas distintas, y una fecha de baja vacía porque el cliente sigue activo no es un nulo: es un
-  valor estructural. Trátalos por separado ([[calidad-de-datos]]).
+  cosas distintas, y una fecha de baja vacía porque el cliente sigue activo es un
+  valor estructural, no un nulo. Trátalos por separado ([[calidad-de-datos]]).
 - **Imputar con la variable objetivo o con datos del futuro.** Rellenar el gasto de un mes con el
   promedio de todo el año, incluidos los meses siguientes, mete información imposible en el modelo y
   es una forma clásica de fuga ([[fuga-de-datos]]).

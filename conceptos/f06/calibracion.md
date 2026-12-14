@@ -18,14 +18,15 @@ realmente el 70 %; la discriminación dice quién es más probable, la calibraci
 ## La idea
 
 Dos modelos pueden ordenar a los clientes exactamente igual —mismo AUC, mismas posiciones en
-la lista— y uno de ellos mentir en los números. El primero dice 0,9 para un impago y acierta
-9 de cada 10 veces; el segundo dice 0,9 y acierta 6 de cada 10. Para decidir a quién llamas
-primero dan igual. Para decidir **cuánto** vale cada caso, no.
+la lista— y uno de ellos mentir en los números. El primero dice 0,9 de probabilidad de pago y
+acierta 9 de cada 10 veces; el segundo dice 0,9 y acierta 6 de cada 10. Para decidir a quién
+llamas primero dan igual. Para decidir **cuánto** vale cada caso, no.
 
 Y casi todas las decisiones de negocio son de ese segundo tipo. Si conceder un crédito deja un
-beneficio esperado de 200 € y una pérdida esperada de 2.000 €, la decisión correcta es conceder
-cuando `p · 200 > (1 − p) · 2.000`, es decir, cuando `p < 0,909`. Esa cuenta solo funciona si
-`p` es una probabilidad de verdad. Con un modelo que dice 0,9 cuando en realidad es 0,6, la
+beneficio esperado de 200 € y una pérdida esperada de 2.000 €, sea `p` la probabilidad de que
+el cliente pague: la decisión correcta es conceder
+cuando `p · 200 > (1 − p) · 2.000`, es decir, cuando `p > 0,909`. Esa cuenta solo funciona si
+`p` es una probabilidad de verdad. Con un modelo que dice 0,92 cuando en realidad es 0,6, la
 misma fórmula te hace firmar créditos que no deberías. Toda la maquinaria de decisión por coste
 de [[umbrales-y-coste]] se apoya en este supuesto.
 

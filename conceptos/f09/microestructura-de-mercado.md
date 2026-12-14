@@ -237,21 +237,21 @@ solucion: Vendes 600 a 75,20 (45.120), 1.400 a 75,19 (105.266) y 500 a 75,18 (37
 ## Comprueba que lo sabes
 
 :::quiz
-p: Con el libro del ejemplo (compra 100,00 x 400 y venta 100,01 x 300), envias una orden a mercado de 800 acciones. ¿A que precio medio se ejecuta?
+p: Con el libro del ejemplo (compra 100,00 x 400 y venta 100,01 x 300), envías una orden a mercado de 800 acciones. ¿A qué precio medio se ejecuta?
 o: A 100,01, porque es el mejor precio de venta disponible
 o: A 100,01625, porque consume 300 a 100,01 y 500 a 100,02
 o: A 100,005, el punto medio entre los dos mejores precios
 a: 2
-e: La orden a mercado recorre el libro: primero las 300 acciones a 100,01 y después 500 a 100,02. El coste total es 80.013 EUR para 800 acciones, es decir 100,01625 de media. El mid (100,005) no es un precio operable y 100,01 solo valdria para las primeras 300 acciones.
+e: La orden a mercado recorre el libro: primero las 300 acciones a 100,01 y después 500 a 100,02. El coste total es 80.013 EUR para 800 acciones, es decir 100,01625 de media. El mid (100,005) no es un precio operable y 100,01 solo valdría para las primeras 300 acciones.
 :::
 
 :::quiz
-p: ¿Por que dos órdenes límite idénticas, al mismo precio y en el mismo lado, no valen lo mismo?
+p: ¿Por qué dos órdenes límite idénticas, al mismo precio y en el mismo lado, no valen lo mismo?
 o: Porque la más antigua tiene prioridad en la cola y se ejecuta antes
 o: Porque la más reciente paga menos comisión
 o: Porque el bróker ejecuta primero las órdenes más grandes
 a: 1
-e: La prioridad es precio y luego tiempo: a igual precio, la orden que llegó antes está delante en la cola y se ejecuta primero. Con la misma cantidad delante y poco volumen, la que llega después puede no ejecutarse en absoluto. De ahi que la posición en la cola tenga valor económico.
+e: La prioridad es precio y luego tiempo: a igual precio, la orden que llegó antes está delante en la cola y se ejecuta primero. Con la misma cantidad delante y poco volumen, la que llega después puede no ejecutarse en absoluto. De ahí que la posición en la cola tenga valor económico.
 :::
 
 :::trampa

@@ -110,6 +110,27 @@ Comprobación de que un rol no puede más de la cuenta:
       --resource-arns arn:aws:s3:::lago-datos/entrada/ventas/x.parquet
 ```
 
+La misma regla —el permiso efectivo es lo permitido menos lo denegado— ejecutada
+sobre el ejemplo de la ficha: la denegación explícita gana aunque haya una
+concesión que la cubra.
+
+```python verificable
+# El permiso efectivo es permitir menos denegar: una denegación explícita
+# gana a cualquier concesión, venga de donde venga.
+concesiones = {("analista", "s3:GetObject", "datos/ventas/*"),
+               ("analista", "s3:PutObject", "datos/ventas/*")}
+denegaciones = {("analista", "s3:PutObject", "datos/ventas/*")}
+
+def puede(rol, accion, recurso):
+    if (rol, accion, recurso) in denegaciones:
+        return False
+    return (rol, accion, recurso) in concesiones
+
+print("leer ventas:", puede("analista", "s3:GetObject", "datos/ventas/*"))      # -> leer ventas: True
+print("escribir ventas:", puede("analista", "s3:PutObject", "datos/ventas/*"))  # -> escribir ventas: False
+print("leer otras:", puede("analista", "s3:GetObject", "datos/otras/*"))        # -> leer otras: False
+```
+
 ## Errores típicos
 
 - **Empezar con administrador y no recortar nunca.** El permiso temporal se queda para siempre y

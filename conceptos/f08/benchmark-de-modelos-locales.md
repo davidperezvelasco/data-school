@@ -5,7 +5,7 @@ fase: 8
 nivel: avanzado
 rutas: [ds, de]
 prerequisitos: [motores-de-inferencia-para-llms, coste-y-latencia, cuantiles-y-percentiles, bootstrap]
-tags: [benchmark, latencia, ttft, percentiles, bootstrap, inferencia]
+tags: [latencia, ttft, percentiles, bootstrap, inferencia]
 resumen: Medir un modelo servido en local es un protocolo, no un número: TTFT, tokens por segundo, memoria, percentiles e incertidumbre, con el hardware y el contexto declarados.
 fuentes: ["Pope et al. (2023), 'Efficiently Scaling Transformer Inference'", "Kwon et al. (2023), 'Efficient Memory Management for Large Language Model Serving with PagedAttention'", "Efron y Tibshirani (1993), 'An Introduction to the Bootstrap'"]
 ---

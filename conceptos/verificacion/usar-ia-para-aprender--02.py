@@ -1,4 +1,4 @@
-# Antes de pegar codigo, tres preguntas de defensa: ¿y si la lista esta vacia?, ¿y si
+# Antes de pegar código, tres preguntas de defensa: ¿y si la lista está vacía?, ¿y si
 # falta un dato?, ¿y si llega un texto? Lo que no sepas contestar, no lo pegues.
 def ticket_medio(importes):
     return sum(importes) / len(importes)

@@ -1,6 +1,6 @@
 ---
 id: chunking-y-embeddings
-titulo: Troceado y embeddings
+titulo: Troceado y vectores semánticos (embeddings)
 fase: 8
 nivel: avanzado
 rutas: [ds]

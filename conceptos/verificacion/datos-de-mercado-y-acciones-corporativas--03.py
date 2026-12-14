@@ -1,6 +1,6 @@
 import pandas as pd
 
-# El calendario: no todos los dias naturales tienen precio.
+# El calendario: no todos los días naturales tienen precio.
 dias = pd.date_range("2024-07-01", "2024-07-07", freq="D")
 print(len(dias))                                     # -> 7
 print(dias.day_name().tolist())
@@ -9,7 +9,7 @@ print(dias.day_name().tolist())
 laborables = pd.bdate_range("2024-07-01", "2024-07-07")
 print(len(laborables))                               # -> 5
 
-# La sesion se ancla a la plaza, no al portatil: la misma apertura en tres relojes.
+# La sesión se ancla a la plaza, no al portátil: la misma apertura en tres relojes.
 apertura = pd.Timestamp("2024-07-01 09:30", tz="America/New_York")
 print(apertura.tz_convert("UTC").strftime("%H:%M"))        # -> 13:30
 print(apertura.tz_convert("Europe/Madrid").strftime("%H:%M"))  # -> 15:30

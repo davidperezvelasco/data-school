@@ -84,7 +84,7 @@ clave = b"clave-secreta-de-ejemplo"
 def token(texto):
     return hmac.new(clave, texto.encode(), hashlib.sha256).hexdigest()[:12]
 
-print(token("12345678A"), token("12345678A"), token("87654321B"))  # -> a66759ad9738 a66759ad9738 259a6586c28e
+print(token("12345678A"), token("12345678A"), token("87654321B"))  # -> ecc0d61f9031 ecc0d61f9031 680352772cac
 
 filas = [("28", "Madrid"), ("28", "Madrid"), ("28", "Madrid"),
          ("41", "Sevilla"), ("41", "Sevilla"), ("08", "Barcelona")]

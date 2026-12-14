@@ -42,7 +42,7 @@ Hay tres ingredientes que convierten la intuición en una regla medible:
 3. **Una velocidad de retorno.** Cuánto tarda la desviación en corregirse. Es lo que decide si
    te da tiempo a ganar el movimiento después de pagar los costes.
 
-El enemigo no es el ruido: es el **cambio de nivel**. Si la farola se muda, la correa sigue
+El enemigo es el **cambio de nivel**, no el ruido. Si la farola se muda, la correa sigue
 tirando pero hacia otro sitio. Eso es lo que pasa cuando una empresa cambia de negocio, cuando
 una fusión altera la relación entre dos acciones o cuando un régimen de mercado cambia las
 correlaciones. La reversión a la media no avisa: simplemente deja de funcionar, y la posición
@@ -80,7 +80,7 @@ x_t = μ + ρ · (x_t−1 − μ) + ε_t ,  con −1 < ρ < 1
 | Stop | El valor de `z` al que se cierra la posición con pérdida (±3,5 habitualmente) | desviaciones típicas | Es el precio de reconocer que la farola se ha mudado. Cuanto más lejos, menos veces salta y más duele cada vez que salta; con reversión a la media, las pérdidas son pequeñas casi siempre y catastróficas cuando el nivel cambia |
 :::
 
-De ahí sale la **vida media** de una desviación, que es el tiempo que tarda en reducirse a la
+Eso da la **vida media** de una desviación, que es el tiempo que tarda en reducirse a la
 mitad:
 
 :::formula
@@ -133,7 +133,7 @@ pasea      pnl +0,0870   operaciones  36   pnl por operación +0,00242
 
 Las dos series tienen la misma volatilidad de shocks, y la misma regla gana en las dos… pero
 no gana lo mismo: en la que revierte el resultado por operación es **once veces** mayor. En la
-serie que pasea, lo que se gana no es reversión, es casualidad acumulada: el algoritmo entra
+serie que pasea, lo que se gana es casualidad acumulada, no reversión: el algoritmo entra
 en un movimiento aleatorio y a veces sale bien. Y todo esto es antes de costes.
 
 ## Código
@@ -226,8 +226,8 @@ resultado por operación es lo bastante grande como para no sacar conclusiones f
   usas la primera parte de la muestra para fijar los parámetros, no la vuelvas a usar para
   medir el resultado.
 - **Promediar a la baja sin stop.** La reversión a la media tiene pérdidas acotadas la mayoría
-  de las veces y catastróficas cuando el nivel cambia. El stop no es una falta de fe en la
-  estrategia: es el reconocimiento de que a veces la farola se muda.
+  de las veces y catastróficas cuando el nivel cambia. El stop reconoce que a veces la farola se
+  muda; no es falta de fe en la estrategia.
 - **Suponer que `ρ` es constante.** Una vida media de 6 días en un mercado tranquilo puede
   convertirse en 60 en una crisis, justo cuando tienes la posición abierta. Mide `ρ` en
   ventanas y compara.
@@ -235,7 +235,7 @@ resultado por operación es lo bastante grande como para no sacar conclusiones f
   la estacionariedad. Si la serie es un paseo aleatorio, cualquier reversión que veas en la
   muestra es un artefacto de la muestra.
 - **Olvidar los costes.** Una reversión del 0,3 % con un recorrido de ida y vuelta que cuesta
-  0,2 % no es una estrategia, es una donación al bróker. Cuanto más corta es la vida media,
+  0,2 % es una donación al bróker, no una estrategia. Cuanto más corta es la vida media,
   más operaciones y más coste: la reversión rápida es la que peor soporta las comisiones.
 
 :::trampa

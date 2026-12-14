@@ -61,12 +61,12 @@ fuente: figuras/integrales-1.py
 | Simbolo | Que es | Unidades | Si sube... |
 | --- | --- | --- | --- |
 | `f` | Integrando: la función que se acumula | las de `f` | Si cambia de signo, el área con signo puede compensarse y salir un número enganoso |
-| `a`, `b` | Limites de integración, inferior y superior | las de la variable | Ampliar el intervalo solo anade área; si `b` baja de `a`, el resultado cambia de signo |
-| `dx` | Ancho infinitesimal de cada trozo | las de la variable | Es lo que convierte una suma en integral: sin el, `f(x)` no es un área |
-| `Δx` | Ancho de cada rectangulo, `(b − a)/n` | las de la variable | Al bajar `n` crece, y con el crece el error; tiende a `dx` cuando `n` tiende a infinito |
-| `n` | Numero de trozos de la suma de Riemann | adimensional | Mas trozos, mas exactitud y mas coste: el error de la regla del punto izquierdo baja como `1/n` |
+| `a`, `b` | Límites de integración, inferior y superior | las de la variable | Ampliar el intervalo solo añade área; si `b` baja de `a`, el resultado cambia de signo |
+| `dx` | Ancho infinitesimal de cada trozo | las de la variable | Es lo que convierte una suma en integral: sin él, `f(x)` no es un área |
+| `Δx` | Ancho de cada rectángulo, `(b − a)/n` | las de la variable | Al bajar `n` crece, y con él crece el error; tiende a `dx` cuando `n` tiende a infinito |
+| `n` | Número de trozos de la suma de Riemann | adimensional | Más trozos, más exactitud y más coste: el error de la regla del punto izquierdo baja como `1/n` |
 | `F` | Primitiva de `f`, con `F' = f` | las de `f` por las de la variable | No es única: todas se diferencian en una constante que la resta `F(b) − F(a)` cancela |
-| `p(x)` | Función de densidad de una variable continua | probabilidad por unidad de `x` | No es una probabilidad: puede valer mas de 1. Solo es probabilidad después de integrarla |
+| `p(x)` | Función de densidad de una variable continua | probabilidad por unidad de `x` | No es una probabilidad: puede valer más de 1. Solo es probabilidad después de integrarla |
 | `E[g(X)]` | Esperanza de la transformación `g(X)` | las de `g(X)` | Crece al crecer `g` y al concentrarse la densidad donde `g` es grande |
 :::
 
@@ -127,10 +127,10 @@ print("P(X > 1) por area    ", round(1 - float(np.trapezoid(y[x <= 1], x[x <= 1]
 
 :::claves
 - El área exacta entre 0 y 5 no es 1: es `1 − e⁻¹⁰ = 0,9999546`. La integral de una densidad vale 1 solo sobre el dominio completo, que aquí llega hasta infinito. Dividir el intervalo en 2000 trozos es lo que deja el error en `5·10⁻⁵`.
-- El orden de los argumentos de `np.trapezoid` importa y **no da error si los cambias**: `np.trapezoid(y, x)` devuelve 0,99996, pero `np.trapezoid(x, y)` devuelve `−0,9995`. El primero es la integral de `y` respecto de `x`; el segundo, la de `x` respecto de `y`. Ningun aviso te lo dice.
+- El orden de los argumentos de `np.trapezoid` importa y **no da error si los cambias**: `np.trapezoid(y, x)` devuelve 0,99996, pero `np.trapezoid(x, y)` devuelve `−0,9995`. El primero es la integral de `y` respecto de `x`; el segundo, la de `x` respecto de `y`. Ningún aviso te lo dice.
 - `x[x <= 1]` es una **condición booleana sobre el array**, no un bucle: devuelve los valores de `x` que cumplen la condición, y `y[x <= 1]` devuelve los de `y` en las mismas posiciones. Los dos arrays tienen que tener la misma longitud o el resultado es silenciosamente incorrecto.
-- `x = np.linspace(0, 5, 2001)` crea 2001 puntos, es decir **2000 intervalos**, no 2001. Si quisieras 2000 intervalos de ancho 0,0025 exacto, ese es el número correcto; con 2000 puntos tendrias 1999 intervalos de ancho distinto.
-- `np.trapezoid` se llamaba `np.trapz` hasta NumPy 2.0. Si copias código antiguo y te da `AttributeError`, ese es el motivo; y en una versión vieja, al reves.
+- `x = np.linspace(0, 5, 2001)` crea 2001 puntos, es decir **2000 intervalos**, no 2001. Si quisieras 2000 intervalos de ancho 0,0025 exacto, ese es el número correcto; con 2000 puntos tendrías 1999 intervalos de ancho distinto.
+- `np.trapezoid` se llamaba `np.trapz` hasta NumPy 2.0. Si copias código antiguo y te da `AttributeError`, ese es el motivo; y en una versión vieja, al revés.
 - La función `p = lambda x: 2 * np.exp(-2 * x)` solo es una densidad para `x >= 0`. Integrada desde menos infinito no converge, y el resultado no te avisa: la densidad exponencial empieza en cero por definición, no por comodidad.
 :::
 

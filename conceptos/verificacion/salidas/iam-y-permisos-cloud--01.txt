@@ -1,0 +1,3 @@
+leer ventas: True
+escribir ventas: False
+leer otras: False
