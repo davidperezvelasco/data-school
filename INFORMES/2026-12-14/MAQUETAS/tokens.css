@@ -1,0 +1,149 @@
+/* Tokens de la identidad unica de Data School (paleta "papel y cuaderno" del producto, ya con contrastes medidos).
+   Fuente: aprender/sitio/estilo.css lineas 11-158. Las maquetas los enlazan y no definen colores propios. */
+:root {
+  /* Superficies y tinta */
+  --fondo: #fbfaf7;            /* papel */
+  --fondo-panel: #ffffff;      /* superficie elevada */
+  --fondo-suave: #f2efe9;      /* hueco */
+  --texto: #23211d;            /* 15,40:1 sobre fondo · 16,07:1 sobre panel */
+  --texto-suave: #6b665e;      /* 5,46:1 sobre fondo · 4,96:1 sobre suave */
+  --borde: #e0dbd2;            /* filete decorativo: NO vale como borde de control */
+  --linea-fuerte: #8a867c;     /* borde de control: 3,48:1 sobre fondo */
+  --linea: var(--borde);
+  --borde-control: var(--linea-fuerte);
+  --tinta: #1b1a17;            /* pareja invertida: 16,81:1 con --papel */
+  --papel: #fcfbf7;
+  --regla: #d8d2c4;            /* regla del cuaderno */
+  --cuadricula: rgba(27, 26, 23, .055);
+
+  /* Acento y estados */
+  --acento: #1f6f54;           /* 5,81:1 sobre fondo · 5,18:1 sobre acento-suave */
+  --acento-suave: #e3f0ea;
+  --acento-tinta: #17493a;
+  --azul: #2b5f9e;             /* 6,49:1 sobre panel */
+  --ambar: #9a6a00;            /* 4,73:1 sobre panel */
+  --rojo: #a83232;             /* 6,63:1 sobre panel */
+  --morado: #6b4a9e;           /* 6,78:1 sobre panel */
+
+  /* Familias del sistema: sin fuentes descargadas (el portal abre desde file://) */
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+
+  /* ── Tipografía: CUATRO pasos ─────────────────────────────────────────
+     1 · 14,9 px · 2 · 17 px · 3 · 22,1 px · 4 · 34 px. Los alias antiguos
+     (--t-2xs, --t-sm, --t-xl, --t-3xl) apuntan a estos cuatro pasos, así que
+     no hay ocho tamaños distintos donde debía haber cuatro. */
+  --t-xs: .875rem;
+  --t-base: 1rem;
+  --t-lg: 1.3rem;
+  --t-2xl: 2rem;
+  --t-2xs: var(--t-xs);
+  --t-sm: var(--t-base);
+  --t-xl: var(--t-lg);
+  --t-3xl: var(--t-2xl);
+
+  /* ── Espacio: base 4 ─────────────────────────────────────────────────── */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+
+  /* ── Forma y elevación ───────────────────────────────────────────────── */
+  --radio-sm: 3px;
+  --radio-md: 6px;
+  --radio-full: 999px;
+  --radio: var(--radio-md);
+  --sombra-sm: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 14px rgba(0, 0, 0, .05);
+  --sombra: var(--sombra-sm);
+  --sombra-lg: 0 8px 28px rgba(0, 0, 0, .16);
+
+  /* ── Interacción y foco ──────────────────────────────────────────────── */
+  --toque: 44px;               /* lo que se pulsa con el dedo */
+  --puntero: 32px;             /* lo que se pulsa con el ratón */
+  --foco: 3px;                 /* grosor del anillo de foco */
+  --foco-color: var(--acento);
+  --foco-anillo: 0 0 0 2px var(--fondo), 0 0 0 4px var(--acento);
+  --transicion: 160ms;
+
+  /* Colores de las figuras (las genera aprender/figuras y les pone estas variables) */
+  --fig-texto: #101418;
+  --fig-rejilla: #9aa4b2;
+  --fig-azul: #2563eb;
+  --fig-rojo: #dc2626;
+  --fig-verde: #059669;
+  --fig-naranja: #d97706;
+  --fig-morado: #7c3aed;
+  --fig-cian: #0891b2;
+  --fig-rosa: #db2777;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #16181c;
+    --fondo-panel: #1d2025;
+    --fondo-suave: #23272d;
+    --texto: #e6e3dd;            /* 13,88:1 sobre fondo · 12,75:1 sobre panel */
+    --texto-suave: #a09a90;      /* 6,36:1 sobre fondo · 5,37:1 sobre suave */
+    --borde: #33383f;
+    --linea-fuerte: #7d8790;     /* 4,86:1 sobre fondo · 4,47:1 sobre panel */
+    --acento: #57c39b;           /* 8,20:1 sobre fondo · 6,50:1 sobre acento-suave */
+    --acento-suave: #1d2f28;
+    --azul: #7fb3e8;
+    --ambar: #e0b451;
+    --rojo: #e08585;
+    --morado: #b39ae0;
+    --sombra-sm: 0 1px 3px rgba(0, 0, 0, .7);
+    --sombra-lg: 0 14px 32px rgba(0, 0, 0, .8);
+    --foco-anillo: 0 0 0 2px var(--fondo), 0 0 0 4px var(--acento);
+    --tinta: #e8e4da;
+    --papel: #16181c;
+    --cuadricula: rgba(232, 228, 218, .045);
+    --regla: #34383f;
+    --acento-tinta: #7fd1b0;
+    --fig-texto: #e6e3dd;
+    --fig-rejilla: #5a6169;
+    --fig-azul: #7fb3e8;
+    --fig-rojo: #ef8f8f;
+    --fig-verde: #6fcf9f;
+    --fig-naranja: #e5b962;
+    --fig-morado: #b9a3ee;
+    --fig-cian: #5ec4dd;
+    --fig-rosa: #ef9ec4;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #16181c;
+  --fondo-panel: #1d2025;
+  --fondo-suave: #23272d;
+  --texto: #e6e3dd;
+  --texto-suave: #a09a90;
+  --borde: #33383f;
+  --linea-fuerte: #7d8790;
+  --acento: #57c39b;
+  --acento-suave: #1d2f28;
+  --azul: #7fb3e8;
+  --ambar: #e0b451;
+  --rojo: #e08585;
+  --morado: #b39ae0;
+  --sombra-sm: 0 1px 3px rgba(0, 0, 0, .7);
+  --sombra-lg: 0 14px 32px rgba(0, 0, 0, .8);
+  --foco-anillo: 0 0 0 2px var(--fondo), 0 0 0 4px var(--acento);
+  --tinta: #e8e4da;
+  --papel: #16181c;
+  --cuadricula: rgba(232, 228, 218, .045);
+  --regla: #34383f;
+  --acento-tinta: #7fd1b0;
+  --fig-texto: #e6e3dd;
+  --fig-rejilla: #5a6169;
+  --fig-azul: #7fb3e8;
+  --fig-rojo: #ef8f8f;
+  --fig-verde: #6fcf9f;
+  --fig-naranja: #e5b962;
+  --fig-morado: #b9a3ee;
+  --fig-cian: #5ec4dd;
+  --fig-rosa: #ef9ec4;
+}

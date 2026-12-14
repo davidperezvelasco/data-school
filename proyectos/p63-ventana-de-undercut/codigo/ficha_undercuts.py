@@ -256,7 +256,7 @@ ic95 = percentiles(valores, [2.5, 97.5])</code></pre>
 <p>Qué sale: éxito global {num(exito_global, 1)} % con intervalo por temporada en la tabla.</p>
 
 <footer>
-<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/undercuts.html">https://erdeivih.github.io/data-school-site/casos/undercuts.html</a></p>
+<p>Versión publicada: <a href="https://davidperezvelasco.github.io/data-school-site/casos/undercuts.html">https://davidperezvelasco.github.io/data-school-site/casos/undercuts.html</a></p>
 <p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
 </footer>
 </main></body></html>

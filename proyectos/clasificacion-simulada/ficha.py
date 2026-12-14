@@ -248,7 +248,7 @@ ic95 = percentiles(dif, [2.5, 97.5])</code></pre>
 <p>Qué sale: IC95 {num(ev['intervalo_diferencia_ml_base'][0], 4)} a {num(ev['intervalo_diferencia_ml_base'][1], 4)} a favor del ML.</p>
 
 <footer>
-<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/clasificacion-simulada.html">https://erdeivih.github.io/data-school-site/casos/clasificacion-simulada.html</a></p>
+<p>Versión publicada: <a href="https://davidperezvelasco.github.io/data-school-site/casos/clasificacion-simulada.html">https://davidperezvelasco.github.io/data-school-site/casos/clasificacion-simulada.html</a></p>
 <p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
 </footer>
 </main></body></html>

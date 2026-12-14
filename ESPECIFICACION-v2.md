@@ -1,7 +1,7 @@
 # Especificación v2 — Data School
 
-Estado: **borrador para aprobar** (2026-12-14). Sustituye a `ESPECIFICACION.md` cuando David lo apruebe;
-hasta entonces `ESPECIFICACION.md` sigue vigente. Se apoya en
+Estado: **aprobada por David** (2026-12-14, incluidas las decisiones del apartado 8). Sustituye a
+`ESPECIFICACION.md`. Se apoya en
 `INFORMES/2026-12-14/REVISION-neon.md` (interfaz, pedagogía, 22 paquetes),
 `INFORMES/2026-12-14/REVISION-deepseek.md` (contenido y código) y `INFORMES/2026-12-14/CIFRAS.md`.
 
@@ -87,12 +87,14 @@ aprobadas por David antes de construir; ningún despliegue ni empuje sin su vist
 Cuentas reales y sincronización (exigen servicio externo), copiar temarios o vídeos de terceros, y
 cualquier métrica de uso sin consentimiento.
 
-## 8. Preguntas abiertas para David
+## 8. Decisiones de David sobre las preguntas abiertas (14/12/2026)
 
-1. **Identidad visual.** Hoy conviven tres azules y verdes (archivo, producto, portfolio). ¿Una sola paleta? ¿Cuál?
-2. **Idioma.** ¿Solo español, o también inglés para el portfolio internacional?
-3. **Público de la portada.** ¿Quien quiere aprender o quien evalúa el proyecto? Cambia el titular y el primer bloque.
-4. **Repaso espaciado.** ¿Entra en la segunda ola (preguntas ya hechas que reaparecen)?
-5. **Rúbrica visible** en cada proyecto guiado: ¿sí o solo en los 2 completos?
-6. **Datos legales.** `titular.json` sigue vacío; no bloquea mientras no sea producto de pago.
-7. **Maquetas.** Cinco pantallas: portada, ruta, lección con ejercicio, proyecto guiado y progreso. ¿Alguna otra?
+David aprobó la especificación y respondió «lo recomendado» a las siete preguntas. Quedan así:
+
+1. **Identidad visual: una sola paleta, la del producto** («papel y cuaderno»: fondo `#fbfaf7`, acento verde `#1f6f54`, azul `#2b5f9e`, serif para titulares, contrastes ya medidos). El archivo y el portfolio se alinean después con ella. Los tokens viven en `INFORMES/2026-12-14/MAQUETAS/tokens.css`.
+2. **Idioma: solo español** por ahora. Las cadenas de interfaz se mantienen separables para poder traducir más adelante.
+3. **Portada: para quien quiere aprender**, con una prueba real visible (código o gráfico ejecutado) en la primera pantalla para que quien evalúa el proyecto también la vea en 5 segundos.
+4. **Repaso espaciado: sí, en la ola 2**, sencillo y local (preguntas ya hechas que reaparecen), sin cuentas.
+5. **Rúbrica visible en todos los proyectos guiados**, plegada por defecto.
+6. **Datos legales:** `titular.json` sigue vacío y no bloquea mientras el proyecto no sea de pago.
+7. **Maquetas:** las cinco pantallas indicadas (portada, ruta de aprendizaje, lección con ejercicio, proyecto guiado y progreso).

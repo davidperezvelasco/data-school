@@ -187,7 +187,7 @@ def pagina(titulo: str, entradilla: str, cuerpo: str, enlace: str) -> str:
 <p class="entradilla">{esc(entradilla)}</p>
 {cuerpo}
 <footer>
-<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/{enlace}.html">https://erdeivih.github.io/data-school-site/casos/{enlace}.html</a></p>
+<p>Versión publicada: <a href="https://davidperezvelasco.github.io/data-school-site/casos/{enlace}.html">https://davidperezvelasco.github.io/data-school-site/casos/{enlace}.html</a></p>
 <p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
 </footer>
 </main></body></html>

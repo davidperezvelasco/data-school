@@ -180,7 +180,7 @@ for b in range(remuestreos):
 <p>Qué sale: 50.000 temporadas simuladas en total (10 remuestreos × 5.000).</p>
 
 <footer>
-<p>Versión publicada: <a href="https://erdeivih.github.io/data-school-site/casos/clasificacion.html">https://erdeivih.github.io/data-school-site/casos/clasificacion.html</a></p>
+<p>Versión publicada: <a href="https://davidperezvelasco.github.io/data-school-site/casos/clasificacion.html">https://davidperezvelasco.github.io/data-school-site/casos/clasificacion.html</a></p>
 <p>Página generada desde el proyecto Data School. Sin JavaScript y sin peticiones externas.</p>
 </footer>
 </main></body></html>
