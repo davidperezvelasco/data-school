@@ -30,8 +30,8 @@ Cada una sale de `tools/cifras.py` (ejecutado el 14/12).
 | Cifra | Valor | Nota |
 |---|---|---|
 | Conceptos en el archivo | 464 | `conceptos/f00..f12` |
-| Conceptos en la demo | 459 | faltan 5 por llevar al producto |
-| Conceptos con código ejecutado | 459 en el archivo, 454 en la demo | 5 conceptos sin código, a resolver |
+| Conceptos en el producto (demo tras el despliegue) | 464 | paridad total con el archivo; la demo en línea sigue en 459 hasta que se despliegue |
+| Conceptos con código ejecutado | 462 en el archivo y en el producto | `fuentes-y-canales` y `rutas-de-aprendizaje` son conceptuales: no llevan bloques verificables y las métricas los cuentan como sin evidencia (el generador no tiene un campo «conceptual» y no hace falta crearlo) |
 | Datasets que sirve el portal | 23 | sintéticos, CC0-1.0 |
 | CSV en el archivo | 14 | 10 + 4; el archivo va por detrás del portal |
 | Proyectos con paquete verificable | 63 | |
