@@ -5,6 +5,9 @@ verificadas, los datasets con su licencia, los proyectos con su criterio de term
 investigación de la que salen las decisiones. El producto que lo publica es **Muestra**; esta
 carpeta es el **catálogo y el archivo** del que se tira.
 
+- Portal publicado: [davidperezvelasco.github.io/data-school-site](https://davidperezvelasco.github.io/data-school-site/)
+  (repo [`data-school-site`](https://github.com/davidperezvelasco/data-school-site), generado desde aquí).
+
 Consolidación hecha el **2026-11-04** a partir de cinco orígenes. Lo medido y lo descartado, con
 números, está en [`INVENTARIO.md`](INVENTARIO.md) y [`CONSOLIDACION.md`](CONSOLIDACION.md).
 
@@ -64,3 +67,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/verificar-conceptos.ps
 
 La medición de los orígenes y el informe de enlaces de esta consolidación están en
 [`INFORMES/`](INFORMES/).
+
+## En el portfolio
+
+[Ficha de presentación de Data School](https://davidperezvelasco.github.io/proyectos/data-school/)
