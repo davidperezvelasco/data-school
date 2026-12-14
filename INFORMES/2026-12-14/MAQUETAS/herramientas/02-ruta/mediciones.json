@@ -1,0 +1,505 @@
+{
+ "capturas": [
+  "02-ruta-1280-claro.png",
+  "02-ruta-1280-oscuro.png",
+  "02-ruta-390-claro.png",
+  "02-ruta-390-oscuro.png"
+ ],
+ "medidas": {
+  "1280-claro": {
+   "scrollWidth": 1280,
+   "innerWidth": 1280,
+   "desborde": 0,
+   "cabeceraH": 61,
+   "cabeceraUnaLinea": true,
+   "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "barraMovil": [
+    {
+     "texto": "Temario",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Proyectos",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Rutas",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Progreso",
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "tituloSalida": "Ingeniería de datos",
+   "hash": "#/rutas?salida=ingenieria-de-datos",
+   "continuar": "Continuar: Contratos de datos",
+   "textoTronco": "14 de 14 conceptos",
+   "blancosFijos": 65,
+   "tieneSeccion": false,
+   "cadenasDoblePunto": 0,
+   "h1": 1,
+   "contrastes": [
+    {
+     "sel": "h1",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".bajada",
+     "ratio": 5.46,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".nav-principal a",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".marca",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": "#texto-siguiente",
+     "ratio": 14,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(242,239,233)"
+    },
+    {
+     "sel": ".porque",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".nivel",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".boton-continuar",
+     "ratio": 5.86,
+     "fg": "rgb(252, 251, 247)",
+     "bg": "rgb(31,111,84)"
+    },
+    {
+     "sel": "footer .pie",
+     "ratio": 5.46,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".selector button",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".selector button small",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": "#titulo-salida",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    }
+   ],
+   "focoMain": {
+    "outlineStyle": "none",
+    "outlineWidth": "3px"
+   },
+   "anilloControl": {
+    "elemento": "ver-progreso",
+    "boxShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px"
+   }
+  },
+  "hash": {
+   "trasRecarga": "Ciencia de datos",
+   "trasClick": {
+    "t": "Ingeniería de IA",
+    "h": "#/rutas?salida=ingenieria-de-ia"
+   },
+   "trasAtras": {
+    "t": "Ciencia de datos",
+    "h": "#/rutas?salida=ciencia-de-datos"
+   }
+  },
+  "1280-oscuro": {
+   "scrollWidth": 1280,
+   "innerWidth": 1280,
+   "desborde": 0,
+   "cabeceraH": 61,
+   "cabeceraUnaLinea": true,
+   "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "barraMovil": [
+    {
+     "texto": "Temario",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Proyectos",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Rutas",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "texto": "Progreso",
+     "w": 0,
+     "h": 0
+    }
+   ],
+   "tituloSalida": "Ingeniería de datos",
+   "hash": "#/rutas?salida=ingenieria-de-datos",
+   "continuar": "Continuar: Contratos de datos",
+   "textoTronco": "14 de 14 conceptos",
+   "blancosFijos": 0,
+   "tieneSeccion": false,
+   "cadenasDoblePunto": 0,
+   "h1": 1,
+   "contrastes": [
+    {
+     "sel": "h1",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".bajada",
+     "ratio": 6.36,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".nav-principal a",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".marca",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": "#texto-siguiente",
+     "ratio": 11.72,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(35,39,45)"
+    },
+    {
+     "sel": ".porque",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".nivel",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".boton-continuar",
+     "ratio": 8.2,
+     "fg": "rgb(22, 24, 28)",
+     "bg": "rgb(87,195,155)"
+    },
+    {
+     "sel": "footer .pie",
+     "ratio": 6.36,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".selector button",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".selector button small",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": "#titulo-salida",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    }
+   ],
+   "focoMain": {
+    "outlineStyle": "none",
+    "outlineWidth": "3px"
+   },
+   "anilloControl": {
+    "elemento": "ver-progreso",
+    "boxShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px"
+   }
+  },
+  "390-claro": {
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "desborde": 0,
+   "cabeceraH": 61,
+   "cabeceraUnaLinea": true,
+   "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "barraMovil": [
+    {
+     "texto": "Temario",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Proyectos",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Rutas",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Progreso",
+     "w": 98,
+     "h": 56
+    }
+   ],
+   "tituloSalida": "Ingeniería de datos",
+   "hash": "#/rutas?salida=ingenieria-de-datos",
+   "continuar": "Continuar: Contratos de datos",
+   "textoTronco": "14 de 14 conceptos",
+   "blancosFijos": 66,
+   "tieneSeccion": false,
+   "cadenasDoblePunto": 0,
+   "h1": 1,
+   "contrastes": [
+    {
+     "sel": "h1",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".bajada",
+     "ratio": 5.46,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".nav-principal a",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".marca",
+     "ratio": 15.4,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": "#texto-siguiente",
+     "ratio": 14,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(242,239,233)"
+    },
+    {
+     "sel": ".porque",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".nivel",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".boton-continuar",
+     "ratio": 5.86,
+     "fg": "rgb(252, 251, 247)",
+     "bg": "rgb(31,111,84)"
+    },
+    {
+     "sel": "footer .pie",
+     "ratio": 5.46,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(251,250,247)"
+    },
+    {
+     "sel": ".selector button",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".selector button small",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": "#titulo-salida",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    }
+   ],
+   "focoMain": {
+    "outlineStyle": "none",
+    "outlineWidth": "3px"
+   },
+   "anilloControl": {
+    "elemento": "ver-progreso",
+    "boxShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px"
+   }
+  },
+  "390-oscuro": {
+   "scrollWidth": 390,
+   "innerWidth": 390,
+   "desborde": 0,
+   "cabeceraH": 61,
+   "cabeceraUnaLinea": true,
+   "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+   "barraMovil": [
+    {
+     "texto": "Temario",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Proyectos",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Rutas",
+     "w": 98,
+     "h": 56
+    },
+    {
+     "texto": "Progreso",
+     "w": 98,
+     "h": 56
+    }
+   ],
+   "tituloSalida": "Ingeniería de datos",
+   "hash": "#/rutas?salida=ingenieria-de-datos",
+   "continuar": "Continuar: Contratos de datos",
+   "textoTronco": "14 de 14 conceptos",
+   "blancosFijos": 0,
+   "tieneSeccion": false,
+   "cadenasDoblePunto": 0,
+   "h1": 1,
+   "contrastes": [
+    {
+     "sel": "h1",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".bajada",
+     "ratio": 6.36,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".nav-principal a",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".marca",
+     "ratio": 13.88,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": "#texto-siguiente",
+     "ratio": 11.72,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(35,39,45)"
+    },
+    {
+     "sel": ".porque",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".nivel",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".boton-continuar",
+     "ratio": 8.2,
+     "fg": "rgb(22, 24, 28)",
+     "bg": "rgb(87,195,155)"
+    },
+    {
+     "sel": "footer .pie",
+     "ratio": 6.36,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(22,24,28)"
+    },
+    {
+     "sel": ".selector button",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".selector button small",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": "#titulo-salida",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    }
+   ],
+   "focoMain": {
+    "outlineStyle": "none",
+    "outlineWidth": "3px"
+   },
+   "anilloControl": {
+    "elemento": "ver-progreso",
+    "boxShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px"
+   }
+  },
+  "tamanoKB": 42.9,
+  "bytes": 43978,
+  "refsRed": 0,
+  "enlazaTokens": true
+ }
+}

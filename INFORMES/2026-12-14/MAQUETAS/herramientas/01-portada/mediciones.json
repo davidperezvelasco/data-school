@@ -1,0 +1,354 @@
+{
+  "html": "F:\\Proyectos\\data-school\\INFORMES\\2026-12-14\\MAQUETAS\\01-portada.html",
+  "tamanoBytes": 28797,
+  "resultados": [
+    {
+      "viewport": "1280x900",
+      "tema": "claro",
+      "desbordamiento": 0,
+      "cabeceraPx": 61,
+      "mismaLinea": true,
+      "monoEnNav": false,
+      "contrasteMinimoTexto": 4.86,
+      "contrastes": {
+        "titular": 15.4,
+        "lead": 15.4,
+        "nota": 5.46,
+        "bajada": 5.46,
+        "descripcionRuta": 4.86,
+        "etiquetaCifra": 5.46,
+        "cierrePrueba": 5.7,
+        "pie": 5.46,
+        "enlaceNav": 15.4,
+        "marca": 15.4,
+        "sello": 8.74,
+        "botonPrincipal": 5.81,
+        "botonSecundario": 16.07,
+        "irRuta": 8.74,
+        "verificaP": 5.46,
+        "demoP": 4.96
+      },
+      "blancosFijos": 7,
+      "barraMovil": [
+        {
+          "texto": "Temario",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Proyectos",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Rutas",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Progreso",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        }
+      ],
+      "pruebaTop": 156,
+      "pruebaEnPrimeraPantalla": true,
+      "foco": {
+        "anilloControl": {
+          "tag": "A",
+          "clase": "boton boton-principal",
+          "boxShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px",
+          "outlineStyle": "none"
+        },
+        "contornoMain": {
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        }
+      },
+      "interaccion": {
+        "continuarVisible": true,
+        "visitanteOculto": true,
+        "poneDatosEjemplo": true,
+        "antes": "(sin fijar)",
+        "despues": "oscuro"
+      },
+      "seccion": 0,
+      "cadenasDoblePunto": 0,
+      "h1": 1,
+      "peticionesRed": [],
+      "peticionesTodas": [
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
+      ],
+      "altoPagina": 1917
+    },
+    {
+      "viewport": "1280x900",
+      "tema": "oscuro",
+      "desbordamiento": 0,
+      "cabeceraPx": 61,
+      "mismaLinea": true,
+      "monoEnNav": false,
+      "contrasteMinimoTexto": 5.05,
+      "contrastes": {
+        "titular": 13.88,
+        "lead": 13.88,
+        "nota": 6.36,
+        "bajada": 6.36,
+        "descripcionRuta": 5.05,
+        "etiquetaCifra": 6.36,
+        "cierrePrueba": 5.85,
+        "pie": 6.36,
+        "enlaceNav": 13.88,
+        "marca": 13.88,
+        "sello": 7.82,
+        "botonPrincipal": 8.2,
+        "botonSecundario": 12.75,
+        "irRuta": 7.82,
+        "verificaP": 6.36,
+        "demoP": 5.37
+      },
+      "blancosFijos": 0,
+      "barraMovil": [
+        {
+          "texto": "Temario",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Proyectos",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Rutas",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Progreso",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        }
+      ],
+      "pruebaTop": 156,
+      "pruebaEnPrimeraPantalla": true,
+      "foco": {
+        "anilloControl": {
+          "tag": "A",
+          "clase": "boton boton-principal",
+          "boxShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px",
+          "outlineStyle": "none"
+        },
+        "contornoMain": {
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        }
+      },
+      "interaccion": {
+        "continuarVisible": true,
+        "visitanteOculto": true,
+        "poneDatosEjemplo": true,
+        "antes": "oscuro",
+        "despues": "claro"
+      },
+      "seccion": 0,
+      "cadenasDoblePunto": 0,
+      "h1": 1,
+      "peticionesRed": [],
+      "peticionesTodas": [
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
+      ],
+      "altoPagina": 1917
+    },
+    {
+      "viewport": "390x844",
+      "tema": "claro",
+      "desbordamiento": 0,
+      "cabeceraPx": 61,
+      "mismaLinea": true,
+      "monoEnNav": false,
+      "contrasteMinimoTexto": 4.86,
+      "contrastes": {
+        "titular": 15.4,
+        "lead": 15.4,
+        "nota": 5.46,
+        "bajada": 5.46,
+        "descripcionRuta": 4.86,
+        "etiquetaCifra": 5.46,
+        "cierrePrueba": 5.7,
+        "pie": 5.46,
+        "enlaceNav": 15.4,
+        "marca": 15.4,
+        "sello": 8.74,
+        "botonPrincipal": 5.81,
+        "botonSecundario": 16.07,
+        "irRuta": 8.74,
+        "verificaP": 5.46,
+        "demoP": 4.96
+      },
+      "blancosFijos": 8,
+      "barraMovil": [
+        {
+          "texto": "Temario",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Proyectos",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Rutas",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Progreso",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        }
+      ],
+      "pruebaTop": 702,
+      "pruebaEnPrimeraPantalla": true,
+      "foco": {
+        "anilloControl": {
+          "tag": "A",
+          "clase": "boton boton-principal",
+          "boxShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px",
+          "outlineStyle": "none"
+        },
+        "contornoMain": {
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        }
+      },
+      "interaccion": {
+        "continuarVisible": true,
+        "visitanteOculto": true,
+        "poneDatosEjemplo": true,
+        "antes": "(sin fijar)",
+        "despues": "oscuro"
+      },
+      "seccion": 0,
+      "cadenasDoblePunto": 0,
+      "h1": 1,
+      "peticionesRed": [],
+      "peticionesTodas": [
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
+      ],
+      "altoPagina": 3775
+    },
+    {
+      "viewport": "390x844",
+      "tema": "oscuro",
+      "desbordamiento": 0,
+      "cabeceraPx": 61,
+      "mismaLinea": true,
+      "monoEnNav": false,
+      "contrasteMinimoTexto": 5.05,
+      "contrastes": {
+        "titular": 13.88,
+        "lead": 13.88,
+        "nota": 6.36,
+        "bajada": 6.36,
+        "descripcionRuta": 5.05,
+        "etiquetaCifra": 6.36,
+        "cierrePrueba": 5.85,
+        "pie": 6.36,
+        "enlaceNav": 13.88,
+        "marca": 13.88,
+        "sello": 7.82,
+        "botonPrincipal": 8.2,
+        "botonSecundario": 12.75,
+        "irRuta": 7.82,
+        "verificaP": 6.36,
+        "demoP": 5.37
+      },
+      "blancosFijos": 0,
+      "barraMovil": [
+        {
+          "texto": "Temario",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Proyectos",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Rutas",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        },
+        {
+          "texto": "Progreso",
+          "w": 98,
+          "h": 56,
+          "visible": true
+        }
+      ],
+      "pruebaTop": 702,
+      "pruebaEnPrimeraPantalla": true,
+      "foco": {
+        "anilloControl": {
+          "tag": "A",
+          "clase": "boton boton-principal",
+          "boxShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px",
+          "outlineStyle": "none"
+        },
+        "contornoMain": {
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "boxShadow": "none"
+        }
+      },
+      "interaccion": {
+        "continuarVisible": true,
+        "visitanteOculto": true,
+        "poneDatosEjemplo": true,
+        "antes": "oscuro",
+        "despues": "claro"
+      },
+      "seccion": 0,
+      "cadenasDoblePunto": 0,
+      "h1": 1,
+      "peticionesRed": [],
+      "peticionesTodas": [
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
+        "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
+      ],
+      "altoPagina": 3775
+    }
+  ]
+}

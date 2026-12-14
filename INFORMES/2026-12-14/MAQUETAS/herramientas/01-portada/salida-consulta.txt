@@ -1,0 +1,14 @@
+Filas en precios-luz-2024.csv: 2184 (2183 hasta el 31 de marzo; la última es la hora 0 del 1 de abril)
+Media enero-marzo 2024 (2183 filas): 112.17 EUR/MWh
+
+SELECT substr(fecha, 1, 7) AS mes,
+       COUNT(*) AS horas,
+       ROUND(AVG(precio_eur_mwh), 2) AS precio_medio_eur_mwh
+FROM precios_luz_2024
+WHERE fecha < '2024-04-01'
+GROUP BY mes
+ORDER BY mes
+
+2024-01 | 744 | 139.51
+2024-02 | 696 | 106.64
+2024-03 | 743 | 89.97

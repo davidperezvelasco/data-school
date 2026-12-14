@@ -1,0 +1,516 @@
+{
+  "interactiva": {
+    "pasos": [
+      {
+        "n": "Estado vacio al apagar la demostracion",
+        "ok": true,
+        "d": "vacio=true contenidoOculto=true"
+      },
+      {
+        "n": "Barras con NN de MM conceptos",
+        "ok": true,
+        "d": "13 de 14 conceptos | 2 de 6 conceptos | 2 de 9 conceptos | 3 de 10 conceptos | 0 de 8 conceptos"
+      },
+      {
+        "n": "Siguiente paso recomendado unico y real",
+        "ok": true,
+        "d": "Ir a Conjuntos de entrenamiento, validación y prueba"
+      },
+      {
+        "n": "Repaso Q1 acierta y vuelve en 7 dias",
+        "ok": true,
+        "d": "reps 2 a 3"
+      },
+      {
+        "n": "Repaso Q2 acierta y vuelve en 3 dias",
+        "ok": true,
+        "d": "reps 1 a 2"
+      },
+      {
+        "n": "Repaso Q3 falla y vuelve hoy a la cola",
+        "ok": true,
+        "d": "fallo"
+      },
+      {
+        "n": "La pregunta fallada reaparece al final",
+        "ok": true,
+        "d": "Axiomas de probabilidad"
+      },
+      {
+        "n": "Repaso Q3 repetida acierta y vuelve en 1 dia",
+        "ok": true,
+        "d": "reps 0 a 1"
+      },
+      {
+        "n": "Sesion de repaso termina",
+        "ok": true,
+        "d": ""
+      },
+      {
+        "n": "Exportar descarga JSON real con 19 conceptos",
+        "ok": true,
+        "d": "n=19 fichero=data-school-progreso.json"
+      },
+      {
+        "n": "Borrar pide confirmacion en dos pasos",
+        "ok": true,
+        "d": "primer paso visible"
+      },
+      {
+        "n": "Tras borrar vuelve el estado vacio y no queda clave",
+        "ok": true,
+        "d": "clave=null"
+      },
+      {
+        "n": "Importar restaura lo mismo tras borrar",
+        "ok": true,
+        "d": "13 de 14 conceptos | 2 de 6 conceptos | 2 de 9 conceptos | 3 de 10 conceptos | 0 de 8 conceptos"
+      },
+      {
+        "n": "El repaso importado conserva reps/aciertos/fallos",
+        "ok": true,
+        "d": "{\"medidas-de-centralidad\":{\"reps\":3,\"aciertos\":3,\"fallos\":0},\"sql-select-y-filtros\":{\"reps\":2,\"aciertos\":2,\"fallos\":0},\"probabilidad-axiomas\":{\"reps\":1,\"aciertos\":1,\"fallos\":1}}"
+      },
+      {
+        "n": "Importar fichero invalido avisa y no toca el estado",
+        "ok": true,
+        "d": "Este fichero no es una copia de progreso válida: no se puede leer como JSON. Elige el fich"
+      }
+    ],
+    "exportado": {
+      "n": 19,
+      "fichero": "data-school-progreso.json"
+    }
+  },
+  "foco": {
+    "contornoMain": {
+      "outlineWidth": "3px",
+      "outlineStyle": "none"
+    },
+    "anilloFoco": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px",
+    "barras": [
+      {
+        "min": "0",
+        "max": "14",
+        "now": "13",
+        "texto": "13 de 14 conceptos"
+      },
+      {
+        "min": "0",
+        "max": "6",
+        "now": "2",
+        "texto": "2 de 6 conceptos"
+      },
+      {
+        "min": "0",
+        "max": "9",
+        "now": "2",
+        "texto": "2 de 9 conceptos"
+      },
+      {
+        "min": "0",
+        "max": "10",
+        "now": "3",
+        "texto": "3 de 10 conceptos"
+      },
+      {
+        "min": "0",
+        "max": "8",
+        "now": "0",
+        "texto": "0 de 8 conceptos"
+      }
+    ]
+  },
+  "medidas": [
+    {
+      "etiqueta": "05-progreso-1280-claro.png",
+      "desbordamiento": 0,
+      "altoCabecera": 57,
+      "lineasCabecera": 1,
+      "monoEnNav": false,
+      "nEnlacesNav": 4,
+      "senales": 0,
+      "cadenasConDosPuntos": 0,
+      "barras": 5,
+      "textosBarra": [
+        "13 de 14 conceptos",
+        "2 de 6 conceptos",
+        "2 de 9 conceptos",
+        "3 de 10 conceptos",
+        "0 de 8 conceptos"
+      ],
+      "objetivosPequenos": [],
+      "nObjetivos": 16,
+      "blancosFijos": 0,
+      "h1": 1,
+      "contrastes": [
+        {
+          "selector": "h1",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".lede",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.46
+        },
+        {
+          "selector": ".nota",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 4.86
+        },
+        {
+          "selector": ".nav-principal a",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".marca",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".boton",
+          "fg": "rgb(252, 251, 247)",
+          "bg": "rgb(31, 111, 84)",
+          "ratio": 5.86
+        },
+        {
+          "selector": ".boton-primario",
+          "fg": "rgb(252, 251, 247)",
+          "bg": "rgb(31, 111, 84)",
+          "ratio": 5.86
+        },
+        {
+          "selector": ".avance-cuenta",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.7
+        },
+        {
+          "selector": ".avance-ayuda",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.7
+        },
+        {
+          "selector": ".pie",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.46
+        },
+        {
+          "selector": ".opcion-repaso",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgb(251, 250, 247)",
+          "ratio": 15.4
+        },
+        {
+          "selector": "summary",
+          "fg": "rgb(23, 73, 58)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 10.24
+        }
+      ],
+      "contrasteMinimo": 4.86
+    },
+    {
+      "etiqueta": "05-progreso-1280-oscuro.png",
+      "desbordamiento": 0,
+      "altoCabecera": 57,
+      "lineasCabecera": 1,
+      "monoEnNav": false,
+      "nEnlacesNav": 4,
+      "senales": 0,
+      "cadenasConDosPuntos": 0,
+      "barras": 5,
+      "textosBarra": [
+        "13 de 14 conceptos",
+        "2 de 6 conceptos",
+        "2 de 9 conceptos",
+        "3 de 10 conceptos",
+        "0 de 8 conceptos"
+      ],
+      "objetivosPequenos": [],
+      "nObjetivos": 16,
+      "blancosFijos": 0,
+      "h1": 1,
+      "contrastes": [
+        {
+          "selector": "h1",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".lede",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 6.36
+        },
+        {
+          "selector": ".nota",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.05
+        },
+        {
+          "selector": ".nav-principal a",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".marca",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".boton",
+          "fg": "rgb(22, 24, 28)",
+          "bg": "rgb(87, 195, 155)",
+          "ratio": 8.2
+        },
+        {
+          "selector": ".boton-primario",
+          "fg": "rgb(22, 24, 28)",
+          "bg": "rgb(87, 195, 155)",
+          "ratio": 8.2
+        },
+        {
+          "selector": ".avance-cuenta",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.85
+        },
+        {
+          "selector": ".avance-ayuda",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.85
+        },
+        {
+          "selector": ".pie",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 6.36
+        },
+        {
+          "selector": ".opcion-repaso",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgb(22, 24, 28)",
+          "ratio": 13.88
+        },
+        {
+          "selector": "summary",
+          "fg": "rgb(127, 209, 176)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 9.06
+        }
+      ],
+      "contrasteMinimo": 5.05
+    },
+    {
+      "etiqueta": "05-progreso-390-claro.png",
+      "desbordamiento": 0,
+      "altoCabecera": 57,
+      "lineasCabecera": 1,
+      "monoEnNav": false,
+      "nEnlacesNav": 4,
+      "senales": 0,
+      "cadenasConDosPuntos": 0,
+      "barras": 5,
+      "textosBarra": [
+        "13 de 14 conceptos",
+        "2 de 6 conceptos",
+        "2 de 9 conceptos",
+        "3 de 10 conceptos",
+        "0 de 8 conceptos"
+      ],
+      "objetivosPequenos": [],
+      "nObjetivos": 16,
+      "blancosFijos": 0,
+      "h1": 1,
+      "contrastes": [
+        {
+          "selector": "h1",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".lede",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.46
+        },
+        {
+          "selector": ".nota",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 4.86
+        },
+        {
+          "selector": ".nav-principal a",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".marca",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 15.4
+        },
+        {
+          "selector": ".boton",
+          "fg": "rgb(252, 251, 247)",
+          "bg": "rgb(31, 111, 84)",
+          "ratio": 5.86
+        },
+        {
+          "selector": ".boton-primario",
+          "fg": "rgb(252, 251, 247)",
+          "bg": "rgb(31, 111, 84)",
+          "ratio": 5.86
+        },
+        {
+          "selector": ".avance-cuenta",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.7
+        },
+        {
+          "selector": ".avance-ayuda",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.7
+        },
+        {
+          "selector": ".pie",
+          "fg": "rgb(107, 102, 94)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.46
+        },
+        {
+          "selector": ".opcion-repaso",
+          "fg": "rgb(35, 33, 29)",
+          "bg": "rgb(251, 250, 247)",
+          "ratio": 15.4
+        },
+        {
+          "selector": "summary",
+          "fg": "rgb(23, 73, 58)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 10.24
+        }
+      ],
+      "contrasteMinimo": 4.86
+    },
+    {
+      "etiqueta": "05-progreso-390-oscuro.png",
+      "desbordamiento": 0,
+      "altoCabecera": 57,
+      "lineasCabecera": 1,
+      "monoEnNav": false,
+      "nEnlacesNav": 4,
+      "senales": 0,
+      "cadenasConDosPuntos": 0,
+      "barras": 5,
+      "textosBarra": [
+        "13 de 14 conceptos",
+        "2 de 6 conceptos",
+        "2 de 9 conceptos",
+        "3 de 10 conceptos",
+        "0 de 8 conceptos"
+      ],
+      "objetivosPequenos": [],
+      "nObjetivos": 16,
+      "blancosFijos": 0,
+      "h1": 1,
+      "contrastes": [
+        {
+          "selector": "h1",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".lede",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 6.36
+        },
+        {
+          "selector": ".nota",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.05
+        },
+        {
+          "selector": ".nav-principal a",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".marca",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 13.88
+        },
+        {
+          "selector": ".boton",
+          "fg": "rgb(22, 24, 28)",
+          "bg": "rgb(87, 195, 155)",
+          "ratio": 8.2
+        },
+        {
+          "selector": ".boton-primario",
+          "fg": "rgb(22, 24, 28)",
+          "bg": "rgb(87, 195, 155)",
+          "ratio": 8.2
+        },
+        {
+          "selector": ".avance-cuenta",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.85
+        },
+        {
+          "selector": ".avance-ayuda",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 5.85
+        },
+        {
+          "selector": ".pie",
+          "fg": "rgb(160, 154, 144)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 6.36
+        },
+        {
+          "selector": ".opcion-repaso",
+          "fg": "rgb(230, 227, 221)",
+          "bg": "rgb(22, 24, 28)",
+          "ratio": 13.88
+        },
+        {
+          "selector": "summary",
+          "fg": "rgb(127, 209, 176)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "ratio": 9.06
+        }
+      ],
+      "contrasteMinimo": 5.05
+    }
+  ],
+  "tamHtmlBytes": 44272,
+  "fallos": []
+}

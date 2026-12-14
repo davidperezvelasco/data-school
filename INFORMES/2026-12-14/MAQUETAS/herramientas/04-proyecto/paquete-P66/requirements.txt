@@ -1,0 +1,2 @@
+﻿# P66 · sin dependencias externas: solo la biblioteca estandar de Python (ver README).
+# Este fichero existe para que 'pip install -r requirements.txt' funcione igual que en el resto de paquetes.

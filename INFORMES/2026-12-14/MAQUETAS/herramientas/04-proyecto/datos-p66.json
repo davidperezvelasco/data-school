@@ -1,0 +1,135 @@
+{
+  "medias_hora": {
+    "0": 46.527,
+    "1": 46.9105,
+    "2": 46.39083333333333,
+    "3": 46.679833333333335,
+    "4": 46.45933333333333,
+    "5": 46.22666666666667,
+    "6": 46.70166666666667,
+    "7": 51.130833333333335,
+    "8": 43.742,
+    "9": 37.13,
+    "10": 28.588,
+    "11": 25.4965,
+    "12": 22.6505,
+    "13": 18.762999999999998,
+    "14": 23.311666666666667,
+    "15": 23.396166666666666,
+    "16": 27.895,
+    "17": 32.634,
+    "18": 42.13766666666666,
+    "19": 70.565,
+    "20": 77.497,
+    "21": 77.39583333333333,
+    "22": 71.50383333333335,
+    "23": 49.649833333333326
+  },
+  "caras": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "baratas": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "filas": 1440,
+  "primeras5": [
+    {
+      "fecha": "2026-01-01",
+      "hora": "0",
+      "precio_eur_mwh": "48.22",
+      "demanda_mw": "19111",
+      "eolica_mw": "8366",
+      "solar_mw": "0",
+      "dia_semana": "1"
+    },
+    {
+      "fecha": "2026-01-01",
+      "hora": "1",
+      "precio_eur_mwh": "48.73",
+      "demanda_mw": "19308",
+      "eolica_mw": "7022",
+      "solar_mw": "0",
+      "dia_semana": "1"
+    },
+    {
+      "fecha": "2026-01-01",
+      "hora": "2",
+      "precio_eur_mwh": "42.59",
+      "demanda_mw": "19500",
+      "eolica_mw": "8306",
+      "solar_mw": "0",
+      "dia_semana": "1"
+    },
+    {
+      "fecha": "2026-01-01",
+      "hora": "3",
+      "precio_eur_mwh": "47.87",
+      "demanda_mw": "20154",
+      "eolica_mw": "6904",
+      "solar_mw": "0",
+      "dia_semana": "1"
+    },
+    {
+      "fecha": "2026-01-01",
+      "hora": "4",
+      "precio_eur_mwh": "49.10",
+      "demanda_mw": "20151",
+      "eolica_mw": "6814",
+      "solar_mw": "0",
+      "dia_semana": "1"
+    }
+  ],
+  "entrada_dataset": {
+    "id": "precios-luz",
+    "titulo": "Precio de la luz por horas (práctica)",
+    "fichero": "datos/datasets/precios-luz.csv",
+    "filas": 1440,
+    "columnas": [
+      {
+        "nombre": "fecha",
+        "tipo": "fecha",
+        "unidad": "ISO 8601"
+      },
+      {
+        "nombre": "hora",
+        "tipo": "entero",
+        "unidad": "0-23"
+      },
+      {
+        "nombre": "precio_eur_mwh",
+        "tipo": "decimal",
+        "unidad": "EUR/MWh"
+      },
+      {
+        "nombre": "demanda_mw",
+        "tipo": "entero",
+        "unidad": "MW"
+      },
+      {
+        "nombre": "eolica_mw",
+        "tipo": "entero",
+        "unidad": "MW"
+      },
+      {
+        "nombre": "solar_mw",
+        "tipo": "entero",
+        "unidad": "MW"
+      },
+      {
+        "nombre": "dia_semana",
+        "tipo": "entero",
+        "unidad": "1 lunes - 7 domingo"
+      }
+    ],
+    "descripcion": "Sesenta días con precio horario, demanda, eólica y solar: dos picos diarios y el mediodía solar hundiendo el precio.",
+    "origen": "sintetico",
+    "licencia": "CC0-1.0",
+    "checksum": "sha256:e858a6605c840306c01c19f1343ef9bb2a765cf500b50c043c5a39ba8f244773"
+  }
+}

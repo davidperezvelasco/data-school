@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progreso · Data School</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--sans);
+    font-size: var(--t-base);
+    line-height: 1.55;
+  }
+  main:focus { outline: none; }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--foco-anillo);
+    border-radius: var(--radio-sm);
+  }
+  a { color: var(--acento-tinta); }
+  .saltar {
+    position: absolute;
+    left: var(--e-3);
+    top: -60px;
+    z-index: 30;
+    padding: var(--e-2) var(--e-4);
+    min-height: var(--toque);
+    display: inline-flex;
+    align-items: center;
+    background: var(--fondo-panel);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md);
+    color: var(--texto);
+    text-decoration: none;
+    font-family: var(--sans);
+  }
+  .saltar:focus { top: var(--e-2); }
+
+  /* Cabecera: una sola línea */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+  }
+  .cabecera-interna {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 var(--e-4);
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    gap: var(--e-4);
+  }
+  .marca {
+    font-family: var(--serif);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-principal { display: flex; gap: var(--e-1); margin-right: auto; }
+  .nav-principal a {
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    color: var(--texto);
+    text-decoration: none;
+    padding: var(--e-2) var(--e-3);
+    min-height: var(--toque);
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radio-md);
+    border-bottom: 3px solid transparent;
+  }
+  .nav-principal a[aria-current="page"] {
+    border-bottom-color: var(--acento);
+    font-weight: 700;
+  }
+  .boton-cabecera {
+    min-width: var(--toque);
+    min-height: var(--toque);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    padding: var(--e-2) var(--e-3);
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md);
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    cursor: pointer;
+  }
+  .boton-cabecera svg { flex: none; }
+
+  .contenedor { max-width: 1080px; margin: 0 auto; padding: var(--e-5) var(--e-4) var(--e-7); }
+  h1 {
+    font-family: var(--serif);
+    font-size: var(--t-2xl);
+    line-height: 1.15;
+    margin: 0 0 var(--e-2);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: var(--t-lg);
+    line-height: 1.25;
+    margin: 0 0 var(--e-2);
+  }
+  h3 { font-size: var(--t-base); margin: 0 0 var(--e-1); }
+  p { margin: 0 0 var(--e-3); }
+  .lede { color: var(--texto-suave); max-width: 65ch; margin-bottom: var(--e-4); }
+  .nota { color: var(--texto-suave); font-size: var(--t-xs); }
+
+  .tarjeta {
+    background: var(--fondo-panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+    padding: var(--e-4);
+    margin-bottom: var(--e-4);
+  }
+  .tarjeta-acento { border-left: 4px solid var(--acento); }
+
+  /* Interruptor de demostración */
+  .fila-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-3);
+    background: var(--acento-suave);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-md);
+    padding: var(--e-3) var(--e-4);
+    margin-bottom: var(--e-4);
+  }
+  .interruptor {
+    min-width: var(--toque);
+    min-height: var(--toque);
+    padding: var(--e-2) var(--e-3);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--e-2);
+    background: var(--fondo-panel);
+    color: var(--texto);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-full);
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .interruptor .pista {
+    width: 44px;
+    height: 24px;
+    border-radius: var(--radio-full);
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde-control);
+    position: relative;
+    flex: none;
+  }
+  .interruptor .pista::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--texto-suave);
+    transition: left var(--transicion), background var(--transicion);
+  }
+  .interruptor[aria-checked="true"] .pista { background: var(--acento); }
+  .interruptor[aria-checked="true"] .pista::after { left: 22px; background: var(--papel); }
+  .etiqueta-ejemplo {
+    display: none;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--acento-tinta);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-full);
+    padding: var(--e-1) var(--e-3);
+    background: var(--fondo-panel);
+  }
+  .es-ejemplo .etiqueta-ejemplo { display: inline-block; }
+
+  /* Barras de avance */
+  .lista-avance { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-4); }
+  .avance-cabecera { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2); margin-bottom: var(--e-1); }
+  .avance-nombre { font-weight: 700; font-size: var(--t-base); }
+  .avance-cuenta { color: var(--texto-suave); font-size: var(--t-sm); margin-left: auto; }
+  .barra {
+    height: 14px;
+    background: var(--fondo-suave);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-full);
+    overflow: hidden;
+  }
+  .barra-relleno { height: 100%; background: var(--acento); border-radius: var(--radio-full); }
+  .barra-rellenosalida { background: var(--azul); }
+  .avance-ayuda { color: var(--texto-suave); font-size: var(--t-xs); margin: var(--e-1) 0 0; }
+
+  /* Botones */
+  .boton {
+    min-height: var(--toque);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--e-2);
+    padding: var(--e-2) var(--e-4);
+    background: var(--fondo-panel);
+    color: var(--texto);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md);
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .boton-primario { background: var(--acento); border-color: var(--acento); color: var(--papel); }
+  .boton-peligro { border-color: var(--rojo); color: var(--rojo); }
+  .boton-peligro-fuerte { background: var(--rojo); border-color: var(--rojo); color: var(--papel); }
+  .fila-acciones { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-top: var(--e-3); }
+  .mensaje {
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md);
+    padding: var(--e-3) var(--e-4);
+    margin-top: var(--e-3);
+    background: var(--fondo-suave);
+  }
+  .mensaje-error { border-color: var(--rojo); color: var(--rojo); }
+  [hidden] { display: none !important; }
+
+  /* Repaso */
+  .opciones-repaso { display: grid; gap: var(--e-2); margin: var(--e-3) 0; }
+  .opcion-repaso {
+    min-height: var(--toque);
+    text-align: left;
+    padding: var(--e-2) var(--e-3);
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md);
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    cursor: pointer;
+  }
+  .opcion-repaso[aria-checked="true"] { border-color: var(--acento); box-shadow: var(--foco-anillo); font-weight: 700; }
+  .repaso-progreso { color: var(--texto-suave); font-size: var(--t-sm); margin-bottom: var(--e-2); }
+  .retro { border-top: 1px solid var(--borde); padding-top: var(--e-3); margin-top: var(--e-3); }
+  .intervalo { font-weight: 700; color: var(--acento-tinta); }
+  code { font-family: var(--mono); font-size: 0.92em; }
+
+  .figura-actividad { width: 100%; height: auto; display: block; }
+  .tabla-datos { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+  .tabla-datos th, .tabla-datos td { border: 1px solid var(--borde); padding: var(--e-2) var(--e-3); text-align: left; }
+  details { margin-top: var(--e-3); }
+  summary { min-height: var(--toque); display: inline-flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--acento-tinta); }
+
+  .pie {
+    border-top: 1px solid var(--borde);
+    color: var(--texto-suave);
+    font-size: var(--t-xs);
+    padding: var(--e-4);
+    text-align: center;
+  }
+  .pie a { color: var(--texto-suave); }
+
+  /* Barra inferior móvil */
+  .barra-movil {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    background: var(--fondo-panel);
+    border-top: 1px solid var(--borde-control);
+  }
+  .barra-movil { grid-template-columns: repeat(4, 1fr); }
+  .barra-movil a {
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--texto);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: var(--t-xs);
+    border-top: 3px solid transparent;
+  }
+  .barra-movil a[aria-current="page"] { border-top-color: var(--acento); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .cabecera-interna { gap: var(--e-2); }
+    .contenedor { padding-bottom: 96px; }
+    .barra-movil { display: grid; }
+    .avance-cuenta { margin-left: 0; width: 100%; }
+  }
+  @media (min-width: 860px) {
+    .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4); align-items: start; }
+    .rejilla .tarjeta { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera-interna">
+    <a class="marca" href="#/">Data School</a>
+    <nav class="nav-principal" aria-label="Principal">
+      <a href="#/temario">Temario</a>
+      <a href="#/proyectos">Proyectos</a>
+      <a href="#/rutas">Rutas</a>
+      <a href="#/progreso" aria-current="page">Progreso</a>
+    </nav>
+    <button type="button" class="boton-cabecera" id="boton-buscar" aria-label="Buscar en Data School" title="Buscar en Data School">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    </button>
+    <button type="button" class="boton-cabecera" id="boton-tema" aria-pressed="false" title="Cambiar el tema">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z"/></svg>
+      <span id="texto-tema">Tema oscuro</span>
+    </button>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <div class="contenedor" id="contenedor-principal">
+    <h1>Tu progreso</h1>
+    <p class="lede">Aquí ves qué llevas hecho en el tronco común y en cada salida, qué tocaría ahora y qué repasar hoy. Todo se guarda solo en este navegador. No hay cuentas y nada sale de tu equipo.</p>
+
+    <div class="fila-demo">
+      <button type="button" class="interruptor" id="interruptor-demo" role="switch" aria-checked="true" aria-describedby="ayuda-demo">
+        <span class="pista" aria-hidden="true"></span>
+        <span>Datos de ejemplo</span>
+      </button>
+      <span class="etiqueta-ejemplo">Datos de ejemplo, no es tu avance real</span>
+      <p class="nota" id="ayuda-demo" style="margin:0">Enciende o apaga la demostración para ver la página con avance ficticio o tal como estaría en tu primera visita.</p>
+    </div>
+    <div class="mensaje" id="mensaje-estado" role="status" aria-live="polite" hidden></div>
+
+    <section class="tarjeta" id="bloque-vacio" aria-labelledby="titulo-vacio" hidden>
+      <h2 id="titulo-vacio">Todavía no has empezado en este navegador</h2>
+      <p>En tu primera visita esta pantalla no muestra cifras inventadas. Muestra esto: nada guardado todavía, y qué se guardará en cuanto marques un concepto como visto o dominado.</p>
+      <h3>Qué se guarda</h3>
+      <p>Los conceptos que has visto y los que has dominado, cuándo tocó repasar cada pregunta y si acertaste o fallaste, y el último concepto abierto para poder continuar.</p>
+      <h3>Dónde se guarda</h3>
+      <p>Solo en el <code>localStorage</code> de este navegador, en este equipo. Sin cuentas, sin servidor y sin conexión. Si borras los datos del navegador, se pierde. Por eso abajo puedes descargar una copia JSON y traerla de vuelta cuando quieras.</p>
+      <p class="nota">El temario completo tiene 464 conceptos y 462 llevan código ejecutado. El avance de esta página se mide sobre el recorrido dibujado en Rutas: 14 conceptos de tronco común y entre 6 y 10 por salida.</p>
+      <div class="fila-acciones">
+        <a class="boton boton-primario" href="#/rutas">Empezar por el tronco común</a>
+        <a class="boton" href="#/temario">Ver el temario</a>
+      </div>
+    </section>
+
+    <div id="bloque-contenido">
+      <section class="tarjeta tarjeta-acento" aria-labelledby="titulo-siguiente">
+        <h2 id="titulo-siguiente">Siguiente paso recomendado</h2>
+        <p>Te toca <strong id="siguiente-titulo">Conjuntos de entrenamiento, validación y prueba</strong>, de la fase de aprendizaje automático. Es el último concepto del tronco común y el que abre las cuatro salidas.</p>
+        <p class="nota" id="siguiente-motivo">No lo has empezado y pide tres conjuntos con papeles distintos: entrenar, decidir y medir una sola vez. Cuando lo tengas, el tronco común queda completo.</p>
+        <div class="fila-acciones">
+          <a class="boton boton-primario" href="#/c/train-val-test" id="siguiente-enlace">Ir a Conjuntos de entrenamiento, validación y prueba</a>
+        </div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-avance">
+        <h2 id="titulo-avance">Avance por recorrido</h2>
+        <p class="nota">Cuenta los conceptos marcados como vistos sobre los del recorrido curado de Rutas. El temario completo, con sus 464 conceptos, se consulta en el Temario.</p>
+        <ul class="lista-avance" id="lista-avance"></ul>
+        <p class="nota" style="margin-top:var(--e-3)">Conceptos dominados en el recorrido: <strong id="contador-dominados">0</strong>. Dominar un concepto lo marca también como visto.</p>
+      </section>
+
+      <div class="rejilla">
+        <section class="tarjeta" aria-labelledby="titulo-repaso">
+          <h2 id="titulo-repaso">Repasar hoy</h2>
+          <p class="nota">Regla del repaso: si aciertas, la pregunta vuelve en 1, 3, 7 o 14 días según tus aciertos seguidos; si fallas, vuelve hoy mismo al final de esta sesión.</p>
+          <p class="repaso-progreso" id="repaso-progreso">3 preguntas para hoy</p>
+          <div id="repaso-zona"></div>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-actividad">
+          <h2 id="titulo-actividad">Tu actividad por semana</h2>
+          <p class="nota">Conceptos completados por semana, solo con los datos de ejemplo de esta maqueta.</p>
+          <div id="zona-actividad"></div>
+          <details>
+            <summary>Ver estos datos en tabla</summary>
+            <table class="tabla-datos">
+              <caption class="nota" style="text-align:left">Conceptos completados por semana (datos de ejemplo)</caption>
+              <thead><tr><th scope="col">Semana</th><th scope="col">Conceptos completados</th></tr></thead>
+              <tbody id="tabla-actividad-cuerpo"></tbody>
+            </table>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-copia">
+      <h2 id="titulo-copia">Guardar y recuperar tu progreso</h2>
+      <p>Descarga una copia JSON de todo lo guardado en este navegador y guárdala donde quieras. Para recuperarla, elige ese fichero aquí mismo. Exportar, borrar los datos de este navegador e importar debe dejarlo todo igual que estaba.</p>
+      <p class="nota">La copia incluye los conceptos vistos y dominados, el estado del repaso y la actividad por semana. No incluye contraseñas, porque no hay cuentas.</p>
+      <div class="fila-acciones">
+        <button type="button" class="boton boton-primario" id="boton-exportar">Exportar progreso</button>
+        <label class="boton" for="fichero-importar" id="etiqueta-importar">Importar progreso</label>
+        <input type="file" id="fichero-importar" accept=".json,application/json" hidden aria-describedby="ayuda-importar">
+        <button type="button" class="boton boton-peligro" id="boton-borrar">Borrar datos de este navegador</button>
+      </div>
+      <p class="nota" id="ayuda-importar">Al importar se sustituye lo que hay en este navegador por lo que trae el fichero. Si el fichero no tiene el formato esperado, no se toca nada y verás un mensaje claro.</p>
+      <div class="mensaje" id="mensaje-copia" role="status" aria-live="polite" hidden></div>
+      <div class="mensaje mensaje-error" id="mensaje-error" role="alert" hidden></div>
+
+      <div id="zona-confirmar-borrado" hidden>
+        <p><strong>¿Seguro que quieres borrar los datos de este navegador?</strong> Se pierden el avance y el repaso guardados aquí. No se puede deshacer. Si antes descargas una copia, podrás importarla después.</p>
+        <div class="fila-acciones">
+          <button type="button" class="boton boton-peligro-fuerte" id="boton-confirmar-borrado">Sí, borrar todo</button>
+          <button type="button" class="boton" id="boton-cancelar-borrado">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  <p>Data School es un proyecto personal de David Pérez Velasco. Los conjuntos de datos del portal son sintéticos con licencia CC0 o reales con licencia indicada. <a href="#/verificacion">Cómo se verifica</a></p>
+</footer>
+
+<nav class="barra-movil" aria-label="Principal en móvil">
+  <a href="#/temario">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+    <span>Temario</span>
+  </a>
+  <a href="#/proyectos">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    <span>Proyectos</span>
+  </a>
+  <a href="#/rutas">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h13"/></svg>
+    <span>Rutas</span>
+  </a>
+  <a href="#/progreso" aria-current="page">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+    <span>Progreso</span>
+  </a>
+</nav>
+
+<script>
+"use strict";
+/* Maqueta 05-progreso. El estado realvive en localStorage con clave propia de la maqueta.
+   La forma exportada es la misma que se guarda y la que se importa, para que el ciclo
+   exportar, borrar e importar restaure exactamente lo mismo. */
+var CLAVE = "ds05.estado.v1";
+var CLAVE_TEMA = "ds05.tema.v1";
+
+var SECUENCIAS = [
+  { id: "tronco", nombre: "Tronco común", ayuda: "Lo necesita toda salida: empezar, leer datos y consultarlos.", ids: ["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by","train-val-test"] },
+  { id: "analista", nombre: "Analista", ayuda: "Responder preguntas con SQL y tablas, y contarlo bien.", ids: ["sql-subconsultas-y-cte","pandas-agrupaciones-y-joins","calidad-de-datos","storytelling-con-datos","visualizacion-honesta","escribir-un-informe"] },
+  { id: "ingenieria-datos", nombre: "Ingeniería de datos", ayuda: "Que los datos lleguen limpios, con contrato y sin romperlos al repetir.", ids: ["calidad-de-datos","sql-modelado-y-normalizacion","oltp-vs-olap","modelado-dimensional","etl-vs-elt","contratos-de-datos","orquestacion-y-dag","apis-y-peticiones-http","idempotencia-y-reintentos"] },
+  { id: "ciencia-datos", nombre: "Ciencia de datos", ayuda: "De la pregunta a la conclusión, con validación honesta.", ids: ["probabilidad-condicional","missing-data","imputacion-de-datos","covarianza-y-correlacion","regresion-lineal","matriz-de-confusion","metricas-de-clasificacion","validacion-cruzada","fuga-de-datos","pipelines-de-ml"] },
+  { id: "ingenieria-ia", nombre: "Ingeniería de IA", ayuda: "Trabajar con modelos de lenguaje de forma comprobable.", ids: ["embeddings","tokenizacion","como-funciona-un-llm","prompting","ventanas-de-contexto","structured-output","rag-arquitectura","alucinaciones-y-limites"] }
+];
+var TITULOS = {
+  "como-estudiar":"Cómo estudiar esto","entorno-python":"Entorno de Python","tipos-y-estructuras-python":"Tipos y estructuras de Python","ficheros-y-encoding":"Ficheros y codificaciones","numpy-fundamentos":"NumPy: fundamentos","pandas-fundamentos":"Pandas: fundamentos","notacion-matematica":"Notación matemática","probabilidad-axiomas":"Axiomas de probabilidad","medidas-de-centralidad":"Medidas de centralidad","medidas-de-dispersion":"Medidas de dispersión","sql-select-y-filtros":"SQL: consultas y filtros","sql-joins":"SQL: uniones","sql-agregaciones-y-group-by":"SQL: agregaciones y GROUP BY","train-val-test":"Conjuntos de entrenamiento, validación y prueba",
+  "sql-subconsultas-y-cte":"SQL: subconsultas y CTE","pandas-agrupaciones-y-joins":"Pandas: agrupaciones y uniones","calidad-de-datos":"Calidad de datos","storytelling-con-datos":"Contar historias con datos","visualizacion-honesta":"Visualización honesta","escribir-un-informe":"Escribir un informe técnico",
+  "sql-modelado-y-normalizacion":"SQL: modelado y normalización","oltp-vs-olap":"OLTP frente a OLAP","modelado-dimensional":"Modelado dimensional","etl-vs-elt":"ETL frente a ELT","contratos-de-datos":"Contratos de datos","orquestacion-y-dag":"Orquestación y DAG","apis-y-peticiones-http":"APIs y peticiones HTTP","idempotencia-y-reintentos":"Idempotencia y reintentos",
+  "probabilidad-condicional":"Probabilidad condicional","missing-data":"Datos ausentes","imputacion-de-datos":"Imputación de datos","covarianza-y-correlacion":"Covarianza y correlación","regresion-lineal":"Regresión lineal","matriz-de-confusion":"Matriz de confusión","metricas-de-clasificacion":"Métricas de clasificación","validacion-cruzada":"Validación cruzada","fuga-de-datos":"Fuga de datos (data leakage)","pipelines-de-ml":"Flujos de aprendizaje automático (pipelines de machine learning)",
+  "embeddings":"Vectores semánticos (embeddings)","tokenizacion":"Tokenización","como-funciona-un-llm":"Cómo funciona un LLM","prompting":"Ingeniería de prompts","ventanas-de-contexto":"Ventana de contexto","structured-output":"Salida estructurada","rag-arquitectura":"RAG: arquitectura","alucinaciones-y-limites":"Alucinaciones y límites"
+};
+/* Preguntas reales, la primera de cada ficha citada en el informe de la maqueta. */
+var PREGUNTAS = [
+  { id: "medidas-de-centralidad", titulo: "Medidas de centralidad",
+    pregunta: "Siete personas ganan 1.800, 1.900, 2.000, 2.100, 2.200, 2.400 y 9.000 \u20AC. \u00BFQu\u00E9 afirmaci\u00F3n es correcta?",
+    opciones: ["La media (3.057 \u20AC) describe mejor al grupo porque usa todos los datos", "La mediana (2.100 \u20AC) describe mejor al grupo porque no la arrastra el valor extremo", "La moda (2.100 \u20AC) es la mejor medida porque es el valor m\u00E1s repetido"],
+    correcta: 1,
+    explicacion: "Con un valor extremo, la media se desplaza por encima de 6 de las 7 personas. La mediana es robusta porque solo depende del orden. La moda no existe aqu\u00ED: los siete valores son distintos." },
+  { id: "sql-select-y-filtros", titulo: "SQL: consultas y filtros",
+    pregunta: "Una tabla tiene 10 filas y la columna importe es nula en 3 de ellas. \u00BFQu\u00E9 devuelve SELECT count(importe), avg(importe) FROM t?",
+    opciones: ["10 y la media de los 10 valores contando los nulos como cero", "7 y la media de los 7 valores no nulos", "10 y la media de los 7 valores no nulos"],
+    correcta: 1,
+    explicacion: "count(columna) ignora los nulos y cuenta 7, mientras que count(*) contar\u00EDa las 10 filas. avg tambi\u00E9n ignora los nulos, as\u00ED que divide la suma entre 7." },
+  { id: "probabilidad-axiomas", titulo: "Axiomas de probabilidad",
+    pregunta: "En un grupo, el 60 % juega al f\u00FAtbol, el 30 % juega al baloncesto y el 10 % juega a los dos. \u00BFQu\u00E9 porcentaje juega al menos a uno?",
+    opciones: ["90 %", "80 %", "70 %"],
+    correcta: 1,
+    explicacion: "Por la regla de la suma, 0,60 + 0,30 - 0,10 = 0,80. Sumar sin restar la intersecci\u00F3n cuenta dos veces a quien practica ambos deportes y da 90 %, que es incorrecto." }
+];
+var INTERVALOS = [1, 3, 7, 14];
+
+function estadoDemo() {
+  var hechos = [];
+  var tronco = SECUENCIAS[0].ids;
+  tronco.slice(0, 13).forEach(function (id) { hechos.push(id); });
+  ["sql-subconsultas-y-cte","calidad-de-datos","sql-modelado-y-normalizacion","probabilidad-condicional","covarianza-y-correlacion","regresion-lineal"].forEach(function (id) { hechos.push(id); });
+  var dominados = ["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros","probabilidad-condicional"];
+  var progreso = {};
+  hechos.forEach(function (id, i) { progreso[id] = { visto: true, dominado: dominados.indexOf(id) >= 0, ts: 1765000000000 + i * 86400000 }; });
+  return {
+    demo: true,
+    progreso: progreso,
+    repaso: {
+      "medidas-de-centralidad": { reps: 2, aciertos: 2, fallos: 0 },
+      "sql-select-y-filtros": { reps: 1, aciertos: 1, fallos: 0 },
+      "probabilidad-axiomas": { reps: 0, aciertos: 0, fallos: 0 }
+    },
+    actividad: { etiquetas: ["Semana 1","Semana 2","Semana 3","Semana 4","Semana 5","Semana 6","Semana 7","Semana 8"], valores: [1,2,2,3,2,4,3,2] }
+  };
+}
+function estadoVacio() {
+  return { demo: false, progreso: {}, repaso: {}, actividad: { etiquetas: ["Semana 1","Semana 2","Semana 3","Semana 4","Semana 5","Semana 6","Semana 7","Semana 8"], valores: [0,0,0,0,0,0,0,0] } };
+}
+function esObjeto(v) { return v && typeof v === "object" && !Array.isArray(v); }
+function validarEstado(datos) {
+  if (!esObjeto(datos)) return null;
+  if (datos.aplicacion !== undefined && datos.aplicacion !== "data-school") return null;
+  var progreso = esObjeto(datos.progreso) ? datos.progreso : null;
+  if (!progreso) return null;
+  var limpio = {};
+  Object.keys(progreso).forEach(function (id) {
+    var r = progreso[id];
+    if (esObjeto(r) && (r.visto === true || r.dominado === true)) {
+      limpio[id] = { visto: true, dominado: r.dominado === true, ts: typeof r.ts === "number" ? r.ts : 0 };
+    }
+  });
+  var repaso = {};
+  if (esObjeto(datos.repaso)) {
+    Object.keys(datos.repaso).forEach(function (id) {
+      var r = datos.repaso[id];
+      if (esObjeto(r)) repaso[id] = { reps: Number(r.reps) || 0, aciertos: Number(r.aciertos) || 0, fallos: Number(r.fallos) || 0 };
+    });
+  }
+  var act = estadoVacio().actividad;
+  if (esObjeto(datos.actividad) && Array.isArray(datos.actividad.valores) && datos.actividad.valores.length === 8 && datos.actividad.valores.every(function (n) { return typeof n === "number" && n >= 0; })) {
+    act = { etiquetas: act.etiquetas, valores: datos.actividad.valores.slice() };
+  }
+  return { demo: false, progreso: limpio, repaso: repaso, actividad: act };
+}
+function cargar() {
+  try {
+    var texto = localStorage.getItem(CLAVE);
+    if (!texto) return estadoDemo();
+    var datos = JSON.parse(texto);
+    var valido = validarEstado(datos);
+    if (!valido) return estadoDemo();
+    valido.demo = datos.demo === true;
+    return valido;
+  } catch (e) { return estadoDemo(); }
+}
+var estado = cargar();
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(estado)); return true; }
+  catch (e) { return false; }
+}
+function contarEn(ids) {
+  var n = 0;
+  ids.forEach(function (id) { var r = estado.progreso[id]; if (r && r.visto) n++; });
+  return n;
+}
+function $(s) { return document.querySelector(s); }
+
+var colaRepaso = [];
+var indiceRepaso = 0;
+var elegida = -1;
+var respondida = false;
+
+function pintarAvance() {
+  var lista = $("#lista-avance");
+  lista.innerHTML = "";
+  SECUENCIAS.forEach(function (sec, i) {
+    var total = sec.ids.length;
+    var hechas = contarEn(sec.ids);
+    var pct = total ? Math.round(hechas * 100 / total) : 0;
+    var li = document.createElement("li");
+    var cab = document.createElement("div");
+    cab.className = "avance-cabecera";
+    var nombre = document.createElement("span");
+    nombre.className = "avance-nombre";
+    nombre.textContent = sec.nombre;
+    var cuenta = document.createElement("span");
+    cuenta.className = "avance-cuenta";
+    cuenta.textContent = hechas + " de " + total + " conceptos";
+    cab.appendChild(nombre); cab.appendChild(cuenta);
+    var barra = document.createElement("div");
+    barra.className = "barra";
+    barra.setAttribute("role", "progressbar");
+    barra.setAttribute("aria-valuemin", "0");
+    barra.setAttribute("aria-valuemax", String(total));
+    barra.setAttribute("aria-valuenow", String(hechas));
+    barra.setAttribute("aria-valuetext", hechas + " de " + total + " conceptos");
+    barra.setAttribute("aria-label", sec.nombre);
+    var relleno = document.createElement("div");
+    relleno.className = "barra-relleno" + (i > 0 ? " barra-rellenosalida" : "");
+    relleno.style.width = pct + "%";
+    barra.appendChild(relleno);
+    var ayuda = document.createElement("p");
+    ayuda.className = "avance-ayuda";
+    ayuda.textContent = sec.ayuda;
+    li.appendChild(cab); li.appendChild(barra); li.appendChild(ayuda);
+    lista.appendChild(li);
+  });
+  var dominados = 0;
+  Object.keys(estado.progreso).forEach(function (id) { if (estado.progreso[id].dominado) dominados++; });
+  $("#contador-dominados").textContent = String(dominados);
+}
+
+function pintarSiguiente() {
+  var tronco = SECUENCIAS[0];
+  var siguiente = null;
+  for (var i = 0; i < tronco.ids.length; i++) {
+    var r = estado.progreso[tronco.ids[i]];
+    if (!r || !r.visto) { siguiente = tronco.ids[i]; break; }
+  }
+  if (!siguiente) siguiente = tronco.ids[tronco.ids.length - 1];
+  var titulo = TITULOS[siguiente] || siguiente;
+  $("#siguiente-titulo").textContent = titulo;
+  $("#siguiente-enlace").textContent = "Ir a " + titulo;
+  $("#siguiente-enlace").setAttribute("href", "#/c/" + siguiente);
+}
+
+function pintarActividad() {
+  var valores = estado.actividad.valores;
+  var etiquetas = estado.actividad.etiquetas;
+  var maximo = Math.max.apply(null, valores.concat([1]));
+  var ancho = 640, alto = 240, margenIzq = 36, margenInf = 34, margenSup = 26;
+  var altoPlot = alto - margenInf - margenSup;
+  var anchoPlot = ancho - margenIzq - 16;
+  var paso = anchoPlot / valores.length;
+  var partes = [];
+  partes.push('<svg class="figura-actividad" viewBox="0 0 ' + ancho + ' ' + alto + '" role="img" aria-label="Gr\u00E1fico de barras: conceptos completados por semana, datos de ejemplo. Valores: ' + valores.map(function (v, i) { return etiquetas[i] + " " + v; }).join(", ") + '">');
+  for (var g = 0; g <= maximo; g++) {
+    var y = margenSup + altoPlot - (g / maximo) * altoPlot;
+    partes.push('<line x1="' + margenIzq + '" y1="' + y + '" x2="' + (margenIzq + anchoPlot) + '" y2="' + y + '" stroke="var(--fig-rejilla)" stroke-width="1"/>');
+    partes.push('<text x="' + (margenIzq - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="12" fill="var(--fig-texto)">' + g + '</text>');
+  }
+  valores.forEach(function (v, i) {
+    var h = maximo ? (v / maximo) * altoPlot : 0;
+    var x = margenIzq + i * paso + paso * 0.18;
+    var w = paso * 0.64;
+    var y = margenSup + altoPlot - h;
+    partes.push('<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="var(--acento)" rx="2"/>');
+    partes.push('<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="12" fill="var(--fig-texto)">' + v + '</text>');
+    partes.push('<text x="' + (x + w / 2).toFixed(1) + '" y="' + (alto - 12) + '" text-anchor="middle" font-size="12" fill="var(--fig-texto)">S' + (i + 1) + '</text>');
+    partes.push('<title>' + etiquetas[i] + ": " + v + " conceptos</title>");
+  });
+  partes.push('<text x="' + (margenIzq + anchoPlot) + '" y="14" text-anchor="end" font-size="12" fill="var(--fig-texto)">Conceptos por semana</text>');
+  partes.push("</svg>");
+  $("#zona-actividad").innerHTML = partes.join("");
+  var cuerpo = $("#tabla-actividad-cuerpo");
+  cuerpo.innerHTML = "";
+  valores.forEach(function (v, i) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("th"); th.scope = "row"; th.textContent = etiquetas[i];
+    var td = document.createElement("td"); td.textContent = String(v);
+    tr.appendChild(th); tr.appendChild(td); cuerpo.appendChild(tr);
+  });
+}
+
+function intervalTexto(reps) {
+  var idx = Math.min(reps - 1, INTERVALOS.length - 1);
+  if (idx < 0) idx = 0;
+  return INTERVALOS[idx];
+}
+function pintarRepaso() {
+  var zona = $("#repaso-zona");
+  var progresoEl = $("#repaso-progreso");
+  if (!colaRepaso.length) {
+    colaRepaso = PREGUNTAS.slice();
+    indiceRepaso = 0;
+  }
+  if (indiceRepaso >= colaRepaso.length) {
+    progresoEl.textContent = "Sesión terminada. Nada más para hoy.";
+    zona.innerHTML = "";
+    var fin = document.createElement("p");
+    fin.textContent = "Has repasado las 3 preguntas de hoy. Las que has acertado volverán en 1, 3, 7 o 14 días; las que has fallado han vuelto en esta misma sesión. Puedes seguir con el siguiente paso recomendado.";
+    zona.appendChild(fin);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "boton";
+    btn.textContent = "Repasar otra vez en esta demostración";
+    btn.addEventListener("click", function () { colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false; pintarRepaso(); });
+    zona.appendChild(btn);
+    return;
+  }
+  var p = colaRepaso[indiceRepaso];
+  var registro = estado.repaso[p.id] || { reps: 0, aciertos: 0, fallos: 0 };
+  progresoEl.textContent = "Pregunta " + (indiceRepaso + 1) + " de " + colaRepaso.length + " hoy. " + p.titulo + ", aciertos seguidos: " + registro.reps + ".";
+  zona.innerHTML = "";
+  var titulo = document.createElement("h3");
+  titulo.textContent = p.titulo;
+  var pregunta = document.createElement("p");
+  pregunta.innerHTML = p.pregunta.replace(/SELECT [^?]*/, function (m) { return "<code>" + m + "</code>"; });
+  zona.appendChild(titulo); zona.appendChild(pregunta);
+  var grupo = document.createElement("div");
+  grupo.className = "opciones-repaso";
+  grupo.setAttribute("role", "radiogroup");
+  grupo.setAttribute("aria-label", "Respuestas posibles");
+  p.opciones.forEach(function (texto, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "opcion-repaso";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", elegida === i ? "true" : "false");
+    b.textContent = texto;
+    b.addEventListener("click", function () {
+      if (respondida) return;
+      elegida = i;
+      pintarOpciones(grupo, p);
+    });
+    grupo.appendChild(b);
+  });
+  zona.appendChild(grupo);
+  var acciones = document.createElement("div");
+  acciones.className = "fila-acciones";
+  var comprobar = document.createElement("button");
+  comprobar.type = "button"; comprobar.className = "boton boton-primario";
+  comprobar.textContent = "Comprobar respuesta";
+  comprobar.addEventListener("click", function () { responder(p, grupo, acciones); });
+  acciones.appendChild(comprobar);
+  zona.appendChild(acciones);
+  var retro = document.createElement("div");
+  retro.id = "repaso-retro";
+  zona.appendChild(retro);
+}
+function pintarOpciones(grupo, p) {
+  var botones = grupo.querySelectorAll(".opcion-repaso");
+  botones.forEach(function (b, i) { b.setAttribute("aria-checked", elegida === i ? "true" : "false"); });
+}
+function responder(p, grupo, acciones) {
+  if (respondida) return;
+  if (elegida < 0) {
+    avisoCopia("Primero elige una respuesta.", true);
+    return;
+  }
+  respondida = true;
+  var acierto = elegida === p.correcta;
+  var registro = estado.repaso[p.id] || { reps: 0, aciertos: 0, fallos: 0 };
+  var intervalo = null;
+  if (acierto) {
+    registro.reps += 1; registro.aciertos += 1;
+    intervalo = intervalTexto(registro.reps);
+  } else {
+    registro.reps = 0; registro.fallos += 1;
+    colaRepaso.push(p);
+  }
+  estado.repaso[p.id] = registro;
+  guardar();
+  var retro = $("#repaso-retro");
+  retro.className = "retro";
+  var veredicto = document.createElement("p");
+  var fuerte = document.createElement("strong");
+  fuerte.textContent = acierto ? "Correcto. " : "No es correcto. ";
+  veredicto.appendChild(fuerte);
+  veredicto.appendChild(document.createTextNode(p.explicacion));
+  retro.appendChild(veredicto);
+  var linea = document.createElement("p");
+  var span = document.createElement("span");
+  span.className = "intervalo";
+  span.textContent = acierto ? ("Esta pregunta volverá en " + intervalo + (intervalo === 1 ? " día" : " días") + ".") : "Esta pregunta ha vuelto a la cola de hoy y reaparecerá al final de la sesión.";
+  linea.appendChild(span);
+  retro.appendChild(linea);
+  acciones.innerHTML = "";
+  var siguiente = document.createElement("button");
+  siguiente.type = "button"; siguiente.className = "boton boton-primario";
+  siguiente.textContent = "Siguiente pregunta";
+  siguiente.addEventListener("click", function () { indiceRepaso++; elegida = -1; respondida = false; pintarRepaso(); });
+  acciones.appendChild(siguiente);
+  siguiente.focus();
+}
+
+function avisoCopia(texto, esError) {
+  var ok = $("#mensaje-copia");
+  var err = $("#mensaje-error");
+  if (esError) {
+    err.textContent = texto; err.hidden = false; ok.hidden = true;
+  } else {
+    ok.textContent = texto; ok.hidden = false; err.hidden = true;
+  }
+}
+function pintarTodo() {
+  var cont = $("#contenedor-principal");
+  cont.classList.toggle("es-ejemplo", estado.demo === true);
+  $("#interruptor-demo").setAttribute("aria-checked", estado.demo === true ? "true" : "false");
+  var hayDatos = Object.keys(estado.progreso).length > 0;
+  var mostrarVacio = !estado.demo && !hayDatos;
+  $("#bloque-vacio").hidden = !mostrarVacio;
+  $("#bloque-contenido").hidden = mostrarVacio;
+  if (!mostrarVacio) {
+    pintarAvance();
+    pintarSiguiente();
+    pintarActividad();
+    if (!colaRepaso.length) { colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false; }
+    pintarRepaso();
+  }
+  var estadoEl = $("#mensaje-estado");
+  if (estado.demo) {
+    estadoEl.textContent = "Estás viendo datos de ejemplo. No son tu avance real. Apaga el interruptor para ver la primera visita.";
+    estadoEl.hidden = false;
+  } else if (hayDatos) {
+    estadoEl.textContent = "Este es tu progreso guardado en este navegador.";
+    estadoEl.hidden = false;
+  } else {
+    estadoEl.hidden = true;
+  }
+}
+
+function descargarProgreso() {
+  var copia = {
+    aplicacion: "data-school",
+    pantalla: "05-progreso (maqueta)",
+    version: 1,
+    exportado: new Date().toISOString(),
+    progreso: estado.progreso,
+    repaso: estado.repaso,
+    actividad: estado.actividad
+  };
+  var texto = JSON.stringify(copia, null, 2);
+  var blob = new Blob([texto], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "data-school-progreso.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  return copia;
+}
+
+$("#interruptor-demo").addEventListener("click", function () {
+  if (estado.demo) {
+    estado = estadoVacio();
+  } else {
+    estado = estadoDemo();
+    colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
+  }
+  guardar();
+  pintarTodo();
+});
+$("#boton-exportar").addEventListener("click", function () {
+  var copia = descargarProgreso();
+  var n = Object.keys(copia.progreso).length;
+  avisoCopia("Copia descargada: data-school-progreso.json con " + n + " conceptos guardados. Guárdala: es la única forma de recuperar tu avance en otro navegador o tras borrar los datos.", false);
+});
+$("#fichero-importar").addEventListener("change", function (evento) {
+  var fichero = evento.target.files && evento.target.files[0];
+  evento.target.value = "";
+  if (!fichero) return;
+  var lector = new FileReader();
+  lector.onload = function () {
+    var datos;
+    try { datos = JSON.parse(String(lector.result || "")); }
+    catch (e) {
+      avisoCopia("Este fichero no es una copia de progreso válida: no se puede leer como JSON. Elige el fichero data-school-progreso.json que descarga el botón Exportar progreso. No se ha tocado nada.", true);
+      return;
+    }
+    var valido = validarEstado(datos);
+    if (!valido || datos.aplicacion !== "data-school" || datos.version !== 1) {
+      avisoCopia("Este fichero no es una copia de progreso de Data School: falta la marca de la aplicación, la versión o el bloque de progreso. Elige el fichero data-school-progreso.json que descarga el botón Exportar progreso. No se ha tocado nada.", true);
+      return;
+    }
+    estado = valido;
+    colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
+    guardar();
+    pintarTodo();
+    var n = Object.keys(estado.progreso).length;
+    avisoCopia("Progreso importado: " + n + " conceptos restaurados en este navegador. Esto es lo que había en el fichero, tal cual.", false);
+  };
+  lector.onerror = function () {
+    avisoCopia("No se ha podido leer el fichero elegido. Vuelve a intentarlo con la copia JSON de Exportar progreso. No se ha tocado nada.", true);
+  };
+  lector.readAsText(fichero);
+});
+$("#boton-borrar").addEventListener("click", function () {
+  $("#zona-confirmar-borrado").hidden = false;
+  $("#boton-confirmar-borrado").focus();
+});
+$("#boton-cancelar-borrado").addEventListener("click", function () {
+  $("#zona-confirmar-borrado").hidden = true;
+  $("#boton-borrar").focus();
+});
+$("#boton-confirmar-borrado").addEventListener("click", function () {
+  try { localStorage.removeItem(CLAVE); } catch (e) {}
+  estado = estadoVacio();
+  colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
+  $("#zona-confirmar-borrado").hidden = true;
+  pintarTodo();
+  avisoCopia("Datos borrados de este navegador. La pantalla vuelve al estado de primera visita. Si tienes una copia descargada, impórtala para recuperarlo todo.", false);
+});
+
+/* Tema claro y oscuro */
+function sincronizarBotonTema() {
+  var oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
+  $("#boton-tema").setAttribute("aria-pressed", oscuro ? "true" : "false");
+  $("#texto-tema").textContent = oscuro ? "Tema claro" : "Tema oscuro";
+}
+(function initTema() {
+  var guardado = null;
+  try { guardado = localStorage.getItem(CLAVE_TEMA); } catch (e) {}
+  if (guardado === "oscuro" || guardado === "claro") document.documentElement.setAttribute("data-tema", guardado);
+  sincronizarBotonTema();
+})();
+$("#boton-tema").addEventListener("click", function () {
+  var oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
+  var nuevo = oscuro ? "claro" : "oscuro";
+  document.documentElement.setAttribute("data-tema", nuevo);
+  try { localStorage.setItem(CLAVE_TEMA, nuevo); } catch (e) {}
+  sincronizarBotonTema();
+});
+$("#boton-buscar").addEventListener("click", function () {
+  avisoCopia("La búsqueda de Data School se maqueta en su propia pantalla. Este botón está en la cabecera, como en el resto de pantallas.", false);
+});
+
+pintarTodo();
+</script>
+</body>
+</html>
+

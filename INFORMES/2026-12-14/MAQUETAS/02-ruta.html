@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas, Data School</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font-family: var(--sans); font-size: var(--t-base); line-height: 1.55;
+  }
+  a { color: var(--acento-tinta); }
+  a:hover { color: var(--acento); }
+  :focus-visible { outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm); }
+  #principal:focus { outline: none; }
+  .saltar {
+    position: absolute; left: var(--e-3); top: -60px; z-index: 50;
+    background: var(--fondo-panel); color: var(--texto);
+    padding: var(--e-2) var(--e-4); border: 2px solid var(--borde-control); border-radius: var(--radio-md);
+  }
+  .saltar:focus-visible { top: var(--e-2); }
+  .visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera: una linea, como maximo 64 px */
+  .cabecera {
+    position: sticky; top: 0; z-index: 40; background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+  }
+  .cabecera-fila {
+    max-width: 1120px; margin: 0 auto; padding: 0 var(--e-4);
+    height: 60px; display: flex; align-items: center; gap: var(--e-5);
+  }
+  .marca {
+    font-family: var(--serif); font-size: var(--t-lg); font-weight: 700;
+    color: var(--texto); text-decoration: none; white-space: nowrap;
+  }
+  .nav-principal { display: flex; gap: var(--e-2); margin-right: auto; }
+  .nav-principal a {
+    color: var(--texto); text-decoration: none; font-size: var(--t-base);
+    padding: var(--e-2) var(--e-3); border-radius: var(--radio-md); min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+  .nav-principal a:hover { background: var(--fondo-suave); }
+  .nav-principal a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--acento); font-weight: 700; }
+  .acciones { display: flex; gap: var(--e-2); align-items: center; margin-left: auto; }
+  .boton-icono {
+    width: 44px; height: 44px; border-radius: var(--radio-md); cursor: pointer;
+    border: 1px solid var(--borde-control); background: var(--fondo-panel); color: var(--texto);
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    font-family: var(--sans); font-size: var(--t-xs);
+  }
+  .boton-icono:hover { background: var(--fondo-suave); }
+  .boton-icono svg { width: 20px; height: 20px; }
+
+  main { display: block; }
+  .contenedor { max-width: 1120px; margin: 0 auto; padding: var(--e-6) var(--e-4) var(--e-7); }
+  h1 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15; margin: 0 0 var(--e-3); max-width: 22ch; }
+  h2 { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.25; margin: 0 0 var(--e-2); }
+  h3 { font-size: var(--t-base); margin: 0 0 var(--e-1); }
+  p { margin: 0 0 var(--e-4); max-width: 72ch; }
+  .bajada { font-size: var(--t-lg); color: var(--texto-suave); max-width: 62ch; margin-bottom: var(--e-3); }
+  .nota-forma { max-width: 72ch; color: var(--texto-suave); margin-bottom: var(--e-5); }
+
+  .panel {
+    background: var(--fondo-panel); border: 1px solid var(--borde);
+    border-radius: var(--radio-md); box-shadow: var(--sombra-sm);
+    padding: var(--e-5); margin-bottom: var(--e-5);
+  }
+  .panel h2 { margin-bottom: var(--e-2); }
+
+  /* Esquema escritorio (SVG) y movil (plegables) */
+  .esquema-escritorio { display: block; width: 100%; height: auto; }
+  .esquema-escritorio text { font-family: var(--sans); }
+  .esquema-movil { display: none; }
+  .esquema-movil details {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); margin-bottom: var(--e-3);
+  }
+  .esquema-movil summary {
+    min-height: 44px; display: flex; align-items: center; gap: var(--e-3);
+    padding: var(--e-3) var(--e-4); cursor: pointer; font-weight: 700;
+  }
+  .esquema-movil .cuerpo { padding: 0 var(--e-4) var(--e-4); }
+  .esquema-movil ul { margin: 0 0 var(--e-3); padding-left: var(--e-5); }
+  .tronco-movil {
+    border: 1px solid var(--borde-control); border-left: 6px solid var(--acento);
+    border-radius: var(--radio-md); background: var(--fondo-suave);
+    padding: var(--e-4); margin-bottom: var(--e-3);
+  }
+  /* Selector de salida */
+  .selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-3); margin: 0 0 var(--e-3); }
+  .selector button {
+    min-height: var(--toque); cursor: pointer; text-align: left;
+    font-family: var(--sans); font-size: var(--t-base); line-height: 1.3;
+    background: var(--fondo-panel); color: var(--texto);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-3) var(--e-4);
+  }
+  .selector button small { display: block; color: var(--texto-suave); font-size: var(--t-xs); margin-top: 2px; }
+  .selector button:hover { background: var(--fondo-suave); }
+  .selector button[aria-pressed="true"] { border-width: 2px; padding: calc(var(--e-3) - 1px) calc(var(--e-4) - 1px); font-weight: 700; }
+  .sel-analista[aria-pressed="true"] { border-color: var(--azul); box-shadow: inset 0 0 0 1px var(--azul); }
+  .sel-de[aria-pressed="true"] { border-color: var(--ambar); box-shadow: inset 0 0 0 1px var(--ambar); }
+  .sel-ds[aria-pressed="true"] { border-color: var(--morado); box-shadow: inset 0 0 0 1px var(--morado); }
+  .sel-ia[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+  .punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: var(--e-2); }
+  .p-analista { background: var(--azul); } .p-de { background: var(--ambar); }
+  .p-ds { background: var(--morado); } .p-ia { background: var(--acento); }
+
+  /* Estado de ejemplo y avance */
+  .ejemplo { border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo-suave); padding: var(--e-4); margin-bottom: var(--e-5); }
+  .ejemplo-cabecera { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; justify-content: space-between; margin-bottom: var(--e-3); }
+  .ejemplo-cabecera p { margin: 0; font-weight: 700; }
+  .etiqueta-ejemplo {
+    display: inline-block; font-size: var(--t-xs); font-weight: 700;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    padding: 2px var(--e-3); background: var(--fondo-panel); color: var(--texto);
+  }
+  .interruptor { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+  .interruptor button {
+    min-height: var(--toque); cursor: pointer; font-family: var(--sans); font-size: var(--t-base);
+    background: var(--fondo-panel); color: var(--texto);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full); padding: var(--e-2) var(--e-4);
+  }
+  .interruptor button[aria-pressed="true"] { background: var(--acento-suave); color: var(--acento-tinta); font-weight: 700; border-width: 2px; }
+  .tramos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4); margin-bottom: var(--e-4); }
+  .tramo p { display: flex; justify-content: space-between; gap: var(--e-3); margin: 0 0 var(--e-1); font-size: var(--t-xs); font-weight: 700; }
+  .tramo p span:last-child { color: var(--texto-suave); font-weight: 400; }
+  .barra { height: 12px; border-radius: var(--radio-full); background: var(--fondo-panel); border: 1px solid var(--borde-control); overflow: hidden; }
+  .barra > div { height: 100%; background: var(--acento); width: 0; }
+  .siguiente { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
+  .siguiente p { margin: 0; }
+  .boton-continuar {
+    display: inline-flex; align-items: center; min-height: var(--toque);
+    background: var(--acento); color: var(--papel); text-decoration: none;
+    font-weight: 700; padding: var(--e-2) var(--e-5); border-radius: var(--radio-md);
+  }
+  .boton-continuar:hover { color: var(--papel); background: var(--acento-tinta); }
+
+  /* Fichas de salida y secuencias */
+  .salida-cabecera { border-left: 6px solid var(--regla); padding-left: var(--e-4); margin-bottom: var(--e-4); }
+  .salida-cabecera.c-analista { border-left-color: var(--azul); }
+  .salida-cabecera.c-de { border-left-color: var(--ambar); }
+  .salida-cabecera.c-ds { border-left-color: var(--morado); }
+  .salida-cabecera.c-ia { border-left-color: var(--acento); }
+  .rejilla-salida { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4); margin-bottom: var(--e-4); }
+  .dato { background: var(--fondo-suave); border-radius: var(--radio-md); padding: var(--e-4); }
+  .dato p { margin: 0; }
+  .dato ul { margin: 0; padding-left: var(--e-5); }
+  .no-es { border: 1px solid var(--borde-control); border-radius: var(--radio-md); padding: var(--e-4); margin-bottom: var(--e-5); background: var(--fondo-panel); }
+  .no-es p { margin: 0; }
+  ol.secuencia { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+  ol.secuencia li {
+    counter-increment: paso; position: relative;
+    padding: var(--e-3) var(--e-4) var(--e-3) 64px; margin-bottom: var(--e-2);
+    border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo-panel);
+  }
+  ol.secuencia li::before {
+    content: counter(paso); position: absolute; left: var(--e-3); top: var(--e-3);
+    width: 36px; height: 36px; border-radius: 50%; text-align: center; line-height: 36px;
+    font-weight: 700; border: 1px solid var(--borde-control); background: var(--fondo-suave); color: var(--texto);
+  }
+  ol.secuencia li.hecho::before { content: "✓"; background: var(--acento-suave); color: var(--acento-tinta); border-color: var(--acento); }
+  ol.secuencia li.siguiente-paso { border: 2px solid var(--borde-control); }
+  ol.secuencia .titulo-paso { font-weight: 700; color: var(--texto); text-decoration: none; }
+  ol.secuencia a.titulo-paso:hover { text-decoration: underline; color: var(--acento-tinta); }
+  ol.secuencia .porque { display: block; color: var(--texto-suave); margin-top: 2px; }
+  .nivel {
+    display: inline-block; font-size: var(--t-xs); font-weight: 700; margin-left: var(--e-2);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    padding: 1px var(--e-2); color: var(--texto); background: var(--fondo-panel); white-space: nowrap;
+  }
+  .entregable { border: 1px solid var(--borde-control); border-radius: var(--radio-md); padding: var(--e-4); margin-bottom: var(--e-5); background: var(--fondo-suave); }
+  .entregable p { margin: 0 0 var(--e-2); }
+  .entregable p:last-child { margin-bottom: 0; }
+
+  footer { border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: var(--t-xs); }
+  footer .pie { max-width: 1120px; margin: 0 auto; padding: var(--e-4); }
+  footer a { color: var(--acento-tinta); }
+
+  .barra-movil { display: none; }
+
+  @media (max-width: 900px) {
+    .selector { grid-template-columns: 1fr 1fr; }
+    .rejilla-salida, .tramos { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .cabecera-fila { gap: var(--e-3); }
+    .contenedor { padding-top: var(--e-5); padding-bottom: 96px; }
+    .esquema-escritorio { display: none; }
+    .esquema-movil { display: block; }
+    .selector { grid-template-columns: 1fr; }
+    .panel { padding: var(--e-4); }
+    .barra-movil {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--fondo-panel); border-top: 1px solid var(--borde-control);
+    }
+    .barra-movil a {
+      flex: 1; min-height: 56px; min-width: 44px; color: var(--texto); text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: var(--t-xs); padding: var(--e-1);
+    }
+    .barra-movil a svg { width: 20px; height: 20px; }
+    .barra-movil a[aria-current="page"] { color: var(--acento-tinta); font-weight: 700; box-shadow: inset 0 3px 0 var(--acento); }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera-fila">
+    <a class="marca" href="#/">Data School</a>
+    <nav class="nav-principal" aria-label="Principal">
+      <a href="#/temario">Temario</a>
+      <a href="#/proyectos">Proyectos</a>
+      <a href="#/rutas" aria-current="page">Rutas</a>
+      <a href="#/progreso">Progreso</a>
+    </nav>
+    <div class="acciones">
+      <button class="boton-icono" type="button" id="boton-buscar" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </button>
+      <button class="boton-icono" type="button" id="boton-tema" aria-label="Cambiar tema claro u oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <div class="contenedor">
+    <h1>Un tronco común y cuatro salidas</h1>
+    <p class="bajada">Todo el mundo empieza por el mismo tramo. Después eliges una salida profesional y sigues solo esa secuencia, en orden.</p>
+    <p class="nota-forma">La forma es deliberada: el tronco concentra lo que ninguna salida puede saltarse, y cada rama añade los conceptos que esa profesión necesita en ese orden. Si cambias de salida más tarde, el tronco ya hecho no se pierde.</p>
+
+    <section class="panel" aria-labelledby="titulo-esquema">
+      <h2 id="titulo-esquema">El mapa completo</h2>
+      <svg class="esquema-escritorio" id="esquema-svg" viewBox="0 0 1000 384" role="img" aria-label="Esquema: un tronco común de 14 conceptos se bifurca en cuatro salidas, analista de datos, ingeniería de datos, ciencia de datos e ingeniería de IA.">
+        <title>Tronco común y cuatro salidas</title>
+        <defs></defs>
+        <path id="camino-analista" d="M252 192 C 340 192, 360 44, 436 44" fill="none" stroke="var(--azul)" stroke-width="3"></path>
+        <path id="camino-de" d="M252 192 C 340 192, 360 140, 436 140" fill="none" stroke="var(--ambar)" stroke-width="3"></path>
+        <path id="camino-ds" d="M252 192 C 340 192, 360 236, 436 236" fill="none" stroke="var(--morado)" stroke-width="3"></path>
+        <path id="camino-ia" d="M252 192 C 340 192, 360 332, 436 332" fill="none" stroke="var(--acento)" stroke-width="3"></path>
+        <rect x="16" y="132" width="236" height="120" rx="8" fill="var(--fondo-suave)" stroke="var(--acento)" stroke-width="2"></rect>
+        <text x="36" y="170" font-size="21" font-weight="700" fill="var(--texto)">Tronco común</text>
+        <text x="36" y="198" font-size="15" fill="var(--texto-suave)">14 conceptos, para todas</text>
+        <text x="36" y="222" font-size="15" fill="var(--texto-suave)">las salidas, en orden.</text>
+        <text x="36" y="246" font-size="13" fill="var(--texto-suave)">Primero esto. Siempre.</text>
+        <g id="nodo-analista">
+          <rect x="436" y="12" width="548" height="64" rx="8" fill="var(--fondo-panel)" stroke="var(--azul)" stroke-width="2"></rect>
+          <text x="458" y="40" font-size="19" font-weight="700" fill="var(--texto)">Analista de datos</text>
+          <text x="458" y="64" font-size="14" fill="var(--texto-suave)">Responder preguntas de negocio con SQL e informes</text>
+        </g>
+        <g id="nodo-de">
+          <rect x="436" y="108" width="548" height="64" rx="8" fill="var(--fondo-panel)" stroke="var(--ambar)" stroke-width="2"></rect>
+          <text x="458" y="136" font-size="19" font-weight="700" fill="var(--texto)">Ingeniería de datos</text>
+          <text x="458" y="160" font-size="14" fill="var(--texto-suave)">Que los datos lleguen bien, a tiempo y sin duplicarse</text>
+        </g>
+        <g id="nodo-ds">
+          <rect x="436" y="204" width="548" height="64" rx="8" fill="var(--fondo-panel)" stroke="var(--morado)" stroke-width="2"></rect>
+          <text x="458" y="232" font-size="19" font-weight="700" fill="var(--texto)">Ciencia de datos</text>
+          <text x="458" y="256" font-size="14" fill="var(--texto-suave)">Modelos que predicen y resisten datos nuevos</text>
+        </g>
+        <g id="nodo-ia">
+          <rect x="436" y="300" width="548" height="64" rx="8" fill="var(--fondo-panel)" stroke="var(--acento)" stroke-width="2"></rect>
+          <text x="458" y="328" font-size="19" font-weight="700" fill="var(--texto)">Ingeniería de IA</text>
+          <text x="458" y="352" font-size="14" fill="var(--texto-suave)">Aplicaciones con modelos de lenguaje, evaluadas</text>
+        </g>
+      </svg>
+
+      <div class="esquema-movil" id="esquema-movil" aria-label="Esquema en vertical: tronco común y cuatro salidas plegables"></div>
+
+      <h3 id="titulo-selector">Elige tu salida</h3>
+      <p>La salida elegida queda en la dirección de esta página. Si recargas o vuelves con el botón atrás del navegador, sigues en la misma salida.</p>
+      <div class="selector" role="group" aria-labelledby="titulo-selector" id="selector-salidas">
+        <button type="button" class="sel-analista" data-salida="analista-de-datos" aria-pressed="true"><span class="punto p-analista" aria-hidden="true"></span>Analista de datos<small>6 conceptos tras el tronco</small></button>
+        <button type="button" class="sel-de" data-salida="ingenieria-de-datos" aria-pressed="false"><span class="punto p-de" aria-hidden="true"></span>Ingeniería de datos<small>9 conceptos tras el tronco</small></button>
+        <button type="button" class="sel-ds" data-salida="ciencia-de-datos" aria-pressed="false"><span class="punto p-ds" aria-hidden="true"></span>Ciencia de datos<small>10 conceptos tras el tronco</small></button>
+        <button type="button" class="sel-ia" data-salida="ingenieria-de-ia" aria-pressed="false"><span class="punto p-ia" aria-hidden="true"></span>Ingeniería de IA<small>8 conceptos tras el tronco</small></button>
+      </div>
+    </section>
+
+    <section class="ejemplo" aria-labelledby="titulo-ejemplo">
+      <div class="ejemplo-cabecera">
+        <p id="titulo-ejemplo">Ver como</p>
+        <span class="etiqueta-ejemplo">Datos de ejemplo</span>
+      </div>
+      <div class="interruptor" role="group" aria-labelledby="titulo-ejemplo">
+        <button type="button" id="ver-nuevo" aria-pressed="true">Visitante nuevo</button>
+        <button type="button" id="ver-progreso" aria-pressed="false">Con progreso</button>
+      </div>
+      <p>Esto es una demostración con un avance ficticio. En el portal real, tu avance saldrá de tus propios conceptos completados.</p>
+      <div class="tramos">
+        <div class="tramo">
+          <p><span>Tronco común</span><span id="texto-tronco">0 de 14 conceptos</span></p>
+          <div class="barra" role="progressbar" aria-label="Avance del tronco común" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="barra-tronco"><div id="relleno-tronco"></div></div>
+        </div>
+        <div class="tramo">
+          <p><span id="nombre-tramo-salida">Salida de analista de datos</span><span id="texto-salida">0 de 6 conceptos</span></p>
+          <div class="barra" role="progressbar" aria-label="Avance de la salida elegida" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="barra-salida"><div id="relleno-salida"></div></div>
+        </div>
+      </div>
+      <div class="siguiente">
+        <a class="boton-continuar" id="boton-continuar" href="#/c/como-estudiar">Continuar: Cómo estudiar esto</a>
+        <p id="texto-siguiente">Empiezas por el primer concepto del tronco.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-tronco">
+      <h2 id="titulo-tronco">Tramo 1, el tronco común</h2>
+      <p>Catorce conceptos en orden. Ninguna salida empieza sin esto, porque todo lo demás se apoya en estas fichas. Todos son de nivel básico en el temario, y cada uno declara como prerrequisito solo conceptos anteriores de esta misma lista.</p>
+      <ol class="secuencia" id="secuencia-tronco"></ol>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-salida" id="panel-salida">
+      <div class="salida-cabecera c-analista" id="cabecera-salida">
+        <h2 id="titulo-salida">Analista de datos</h2>
+        <p id="frase-salida" style="margin:0">Responder preguntas de negocio con SQL, tablas limpias e informes que se leen en cinco minutos.</p>
+      </div>
+      <div class="rejilla-salida">
+        <div class="dato">
+          <h3>Para quién es</h3>
+          <p id="para-quien"></p>
+        </div>
+        <div class="dato">
+          <h3>Conceptos clave de la salida</h3>
+          <ul id="conceptos-clave"></ul>
+        </div>
+      </div>
+      <div class="entregable">
+        <h3>Al terminar, sabrás hacer esto</h3>
+        <p id="sabras-hacer"></p>
+        <p><strong>Proyecto guiado de cierre:</strong> <a id="enlace-proyecto" href="#/proyectos/P66"></a></p>
+        <p id="descripcion-proyecto"></p>
+        <p>Proyectos asociados a esta salida en la <a id="enlace-asociados" href="#/proyectos">ruta de proyectos</a>.</p>
+      </div>
+      <div class="no-es">
+        <h3>Para quién no es</h3>
+        <p id="para-quien-no"></p>
+      </div>
+      <h3>Tramo 2, secuencia de la salida</h3>
+      <p>En este orden, después del tronco. El nivel es el de cada ficha en el temario.</p>
+      <ol class="secuencia" id="secuencia-salida"></ol>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="pie">Data School es un proyecto personal de David Pérez Velasco, con datos sintéticos CC0 o reales con licencia indicada. <a href="#/como-se-verifica">Cómo se verifica</a></div>
+</footer>
+
+<nav class="barra-movil" aria-label="Principal en móvil">
+  <a href="#/temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span>Temario</span></a>
+  <a href="#/proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M8 4v5"></path></svg><span>Proyectos</span></a>
+  <a href="#/rutas" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="5" r="2.5"></circle><path d="M6 16V9a3 3 0 0 1 3-3h6.5"></path></svg><span>Rutas</span></a>
+  <a href="#/progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg><span>Progreso</span></a>
+</nav>
+<script>
+"use strict";
+const TRONCO = [
+  ["como-estudiar","Cómo estudiar esto","básico","Primero el método: recuperar de memoria y repasos espaciados antes de tocar herramientas."],
+  ["entorno-python","Entorno de Python","básico","El intérprete y las versiones fijadas por proyecto: sin esto, un análisis no se puede repetir."],
+  ["tipos-y-estructuras-python","Tipos y estructuras de Python","básico","Listas, tuplas, diccionarios y conjuntos bien elegidos desde el primer día."],
+  ["ficheros-y-encoding","Ficheros y codificaciones","básico","Separadores y codificaciones: el mismo dato cambia de significado si se lee mal."],
+  ["numpy-fundamentos","NumPy: fundamentos","básico","Arrays de un tipo fijo para operar sobre muchos números sin recorrerlos uno a uno."],
+  ["pandas-fundamentos","Pandas: fundamentos","básico","El DataFrame como tabla de trabajo diaria para cargar, mirar y resumir datos."],
+  ["notacion-matematica","Notación matemática","básico","Leer cada símbolo como una frase abreviada. Es prerrequisito declarado de las dos fichas siguientes de estadística."],
+  ["probabilidad-axiomas","Axiomas de probabilidad","básico","Espacio muestral, sucesos y reglas de suma: el vocabulario de todo lo probabilístico que viene después."],
+  ["medidas-de-centralidad","Medidas de centralidad","básico","Media, mediana y moda: cada una resume un conjunto y cada una miente de una forma distinta."],
+  ["medidas-de-dispersion","Medidas de dispersión","básico","Cuánto se alejan los datos del centro. Sin dispersión, una media no describe nada."],
+  ["sql-select-y-filtros","SQL: consultas y filtros","básico","SELECT, WHERE y ORDER BY con la lógica de NULL. La primera ola del portal ejecuta SQL en el navegador."],
+  ["sql-joins","SQL: uniones","básico","Unir tablas sin duplicar filas: el error clásico de unir antes de agregar."],
+  ["sql-agregaciones-y-group-by","SQL: agregaciones y GROUP BY","básico","Resumir por grupos, una fila por clave: el gesto central del análisis con SQL."],
+  ["train-val-test","Conjuntos de entrenamiento, validación y prueba","básico","Tres papeles distintos: entrenar, decidir y medir una sola vez, antes de modelar nada."]
+];
+const SALIDAS = {
+  "analista-de-datos": {
+    nombre: "Analista de datos", clase: "c-analista", camino: "camino-analista", nodo: "nodo-analista", hechosEjemplo: 3,
+    frase: "Responder preguntas de negocio con SQL, tablas limpias e informes que se leen en cinco minutos.",
+    paraQuien: "Para quien quiere responder preguntas concretas de un negocio con datos que ya existen, como ventas, clientes o producto. Empieza por SQL y termina escribiendo el informe.",
+    sabrasHacer: "Consultar y unir tablas en SQL, agregar sin duplicar filas, medir la calidad de lo que consultas y entregar un informe breve con la conclusión primero, el método reproducible y los límites declarados.",
+    proyectoCodigo: "P66", proyectoTitulo: "La factura de la luz: dónde se va el dinero",
+    proyectoDesc: "Convertir 60 días de precios horarios en una decisión de hogar: cuánto cuesta el consumo, qué horas son caras y cuánto se ahorra desplazando el consumo. Proyecto guiado de nivel intermedio sobre el dataset de precios horarios de la luz.",
+    clave: ["SQL: subconsultas y CTE","Pandas: agrupaciones y uniones","Calidad de datos","Contar historias con datos","Visualización honesta","Escribir un informe técnico"],
+    noEs: "No es la salida para construir modelos predictivos, porque eso es ciencia de datos, ni para diseñar tuberías de datos, porque eso es ingeniería de datos. Tampoco sirve si lo que buscas es crear aplicaciones con modelos de lenguaje.",
+    pasos: [
+      ["sql-subconsultas-y-cte","SQL: subconsultas y CTE","intermedio","Consultas dentro de consultas y el WITH que les pone nombre, para leer un análisis largo de arriba abajo."],
+      ["pandas-agrupaciones-y-joins","Pandas: agrupaciones y uniones","intermedio","El mismo gesto de agrupar y unir, ahora en Pandas, sabiendo cuándo una clave duplicada infla los totales."],
+      ["calidad-de-datos","Calidad de datos","intermedio","Medir nulos, duplicados y rangos imposibles antes de creerse ningún resultado."],
+      ["storytelling-con-datos","Contar historias con datos","intermedio","El mensaje en la primera línea y el contexto para comparar. Su ficha declara como prerrequisito una ficha de métricas que está en el temario pero fuera de esta selección."],
+      ["visualizacion-honesta","Visualización honesta","intermedio","Gráficos que no engañan con ejes truncados ni agregaciones que invierten la conclusión. Va tras contar la historia, como pide su ficha."],
+      ["escribir-un-informe","Escribir un informe técnico","intermedio","Cerrar el ciclo: conclusión primero, método reproducible, resultados con su incertidumbre y qué hacer después."]
+    ]
+  },
+  "ingenieria-de-datos": {
+    nombre: "Ingeniería de datos", clase: "c-de", camino: "camino-de", nodo: "nodo-de", hechosEjemplo: 5,
+    frase: "Que los datos lleguen bien, a tiempo y sin duplicarse, con contrato y con rastro de qué se descartó.",
+    paraQuien: "Para quien quiere que los datos lleguen bien a quienes los analizan: construir tablas fiables, con esquema acordado y sin duplicados, y operarlas cuando algo falla.",
+    sabrasHacer: "Modelar tablas con clave y grano claros, decidir entre ETL y ELT, publicar contratos de datos comprobables con tests y orquestar cargas reintentables que no duplican filas al repetirse.",
+    proyectoCodigo: "P47", proyectoTitulo: "Orquestación de flujos: un DAG con reintentos y auditoría",
+    proyectoDesc: "Definir un DAG de tres tareas sobre eventos, ejecutarlo con reintentos y backoff, y dejar una auditoría que permita repetir la carga sin duplicar. Proyecto guiado avanzado sobre el dataset de eventos de la app.",
+    clave: ["Calidad de datos","SQL: modelado y normalización","OLTP frente a OLAP","Modelado dimensional","ETL frente a ELT","Contratos de datos","Orquestación y DAG","Idempotencia y reintentos"],
+    noEs: "No es una ruta de análisis ni de modelos: no aprenderás a contar historias con datos ni a entrenar predictores. Tampoco es una ruta de cuadros de mando, porque esos consumen lo que esta salida publica pero no se construyen aquí.",
+    pasos: [
+      ["calidad-de-datos","Calidad de datos","intermedio","Primero medir qué llega mal: nulos, duplicados, rangos imposibles y coherencia entre columnas."],
+      ["sql-modelado-y-normalizacion","SQL: modelado y normalización","intermedio","Qué entidades existen, con qué clave se identifican y en qué tabla vive cada hecho."],
+      ["oltp-vs-olap","OLTP frente a OLAP","básico","Separar la base que atiende a la aplicación de la que responde preguntas de negocio."],
+      ["modelado-dimensional","Modelado dimensional","intermedio","Hechos y dimensiones alrededor de un grano claro: el modelo que entienden las herramientas de consumo."],
+      ["etl-vs-elt","ETL frente a ELT","básico","Transformar antes o después de cargar: dónde vive la lógica de negocio en la misma tubería."],
+      ["contratos-de-datos","Contratos de datos","avanzado","Esquema, semántica y calidad acordados entre productor y consumidor, comprobados con un test en cada despliegue."],
+      ["orquestacion-y-dag","Orquestación y DAG","intermedio","Un grafo sin ciclos que dice qué tarea depende de cuál y qué hacer cuando una falla de madrugada."],
+      ["apis-y-peticiones-http","APIs y peticiones HTTP","intermedio","Leer fuentes por API paginando y reintentando sin abusar del servidor."],
+      ["idempotencia-y-reintentos","Idempotencia y reintentos","avanzado","Repetir una tarea sin duplicar ni corromper nada: el reintento como red de seguridad."]
+    ]
+  },
+  "ciencia-de-datos": {
+    nombre: "Ciencia de datos", clase: "c-ds", camino: "camino-ds", nodo: "nodo-ds", hechosEjemplo: 6,
+    frase: "Modelos que predicen y resisten datos nuevos, con la métrica elegida por lo que cuesta cada error.",
+    paraQuien: "Para quien quiere predecir y entender los errores: partir de datos en tabla, construir un primer modelo honesto y saber cuándo no se puede creer en su resultado.",
+    sabrasHacer: "Diagnosticar por qué faltan datos, ajustar una regresión y un clasificador, elegir la métrica según el coste de cada error, validar sin fuga de información y empaquetar todo en un pipeline reproducible.",
+    proyectoCodigo: "P37", proyectoTitulo: "scikit-learn: un proceso que no se autoengañe",
+    proyectoDesc: "Montar un pipeline con imputación, escalado y modelo, evaluarlo con validación cruzada y comprobar que no hay fuga entre entrenamiento y prueba. Proyecto guiado intermedio sobre el dataset de clientes.",
+    clave: ["Datos ausentes","Imputación de datos","Regresión lineal","Matriz de confusión","Métricas de clasificación","Validación cruzada","Fuga de datos","Pipelines de machine learning"],
+    noEs: "No enseña a construir tuberías de datos ni aplicaciones con modelos de lenguaje. Y exige la probabilidad del tronco: sin probabilidad condicional, las métricas de clasificación se quedan en recetas que no sabes defender.",
+    pasos: [
+      ["probabilidad-condicional","Probabilidad condicional","básico","La probabilidad de un suceso sabiendo que otro ha ocurrido: el vocabulario para hablar de datos ausentes y de errores."],
+      ["missing-data","Datos ausentes","intermedio","Por qué falta cada dato, y no solo cuántos faltan, decide si borrar filas sesga el resultado."],
+      ["imputacion-de-datos","Imputación de datos","intermedio","Rellenar los huecos cambiando lo menos posible la distribución y dejando marca de qué faltaba."],
+      ["covarianza-y-correlacion","Covarianza y correlación","básico","Cuánto tienden dos variables a moverse juntas, justo antes de ajustar una recta."],
+      ["regresion-lineal","Regresión lineal","básico","La recta que minimiza los errores al cuadrado, leída sin confundirla con causalidad."],
+      ["matriz-de-confusion","Matriz de confusión","básico","Las cuatro casillas de aciertos y errores de un clasificador binario, punto de partida de casi toda métrica."],
+      ["metricas-de-clasificacion","Métricas de clasificación","básico","Precisión, exhaustividad y F1: cuál elegir según lo que cueste cada tipo de error."],
+      ["validacion-cruzada","Validación cruzada","intermedio","Estimar y elegir en pliegues sin gastar el conjunto de prueba."],
+      ["fuga-de-datos","Fuga de datos (data leakage)","avanzado","Detectar la información que el modelo ve al entrenar y que no existirá el día que prediga."],
+      ["pipelines-de-ml","Flujos de aprendizaje automático (pipelines de machine learning)","intermedio","Imputación, escalado y modelo en un solo objeto, para que nada se ajuste con datos de prueba."]
+    ]
+  },
+  "ingenieria-de-ia": {
+    nombre: "Ingeniería de IA", clase: "c-ia", camino: "camino-ia", nodo: "nodo-ia", hechosEjemplo: 4,
+    frase: "Aplicaciones con modelos de lenguaje sobre tus documentos, con respuestas apoyadas en fuentes.",
+    paraQuien: "Para quien quiere construir aplicaciones con modelos de lenguaje sobre sus propios documentos, recuperando el contexto correcto y sabiendo qué respuestas no tienen apoyo suficiente.",
+    sabrasHacer: "Explicar qué hace un LLM por dentro, trocear y vectorizar documentos, recuperar el contexto relevante, pedir salida estructurada validable y reconocer qué respuestas no deben aceptarse sin más.",
+    proyectoCodigo: "P45", proyectoTitulo: "RAG sobre el propio temario",
+    proyectoDesc: "Trocear el corpus de documentos, indexar los fragmentos y responder preguntas recuperando contexto, con una evaluación del sistema completo. Proyecto guiado avanzado sobre el corpus de documentos del portal.",
+    clave: ["Vectores semánticos (embeddings)","Tokenización","Cómo funciona un LLM","Ingeniería de prompts","Ventana de contexto","Salida estructurada","RAG: arquitectura","Alucinaciones y límites"],
+    noEs: "No es un curso de aprendizaje profundo desde cero, porque la atención y los transformers son prerrequisitos del temario que esta selección no incluye. Tampoco enseña a desplegar modelos en producción ni a afinar prompts sin medir resultados.",
+    pasos: [
+      ["embeddings","Vectores semánticos (embeddings)","intermedio","Convertir texto en vectores densos donde la distancia significa parecido: la base de la búsqueda semántica."],
+      ["tokenizacion","Tokenización","intermedio","Partir el texto en unidades BPE antes de vectorizarlo. Su ficha la sitúa tras los embeddings, y este orden lo respeta."],
+      ["como-funciona-un-llm","Cómo funciona un LLM","intermedio","Predecir el siguiente token dentro de una ventana de contexto: todo lo demás es repetir ese gesto."],
+      ["prompting","Ingeniería de prompts","básico","El enunciado de la tarea, que se mejora midiendo resultados y no buscando palabras mágicas."],
+      ["ventanas-de-contexto","Ventana de contexto","intermedio","Cuántos tokens caben a la vez y cómo ordenar la información para que el modelo la use de verdad."],
+      ["structured-output","Salida estructurada","intermedio","Pedir un objeto con campos y tipos, validarlo contra un esquema y reintentar aportando el error."],
+      ["rag-arquitectura","RAG: arquitectura","avanzado","Recuperar, aumentar y generar: el patrón completo y los puntos donde la cadena se rompe antes del modelo."],
+      ["alucinaciones-y-limites","Alucinaciones y límites","intermedio","Qué respuestas carecen de apoyo en las fuentes y qué decisiones no se le delegan nunca al modelo."]
+    ]
+  }
+};
+const ORDEN = ["analista-de-datos","ingenieria-de-datos","ciencia-de-datos","ingenieria-de-ia"];
+let salidaActual = "analista-de-datos";
+let modoEjemplo = "nuevo";
+
+function el(id) { return document.getElementById(id); }
+function crear(texto) { return document.createTextNode(texto); }
+
+function renderPasos(ol, pasos, hechos) {
+  ol.innerHTML = "";
+  pasos.forEach(function (p, i) {
+    const li = document.createElement("li");
+    if (i < hechos) li.className = "hecho";
+    if (i === hechos) li.className = "siguiente-paso";
+    const a = document.createElement("a");
+    a.className = "titulo-paso"; a.href = "#/c/" + p[0]; a.appendChild(crear(p[1]));
+    const niv = document.createElement("span"); niv.className = "nivel"; niv.appendChild(crear(p[2]));
+    const por = document.createElement("span"); por.className = "porque"; por.appendChild(crear(p[3]));
+    li.appendChild(a); li.appendChild(niv); li.appendChild(document.createElement("br")); li.appendChild(por);
+    ol.appendChild(li);
+  });
+}
+
+function hechosEjemplo() {
+  if (modoEjemplo === "nuevo") return { tronco: 0, salida: 0 };
+  return { tronco: TRONCO.length, salida: SALIDAS[salidaActual].hechosEjemplo };
+}
+
+function pintarEjemplo() {
+  const h = hechosEjemplo();
+  const datos = SALIDAS[salidaActual];
+  el("ver-nuevo").setAttribute("aria-pressed", String(modoEjemplo === "nuevo"));
+  el("ver-progreso").setAttribute("aria-pressed", String(modoEjemplo === "progreso"));
+  el("texto-tronco").textContent = h.tronco + " de " + TRONCO.length + " conceptos";
+  el("barra-tronco").setAttribute("aria-valuenow", String(h.tronco));
+  el("relleno-tronco").style.width = (TRONCO.length ? (100 * h.tronco / TRONCO.length) : 0) + "%";
+  el("nombre-tramo-salida").textContent = "Salida de " + datos.nombre.toLowerCase();
+  el("texto-salida").textContent = h.salida + " de " + datos.pasos.length + " conceptos";
+  const barraS = el("barra-salida");
+  barraS.setAttribute("aria-valuemax", String(datos.pasos.length));
+  barraS.setAttribute("aria-valuenow", String(h.salida));
+  el("relleno-salida").style.width = (100 * h.salida / datos.pasos.length) + "%";
+  const boton = el("boton-continuar");
+  const texto = el("texto-siguiente");
+  if (h.tronco < TRONCO.length) {
+    const p = TRONCO[h.tronco];
+    boton.href = "#/c/" + p[0]; boton.textContent = "Continuar: " + p[1];
+    texto.textContent = "Empiezas por el primer concepto del tronco.";
+  } else {
+    const p = datos.pasos[Math.min(h.salida, datos.pasos.length - 1)];
+    boton.href = "#/c/" + p[0]; boton.textContent = "Continuar: " + p[1];
+    texto.textContent = "En este ejemplo el tronco está completo y sigues por tu salida.";
+  }
+  renderPasos(el("secuencia-tronco"), TRONCO, h.tronco);
+  renderPasos(el("secuencia-salida"), datos.pasos, h.salida);
+}
+
+function pintarSalida() {
+  const d = SALIDAS[salidaActual];
+  document.querySelectorAll("#selector-salidas button").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-salida") === salidaActual));
+  });
+  ORDEN.forEach(function (slug) {
+    const s = SALIDAS[slug];
+    const camino = el(s.camino), nodo = el(s.nodo);
+    const activa = slug === salidaActual;
+    if (camino) { camino.setAttribute("stroke-width", activa ? "6" : "2"); camino.setAttribute("opacity", activa ? "1" : "0.45"); }
+    if (nodo) { const r = nodo.querySelector("rect"); if (r) r.setAttribute("stroke-width", activa ? "4" : "2"); }
+  });
+  el("cabecera-salida").className = "salida-cabecera " + d.clase;
+  el("titulo-salida").textContent = d.nombre;
+  el("frase-salida").textContent = d.frase;
+  el("para-quien").textContent = d.paraQuien;
+  el("sabras-hacer").textContent = d.sabrasHacer;
+  const enlace = el("enlace-proyecto");
+  enlace.href = "#/proyectos/" + d.proyectoCodigo;
+  enlace.textContent = d.proyectoCodigo + ", " + d.proyectoTitulo;
+  el("descripcion-proyecto").textContent = d.proyectoDesc;
+  el("para-quien-no").textContent = d.noEs;
+  const ul = el("conceptos-clave"); ul.innerHTML = "";
+  d.clave.forEach(function (c) { const li = document.createElement("li"); li.textContent = c; ul.appendChild(li); });
+  pintarEjemplo();
+}
+
+function salidaDesdeHash() {
+  const m = /salida=([a-z-]+)/.exec(window.location.hash || "");
+  return m && SALIDAS[m[1]] ? m[1] : null;
+}
+function seleccionar(slug, cambiarHash) {
+  salidaActual = SALIDAS[slug] ? slug : "analista-de-datos";
+  pintarSalida();
+  if (cambiarHash) {
+    const nuevo = "#/rutas?salida=" + salidaActual;
+    if (window.location.hash !== nuevo) window.location.hash = nuevo;
+  }
+}
+
+function pintarEsquemaMovil() {
+  const caja = el("esquema-movil"); caja.innerHTML = "";
+  const tronco = document.createElement("div"); tronco.className = "tronco-movil";
+  const h = document.createElement("h3"); h.textContent = "Tronco común, primero";
+  const p = document.createElement("p"); p.style.margin = "0";
+  p.textContent = TRONCO.length + " conceptos en orden, para las cuatro salidas. Empieza aquí, elijas lo que elijas después.";
+  tronco.appendChild(h); tronco.appendChild(p); caja.appendChild(tronco);
+  ORDEN.forEach(function (slug) {
+    const d = SALIDAS[slug];
+    const det = document.createElement("details");
+    const sum = document.createElement("summary");
+    const punto = document.createElement("span"); punto.className = "punto p-" + d.clase.replace("c-", ""); punto.setAttribute("aria-hidden", "true");
+    sum.appendChild(punto); sum.appendChild(crear(d.nombre + ", " + d.pasos.length + " conceptos"));
+    const cuerpo = document.createElement("div"); cuerpo.className = "cuerpo";
+    const ul = document.createElement("ul");
+    d.pasos.forEach(function (paso) {
+      const li = document.createElement("li");
+      const a = document.createElement("a"); a.href = "#/c/" + paso[0]; a.textContent = paso[1];
+      li.appendChild(a); ul.appendChild(li);
+    });
+    const frases = document.createElement("p"); frases.textContent = d.frase;
+    const boton = document.createElement("button");
+    boton.type = "button"; boton.className = "boton-continuar"; boton.textContent = "Ver esta salida";
+    boton.addEventListener("click", function () { window.location.hash = "#/rutas?salida=" + slug; });
+    cuerpo.appendChild(frases); cuerpo.appendChild(ul); cuerpo.appendChild(boton);
+    det.appendChild(sum); det.appendChild(cuerpo); caja.appendChild(det);
+  });
+}
+
+document.querySelectorAll("#selector-salidas button").forEach(function (b) {
+  b.addEventListener("click", function () { seleccionar(b.getAttribute("data-salida"), true); });
+});
+el("ver-nuevo").addEventListener("click", function () { modoEjemplo = "nuevo"; pintarEjemplo(); });
+el("ver-progreso").addEventListener("click", function () { modoEjemplo = "progreso"; pintarEjemplo(); });
+window.addEventListener("hashchange", function () {
+  const s = salidaDesdeHash();
+  if (s && s !== salidaActual) seleccionar(s, false);
+});
+el("boton-tema").addEventListener("click", function () {
+  const oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
+  document.documentElement.setAttribute("data-tema", oscuro ? "claro" : "oscuro");
+  try { localStorage.setItem("tema", oscuro ? "claro" : "oscuro"); } catch (e) {}
+});
+try {
+  const guardado = localStorage.getItem("tema");
+  if (guardado === "oscuro" || guardado === "claro") document.documentElement.setAttribute("data-tema", guardado);
+} catch (e) {}
+
+pintarEsquemaMovil();
+salidaActual = salidaDesdeHash() || "analista-de-datos";
+pintarSalida();
+</script>
+</body>
+</html>

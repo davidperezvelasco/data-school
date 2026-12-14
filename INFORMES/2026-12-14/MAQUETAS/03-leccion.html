@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL: consultas y filtros — Data School</title>
+<meta name="description" content="Lección de SQL: SELECT, WHERE, ORDER BY y LIMIT, la lógica de tres valores de NULL y bloques ejecutables en el navegador.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font-family: var(--sans); font-size: var(--t-base); line-height: 1.5;
+  }
+  a { color: var(--azul); }
+  :focus-visible {
+    outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm);
+  }
+  main:focus { outline: none; box-shadow: none; }
+  .saltar {
+    position: absolute; left: var(--e-3); top: -60px; z-index: 60;
+    background: var(--fondo-panel); color: var(--texto);
+    padding: var(--e-3) var(--e-4); border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); text-decoration: none; font-weight: 600;
+  }
+  .saltar:focus-visible { top: var(--e-2); }
+
+  /* Cabecera: una línea, máximo 64 px */
+  .cabecera {
+    position: sticky; top: 0; z-index: 50; height: 60px;
+    background: var(--fondo); border-bottom: 1px solid var(--borde);
+  }
+  .cabecera-interna {
+    max-width: 1240px; margin: 0 auto; height: 100%;
+    display: flex; align-items: center; gap: var(--e-4);
+    padding: 0 var(--e-4);
+  }
+  .marca {
+    font-family: var(--serif); font-size: var(--t-lg); font-weight: 700;
+    color: var(--texto); text-decoration: none; white-space: nowrap;
+  }
+  .nav-principal { display: flex; gap: var(--e-1); margin-right: auto; }
+  .nav-principal a {
+    color: var(--texto); text-decoration: none; font-size: var(--t-xs);
+    padding: var(--e-2) var(--e-3); border-radius: var(--radio-sm);
+    min-height: var(--puntero); display: inline-flex; align-items: center;
+  }
+  .nav-principal a:hover { background: var(--fondo-suave); }
+  .nav-principal a[aria-current="page"] {
+    font-weight: 700; box-shadow: inset 0 -3px 0 var(--acento);
+  }
+  .acciones-cabecera { display: flex; align-items: center; gap: var(--e-2); }
+  .boton-icono {
+    width: var(--toque); height: var(--toque); min-width: var(--toque);
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--texto); cursor: pointer;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    font-size: var(--t-xs); font-family: var(--sans);
+  }
+  .boton-icono:hover { background: var(--fondo-suave); }
+  .boton-icono svg { width: 20px; height: 20px; flex: none; }
+  .buscador {
+    max-width: 1240px; margin: 0 auto; padding: 0 var(--e-4) var(--e-3);
+    display: none;
+  }
+  .buscador.abierto { display: block; }
+  .buscador label { display: block; font-size: var(--t-xs); margin-bottom: var(--e-1); }
+  .buscador input {
+    width: 100%; min-height: var(--toque); padding: var(--e-2) var(--e-3);
+    font: inherit; color: var(--texto); background: var(--fondo-panel);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+  }
+
+  /* Migas de pan */
+  .migas { max-width: 1240px; margin: 0 auto; padding: var(--e-4) var(--e-4) 0; }
+  .migas ol {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
+    gap: var(--e-1); font-size: var(--t-xs); color: var(--texto-suave);
+  }
+  .migas li + li::before { content: "›"; margin-right: var(--e-1); }
+  .migas a { color: var(--texto-suave); }
+  .migas [aria-current="page"] { color: var(--texto); font-weight: 600; text-decoration: none; }
+
+  /* Rejilla de lectura: índice lateral y columna de texto */
+  .rejilla {
+    max-width: 1240px; margin: 0 auto;
+    display: grid; grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--e-6); padding: var(--e-4) var(--e-4) var(--e-7);
+    align-items: start;
+  }
+  .indice-lateral { position: sticky; top: 84px; }
+  .indice-titulo, .indice-movil summary {
+    font-size: var(--t-sm); margin: 0 0 var(--e-2); font-weight: 700;
+  }
+  .indice-lateral nav ol, .indice-movil ol {
+    list-style: none; margin: 0; padding: 0;
+  }
+  .indice-lateral a, .indice-movil a {
+    display: block; color: var(--texto); text-decoration: none;
+    padding: var(--e-2) var(--e-3); border-radius: var(--radio-sm);
+    font-size: var(--t-xs);
+  }
+  .indice-lateral a:hover, .indice-movil a:hover { background: var(--fondo-suave); }
+  .indice-movil { display: none; margin-bottom: var(--e-4); }
+  .indice-movil summary {
+    cursor: pointer; min-height: var(--toque); display: flex; align-items: center;
+    font-weight: 700; padding: 0 var(--e-2);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel);
+  }
+  .indice-movil[open] summary { border-radius: var(--radio-md) var(--radio-md) 0 0; }
+  .indice-movil nav {
+    border: 1px solid var(--borde-control); border-top: none;
+    border-radius: 0 0 var(--radio-md) var(--radio-md); background: var(--fondo-panel);
+    padding: var(--e-2);
+  }
+
+  /* Columna de lectura: 65 caracteres por línea, serif para el cuerpo largo */
+  .leccion { max-width: 66ch; min-width: 0; }
+  .leccion h1 {
+    font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15;
+    margin: var(--e-2) 0 var(--e-3);
+  }
+  .leccion h2 {
+    font-family: var(--serif); font-size: var(--t-lg); line-height: 1.25;
+    margin: var(--e-7) 0 var(--e-3); scroll-margin-top: 84px;
+  }
+  .leccion h3 { font-size: var(--t-sm); margin: var(--e-5) 0 var(--e-2); }
+  .cuerpo {
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.65;
+    margin: 0 0 var(--e-4);
+  }
+  .cuerpo code, .leccion li code, .nota code {
+    font-family: var(--mono); font-size: .92em;
+    background: var(--fondo-suave); padding: .08em .3em; border-radius: var(--radio-sm);
+  }
+  .leccion ul, .leccion ol { margin: 0 0 var(--e-4); padding-left: var(--e-5); }
+  .leccion li {
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.65;
+    margin-bottom: var(--e-2);
+  }
+  .leccion li::marker { color: var(--texto-suave); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0 0 var(--e-3); }
+  .chip {
+    font-size: var(--t-xs); padding: var(--e-1) var(--e-3);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    background: var(--fondo-panel); color: var(--texto);
+  }
+  .resumen-inicial {
+    font-family: var(--serif); font-size: var(--t-lg); line-height: 1.45;
+    margin: 0 0 var(--e-4);
+  }
+  .evidencia {
+    display: flex; gap: var(--e-3); align-items: flex-start;
+    border: 1px solid var(--borde); border-left: 4px solid var(--acento);
+    background: var(--acento-suave); border-radius: var(--radio-md);
+    padding: var(--e-3) var(--e-4); margin: 0 0 var(--e-5);
+    font-size: var(--t-xs); line-height: 1.55;
+  }
+  .evidencia p { margin: 0; }
+  .evidencia strong { color: var(--acento-tinta); }
+  .nota {
+    border: 1px solid var(--borde); border-left: 4px solid var(--azul);
+    background: var(--fondo-panel); border-radius: var(--radio-md);
+    padding: var(--e-4); margin: var(--e-5) 0;
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.65;
+  }
+  .nota p { margin: 0; }
+  details.dialectos { margin: var(--e-4) 0 var(--e-5); }
+  details.dialectos summary {
+    cursor: pointer; min-height: var(--toque); display: flex; align-items: center;
+    font-weight: 700; font-size: var(--t-sm); padding: 0 var(--e-2);
+  }
+
+  /* Tabla de ejemplo de la lección */
+  .tabla-marco {
+    overflow-x: auto; border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); margin: 0 0 var(--e-4);
+    background: var(--fondo-panel);
+  }
+  table.datos { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+  table.datos caption {
+    text-align: left; font-size: var(--t-xs); color: var(--texto-suave);
+    padding: var(--e-3) var(--e-3) var(--e-2);
+  }
+  table.datos th, table.datos td {
+    text-align: left; padding: var(--e-2) var(--e-3);
+    border-top: 1px solid var(--borde); white-space: nowrap;
+  }
+  table.datos thead th { border-top: none; background: var(--fondo-suave); font-family: var(--sans); }
+  table.datos td { font-family: var(--mono); font-size: .92em; }
+  table.datos.envolver td { white-space: normal; overflow-wrap: anywhere; }
+  .nulo { color: var(--texto-suave); font-style: italic; }
+
+  /* Bloques de código ejecutables */
+  .bloque {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); margin: 0 0 var(--e-5); overflow: hidden;
+  }
+  .bloque-cabecera {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3);
+    padding: var(--e-3) var(--e-4); border-bottom: 1px solid var(--borde);
+    background: var(--fondo-suave);
+  }
+  .bloque-cabecera .titulo-bloque { font-weight: 700; font-size: var(--t-sm); margin-right: auto; }
+  .bloque-cabecera .motor { font-size: var(--t-xs); color: var(--texto-suave); }
+  .bloque pre {
+    margin: 0; overflow-x: auto; padding: var(--e-4);
+    font-family: var(--mono); font-size: .875rem; line-height: 1.6;
+  }
+  .bloque pre code { font-family: inherit; }
+  .tk-comentario { color: var(--texto-suave); font-style: italic; }
+  .tk-palabra { color: var(--azul); font-weight: 700; }
+  .tk-cadena { color: var(--morado); }
+  .tk-numero { color: var(--rojo); }
+  .tk-nulo { color: var(--rojo); font-weight: 700; }
+  .bloque-acciones {
+    display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center;
+    padding: var(--e-3) var(--e-4); border-top: 1px solid var(--borde);
+  }
+  .boton {
+    min-height: var(--toque); padding: var(--e-2) var(--e-4); cursor: pointer;
+    font: inherit; font-size: var(--t-sm); font-weight: 600;
+    border-radius: var(--radio-md); border: 1px solid var(--borde-control);
+    background: var(--fondo-panel); color: var(--texto);
+    display: inline-flex; align-items: center; gap: var(--e-2);
+  }
+  .boton:hover { background: var(--fondo-suave); }
+  .boton:disabled { opacity: .65; cursor: wait; }
+  .boton-primario { background: var(--acento); border-color: var(--acento); color: var(--papel); }
+  .boton-primario:hover { background: var(--acento); filter: brightness(1.08); }
+  .boton-secundario { font-weight: 400; font-size: var(--t-xs); }
+  .resultado {
+    border-top: 1px solid var(--borde); padding: var(--e-3) var(--e-4) var(--e-4);
+    background: var(--fondo);
+  }
+  .resultado h3 { margin: 0 0 var(--e-2); font-size: var(--t-sm); }
+  .resultado .estado { margin: 0; font-size: var(--t-sm); color: var(--texto-suave); }
+  .resultado .meta { margin: var(--e-2) 0 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .resultado .meta .dato { font-family: var(--mono); }
+  .resultado-error {
+    border-top: 1px solid var(--borde); padding: var(--e-3) var(--e-4) var(--e-4);
+    border-left: 4px solid var(--rojo); background: var(--fondo);
+  }
+  .resultado-error h3 { margin: 0 0 var(--e-2); font-size: var(--t-sm); color: var(--rojo); }
+  .resultado-error p { margin: 0; font-size: var(--t-sm); line-height: 1.6; }
+  .aviso-maqueta { font-size: var(--t-xs); color: var(--texto-suave); margin: var(--e-2) 0 0; }
+  .spinner {
+    display: inline-block; width: 16px; height: 16px; vertical-align: -3px;
+    border: 2px solid var(--borde-control); border-top-color: var(--acento);
+    border-radius: 50%; animation: girar .7s linear infinite; margin-right: var(--e-2);
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .spinner { animation: none; }
+  }
+
+  /* Ejercicio: editor con numeración y resalte básico */
+  .editor-marco {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); overflow: hidden; margin: 0 0 var(--e-3);
+  }
+  .editor { display: flex; min-height: 168px; }
+  .editor-numeros {
+    flex: none; padding: var(--e-3) 0; text-align: right; min-width: 3.2em;
+    font-family: var(--mono); font-size: .875rem; line-height: 1.6;
+    color: var(--texto-suave); background: var(--fondo-suave);
+    border-right: 1px solid var(--borde); overflow: hidden; user-select: none;
+  }
+  .editor-numeros span { display: block; padding-right: var(--e-3); }
+  .editor-zona { position: relative; flex: 1; min-width: 0; }
+  .editor-resalte, .editor-zona textarea {
+    margin: 0; padding: var(--e-3) var(--e-4);
+    font-family: var(--mono); font-size: .875rem; line-height: 1.6;
+    white-space: pre; overflow: auto;
+  }
+  .editor-resalte {
+    position: absolute; inset: 0; pointer-events: none; color: var(--texto);
+  }
+  .editor-zona textarea {
+    position: relative; width: 100%; height: 100%; min-height: 168px;
+    border: none; resize: vertical; background: transparent;
+    color: transparent; caret-color: var(--texto);
+  }
+  .editor-zona textarea:focus-visible { box-shadow: inset 0 0 0 3px var(--fondo), inset 0 0 0 5px var(--acento); }
+  .retro { border-radius: var(--radio-md); padding: var(--e-4); margin: var(--e-3) 0; font-size: var(--t-sm); line-height: 1.6; }
+  .retro p { margin: 0 0 var(--e-2); }
+  .retro p:last-child { margin-bottom: 0; }
+  .retro-ok { border: 1px solid var(--acento); border-left: 4px solid var(--acento); background: var(--acento-suave); }
+  .retro-error { border: 1px solid var(--rojo); border-left: 4px solid var(--rojo); background: var(--fondo-panel); }
+  .retro-pista { border: 1px solid var(--borde-control); border-left: 4px solid var(--azul); background: var(--fondo-panel); }
+  .retro .tabla-marco { margin-top: var(--e-3); }
+
+  /* Quiz, progreso y navegación entre lecciones */
+  fieldset.quiz { border: 1px solid var(--borde-control); border-radius: var(--radio-md); padding: var(--e-4); margin: 0 0 var(--e-4); background: var(--fondo-panel); }
+  fieldset.quiz legend { font-weight: 700; padding: 0 var(--e-2); font-size: var(--t-sm); }
+  .quiz-opcion { display: flex; gap: var(--e-3); align-items: flex-start; padding: var(--e-3); border-radius: var(--radio-sm); }
+  .quiz-opcion:hover { background: var(--fondo-suave); }
+  .quiz-opcion input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--acento); }
+  .quiz-opcion label { cursor: pointer; }
+  .progreso-caja {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); padding: var(--e-4); margin: var(--e-5) 0;
+  }
+  .progreso-caja h3 { margin: 0 0 var(--e-2); font-size: var(--t-sm); }
+  .barra { height: 12px; border: 1px solid var(--borde-control); border-radius: var(--radio-full); background: var(--fondo-suave); overflow: hidden; }
+  .barra-relleno { height: 100%; width: 0%; background: var(--acento); transition: width .3s ease; }
+  .barra-texto { font-size: var(--t-xs); color: var(--texto-suave); margin: var(--e-2) 0 var(--e-3); }
+  .etiqueta-ejemplo {
+    display: inline-block; font-size: var(--t-xs); font-weight: 700;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    padding: 1px var(--e-2); background: var(--fondo-suave); color: var(--texto);
+  }
+  .nav-leccion { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-3); margin: var(--e-6) 0 var(--e-5); }
+  .nav-leccion a {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-3) var(--e-4); text-decoration: none; color: var(--texto);
+    background: var(--fondo-panel); min-height: var(--toque);
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  }
+  .nav-leccion a:hover { background: var(--fondo-suave); }
+  .nav-leccion .direccion { font-size: var(--t-xs); color: var(--texto-suave); font-weight: 700; }
+  .nav-leccion .titulo-vecino { font-weight: 600; }
+  .nav-leccion .siguiente { text-align: right; }
+  .tarjetas-seguir { display: grid; gap: var(--e-3); margin: 0 0 var(--e-5); }
+  .tarjeta-seguir {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-4); text-decoration: none; color: var(--texto); background: var(--fondo-panel);
+  }
+  .tarjeta-seguir:hover { background: var(--fondo-suave); }
+  .tarjeta-seguir strong { display: block; margin-bottom: var(--e-1); }
+  .tarjeta-seguir span { font-size: var(--t-xs); color: var(--texto-suave); line-height: 1.55; display: block; }
+
+  .pie {
+    border-top: 1px solid var(--borde); padding: var(--e-4);
+    font-size: var(--t-xs); color: var(--texto-suave); text-align: center;
+  }
+  .barra-movil { display: none; }
+
+  @media (max-width: 900px) {
+    .rejilla { grid-template-columns: minmax(0, 1fr); }
+    .indice-lateral { display: none; }
+    .indice-movil { display: block; }
+  }
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .cabecera { height: 56px; }
+    .leccion h1 { font-size: 1.55rem; }
+    .nav-leccion { grid-template-columns: 1fr; }
+    .nav-leccion .siguiente { text-align: left; }
+    body { padding-bottom: 76px; }
+    .barra-movil {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--fondo-panel); border-top: 1px solid var(--borde-control);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .barra-movil a {
+      min-height: 60px; min-width: 44px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      color: var(--texto); text-decoration: none; font-size: var(--t-xs);
+      padding: var(--e-1);
+    }
+    .barra-movil a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 3px 0 var(--acento); }
+    .barra-movil svg { width: 22px; height: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .barra-relleno { transition: none; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera-interna">
+    <a class="marca" href="#/">Data School</a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="#/temario" aria-current="page">Temario</a>
+      <a href="#/proyectos">Proyectos</a>
+      <a href="#/rutas">Rutas</a>
+      <a href="#/progreso">Progreso</a>
+    </nav>
+    <div class="acciones-cabecera">
+      <button type="button" class="boton-icono" id="btnBuscar" aria-expanded="false" aria-controls="panelBuscador" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      </button>
+      <button type="button" class="boton-icono" id="btnTema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="buscador" id="panelBuscador">
+    <label for="campoBuscar">Buscar en Data School</label>
+    <input type="search" id="campoBuscar" placeholder="Escribe un concepto, por ejemplo SQL">
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <nav class="migas" aria-label="Migas de pan">
+    <ol>
+      <li><a href="#/">Inicio</a></li>
+      <li><a href="#/temario">Temario</a></li>
+      <li><a href="#/temario/fase-3">Fase 3</a></li>
+      <li><span aria-current="page">SQL: consultas y filtros</span></li>
+    </ol>
+  </nav>
+
+  <div class="rejilla">
+    <aside class="indice-lateral">
+      <p class="indice-titulo">En esta lección</p>
+      <nav aria-label="Índice de la lección">
+        <ol>
+          <li><a href="#frase">En una frase</a></li>
+          <li><a href="#idea">La idea</a></li>
+          <li><a href="#definicion">Definición formal</a></li>
+          <li><a href="#ejemplo">Ejemplo</a></li>
+          <li><a href="#codigo">Código para ejecutar</a></li>
+          <li><a href="#errores">Errores típicos</a></li>
+          <li><a href="#ejercicio">Ejercicio</a></li>
+          <li><a href="#comprueba">Comprueba que lo sabes</a></li>
+          <li><a href="#seguir">Para seguir</a></li>
+        </ol>
+      </nav>
+      <div class="progreso-caja" style="margin-top:var(--e-5)">
+        <p style="font-weight:700;margin:0 0 var(--e-2);font-size:var(--t-sm)">Tu avance en esta lección</p>
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-barra-progreso>
+          <div class="barra-relleno" data-relleno-progreso></div>
+        </div>
+        <p class="barra-texto" id="textoProgresoLateral">Datos de ejemplo. Aún no marcada como completada.</p>
+      </div>
+    </aside>
+
+    <article class="leccion" aria-labelledby="titulo-leccion">
+      <details class="indice-movil">
+        <summary>En esta lección</summary>
+        <nav aria-label="Índice de la lección en móvil">
+          <ol>
+            <li><a href="#frase">En una frase</a></li>
+            <li><a href="#idea">La idea</a></li>
+            <li><a href="#definicion">Definición formal</a></li>
+            <li><a href="#ejemplo">Ejemplo</a></li>
+            <li><a href="#codigo">Código para ejecutar</a></li>
+            <li><a href="#errores">Errores típicos</a></li>
+            <li><a href="#ejercicio">Ejercicio</a></li>
+            <li><a href="#comprueba">Comprueba que lo sabes</a></li>
+            <li><a href="#seguir">Para seguir</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <p class="chips">
+        <span class="chip">Fase 3</span>
+        <span class="chip">Nivel básico</span>
+        <span class="chip">SQL</span>
+      </p>
+      <h1 id="titulo-leccion">SQL: consultas y filtros</h1>
+      <p class="resumen-inicial">SELECT, WHERE, ORDER BY y LIMIT con su orden de evaluación real, la lógica de tres valores de NULL y lo que cambia entre dialectos.</p>
+
+      <div class="evidencia">
+        <p><strong>Ejemplo ejecutado y comprobado.</strong>
+        Los resultados de esta pantalla salen de la verificación del producto: salidas guardadas en
+        <a href="../../../../ProyectoServidor/aprender/.verificacion/salidas/sql-select-y-filtros--01.txt">sql-select-y-filtros--01.txt</a> y
+        <a href="../../../../ProyectoServidor/aprender/.verificacion/salidas/sql-select-y-filtros--02.txt">sql-select-y-filtros--02.txt</a>.
+        En el producto, la consulta se ejecuta en tu navegador y el resultado se calcula allí.</p>
+      </div>
+
+      <h2 id="frase">En una frase</h2>
+      <p class="cuerpo">Una consulta <code>SELECT</code> describe <strong>qué filas y qué columnas quieres</strong>, no cómo llegar a ellas: el motor decide el cómo, y por eso el orden en que escribes las cláusulas no es el orden en que se ejecutan.</p>
+
+      <h2 id="idea">La idea</h2>
+      <p class="cuerpo">Piensa en una biblioteca. El bibliotecario no lee todos los libros para responderte: primero elige la <strong>sección</strong> (qué tabla), luego va descartando estanterías (el filtro), ordena lo que queda y al final te entrega solo los primeros tomos. Tú describes el resultado que quieres y él decide el camino.</p>
+      <p class="cuerpo">SQL hace lo mismo, y el orden de lectura de una consulta no coincide con el orden de ejecución:</p>
+      <div class="tabla-marco"><table class="datos envolver">
+        <caption>Orden en que se escribe y orden en que se ejecuta una consulta</caption>
+        <thead><tr><th scope="col">Se escribe</th><th scope="col">Se ejecuta</th></tr></thead>
+        <tbody><tr>
+          <td>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT</td>
+          <td>FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT</td>
+        </tr></tbody>
+      </table></div>
+      <p class="cuerpo">De ahí salen dos consecuencias que explican casi todos los errores de principiante:</p>
+      <ol>
+        <li><strong>No puedes usar en <code>WHERE</code> un alias definido en <code>SELECT</code></strong>, porque el alias todavía no existe. <code>WHERE total &gt; 100</code> falla si <code>total</code> es <code>importe * cantidad</code>; hay que repetir la expresión o envolver la consulta en una subconsulta.</li>
+        <li><strong><code>LIMIT</code> se aplica al final</strong>, después de ordenar. <code>SELECT ... LIMIT 10</code> sin <code>ORDER BY</code> te devuelve diez filas cualesquiera, y cualesquiera significa «las que el motor encuentre antes esta vez». La consulta parece funcionar y cambia de resultado entre ejecuciones.</li>
+      </ol>
+      <p class="cuerpo">La segunda pieza que hay que entender bien es <code>NULL</code>. No es «cero» ni «cadena vacía»: es «valor desconocido». Cualquier comparación con <code>NULL</code> (<code>precio = NULL</code>, <code>precio &lt;&gt; NULL</code>) no da verdadero ni falso, da <strong>desconocido</strong>, y <code>WHERE</code> solo deja pasar lo que es verdadero. Por eso se usan <code>IS NULL</code> y <code>IS NOT NULL</code>, y por eso <code>NULL</code> se lleva por delante sumas, medias y comparaciones sin avisar.</p>
+
+      <h2 id="definicion">Definición formal</h2>
+      <p class="cuerpo">Las cláusulas, con lo que hace cada una:</p>
+      <ul>
+        <li><strong><code>SELECT</code></strong>: qué columnas salen. <code>*</code> es todas; mejor nombrarlas siempre, porque el esquema cambia y una consulta con <code>*</code> devuelve columnas distintas cada mes.</li>
+        <li><strong><code>FROM</code></strong>: la tabla de origen. Es lo primero que se evalúa.</li>
+        <li><strong><code>WHERE</code></strong>: el filtro, fila a fila. Solo pasan las filas para las que la condición es verdadera.</li>
+        <li><strong><code>GROUP BY</code></strong>: agrupa las filas que quedan y reduce cada grupo a una fila.</li>
+        <li><strong><code>HAVING</code></strong>: filtra <strong>grupos</strong> después de agregar, no filas.</li>
+        <li><strong><code>ORDER BY</code></strong>: el orden final. <code>ASC</code> (por defecto) o <code>DESC</code>; con varias columnas se ordena por la primera y, a igualdad, por la siguiente.</li>
+        <li><strong><code>LIMIT n</code></strong>: como mucho <code>n</code> filas. <code>OFFSET m</code> salta las <code>m</code> primeras.</li>
+      </ul>
+      <p class="cuerpo">Lógica de tres valores. Sea <code>t</code> el valor de una comparación:</p>
+      <ul>
+        <li><code>t</code> puede ser verdadero, falso o <strong>desconocido</strong>. <code>NULL</code> en cualquier operación aritmética o comparación produce desconocido, salvo en <code>IS NULL</code>, <code>IS NOT NULL</code> y <code>COALESCE</code>.</li>
+        <li><code>WHERE</code> descarta las filas con resultado falso <strong>y</strong> con resultado desconocido. Este es el comportamiento que más sorpresas causa.</li>
+        <li><code>NOT (desconocido)</code> sigue siendo desconocido: <code>WHERE NOT (precio &gt; 100)</code> <strong>no</strong> devuelve las filas con <code>precio</code> nulo.</li>
+      </ul>
+      <details class="dialectos">
+        <summary>Tipos y dialectos: lo que cambia de un motor a otro</summary>
+        <ul>
+          <li><strong>Tipos</strong>: <code>INTEGER</code> y <code>BIGINT</code>, <code>NUMERIC(p, s)</code> o <code>DECIMAL(p, s)</code> para dinero (<code>p</code> dígitos totales, <code>s</code> decimales), <code>DOUBLE</code>, <code>VARCHAR(n)</code> o <code>TEXT</code>, <code>DATE</code>, <code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code> (con zona horaria) y <code>BOOLEAN</code>.</li>
+          <li><strong>Comillas</strong>: los literales de texto van entre comillas <strong>simples</strong> (<code>'Madrid'</code>); las dobles son para identificadores en el estándar. En MySQL, con las dobles puedes escribir un texto, y de ahí salen consultas que no funcionan en otro motor.</li>
+          <li><strong>Fechas</strong>: el estándar es <code>DATE '2024-01-05'</code>. SQLite espera <code>'2024-01-05'</code>, SQL Server <code>'2024-01-05'</code> o <code>CAST(... AS date)</code>, y Oracle <code>DATE '2024-01-05'</code>. Es la diferencia que más rompe consultas al cambiar de motor.</li>
+          <li><strong>Concatenación</strong>: <code>'a' || 'b'</code> en el estándar, PostgreSQL y DuckDB; <code>CONCAT('a', 'b')</code> en MySQL y SQL Server. En MySQL, <code>||</code> significa «o lógico» si no está activado el modo <code>PIPES_AS_CONCAT</code>.</li>
+          <li><strong>Límite de filas</strong>: <code>LIMIT n</code> en PostgreSQL, MySQL, SQLite y DuckDB; <code>TOP n</code> en SQL Server; <code>FETCH FIRST n ROWS ONLY</code> en Oracle y en el estándar.</li>
+          <li><strong>Comillas para identificadores</strong>: PostgreSQL y Oracle pliegan a minúsculas o mayúsculas sin comillas; MySQL usa acentos graves y SQL Server corchetes.</li>
+          <li><strong>Cadenas</strong>: <code>LIKE</code> distingue mayúsculas y minúsculas en PostgreSQL y <strong>no</strong> las distingue en MySQL con la intercalación por defecto (<code>ILIKE</code> es la variante de PostgreSQL que las ignora).</li>
+        </ul>
+      </details>
+
+      <h2 id="ejemplo">Ejemplo</h2>
+      <p class="cuerpo">Una tabla <code>pedidos</code> con cinco filas:</p>
+      <div class="tabla-marco">
+        <table class="datos">
+          <caption>Tabla pedidos, tal como aparece en la ficha de la lección</caption>
+          <thead><tr><th scope="col">id</th><th scope="col">cliente</th><th scope="col">importe</th><th scope="col">fecha</th><th scope="col">ciudad</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Ana</td><td>120.50</td><td>2024-01-05</td><td>Madrid</td></tr>
+            <tr><td>2</td><td>Luis</td><td>80.00</td><td>2024-01-06</td><td class="nulo">NULL</td></tr>
+            <tr><td>3</td><td>Ana</td><td>200.00</td><td>2024-01-06</td><td>Madrid</td></tr>
+            <tr><td>4</td><td>Marta</td><td class="nulo">NULL</td><td>2024-01-07</td><td>Sevilla</td></tr>
+            <tr><td>5</td><td>Luis</td><td>45.25</td><td>2024-01-08</td><td class="nulo">NULL</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cuerpo">Consultas de una en una:</p>
+      <ul>
+        <li><code>WHERE importe &gt; 100</code> → filas 1 y 3. <strong>La fila 4 no entra</strong>, porque <code>NULL &gt; 100</code> es desconocido, no verdadero.</li>
+        <li><code>WHERE importe &lt;= 100</code> → filas 2 y 5. La fila 4 tampoco entra: desconocido no es falso, pero <code>WHERE</code> solo deja pasar lo verdadero. La fila 4 es invisible para las dos consultas.</li>
+        <li><code>WHERE ciudad IS NULL</code> → filas 2 y 5.</li>
+        <li><code>ORDER BY importe DESC</code> → 3 (200,00), 1 (120,50), 2 (80,00) y 5 (45,25). Y aquí está el detalle que cambia entre motores: <strong>dónde cae la fila 4</strong>. En PostgreSQL, un <code>NULL</code> es «más grande» que cualquier valor, así que con <code>ASC</code> aparece al final y con <code>DESC</code> al principio. En SQLite y en DuckDB es al revés: los nulos se colocan al final también en <code>DESC</code>. No lo dejes a la suerte: escribe <code>NULLS LAST</code> y el resultado será el mismo en todos los motores.</li>
+        <li><code>SELECT count(*) FROM pedidos</code> → 5. <code>SELECT count(importe) FROM pedidos</code> → <strong>4</strong>, porque <code>count(columna)</code> no cuenta los nulos.</li>
+        <li><code>SELECT sum(importe) FROM pedidos</code> → 445,75. La fila nula no suma cero: simplemente no cuenta, y la media (<code>avg</code>) divide entre 4, no entre 5.</li>
+      </ul>
+      <p class="cuerpo">Ese último detalle es el error de cálculo más común en informes: la media de una columna con nulos es la media de los que hay, no la de todos. Si de verdad quieres contar el nulo como cero, se escribe <code>avg(coalesce(importe, 0))</code> <strong>a propósito y sabiendo qué significa</strong>.</p>
+
+      <h2 id="codigo">Código para ejecutar</h2>
+      <p class="cuerpo">Los bloques de abajo crean sus propias tablas y se ejecutan con DuckDB. En esta maqueta el botón no descarga ningún motor: muestra la salida ya ejecutada y guardada en la verificación del producto. En Data School, el SQL se ejecuta en tu navegador, sin instalar nada.</p>
+      <p class="cuerpo">Esta lección no trae ningún bloque Python. Cuando una lección sí lo trae, Pyodide se carga solo bajo demanda, al pulsar «Ejecutar» en ese bloque, y la pantalla avisa antes de descargar el intérprete. Aquí no se indica ninguna cifra porque la ficha de esta lección no la publica.</p>
+
+      <figure class="bloque" data-bloque="1">
+        <figcaption class="bloque-cabecera">
+          <span class="titulo-bloque">Filtrar y ordenar pedidos</span>
+          <span class="motor">SQL con DuckDB</span>
+        </figcaption>
+        <pre tabindex="0" aria-label="Código SQL del primer bloque"><code data-sql>CREATE TABLE pedidos (id INTEGER, cliente TEXT, importe DOUBLE, fecha DATE, ciudad TEXT);
+INSERT INTO pedidos VALUES
+  (1, 'Ana',   120.50, DATE '2024-01-05', 'Madrid'),
+  (2, 'Luis',   80.00, DATE '2024-01-06', NULL),
+  (3, 'Ana',   200.00, DATE '2024-01-06', 'Madrid'),
+  (4, 'Marta',   NULL, DATE '2024-01-07', 'Sevilla'),
+  (5, 'Luis',    45.25, DATE '2024-01-08', NULL);
+
+-- El filtro deja fuera los nulos: desconocido no es verdadero.
+SELECT id, cliente, importe
+FROM pedidos
+WHERE importe &gt; 100
+ORDER BY importe DESC;</code></pre>
+        <div class="bloque-acciones">
+          <button type="button" class="boton boton-primario" data-ejecutar="1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>
+            Ejecutar en el navegador
+          </button>
+          <button type="button" class="boton boton-secundario" data-error-ejemplo="1" aria-expanded="false">Ver qué pasa con = NULL</button>
+        </div>
+        <div class="resultado" data-resultado="1" aria-live="polite">
+          <h3>Resultado</h3>
+          <p class="estado">Sin ejecutar todavía. Pulsa «Ejecutar en el navegador» para ver la salida del bloque.</p>
+        </div>
+        <div class="resultado-error" data-resultado-error="1" hidden>
+          <h3>Con = NULL no sale ninguna fila</h3>
+          <p>Si escribes <code>WHERE importe = NULL</code>, el motor no devuelve un error de sintaxis: devuelve <strong>0 filas</strong>. La comparación con <code>NULL</code> da desconocido, y <code>WHERE</code> solo deja pasar lo verdadero. Ni siquiera entran las filas que tienen el importe nulo. La forma correcta es <code>IS NULL</code> o <code>IS NOT NULL</code>.</p>
+        </div>
+      </figure>
+
+      <figure class="bloque" data-bloque="2">
+        <figcaption class="bloque-cabecera">
+          <span class="titulo-bloque">Contar filas, nulos, suma y media</span>
+          <span class="motor">SQL con DuckDB</span>
+        </figcaption>
+        <pre tabindex="0" aria-label="Código SQL del segundo bloque"><code data-sql>CREATE TABLE pedidos (id INTEGER, importe DOUBLE, ciudad TEXT);
+INSERT INTO pedidos VALUES
+  (1, 120.50, 'Madrid'), (2, 80.00, NULL), (3, 200.00, 'Madrid'),
+  (4, NULL, 'Sevilla'), (5, 45.25, NULL);
+
+-- count(*) cuenta filas; count(columna) ignora los nulos. No son lo mismo.
+SELECT
+  count(*)                     AS filas,
+  count(importe)               AS importes_no_nulos,
+  count(*) - count(importe)    AS nulos,
+  round(sum(importe), 2)       AS suma,
+  round(avg(importe), 2)       AS media_sin_nulos,
+  round(avg(coalesce(importe, 0)), 2) AS media_contando_cero
+FROM pedidos;</code></pre>
+        <div class="bloque-acciones">
+          <button type="button" class="boton boton-primario" data-ejecutar="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"></path></svg>
+            Ejecutar en el navegador
+          </button>
+        </div>
+        <div class="resultado" data-resultado="2" aria-live="polite">
+          <h3>Resultado</h3>
+          <p class="estado">Sin ejecutar todavía. Pulsa «Ejecutar en el navegador» para ver la salida del bloque.</p>
+        </div>
+      </figure>
+
+      <h2 id="errores">Errores típicos</h2>
+      <ul>
+        <li><strong>Escribir <code>= NULL</code> en vez de <code>IS NULL</code>.</strong> <code>WHERE importe = NULL</code> no devuelve ninguna fila, ni siquiera las que tienen el importe nulo, porque la comparación da desconocido. Siempre <code>IS NULL</code> o <code>IS NOT NULL</code>.</li>
+        <li><strong>Suponer que <code>NOT</code> recupera los nulos.</strong> <code>WHERE NOT (ciudad = 'Madrid')</code> no incluye las filas con <code>ciudad</code> nula: <code>NOT desconocido</code> sigue siendo desconocido. Si las quieres, hay que decirlo: <code>WHERE ciudad IS NULL OR ciudad &lt;&gt; 'Madrid'</code>.</li>
+        <li><strong>Usar la media o la suma sin mirar cuántos nulos hay.</strong> <code>avg(importe)</code> divide entre los importes no nulos, no entre las filas. Un informe con un 30 % de nulos da una media que no representa al conjunto. Comprueba siempre <code>count(*)</code> contra <code>count(columna)</code>.</li>
+        <li><strong><code>LIMIT</code> sin <code>ORDER BY</code>.</strong> «Dame los 10 más caros» y «dame 10 filas» son consultas distintas. Sin <code>ORDER BY</code>, qué diez filas salen es cosa del motor y del plan de ejecución, y cambia cuando cambia el plan.</li>
+        <li><strong>Usar <code>SELECT *</code> en una consulta que va a producción.</strong> El esquema cambia, el orden de las columnas cambia y alguien que lee por posición se rompe. Nombra las columnas, sobre todo si el resultado alimenta otro programa.</li>
+      </ul>
+      <div class="nota">
+        <p>En un <code>WHERE</code> con varias condiciones, <code>AND</code> se evalúa antes que <code>OR</code>, como en aritmética se hace antes la multiplicación que la suma. Por eso <code>a OR b AND c</code> se lee <code>a OR (b AND c)</code>. Escribe los paréntesis siempre, aunque la precedencia te dé la razón: quien lea la consulta mañana no tendrá que recordarla.</p>
+      </div>
+
+      <h2 id="ejercicio">Ejercicio</h2>
+      <p class="cuerpo">Usa la tabla <code>pedidos</code> del ejemplo, con cinco filas. Escribe una consulta que devuelva <strong>los pedidos sin ciudad conocida</strong>, mostrando <code>id</code>, <code>cliente</code>, <code>importe</code>, <code>fecha</code> y <code>ciudad</code>, ordenados por fecha y, a igualdad de fecha, por id.</p>
+      <p class="cuerpo">El esqueleto ya trae el error más común de esta lección. Corrige el filtro, pulsa «Comprobar» y lee la pista si sale otra cosa. En esta maqueta la comprobación compara tu texto; en el producto se ejecutará tu consulta en el navegador y se comparará el resultado.</p>
+
+      <div class="editor-marco">
+        <div class="editor">
+          <div class="editor-numeros" aria-hidden="true" id="numerosEditor"><span>1</span></div>
+          <div class="editor-zona">
+            <pre class="editor-resalte" id="resalteEditor" aria-hidden="true"></pre>
+            <label class="saltar" for="editorSql" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tu consulta SQL</label>
+            <textarea id="editorSql" spellcheck="false" aria-label="Tu consulta SQL para el ejercicio">SELECT id, cliente, importe, fecha, ciudad
+FROM pedidos
+WHERE ciudad = NULL
+ORDER BY fecha, id;</textarea>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:var(--e-2);align-items:center">
+        <button type="button" class="boton boton-primario" id="btnComprobar">Comprobar</button>
+        <button type="button" class="boton" id="btnSolucion" aria-expanded="false">Ver solución</button>
+        <span id="solucionAviso" class="barra-texto" style="margin:0">La solución no se muestra hasta que confirmas.</span>
+      </div>
+      <div id="retroEjercicio" aria-live="polite"></div>
+
+      <h2 id="comprueba">Comprueba que lo sabes</h2>
+      <form id="formQuiz">
+        <fieldset class="quiz">
+          <legend>Una tabla tiene 10 filas y la columna <code>importe</code> es nula en 3 de ellas. ¿Qué devuelve <code>SELECT count(importe), avg(importe) FROM t</code>?</legend>
+          <div class="quiz-opcion">
+            <input type="radio" id="op1" name="quiz1" value="a">
+            <label for="op1">10 y la media de los 10 valores contando los nulos como cero</label>
+          </div>
+          <div class="quiz-opcion">
+            <input type="radio" id="op2" name="quiz1" value="b">
+            <label for="op2">7 y la media de los 7 valores no nulos</label>
+          </div>
+          <div class="quiz-opcion">
+            <input type="radio" id="op3" name="quiz1" value="c">
+            <label for="op3">10 y la media de los 7 valores no nulos</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="boton boton-primario">Comprobar respuesta</button>
+      </form>
+      <div id="retroQuiz" aria-live="polite"></div>
+
+      <div class="progreso-caja">
+        <h3>Termina la lección</h3>
+        <p style="margin:0 0 var(--e-3);font-size:var(--t-sm)">Marca la lección como completada cuando hayas ejecutado los bloques, probado el ejercicio y respondido a la pregunta. El avance se guarda en tu navegador, sin cuenta.</p>
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-barra-progreso>
+          <div class="barra-relleno" data-relleno-progreso></div>
+        </div>
+        <p class="barra-texto"><span class="etiqueta-ejemplo">Datos de ejemplo</span> <span data-texto-progreso>0 % de esta lección (0 de 1 lección marcada).</span></p>
+        <button type="button" class="boton boton-primario" id="btnCompletar" aria-pressed="false">Marcar como completado</button>
+      </div>
+
+      <nav class="nav-leccion" aria-label="Lección anterior y siguiente">
+        <a href="#/c/sql-modelado-y-normalizacion">
+          <span class="direccion">Anterior</span>
+          <span class="titulo-vecino">SQL: modelado y normalización</span>
+        </a>
+        <a class="siguiente" href="#/c/sql-subconsultas-y-cte">
+          <span class="direccion">Siguiente</span>
+          <span class="titulo-vecino">SQL: subconsultas y CTE</span>
+        </a>
+      </nav>
+
+      <h2 id="seguir">Para seguir</h2>
+      <div class="tarjetas-seguir">
+        <a class="tarjeta-seguir" href="#/c/sql-agregaciones-y-group-by">
+          <strong>SQL: agregaciones y GROUP BY</strong>
+          <span>Partir la tabla en montones que comparten una clave y resumir cada montón en una fila; donde va cada filtro y por qué los nulos cambian la media.</span>
+        </a>
+        <a class="tarjeta-seguir" href="#/c/sql-joins">
+          <strong>SQL: uniones</strong>
+          <span>INNER, LEFT, FULL y CROSS, autocombinaciones y el error clásico de duplicar filas al unir antes de agregar.</span>
+        </a>
+        <a class="tarjeta-seguir" href="#/c/sql-ventanas">
+          <strong>SQL: funciones de ventana</strong>
+          <span>Calcular un valor por fila mirando sus vecinas, ranking, diferencias, acumulados y medias móviles, sin colapsar la tabla como hace GROUP BY.</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="pie">
+  <p>Data School es un proyecto personal de David Pérez Velasco. Los datos de los ejemplos son sintéticos (CC0) o reales con licencia indicada. <a href="#/como-se-verifica">Cómo se verifica</a>.</p>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>
+    Temario
+  </a>
+  <a href="#/proyectos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+    Proyectos
+  </a>
+  <a href="#/rutas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="5" r="2"></circle><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-6"></path></svg>
+    Rutas
+  </a>
+  <a href="#/progreso">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>
+    Progreso
+  </a>
+</nav>
+<script>
+(function () {
+  "use strict";
+
+  function escapar(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  var PALABRAS = {};
+  ("SELECT FROM WHERE GROUP BY HAVING ORDER ASC DESC LIMIT OFFSET CREATE TABLE INSERT INTO VALUES AS AND OR NOT IS NULL INTEGRITY PRIMARY KEY CAST DATE WITH").split(" ").forEach(function (p) { PALABRAS[p] = true; });
+
+  function resaltar(sql) {
+    var re = /(--[^\n]*)|('[^']*')|\b(NULL)\b|\b(\d+(?:\.\d+)?)\b|([A-Za-z_][A-Za-z0-9_]*)|(\s+)|(.)/g;
+    var out = "", m;
+    while ((m = re.exec(sql)) !== null) {
+      if (m[1]) out += '<span class="tk-comentario">' + escapar(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="tk-cadena">' + escapar(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="tk-nulo">NULL</span>';
+      else if (m[4]) out += '<span class="tk-numero">' + m[4] + "</span>";
+      else if (m[5]) out += PALABRAS[m[5].toUpperCase()] ? '<span class="tk-palabra">' + escapar(m[5]) + "</span>" : escapar(m[5]);
+      else out += escapar(m[0]);
+    }
+    return out + "\n";
+  }
+
+  document.querySelectorAll("code[data-sql]").forEach(function (el) {
+    el.innerHTML = resaltar(el.textContent);
+  });
+
+  /* Tema claro u oscuro */
+  var btnTema = document.getElementById("btnTema");
+  function temaActual() { return document.documentElement.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro"; }
+  function aplicarTema(t) {
+    if (t === "oscuro") document.documentElement.setAttribute("data-tema", "oscuro");
+    else document.documentElement.removeAttribute("data-tema");
+    var esOscuro = temaActual() === "oscuro";
+    btnTema.setAttribute("aria-pressed", String(esOscuro));
+    btnTema.setAttribute("aria-label", esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  }
+  try {
+    var guardado = window.localStorage && window.localStorage.getItem("tema-03");
+    if (guardado === "oscuro" || guardado === "claro") aplicarTema(guardado);
+  } catch (e) { /* file: puede no permitirlo; el interruptor sigue funcionando en memoria */ }
+  btnTema.addEventListener("click", function () {
+    var siguiente = temaActual() === "oscuro" ? "claro" : "oscuro";
+    aplicarTema(siguiente);
+    try { window.localStorage.setItem("tema-03", siguiente); } catch (e) {}
+  });
+
+  /* Buscador desplegable de la cabecera */
+  var btnBuscar = document.getElementById("btnBuscar");
+  var panelBuscador = document.getElementById("panelBuscador");
+  var campoBuscar = document.getElementById("campoBuscar");
+  btnBuscar.addEventListener("click", function () {
+    var abierto = panelBuscador.classList.toggle("abierto");
+    btnBuscar.setAttribute("aria-expanded", String(abierto));
+    if (abierto) campoBuscar.focus();
+  });
+  panelBuscador.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      panelBuscador.classList.remove("abierto");
+      btnBuscar.setAttribute("aria-expanded", "false");
+      btnBuscar.focus();
+    }
+  });
+
+  /* Índice móvil: cerrar al elegir un apartado */
+  var indiceMovil = document.querySelector(".indice-movil");
+  if (indiceMovil) {
+    indiceMovil.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { indiceMovil.removeAttribute("open"); });
+    });
+  }
+
+  /* Salidas reales precalculadas (ficheros de .verificacion/salidas) */
+  var SALIDAS = {
+    "1": {
+      fuente: "sql-select-y-filtros--01.txt",
+      columnas: ["id", "cliente", "importe"],
+      filas: [[3, "Ana", "200.0"], [1, "Ana", "120.5"]]
+    },
+    "2": {
+      fuente: "sql-select-y-filtros--02.txt",
+      columnas: ["filas", "importes_no_nulos", "nulos", "suma", "media_sin_nulos", "media_contando_cero"],
+      filas: [[5, 4, 1, "445.75", "111.44", "89.15"]]
+    }
+  };
+
+  function tablaHTML(columnas, filas, caption) {
+    var h = '<div class="tabla-marco"><table class="datos">';
+    if (caption) h += "<caption>" + escapar(caption) + "</caption>";
+    h += "<thead><tr>";
+    columnas.forEach(function (c) { h += '<th scope="col">' + escapar(c) + "</th>"; });
+    h += "</tr></thead><tbody>";
+    filas.forEach(function (fila) {
+      h += "<tr>";
+      fila.forEach(function (v) {
+        h += "<td>" + (v === null || v === undefined ? '<span class="nulo">NULL</span>' : escapar(String(v))) + "</td>";
+      });
+      h += "</tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  document.querySelectorAll("[data-ejecutar]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-ejecutar");
+      var zona = document.querySelector('[data-resultado="' + id + '"]');
+      var salida = SALIDAS[id];
+      var inicio = performance.now();
+      btn.disabled = true;
+      var textoOriginal = btn.innerHTML;
+      btn.innerHTML = "Ejecutando…";
+      zona.innerHTML = '<h3>Resultado</h3><p class="estado"><span class="spinner" aria-hidden="true"></span>Ejecutando en el navegador…</p>';
+      window.setTimeout(function () {
+        var ms = Math.max(1, Math.round(performance.now() - inicio));
+        btn.disabled = false;
+        btn.innerHTML = textoOriginal;
+        zona.innerHTML =
+          "<h3>Resultado</h3>" +
+          tablaHTML(salida.columnas, salida.filas, "Salida del bloque " + id + " (" + salida.fuente + ")") +
+          '<p class="meta"><span class="dato">' + salida.filas.length + (salida.filas.length === 1 ? " fila" : " filas") +
+          "</span> en <span class=\"dato\">" + ms + " ms</span> de demostración (espera y medición de esta maqueta).</p>" +
+          '<p class="aviso-maqueta">Maqueta: salida ejecutada de antemano; en el producto se calcula en tu navegador. Fuente: ' +
+          '<a href="../../../../ProyectoServidor/aprender/.verificacion/salidas/' + salida.fuente + '">' + salida.fuente + "</a>.</p>";
+      }, 650);
+    });
+  });
+
+  var btnError = document.querySelector("[data-error-ejemplo]");
+  if (btnError) {
+    btnError.addEventListener("click", function () {
+      var panel = document.querySelector('[data-resultado-error="1"]');
+      var abierto = panel.hidden;
+      panel.hidden = !abierto;
+      btnError.setAttribute("aria-expanded", String(abierto));
+      btnError.textContent = abierto ? "Ocultar el ejemplo con = NULL" : "Ver qué pasa con = NULL";
+    });
+  }
+
+  /* Editor del ejercicio: numeración, resalte básico y sincronía de desplazamiento */
+  var editor = document.getElementById("editorSql");
+  var resalte = document.getElementById("resalteEditor");
+  var numeros = document.getElementById("numerosEditor");
+  function pintarEditor() {
+    var lineas = editor.value.split("\n").length;
+    var nums = "";
+    for (var i = 1; i <= lineas; i++) nums += "<span>" + i + "</span>";
+    numeros.innerHTML = nums;
+    resalte.innerHTML = resaltar(editor.value);
+    resalte.scrollTop = editor.scrollTop;
+    resalte.scrollLeft = editor.scrollLeft;
+    numeros.scrollTop = editor.scrollTop;
+  }
+  editor.addEventListener("input", pintarEditor);
+  editor.addEventListener("scroll", pintarEditor);
+  pintarEditor();
+
+  var retroEjercicio = document.getElementById("retroEjercicio");
+  var ESPERADO = {
+    columnas: ["id", "cliente", "importe", "fecha", "ciudad"],
+    filas: [[2, "Luis", "80.00", "2024-01-06", null], [5, "Luis", "45.25", "2024-01-08", null]]
+  };
+  function mostrarRetro(clase, titulo, cuerpo) {
+    retroEjercicio.innerHTML = '<div class="retro ' + clase + '"><p><strong>' + escapar(titulo) + "</strong></p><p>" + cuerpo + "</p></div>";
+  }
+  document.getElementById("btnComprobar").addEventListener("click", function () {
+    var limpio = editor.value.replace(/--[^\n]*/g, " ").toLowerCase().replace(/\s+/g, " ");
+    if (!/\bselect\b/.test(limpio) || !/\bfrom\s+pedidos\b/.test(limpio)) {
+      mostrarRetro("retro-error", "Todavía no es una consulta sobre pedidos.",
+        "Te falta un <code>SELECT</code> con un <code>FROM pedidos</code>. La tabla del ejemplo se llama <code>pedidos</code> y tiene cinco filas.");
+      return;
+    }
+    if (/ciudad\s*(=|<>|!=)\s*null/.test(limpio)) {
+      mostrarRetro("retro-error", "Ese filtro no devuelve ninguna fila.",
+        "Has escrito una comparación con <code>NULL</code>. Cualquier comparación con <code>NULL</code> da desconocido, y <code>WHERE</code> solo deja pasar lo verdadero: ni siquiera entran los pedidos sin ciudad. Para buscarlos se escribe <code>ciudad IS NULL</code>.");
+      return;
+    }
+    if (!/ciudad\s+is\s+null/.test(limpio)) {
+      mostrarRetro("retro-pista", "Pista: pide los desconocidos, no un valor.",
+        "El enunciado pide los pedidos <strong>sin ciudad conocida</strong>. Piensa en cómo se pregunta por un valor desconocido en SQL y prueba otra vez. No hace falta mostrar la solución: «Ver solución» la pide con confirmación.");
+      return;
+    }
+    if (!/order\s+by\s+fecha/.test(limpio)) {
+      mostrarRetro("retro-pista", "Casi: falta fijar el orden.",
+        "El filtro ya busca la ciudad desconocida, pero el enunciado pide el resultado ordenado por fecha y, a igualdad de fecha, por id. Añade el <code>ORDER BY</code> correspondiente.");
+      return;
+    }
+    retroEjercicio.innerHTML =
+      '<div class="retro retro-ok"><p><strong>Correcto.</strong> Tu consulta devuelve las filas 2 y 5 de la tabla del ejemplo, que son los pedidos sin ciudad conocida, ordenados por fecha y por id.</p>' +
+      "<p>Resultado esperado:</p>" +
+      tablaHTML(ESPERADO.columnas, ESPERADO.filas, "Filas esperadas del ejercicio") +
+      "</div>";
+  });
+
+  var btnSolucion = document.getElementById("btnSolucion");
+  var avisoSolucion = document.getElementById("solucionAviso");
+  btnSolucion.addEventListener("click", function () {
+    var ok = window.confirm("¿Ver la solución del ejercicio? Se sustituirá el contenido del editor. Si quieres intentar primero, pulsa «Cancelar» y sigue probando.");
+    if (!ok) return;
+    editor.value = "SELECT id, cliente, importe, fecha, ciudad\nFROM pedidos\nWHERE ciudad IS NULL\nORDER BY fecha, id;";
+    pintarEditor();
+    btnSolucion.setAttribute("aria-expanded", "true");
+    avisoSolucion.textContent = "Solución puesta en el editor. Pulsa «Comprobar» para ver el resultado esperado.";
+    editor.focus();
+  });
+
+  /* Pregunta de comprobación (primera pregunta real de la ficha) */
+  var EXPLICACION = "<code>count(columna)</code> ignora los nulos y cuenta 7, mientras que <code>count(*)</code> contaría las 10 filas. <code>avg</code> también ignora los nulos, así que divide la suma entre 7. Si quieres tratar el nulo como cero hay que decirlo: <code>avg(coalesce(importe, 0))</code>, y entonces la media baja porque el denominador pasa a ser 10.";
+  document.getElementById("formQuiz").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var zona = document.getElementById("retroQuiz");
+    var elegida = document.querySelector('input[name="quiz1"]:checked');
+    if (!elegida) {
+      zona.innerHTML = '<div class="retro retro-pista"><p><strong>Elige una opción primero.</strong></p><p>Piensa en qué hacen <code>count(columna)</code> y <code>avg</code> cuando la columna tiene nulos.</p></div>';
+      return;
+    }
+    if (elegida.value === "b") {
+      zona.innerHTML = '<div class="retro retro-ok"><p><strong>Exacto: 7 y la media de los 7 valores no nulos.</strong></p><p>' + EXPLICACION + "</p></div>";
+    } else {
+      zona.innerHTML = '<div class="retro retro-error"><p><strong>No es esa.</strong></p><p>Revisa qué cuentan el numerador y el denominador cuando hay nulos: ' + EXPLICACION + "</p></div>";
+    }
+  });
+
+  /* Marcar como completado y barra de avance de ejemplo */
+  var btnCompletar = document.getElementById("btnCompletar");
+  btnCompletar.addEventListener("click", function () {
+    var completada = btnCompletar.getAttribute("aria-pressed") !== "true";
+    btnCompletar.setAttribute("aria-pressed", String(completada));
+    btnCompletar.textContent = completada ? "Marcada como completada" : "Marcar como completado";
+    document.querySelectorAll("[data-barra-progreso]").forEach(function (barra) {
+      barra.setAttribute("aria-valuenow", completada ? "100" : "0");
+      var relleno = barra.querySelector("[data-relleno-progreso]");
+      if (relleno) relleno.style.width = completada ? "100%" : "0%";
+    });
+    var texto = document.querySelector("[data-texto-progreso]");
+    if (texto) texto.textContent = completada ? "100 % de esta lección (1 de 1 lección marcada)." : "0 % de esta lección (0 de 1 lección marcada).";
+    var lateral = document.getElementById("textoProgresoLateral");
+    if (lateral) lateral.textContent = completada ? "Datos de ejemplo. Lección marcada como completada (100 %)." : "Datos de ejemplo. Aún no marcada como completada.";
+    if (completada) btnCompletar.textContent = "Completada. Pulsa para desmarcar";
+  });
+})();
+</script>
+</body>
+</html>

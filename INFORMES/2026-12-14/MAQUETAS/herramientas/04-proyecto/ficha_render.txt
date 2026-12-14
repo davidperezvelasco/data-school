@@ -1,0 +1,328 @@
+ href="#/aprender">el índice de paquetes</a>.</p>
+      <p class="acciones-fila"><a class="boton" href="#/repaso">Repasar lo que fallo</a> <a class="boton" href="#/sesion">Hacer una prueba corta</a></p>
+      <p class="nota-pie">El repaso usa tus fallos guardados en este navegador; la prueba corta, las preguntas de cada ficha.</p>
+      ${secciones}`;
+  };
+
+  vistas.proyectos = (arg) => {
+    let crudo = String(arg || "");
+    try { crudo = decodeURIComponent(crudo); } catch { /* tal cual */ }
+    if (typeof Proyectos === "undefined") return estadoNoDisponible();
+    const lista = Proyectos.PROYECTOS || [];
+    const elegido = lista.find((x) => x.id === crudo) || null;
+
+    // Un id que no existe NO puede caer en el índice sin decirlo: el enlace guardado o mal
+    // escrito tiene que dar una salida («volver al catálogo» o «buscar»), no una lista muda.
+    if (crudo && !elegido) {
+      return `<div class="migas"><a href="#/">Inicio</a> › <a href="#/proyectos">Proyectos</a> › ${esc(crudo)}</div>
+        <div class="estado-error" id="proyecto-no-existe" data-estado-error role="alert">
+          <p class="estado-titulo">No hay ningún proyecto «${esc(crudo)}»</p>
+          <p>El catálogo usa identificadores del tipo <code>P20</code>. Puede que el enlace esté mal escrito o que ese proyecto ya no exista.</p>
+          <p class="acciones-fila">
+            <a class="boton" href="#/proyectos">Volver al catálogo</a>
+            <a class="boton" href="#/buscar">Buscar un concepto o un proyecto</a>
+          </p>
+        </div>`;
+    }
+
+    if (elegido) {
+      // Campos de portfolio, todos opcionales: una copia antigua del catálogo no los trae y
+      // entonces su bloque simplemente no existe (no se pinta un hueco ni se inventa un valor).
+      const roles = comoLista(elegido.roles);
+      const nivel = comoTexto(elegido.nivel);
+      const horas = Number(elegido.tiempoHoras);
+      const entregable = comoTexto(elegido.entregable);
+      const criterio = comoTexto(elegido.criterioTerminado);
+      const ruta = comoLista(elegido.rutaAprendizaje).filter((id) => typeof id === "string" && id);
+      const herramientas = comoLista(elegido.herramientas);
+      const conjuntoDatos = comoTexto(elegido.datos);
+      const datosPropios = comoTexto(elegido.datosPropios);
+      const hitosLista = comoLista(elegido.hitos);
+      const rubricaLista = comoLista(elegido.rubrica);
+      // La comparación con las entregas de referencia es opcional: si la copia del catálogo no
+      // las trae, la rúbrica se enseña igual y no se rompe la ficha.
+      let comparacion = null;
+      try { comparacion = typeof Proyectos.comparar === "function" ? Proyectos.comparar(elegido) : null; }
+      catch (e) { comparacion = null; }
+      const detalleDe = (cual, i) => {
+        const d = comparacion && comparacion[cual] && Array.isArray(comparacion[cual].detalle) ? comparacion[cual].detalle[i] : null;
+        return d && typeof d === "object" ? d : {};
+      };
+
+      // Cabecera: para qué rol sirve, qué cuesta y qué se enseña. Solo se pinta lo que hay.
+      const meta = [
+        nivel ? `<span class="pastilla nivel-${esc(nivel)}">${esc(nivel)}</span>` : "",
+        roles.map((r) => `<span class="pastilla rol-proyecto">${esc(rolLegible(r))}</span>`).join(""),
+        Number.isFinite(horas) && horas > 0 ? `<span class="proyecto-tiempo">${esc(String(horas))} h</span>` : "",
+      ].filter(Boolean).join("");
+      const cabeceraPortfolio = meta || entregable
+        ? `${meta ? `<p class="proyecto-meta">${meta}</p>` : ""}
+           ${entregable ? `<p class="proyecto-entregable"><strong>Qué se entrega:</strong> ${esc(entregable)}</p>` : ""}`
+        : "";
+      const versionProyecto = comoTexto(elegido.version);
+      const bloqueVersion = versionProyecto
+        ? `<p class="proyecto-version" id="proyecto-version"><strong>Versión:</strong> ${esc(versionProyecto)}</p>`
+        : "";
+      const salidaP20 = elegido.id === "P20" && window.SALIDAS_PAQUETES && window.SALIDAS_PAQUETES.P20;
+      const filasP20 = salidaP20 ? salidaP20.lineas.slice(0, 3).map((linea) => {
+        const corte = linea.indexOf(":");
+        return corte > 0 ? [linea.slice(0, corte).trim(), linea.slice(corte + 1).trim()] : ["Resultado", linea];
+      }) : [];
+      const paqueteP20 = elegido.id === "P20" && window.PAQUETES && window.PAQUETES.P20;
+      const bloqueP20Top = paqueteP20 ? `<section class="p20-top" id="p20-top">
+        <h3>Pregunta de negocio</h3>
+        <p>¿Cómo convierto <strong>380 partidos</strong> en una tabla que responda «cuántos puntos lleva cada equipo» sin perder ni inventar nada, y cómo lo demuestro?</p>
+        <p class="datos-ejemplo-rotulo"><strong>Datos de ejemplo</strong><code>futbol-partidos.csv</code><span>380 × 12</span><span>sintético CC0-1.0</span></p>
+        <h3>Resultado esperado</h3>
+        <div class="tabla-envoltorio"><table class="tabla-datos"><caption>Salida real del paquete</caption><thead><tr><th scope="col">Salida</th><th scope="col">Valor</th></tr></thead><tbody>${filasP20.map(([etiqueta, valor]) => `<tr><td>${esc(etiqueta)}</td><td><code>${esc(valor)}</code></td></tr>`).join("")}</tbody></table></div>
+        <p><a class="boton primario" href="paquetes/${esc(paqueteP20.archivo)}" download>Descargar P20 (.zip)</a></p>
+        <h3>Diagrama del modelo en estrella</h3>
+        <div class="bi-diagrama" role="img" aria-label="Modelo en estrella: dimensión equipo y dimensión jornada alrededor del hecho por partido, del que sale el KPI de puntos">
+               <div class="bi-nodo bi-dim"><b>dim_equipo</b><span>20 filas</span></div>
+               <div class="bi-nodo bi-hecho"><b>hecho_partido</b><span>380 filas · grano (jornada, local)</span><span>goles · tiros · xG · amarillas</span></div>
+               <div class="bi-nodo bi-dim"><b>dim_jornada</b><span>38 filas</span></div>
+               <div class="bi-nodo bi-kpi"><b>KPI</b><span>puntos = 3·victorias + empates</span><strong>1026</strong></div>
+             </div>
+        <details class="ayuda-offline"><summary>Ayuda sin conexión</summary><p>El ZIP incluye CSV, código, README y <code>verificar.py</code>; se puede abrir sin red después de descargarlo.</p></details>
+      </section>` : "";
+      const bloqueCriterio = criterio
+        ? `<section class="proyecto-criterio" id="proyecto-criterio" aria-labelledby="proyecto-criterio-titulo">
+             <p class="rotulo" id="proyecto-criterio-titulo">Criterio de terminado</p>
+             <p class="criterio-texto">${esc(criterio)}</p>
+           </section>`
+        : "";
+      const bloqueRuta = ruta.length
+        ? `<section class="proyecto-ruta" id="proyecto-ruta" aria-labelledby="proyecto-ruta-titulo">
+             <h3 id="proyecto-ruta-titulo">Ruta de aprendizaje</h3>
+             <p class="nota-pie">Estos conceptos se estudian antes de empezar el proyecto, en este orden.</p>
+             <ol class="ruta-aprendizaje">${ruta.map((id) => {
+               const concepto = P.conceptos[id];
+               const titulo = concepto && concepto.t ? concepto.t : id;
+               return `<li><a href="#/c/${esc(id)}">${esc(titulo)}</a></li>`;
+             }).join("")}</ol>
+           </section>`
+        : "";
+      const bloqueHerramientas = herramientas.length
+        ? `<section class="proyecto-herramientas" id="proyecto-herramientas">
+             <h3>Herramientas</h3>
+             <p class="herramientas-pastillas">${herramientas.map((h) => `<span class="pastilla">${esc(h)}</span>`).join("")}</p>
+           </section>`
+        : "";
+      // Fuente de datos: el CSV del portal con la licencia del manifiesto si la copia local lo
+      // tiene, y las APIs reales con su licencia del catálogo verificado. Nada se inventa: si no
+      // se conoce la licencia, no se escribe licencia.
+      let manifiesto = null;
+      try {
+        const m = (window.__MESA && window.__MESA.manifiesto) || leer("aprender.v1.manifiesto", null);
+        manifiesto = m && Array.isArray(m.conjuntos) ? m.conjuntos.find((x) => x && x.id === conjuntoDatos) || null : null;
+      } catch (e) { manifiesto = null; }
+      let apis = [];
+      try {
+        apis = typeof Proyectos.apiDe === "function" ? comoLista(Proyectos.apiDe(elegido)) : comoLista(elegido.api).map((id) => ({ id }));
+      } catch (e) { apis = comoLista(elegido.api).map((id) => ({ id })); }
+      const bloqueFuente = conjuntoDatos || datosPropios || apis.length
+        ? `<section class="proyecto-fuente" id="proyecto-fuente">
+             <h3>Fuente de datos</h3>
+             ${conjuntoDatos ? `<p class="nota-pie-fila"><span>Datos del portal:</span><a href="datos/datasets/${esc(conjuntoDatos)}.csv" download>${esc(manifiesto && manifiesto.titulo ? manifiesto.titulo : conjuntoDatos)}</a>${manifiesto && Number.isFinite(Number(manifiesto.filas)) ? `<span>${Number(manifiesto.filas)} filas</span>` : ""}${manifiesto && manifiesto.licencia ? `<span>licencia ${esc(manifiesto.licencia)}</span>` : ""}</p>` : ""}
+             ${datosPropios ? `<p>Datos propios: ${esc(datosPropios)}${/[.!?]$/.test(datosPropios) ? "" : "."}</p>` : ""}
+             ${apis.length ? `<ul class="lista-apis">${apis.map((a) => {
+               const nombre = comoTexto(a.nombre) || comoTexto(a.id) || "API";
+               const url = comoTexto(a.url);
+               const licencia = comoTexto(a.licencia);
+               return `<li>${url ? `<a href="${esc(url)}" rel="noopener">${esc(nombre)}</a>` : `<strong>${esc(nombre)}</strong>`}${licencia ? ` <details class="api-licencia"><summary>Licencia</summary><p>${esc(licencia)}</p></details>` : ""}</li>`;
+             }).join("")}</ul>` : ""}
+           </section>`
+        : "";
+      // Paquete descargable: si el proyecto declara `paquete` (P65, con mapa fase→lección) o si
+      // generar.mjs ha publicado un Pxx-codigo.zip, la ficha muestra la descarga. El manifiesto
+      // window.PAQUETES lo escribe el generador con tamaño y hash: nada de cifras escritas a mano.
+      const paqueteDatos = elegido.paquete || (window.PAQUETES && window.PAQUETES[elegido.id]) || null;
+      const paquete = paqueteDatos && elegido.id !== "P20" && comoTexto(paqueteDatos.archivo)
+        ? `<section class="proyecto-paquete" id="proyecto-paquete">
+             <h3>Código descargable</h3>
+             <p>Paquete con el código comentado y los datos de ejemplo:
+               <a class="boton primario" href="paquetes/${esc(paqueteDatos.archivo)}" download>Descargar ${esc(paqueteDatos.archivo)}</a>
+               ${Number.isFinite(Number(paqueteDatos.bytes)) ? `<span class="nota-pie"> · ${Math.round(Number(paqueteDatos.bytes) / 1024)} KB</span>` : ""}</p>
+             ${Array.isArray(paqueteDatos.lecciones) && paqueteDatos.lecciones.length
+               ? `<table class="tabla-datos"><caption>Qué lección explica cada fase del plan</caption>
+                    <thead><tr><th scope="col">fase</th><th scope="col">lección</th></tr></thead>
+                    <tbody>${paqueteDatos.lecciones.map((x) => `<tr><td>${esc(x.fase)}</td><td>${comoLista(x.lecciones).length ? comoLista(x.lecciones).map((id) => `<a href="#/c/${esc(id)}">${esc(id)}</a>`).join(" · ") : "la rúbrica de este proyecto"}</td></tr>`).join("")}</tbody>
+                  </table>`
+               : (comoLista(elegido.rutaAprendizaje).length
+                 ? `<p class="nota-pie">Lecciones asociadas: ${comoLista(elegido.rutaAprendizaje).map((id) => `<a href="#/c/${esc(id)}">${esc(id)}</a>`).join(" · ")}</p>`
+                 : "")}
+             <p class="nota-pie">Ejecuta su <code>verificar.py</code> para comprobar que todo cuadra; los requisitos y los pasos están en el README del paquete.</p>
+           </section>`
+        : "";
+      // Salida esperada de cada paquete: tabla real, no captura ni cifra escrita a mano.
+      const salidaPaquete = (window.SALIDAS_PAQUETES && window.SALIDAS_PAQUETES[elegido.id]) || null;
+      const filasSalida = salidaPaquete ? salidaPaquete.lineas.slice(0, 6).map((linea) => {
+        const corte = linea.indexOf(":");
+        if (corte > 0 && corte < 60) return [linea.slice(0, corte).trim(), linea.slice(corte + 1).trim()];
+        return ["Resultado", linea];
+      }) : [];
+      const bloqueSalida = salidaPaquete && elegido.id !== "P20" && paqueteDatos && comoTexto(paqueteDatos.archivo)
+        ? `<section class="proyecto-salida" id="proyecto-salida">
+             <h3>Salida esperada</h3>
+             <p class="nota-pie">Tabla extraída de la salida real del paquete (<code>resultados/ejemplo-salida.txt</code>); no hay cifras escritas a mano.</p>
+             <div class="tabla-envoltorio"><table class="tabla-datos"><caption>Primeras líneas de la salida del paquete</caption>
+               <thead><tr><th scope="col">Salida</th><th scope="col">Resultado</th></tr></thead>
+               <tbody>${filasSalida.map(([etiqueta, valor]) => `<tr><td>${esc(etiqueta)}</td><td><code>${esc(valor)}</code></td></tr>`).join("")}</tbody>
+             </table></div>
+             <p class="acciones-fila"><a class="boton" href="paquetes/${esc(paqueteDatos.archivo)}" download>Descargar y reproducir</a></p>
+           </section>`
+        : "";
+      // P20: el caso ya no repite la pregunta ni los datos de ejemplo (están arriba, en
+      // `p20-top`). Aquí queda lo que el bloque de arriba no cuenta: la tabla de puntos y lo
+      // que comprueba el verificador.
+      const bloqueCasoP20 = elegido.id === "P20" && paqueteDatos && comoTexto(paqueteDatos.archivo)
+        ? `<section class="p20-caso" id="proyecto-p20-caso">
+             <p class="rotulo-ejemplo">P20 · Caso de BI</p>
+             <h3>Resultado y comprobaciones</h3>
+             <h3>Clasificación calculada desde el hecho</h3>
+             <div class="tabla-envoltorio"><table class="tabla-datos"><caption>Puntos por equipo (top 5 y colista)</caption>
+               <thead><tr><th scope="col">Equipo</th><th scope="col">Puntos</th></tr></thead>
+               <tbody><tr><td>equipo-03</td><td>94</td></tr><tr><td>equipo-06</td><td>84</td></tr><tr><td>equipo-02</td><td>81</td></tr><tr><td>equipo-05</td><td>71</td></tr><tr><td>equipo-09</td><td>70</td></tr><tr><td>equipo-18</td><td>16</td></tr></tbody></table></div>
+             <p class="nota-pie">Cuadre origen → hecho: <strong>0 diferencias</strong> en partidos (380), goles (717), tiros (6172), xG (687,23), amarillas (1219) y posesión (20551). <strong>0 claves huérfanas.</strong></p>
+             <h3>Qué comprueba el verificador</h3>
+             <ul>
+               <li>Grano <code>(jornada, local)</code> único y detección de la trampa <code>(local, visitante)</code>.</li>
+               <li>Integridad referencial: 0 claves huérfanas entre hecho y dimensiones.</li>
+               <li>Cuadre de totales contra el origen: 0 diferencias.</li>
+               <li>Coherencia del resultado 1/X/2 con los goles en las 380 filas.</li>
+               <li>Clasificación: 20 equipos × 38 partidos, 1026 puntos y GF = GC = 717.</li>
+               <li><strong>51 comprobaciones</strong> en total, en verde.</li>
+             </ul>
+             <p class="acciones-fila"><a class="boton" href="#/rutas/bi">Ver caso completo en la ruta BI</a> <a class="boton" href="#/proyectos-estrella">Resultado visual</a></p>
+           </section>`
+        : "";
+      // Usabilidad U9 · el anuncio de la descarga va arriba, con tamaño y qué incluye.
+      const bloqueDescarga = paqueteDatos && elegido.id !== "P20" && comoTexto(paqueteDatos.archivo)
+        ? `<div class="ficha-descarga" id="ficha-descarga">
+             <p><strong>Código descargable.</strong> README, requisitos, datos de ejemplo, código comentado y <code>verificar.py</code>${Number.isFinite(Number(paqueteDatos.bytes)) ? ` · ${Math.round(Number(paqueteDatos.bytes) / 1024)} KB` : ""}.</p>
+             <a class="boton-principal" href="paquetes/${esc(paqueteDatos.archivo)}" download>Descargar el paquete</a>
+           </div>`
+        : "";
+      const c = comparacion;
+      const hitos = hitosLista.map((h) => `<li><strong>${esc(h.id)} · ${esc(h.titulo)}</strong> — ${esc(h.criterio)}</li>`).join("");
+      const aprende = comoLista(elegido.aprende).length
+        ? `<h3>Lo que hay que aprender</h3><ul id="proyecto-aprende">${comoLista(elegido.aprende).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+        : "";
+      const rubrica = rubricaLista.length
+        ? `<table class="tabla-datos" id="proyecto-rubrica">
+        <caption>Rúbrica: ${rubricaLista.length} criterios</caption>
+        <thead><tr><th scope="col">criterio</th><th scope="col">peso</th><th scope="col">referencia</th><th scope="col">errónea</th></tr></thead>
+        <tbody>${rubricaLista.map((r, i) => {
+          const bueno = detalleDe("referencia", i);
+          const malo = detalleDe("erronea", i);
+          return `<tr><td>${esc(r.criterio)}</td><td>${r.peso}</td><td>${esc(bueno.etiqueta || "—")}</td><td>${esc(malo.etiqueta || "—")} <span class="nota-pie">${esc(malo.motivo || "")}</span></td></tr>`;
+        }).join("")}</tbody></table>`
+        : "";
+      // El plan de 3 fases del proyecto: se lee como una lista y no como una tabla,
+      // porque cada fase es un paso (objetivo → entregable), no una fila de datos.
+      const roadmap = Array.isArray(elegido.roadmap) && elegido.roadmap.length
+        ? `<h3>Plan de ${elegido.roadmap.length} fases</h3>
+           <ol class="lista-roadmap" id="proyecto-roadmap">${elegido.roadmap.map((r) => `<li>
+             <strong>${esc(r.fase)}</strong>
+             <span class="roadmap-objetivo">${esc(r.objetivo)}</span>
+             <span class="roadmap-entregable">Entregable: ${esc(r.entregable)}</span>
+           </li>`).join("")}</ol>`
+        : "";
+      return `<div class="migas"><a href="#/">Inicio</a> › <a href="#/proyectos">Proyectos</a> › ${esc(elegido.id)}</div>
+        <h1>${esc(elegido.tituloCorto || elegido.titulo)}</h1>
+        <p class="resumen-ficha">${esc(elegido.resumen)}</p>
+        <p class="acciones-fila">
+          <a class="boton primario" href="#/proyecto">Empezar o continuar</a>
+          <a class="boton" href="#proyectos-materiales">Ver datos y materiales</a>
+        </p>
+        <section id="proyecto-encargo">
+          <h2>1 · El encargo</h2>
+          ${(() => {
+            const extra = (window.PROYECTOS_EXTRA && window.PROYECTOS_EXTRA[elegido.id]) || {};
+            return `${extra.pregunta ? `<p class="proyecto-pregunta"><strong>La pregunta:</strong> ${esc(extra.pregunta)}</p>` : ""}
+              ${extra.destinatario ? `<p class="nota-pie">Para quién: ${esc(extra.destinatario)}${extra.resultado ? ` · se entrega un ${esc(extra.resultado.toLowerCase())}` : ""}</p>` : ""}`;
+          })()}
+          ${bloqueP20Top}
+          ${cabeceraPortfolio}
+          ${bloqueVersion}
+        </section>
+        <section id="proyecto-resultado">
+          <h2>2 · El resultado que vas a construir</h2>
+          ${bloqueSalida}
+          ${bloqueCasoP20}
+          ${conjuntoDatos === "frenadas-f1" && window.PANELES && window.PANELES.f1
+            ? '<p class="nota-pie"><a href="#/paneles">Panel ejecutado de este proyecto →</a></p>' : ""}
+        </section>
+        <section id="proyecto-preparacion">
+          <h2>3 · Preparación</h2>
+          ${bloqueRuta}
+          ${aprende}
+          ${bloqueHerramientas}
+        </section>
+        <section id="proyectos-materiales">
+          <h2>4 · Datos y materiales</h2>
+          ${bloqueFuente}
+          ${comoTexto(elegido.datos) ? `<p class="nota-pie"><a href="#/datasets/${esc(comoTexto(elegido.datos))}">Ver la ficha del conjunto de datos</a></p>` : ""}
+          ${bloqueDescarga}
+          ${paquete}
+        </section>
+        <section id="proyecto-plan">
+          <h2>5 · Plan de trabajo</h2>
+          ${roadmap}
+          ${hitosLista.length ? `<h3>Hitos</h3><ol>${hitos}</ol>` : ""}
+        </section>
+        <section id="proyecto-comprobacion">
+          <h2>6 · Comprobación</h2>
+          ${bloqueCriterio}
+          ${rubricaLista.length ? `<h3>Rúbrica</h3>${rubrica}` : ""}
+        </section>
+        <section id="proyecto-entrega">
+          <h2>7 · Tu entrega</h2>
+          <p>Descarga el starter si lo hay, trabaja en tu equipo y guarda aquí la evidencia. Lo que entregas se queda en tu espacio, no se publica.</p>
+          <p class="acciones-fila">
+            ${comoTexto(elegido.starter) ? `<button type="button" class="boton primario" data-starter-proyecto="${esc(elegido.id)}">Descargar starter</button>` : ""}
+            <a class="boton" href="#/proyecto">Ir a mi espacio de entrega</a>
+          </p>
+        </section>
+        <section id="proyecto-continuacion">
+          <h2>8 · Referencia y continuación</h2>
+          ${(() => {
+            for (const [clave, ruta] of Object.entries(RUTAS_GUIADAS)) {
+              const i = ruta.pasos.findIndex((paso) => paso.proyecto === elegido.id);
+              if (i < 0) continue;
+              const siguiente = ruta.pasos[i + 1];
+              const sp = siguiente ? (typeof Proyectos !== "undefined" ? Proyectos.PROYECTOS : []).find((x) => x.id === siguiente.proyecto) : null;
+              return `<div class="proyecto-ruta">
+                <p class="nota-pie">Estás en la ruta <a href="#/rutas/${esc(clave)}">${esc(ruta.titulo)}</a> · paso ${i + 1} de ${ruta.pasos.length}.</p>
+                ${sp ? `<p><a class="boton" href="#/proyectos/${esc(sp.id)}">Siguiente: ${esc(sp.tituloCorto || sp.titulo)}</a></p>` : `<p class="nota-pie">Último paso de la ruta. Cuando lo termines, vuelve a <a href="#/rutas/${esc(clave)}">${esc(ruta.titulo)}</a> para cerrarla.</p>`}
+              </div>`;
+            }
+            return "";
+          })()}
+          ${(() => {
+            if (typeof Rubricas === "undefined" || !c || !c.referencia || !c.erronea) return "";
+            try {
+              const antes = { ...Proyectos.evaluar(elegido, elegido.erronea), rubricaVersion: Rubricas.huella(rubricaLista).version };
+              const despues = { ...Proyectos.evaluar(elegido, elegido.referencia), rubricaVersion: Rubricas.huella(rubricaLista).version };
+              const comp = Rubricas.compararReentrega(antes, despues);
+              return `<h3>Qué mejora al corregirla</h3><p>${comp.ok ? "De la errónea a la referencia: <strong>" + comp.notaAntes + "</strong> → <strong>" + comp.notaDespues + "</strong> (" + (comp.delta > 0 ? "+" : "") + comp.delta + "). " + esc(comp.explicacion) : esc(comp.motivo)}</p>`;
+            } catch (e) { return ""; }
+          })()}
+          ${comoTexto(elegido.explicacionError) ? `<details><summary>Por qué la entrega errónea está mal</summary><p>${esc(elegido.explicacionError)}</p></details>` : ""}
+        </section>`;
+    }
+
+
+    // ── Lista: colecciones, filtros con recuento cruzado y paginación ─────────
+    const conPaquete = (id) => (window.PAQUETES && window.PAQUETES[id]) || null;
+    const extraProyecto = (id) => (window.PROYECTOS_EXTRA && window.PROYECTOS_EXTRA[id]) || {};
+    const nDescargables = lista.filter((p) => p.paquete || (window.PAQUETES && window.PAQUETES[p.id])).length;
+    const rolesDisponibles = [...new Set(lista.flatMap((p) => comoLista(p.roles)))].sort((a, b) => rolLegible(a).localeCompare(rolLegible(b), "es"));
+    const nivelesDisponibles = [...new Set(lista.map((p) => comoTexto(p.nivel)).filter(Boolean))];
+    const areasDisponibles = [...new Set(lista.map((p) => comoTexto(p.ruta)).filter(Boolean))];
+    const ETIQUETA_AREA = { datos: "Datos", ciencia: "Ciencia", quant: "Quant" };
+    const coleccionSel = COLECCIONES_PROYECTOS.some((c) => c.clave === filtroProyectos.coleccion) ? filtroProyectos.coleccion : "";
+    const rolSel = rolesDisponibles.includes(filtroProyectos.rol) ? filtroProyectos.rol : "";
+    const nivelSel = nivelesDisponibles.includes(filtroProyectos.nivel) ? filtroProyectos.nivel : "";
+    const areaSel = areasDisponibles.includes(filtroProyectos.area) ? filtroProyectos.area : "";
+    const ORDENES = [["relevancia", "Recomendado"], ["horas", "Horas"], ["nivel", "Nivel"], ["alfabeti

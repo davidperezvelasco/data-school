@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data School — Aprende datos e IA ejecutando de verdad</title>
+<meta name="description" content="Portal en español para aprender datos e IA con datos reales, ejemplos que se ejecutan y cuatro salidas profesionales.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--sans);
+    font-size: var(--t-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm); }
+  main:focus { outline: none; box-shadow: none; }
+  a { color: var(--acento-tinta); }
+  .saltar {
+    position: absolute; left: var(--e-4); top: -60px; z-index: 40;
+    background: var(--fondo-panel); color: var(--texto);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-2) var(--e-4); font-weight: 700; text-decoration: none;
+    transition: top var(--transicion);
+  }
+  .saltar:focus-visible { top: var(--e-2); }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 var(--e-5); }
+
+  /* Barra de demostración de la maqueta */
+  .demo {
+    background: var(--fondo-suave);
+    border-bottom: 1px solid var(--borde);
+    font-size: var(--t-xs);
+  }
+  .demo .envoltura {
+    display: flex; align-items: center; justify-content: flex-end; gap: var(--e-3);
+    min-height: 44px; padding-top: var(--e-1); padding-bottom: var(--e-1); flex-wrap: wrap;
+  }
+  .demo p { margin: 0; color: var(--texto-suave); }
+  .segmento { display: inline-flex; border: 1px solid var(--borde-control); border-radius: var(--radio-full); overflow: hidden; background: var(--fondo-panel); }
+  .segmento button {
+    font: inherit; font-size: var(--t-xs); font-weight: 600; cursor: pointer;
+    min-height: 36px; padding: var(--e-1) var(--e-4);
+    background: transparent; color: var(--texto); border: 0;
+  }
+  .segmento button + button { border-left: 1px solid var(--borde-control); }
+  .segmento button[aria-pressed="true"] { background: var(--acento); color: var(--fondo); }
+
+  /* Cabecera */
+  .cabecera { border-bottom: 1px solid var(--borde); background: var(--fondo); }
+  .cabecera .envoltura {
+    display: flex; align-items: center; gap: var(--e-5);
+    min-height: 60px; max-height: 64px;
+  }
+  .marca {
+    font-family: var(--serif); font-size: var(--t-lg); font-weight: 700;
+    color: var(--texto); text-decoration: none; white-space: nowrap; line-height: 1.2;
+  }
+  .marca:hover { color: var(--acento-tinta); }
+  .principal-nav { margin-inline-start: auto; }
+  .principal-nav ul { display: flex; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+  .principal-nav a {
+    display: inline-flex; align-items: center; min-height: var(--toque);
+    padding: 0 var(--e-3); border-radius: var(--radio-md);
+    color: var(--texto); text-decoration: none; font-weight: 600; font-size: var(--t-sm);
+    border-bottom: 3px solid transparent;
+  }
+  .principal-nav a:hover { color: var(--acento-tinta); background: var(--fondo-suave); }
+  .principal-nav a[aria-current="page"] { color: var(--acento-tinta); border-bottom-color: var(--acento); }
+  .acciones { display: flex; gap: var(--e-2); align-items: center; }
+  .icono-boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+    min-width: var(--toque); min-height: var(--toque); padding: 0 var(--e-2);
+    background: transparent; color: var(--texto); cursor: pointer;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md); font: inherit;
+  }
+  .icono-boton:hover { background: var(--fondo-suave); color: var(--acento-tinta); }
+  .icono-boton svg { width: 20px; height: 20px; flex: none; }
+  .etiqueta-tema { font-size: var(--t-xs); font-weight: 600; }
+  .icon-sol { display: none; }
+  html[data-tema="oscuro"] .icon-sol { display: inline-flex; }
+  html[data-tema="oscuro"] .icon-luna { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]):not([data-tema="oscuro"]) .icon-sol { display: inline-flex; }
+    :root:not([data-tema="claro"]):not([data-tema="oscuro"]) .icon-luna { display: none; }
+  }
+
+  /* Buscador desplegable */
+  .buscador { border-bottom: 1px solid var(--borde); background: var(--fondo-panel); }
+  .buscador[hidden] { display: none; }
+  .buscador .envoltura { display: flex; align-items: center; gap: var(--e-3); padding-top: var(--e-3); padding-bottom: var(--e-3); flex-wrap: wrap; }
+  .buscador label { font-weight: 600; }
+  .buscador input {
+    flex: 1 1 240px; min-height: var(--toque); font: inherit; color: var(--texto);
+    background: var(--fondo); border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: 0 var(--e-3);
+  }
+  .buscador p { margin: 0; color: var(--texto-suave); font-size: var(--t-xs); }
+
+  /* Portada */
+  .hero { padding: var(--e-7) 0 var(--e-6); }
+  .hero-rejilla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--e-7); align-items: start; }
+  h1 {
+    font-family: var(--serif); font-size: calc(var(--t-2xl) * 1.3); line-height: 1.12;
+    font-weight: 700; margin: 0 0 var(--e-5); letter-spacing: -.01em; max-width: 14em;
+  }
+  h1 .resalte { color: var(--acento-tinta); }
+  .lead { font-size: var(--t-lg); line-height: 1.5; margin: 0 0 var(--e-6); max-width: 34em; color: var(--texto); }
+  .lead strong { color: var(--acento-tinta); }
+  .ctas { display: flex; gap: var(--e-3); flex-wrap: wrap; align-items: center; }
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+    min-height: var(--toque); padding: var(--e-3) var(--e-5);
+    border-radius: var(--radio-md); font-weight: 700; font-size: var(--t-sm);
+    text-decoration: none; border: 1px solid var(--borde-control); cursor: pointer;
+  }
+  .boton-principal { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+  .boton-principal:hover { background: var(--acento-tinta); color: var(--fondo); }
+  .boton-secundario { background: var(--fondo-panel); color: var(--texto); }
+  .boton-secundario:hover { background: var(--fondo-suave); color: var(--acento-tinta); }
+  .nota-inicio { margin: var(--e-4) 0 0; color: var(--texto-suave); font-size: var(--t-sm); max-width: 34em; }
+
+  /* Continuar (estado con progreso, datos de ejemplo) */
+  .continuar {
+    margin-top: var(--e-5); background: var(--fondo-panel);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-4) var(--e-5);
+  }
+  .continuar[hidden] { display: none; }
+  .continuar .titular { margin: 0 0 var(--e-2); font-weight: 700; }
+  .continuar .siguiente { margin: 0 0 var(--e-3); color: var(--texto-suave); font-size: var(--t-sm); }
+  .continuar .siguiente strong { color: var(--texto); }
+  .barra { height: 10px; border-radius: var(--radio-full); background: var(--fondo-suave); border: 1px solid var(--borde-control); overflow: hidden; }
+  .barra > span { display: block; height: 100%; width: 25%; background: var(--acento); }
+  .continuar .ejemplo { margin: var(--e-2) 0 var(--e-4); font-size: var(--t-xs); color: var(--texto-suave); }
+
+  /* Prueba real */
+  .prueba {
+    margin: 0; background: var(--fondo-panel); border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); box-shadow: var(--sombra-sm); overflow: hidden;
+  }
+  .prueba-cabecera {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--e-3);
+    padding: var(--e-3) var(--e-5); border-bottom: 1px solid var(--borde); flex-wrap: wrap;
+  }
+  .prueba-cabecera h2 { font-family: var(--serif); font-size: var(--t-lg); margin: 0; line-height: 1.3; }
+  .sello {
+    display: inline-flex; align-items: center; gap: var(--e-2);
+    background: var(--acento-suave); color: var(--acento-tinta);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    padding: var(--e-1) var(--e-3); font-size: var(--t-xs); font-weight: 700; white-space: nowrap;
+  }
+  .sello svg { width: 14px; height: 14px; }
+  .prueba pre {
+    margin: 0; padding: var(--e-4) var(--e-5); overflow-x: auto;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    background: var(--fondo-suave); font-family: var(--mono); font-size: var(--t-xs); line-height: 1.6;
+  }
+  .prueba-cuerpo { padding: var(--e-4) var(--e-5); }
+  .prueba-cuerpo p { margin: 0 0 var(--e-3); font-size: var(--t-sm); }
+  .tabla-resultado { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+  .tabla-resultado th, .tabla-resultado td { padding: var(--e-2) var(--e-2); border-bottom: 1px solid var(--borde); text-align: left; }
+  .tabla-resultado td, .tabla-resultado th.num { font-family: var(--mono); }
+  .tabla-resultado .num { text-align: right; }
+  .tabla-resultado tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--borde-control); }
+  .prueba-cierre {
+    margin: 0; padding: var(--e-3) var(--e-5); border-top: 1px solid var(--borde);
+    color: var(--texto-suave); font-size: var(--t-xs); line-height: 1.55;
+  }
+  .prueba-cierre code { font-family: var(--mono); color: var(--texto); }
+
+  /* Franja de cifras */
+  .cifras { border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+  .cifras ul {
+    display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none;
+  }
+  .cifras .item { padding: var(--e-5) var(--e-4); }
+  .cifras .item + .item { border-left: 1px solid var(--borde); }
+  .cifras a { display: block; text-decoration: none; color: var(--texto); border-radius: var(--radio-md); }
+  .cifras a:hover .num { color: var(--acento-tinta); }
+  .cifras a:hover .etiqueta { color: var(--acento-tinta); text-decoration: underline; }
+  .cifras .num { display: block; font-family: var(--serif); font-size: var(--t-2xl); font-weight: 700; line-height: 1.15; }
+  .cifras .etiqueta { display: block; margin-top: var(--e-1); color: var(--texto-suave); font-size: var(--t-sm); line-height: 1.45; }
+
+  /* Rutas: un solo bloque */
+  .seccion { padding: var(--e-7) 0 0; }
+  .seccion h2 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.2; margin: 0 0 var(--e-2); }
+  .seccion .bajada { margin: 0 0 var(--e-5); color: var(--texto-suave); max-width: 44em; }
+  .rutas {
+    margin: 0; padding: 0; list-style: none;
+    background: var(--fondo-panel); border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); overflow: hidden;
+  }
+  .rutas li + li { border-top: 1px solid var(--borde); }
+  .rutas a {
+    display: grid; grid-template-columns: minmax(180px, 260px) 1fr auto; align-items: center;
+    gap: var(--e-4); padding: var(--e-4) var(--e-5); text-decoration: none; color: var(--texto);
+    min-height: var(--toque);
+  }
+  .rutas a:hover { background: var(--fondo-suave); }
+  .rutas .nombre { font-weight: 700; display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; }
+  .rutas .desc { color: var(--texto-suave); font-size: var(--t-sm); margin: 0; }
+  .rutas .ir { color: var(--acento-tinta); font-weight: 700; font-size: var(--t-sm); white-space: nowrap; display: inline-flex; gap: var(--e-1); align-items: center; }
+  .marca-inicio {
+    background: var(--acento-suave); color: var(--acento-tinta);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    padding: 0 var(--e-2); font-size: var(--t-xs); font-weight: 700; white-space: nowrap;
+  }
+  .rutas .relevante { background: var(--acento-suave); }
+  .rutas .relevante a:hover { background: var(--fondo-suave); }
+
+  /* Cómo se verifica */
+  .verifica { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-5); margin: 0; padding: 0; list-style: none; }
+  .verifica li { border-top: 2px solid var(--acento); padding-top: var(--e-3); }
+  .verifica h3 { font-size: var(--t-base); margin: 0 0 var(--e-2); display: flex; gap: var(--e-2); align-items: center; }
+  .verifica h3 svg { width: 18px; height: 18px; color: var(--acento-tinta); flex: none; }
+  .verifica p { margin: 0; color: var(--texto-suave); font-size: var(--t-sm); }
+  .verifica code { font-family: var(--mono); color: var(--texto); font-size: .92em; }
+
+  /* Pie */
+  .pie { margin-top: var(--e-7); border-top: 1px solid var(--borde); padding: var(--e-4) 0 var(--e-5); }
+  .pie p { margin: 0; color: var(--texto-suave); font-size: var(--t-xs); display: flex; gap: var(--e-2) var(--e-4); flex-wrap: wrap; }
+  .pie a { color: var(--acento-tinta); font-weight: 600; }
+
+  /* Barra inferior móvil */
+  .barra-movil { display: none; }
+
+  @media (max-width: 900px) {
+    .hero-rejilla { grid-template-columns: 1fr; gap: var(--e-6); }
+    .rutas a { grid-template-columns: 1fr auto; }
+    .rutas .desc { grid-column: 1 / -1; }
+    .verifica { grid-template-columns: 1fr; gap: var(--e-4); }
+  }
+  @media (max-width: 640px) {
+    .principal-nav { display: none; }
+    .etiqueta-tema { display: none; }
+    .hero { padding-top: var(--e-6); }
+    h1 { font-size: calc(var(--t-2xl) * 1.08); }
+    .lead { font-size: var(--t-base); }
+    .cifras ul { grid-template-columns: 1fr 1fr; }
+    .cifras .item { padding: var(--e-4) var(--e-3); }
+    .cifras .item:nth-child(3) { border-left: 0; }
+    .cifras .item:nth-child(n+3) { border-top: 1px solid var(--borde); }
+    .cifras .num { font-size: var(--t-lg); }
+    .pie { padding-bottom: calc(var(--e-5) + 64px); }
+    .barra-movil {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--fondo-panel); border-top: 1px solid var(--borde-control);
+    }
+    .barra-movil a {
+      flex: 1 1 0; min-height: 56px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      color: var(--texto); text-decoration: none; font-size: var(--t-xs); font-weight: 600;
+      padding: var(--e-1);
+    }
+    .barra-movil a svg { width: 20px; height: 20px; }
+    .barra-movil a[aria-current="page"] { color: var(--acento-tinta); box-shadow: inset 0 3px 0 var(--acento); }
+    .demo .envoltura { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<div class="demo">
+  <div class="envoltura">
+    <p id="demo-etiqueta">Ver como maqueta:</p>
+    <div class="segmento" role="group" aria-labelledby="demo-etiqueta">
+      <button type="button" id="vista-visitante" aria-pressed="true">Visitante nuevo</button>
+      <button type="button" id="vista-progreso" aria-pressed="false">Con progreso</button>
+    </div>
+  </div>
+</div>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#/">Data School</a>
+    <nav class="principal-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#/temario">Temario</a></li>
+        <li><a href="#/proyectos">Proyectos</a></li>
+        <li><a href="#/rutas">Rutas</a></li>
+        <li><a href="#/progreso">Progreso</a></li>
+      </ul>
+    </nav>
+    <div class="acciones">
+      <button type="button" class="icono-boton" id="abrir-buscador" aria-label="Buscar en Data School" aria-expanded="false" aria-controls="buscador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button type="button" class="icono-boton" id="alternar-tema" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <span class="icon-luna" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+        <span class="icon-sol" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span class="etiqueta-tema" id="tema-texto">Modo oscuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="buscador" id="buscador" hidden>
+  <div class="envoltura">
+    <label for="campo-buscar">Buscar un concepto</label>
+    <input id="campo-buscar" type="search" placeholder="Por ejemplo, GROUP BY" autocomplete="off">
+    <p>En el producto, el índice de búsqueda se carga solo al abrir este buscador.</p>
+  </div>
+</div>
+
+<main id="principal" tabindex="-1">
+  <section class="hero" aria-labelledby="titulo-portada">
+    <div class="envoltura hero-rejilla">
+      <div>
+        <h1 id="titulo-portada">Aprende datos e IA <span class="resalte">ejecutando de verdad</span></h1>
+        <p class="lead">Data School explica cada idea con <strong>datos reales</strong> y <strong>ejemplos que se ejecutan</strong>, y te lleva desde el tronco común hasta <strong>cuatro salidas profesionales</strong>: analista de datos, ingeniería de datos, ciencia de datos e ingeniería de IA.</p>
+
+        <div id="acciones-visitante">
+          <div class="ctas">
+            <a class="boton boton-principal" href="#/c/como-estudiar">Empezar por el tronco común</a>
+            <a class="boton boton-secundario" href="#rutas">Ver las rutas</a>
+          </div>
+          <p class="nota-inicio">Sin registro para empezar. El primer concepto es «Cómo estudiar esto» y no necesita saber programar.</p>
+        </div>
+
+        <div class="continuar" id="acciones-progreso" hidden>
+          <p class="titular">Continúa donde lo dejaste</p>
+          <p class="siguiente">Siguiente concepto del tronco común: <strong>SQL: agregaciones y GROUP BY</strong>, de la fase 3.</p>
+          <div class="barra" role="progressbar" aria-label="Avance del tronco común, datos de ejemplo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span></span></div>
+          <p class="ejemplo">Datos de ejemplo: un 25 % del tronco común. El concepto y la fase son reales.</p>
+          <a class="boton boton-principal" href="#/c/sql-agregaciones-y-group-by">Continuar donde lo dejaste</a>
+        </div>
+      </div>
+
+      <figure class="prueba" aria-labelledby="prueba-titulo">
+        <div class="prueba-cabecera">
+          <h2 id="prueba-titulo">El precio de la luz, mes a mes</h2>
+          <span class="sello">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+            Salida ejecutada
+          </span>
+        </div>
+        <pre><code>SELECT substr(fecha, 1, 7) AS mes,
+       COUNT(*) AS horas,
+       ROUND(AVG(precio_eur_mwh), 2) AS precio_medio_eur_mwh
+FROM precios_luz_2024
+WHERE fecha &lt; '2024-04-01'
+GROUP BY mes
+ORDER BY mes</code></pre>
+        <div class="prueba-cuerpo">
+          <p>Precio horario PVPC medio por mes, en euros por megavatio hora.</p>
+          <table class="tabla-resultado">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Resultado exacto de la consulta</caption>
+            <thead>
+              <tr><th scope="col">Mes</th><th scope="col" class="num">Horas</th><th scope="col" class="num">Precio medio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2024-01</td><td class="num">744</td><td class="num">139,51</td></tr>
+              <tr><td>2024-02</td><td class="num">696</td><td class="num">106,64</td></tr>
+              <tr><td>2024-03</td><td class="num">743</td><td class="num">89,97</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Trimestre</td><td class="num">2183</td><td class="num">112,17</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="prueba-cierre">Salida ejecutada sobre <code>precios-luz-2024.csv</code> (2184 filas: 2183 horas de enero a marzo y la hora 0 del 1 de abril). Consulta y salida guardadas en <code>herramientas/01-portada/consulta-real.py</code> y <code>salida-consulta.txt</code>.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cifras" aria-label="Cifras del portal">
+    <div class="envoltura">
+      <ul>
+        <li class="item"><a href="#/temario"><span class="num">464</span><span class="etiqueta">conceptos en 13 fases, de la f00 a la f12</span></a></li>
+        <li class="item"><a href="#/datasets"><span class="num">23</span><span class="etiqueta">datasets en el portal, con diccionario de columnas</span></a></li>
+        <li class="item"><a href="#/proyectos"><span class="num">63</span><span class="etiqueta">proyectos guiados con paquete verificable</span></a></li>
+        <li class="item"><a href="#/casos"><span class="num">7</span><span class="etiqueta">casos con análisis sobre datos reales</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="rutas" aria-labelledby="rutas-titulo">
+    <div class="envoltura">
+      <h2 id="rutas-titulo">Un tronco común y cuatro salidas</h2>
+      <p class="bajada">Todo el mundo empieza por el mismo tronco. Después eliges una salida, y cada salida termina en un proyecto guiado defendible.</p>
+      <ul class="rutas">
+        <li class="relevante">
+          <a href="#/rutas/core">
+            <span class="nombre">Tronco común <span class="marca-inicio">Empieza aquí</span></span>
+            <span class="desc">Probabilidad, Python, SQL y estadística: la base que comparten las cuatro salidas.</span>
+            <span class="ir">Ver ruta <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#/rutas/analista-datos">
+            <span class="nombre">Analista de datos</span>
+            <span class="desc">Consultar, resumir y explicar datos a quien decide, con SQL y visualización honesta.</span>
+            <span class="ir">Ver ruta <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#/rutas/ingenieria-datos">
+            <span class="nombre">Ingeniería de datos</span>
+            <span class="desc">Convertir datos en bruto en tablas fiables, reproducibles y con trazabilidad.</span>
+            <span class="ir">Ver ruta <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#/rutas/ciencia-datos">
+            <span class="nombre">Ciencia de datos</span>
+            <span class="desc">Formular una pregunta, modelar y validar sin fuga de datos ni conclusiones inventadas.</span>
+            <span class="ir">Ver ruta <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#/rutas/ingenieria-ia">
+            <span class="nombre">Ingeniería de IA</span>
+            <span class="desc">Llevar un modelo a producción, medir su deriva y mantenerlo funcionando.</span>
+            <span class="ir">Ver ruta <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="como-se-verifica" aria-labelledby="verifica-titulo">
+    <div class="envoltura">
+      <h2 id="verifica-titulo">Cómo se verifica</h2>
+      <p class="bajada">«Ejecutado» significa que el código se ha corrido de verdad y que su salida coincide con lo que lees. Sin esa evidencia, la lección no se presenta como verificada.</p>
+      <ul class="verifica">
+        <li>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Cada ejemplo, corrido</h3>
+          <p>Las salidas de los ejemplos se guardan en <code>.verificacion/salidas</code> y se comparan con lo publicado en cada revisión.</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>462 de 464 con evidencia</h3>
+          <p>Los dos conceptos sin código ejecutado son «Fuentes y canales» y «Rutas de aprendizaje». Están señalados como tales, no ocultos.</p>
+        </li>
+        <li>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>La misma regla en esta portada</h3>
+          <p>La consulta de arriba se ejecuta con <code>consulta-real.py</code> sobre el CSV del portal. Si cambian los datos, cambia la tabla.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>
+      <span>Data School, proyecto personal de David Pérez Velasco.</span>
+      <span>Datos sintéticos CC0 o reales con licencia indicada.</span>
+      <a href="#como-se-verifica">Cómo se verifica</a>
+    </p>
+  </div>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+    Temario
+  </a>
+  <a href="#/proyectos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+    Proyectos
+  </a>
+  <a href="#/rutas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5"/></svg>
+    Rutas
+  </a>
+  <a href="#/progreso">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+    Progreso
+  </a>
+</nav>
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+
+  /* Tema claro y oscuro */
+  var botonTema = document.getElementById('alternar-tema');
+  var textoTema = document.getElementById('tema-texto');
+  function aplicarTema(oscuro) {
+    raiz.dataset.tema = oscuro ? 'oscuro' : 'claro';
+    botonTema.setAttribute('aria-pressed', String(oscuro));
+    botonTema.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    textoTema.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+  }
+  botonTema.addEventListener('click', function () {
+    var oscuro = raiz.dataset.tema !== 'oscuro' &&
+      !(raiz.dataset.tema === undefined && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    aplicarTema(oscuro);
+  });
+
+  /* Buscador: al abrirlo se prepararía el índice (en la maqueta no se carga nada) */
+  var buscador = document.getElementById('buscador');
+  var abrirBuscador = document.getElementById('abrir-buscador');
+  var campo = document.getElementById('campo-buscar');
+  abrirBuscador.addEventListener('click', function () {
+    var abierto = buscador.hidden;
+    buscador.hidden = !abierto;
+    abrirBuscador.setAttribute('aria-expanded', String(abierto));
+    if (abierto) campo.focus();
+  });
+
+  /* Demostración: visitante nuevo o con progreso */
+  var btnVisitante = document.getElementById('vista-visitante');
+  var btnProgreso = document.getElementById('vista-progreso');
+  var accionesVisitante = document.getElementById('acciones-visitante');
+  var accionesProgreso = document.getElementById('acciones-progreso');
+  function aplicarVista(conProgreso) {
+    btnVisitante.setAttribute('aria-pressed', String(!conProgreso));
+    btnProgreso.setAttribute('aria-pressed', String(conProgreso));
+    accionesVisitante.hidden = conProgreso;
+    accionesProgreso.hidden = !conProgreso;
+  }
+  btnVisitante.addEventListener('click', function () { aplicarVista(false); });
+  btnProgreso.addEventListener('click', function () { aplicarVista(true); });
+
+  /* Estado inicial desde la URL: #oscuro o ?tema=oscuro para las capturas */
+  var params = new URLSearchParams(location.search);
+  if (params.get('tema') === 'oscuro' || location.hash === '#oscuro') aplicarTema(true);
+  if (params.get('vista') === 'progreso') aplicarVista(true);
+})();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La factura de la luz: dónde se va el dinero (P66) — Data School</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: var(--t-base); line-height: 1.55; }
+  a { color: var(--azul); text-underline-offset: 2px; }
+  a:hover { color: var(--acento-tinta); }
+  :focus-visible { outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm); }
+  main:focus { outline: none; }
+  .saltar { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--acento); color: var(--papel); padding: 10px 16px; border-radius: 0 0 var(--radio) 0; }
+  .saltar:focus { left: 0; color: var(--papel); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera: una linea, 60 px */
+  .site-header { position: sticky; top: 0; z-index: 50; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+  .marca { font-family: var(--serif); font-size: var(--t-lg); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
+  .nav-principal { display: flex; align-items: center; gap: 2px; }
+  .nav-principal a { color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-base); padding: 8px 12px; border-radius: var(--radio); min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-principal a:hover { background: var(--fondo-suave); color: var(--texto); }
+  .nav-principal a[aria-current="page"] { background: var(--acento-suave); color: var(--acento-tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--acento); }
+  .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio); cursor: pointer; padding: 0; }
+  .icon-btn:hover { background: var(--fondo-suave); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 80px; }
+  .layout { display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 28px; align-items: start; }
+
+  /* Indice lateral con estado por bloque */
+  .indice { position: sticky; top: 76px; background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px 16px; }
+  .indice summary { display: none; }
+  .indice-titulo { font-family: var(--serif); font-size: var(--t-lg); margin: 0 0 4px; }
+  .aviso-demo { display: inline-block; font-size: var(--t-xs); color: var(--texto); background: var(--fondo-suave); border: 1px dashed var(--linea-fuerte); border-radius: var(--radio-sm); padding: 2px 8px; margin: 0 0 10px; }
+  .bloques { list-style: none; margin: 0; padding: 0; }
+  .bloques li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--borde); }
+  .bloques li:last-child { border-bottom: none; }
+  .bloque-link { flex: 1; min-height: 44px; display: inline-flex; align-items: center; color: var(--texto); text-decoration: none; font-size: var(--t-sm); }
+  .bloque-link:hover { color: var(--acento-tinta); text-decoration: underline; }
+  .estado-btn { min-height: 44px; min-width: 104px; font-family: var(--sans); font-size: var(--t-xs); border-radius: var(--radio-full); border: 1px solid var(--borde-control); background: var(--fondo); color: var(--texto-suave); cursor: pointer; padding: 6px 10px; }
+  .estado-btn[data-estado="en-curso"] { color: var(--acento-tinta); border-color: var(--acento); font-weight: 600; }
+  .estado-btn[data-estado="hecho"] { background: var(--acento-suave); color: var(--acento-tinta); border-color: var(--acento); font-weight: 600; }
+  .progreso-demo { margin-top: 12px; }
+  .progreso-barra { height: 10px; border: 1px solid var(--borde-control); border-radius: var(--radio-full); background: var(--fondo-suave); overflow: hidden; }
+  .progreso-relleno { height: 100%; background: var(--acento); width: 0; }
+  .progreso-texto { font-size: var(--t-xs); color: var(--texto-suave); margin: 6px 0 0; }
+
+  /* Cabecera de la ficha */
+  .migas { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 10px; }
+  .migas a { color: var(--texto-suave); }
+  h1 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15; margin: 0 0 12px; }
+  .pregunta { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.4; margin: 0 0 16px; max-width: 34em; }
+  .meta-ficha { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .meta-ficha li { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--borde); border-radius: var(--radio-full); background: var(--fondo-suave); font-size: var(--t-sm); color: var(--texto); }
+  .meta-ficha .meta-etiqueta { color: var(--texto-suave); margin-right: 6px; }
+  .btn-primario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 24px; background: var(--acento); color: var(--papel); border: 1px solid var(--acento); border-radius: var(--radio-md); font-family: var(--sans); font-size: var(--t-base); font-weight: 700; text-decoration: none; cursor: pointer; }
+  .btn-primario:hover { color: var(--papel); filter: brightness(1.07); }
+  .btn-secundario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio-md); font-family: var(--sans); font-size: var(--t-base); font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn-secundario:hover { background: var(--fondo-suave); color: var(--texto); }
+  .cta-nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 8px 0 0; }
+
+  section.bloque { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 22px; margin: 0 0 20px; scroll-margin-top: 76px; }
+  section.bloque h2 { font-family: var(--serif); font-size: var(--t-xl); line-height: 1.25; margin: 0 0 14px; }
+  section.bloque h3 { font-size: var(--t-base); margin: 20px 0 8px; }
+  section.bloque p { margin: 0 0 12px; }
+  section.bloque ul, section.bloque ol { margin: 0 0 12px; padding-left: 22px; }
+  section.bloque li { margin-bottom: 6px; }
+  .suave { color: var(--texto-suave); }
+  .pequeno { font-size: var(--t-xs); }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px; }
+  .kpi-valor { display: block; font-size: var(--t-xl); font-weight: 700; line-height: 1.2; }
+  .kpi-valor .unidad { font-size: var(--t-sm); font-weight: 400; color: var(--texto-suave); }
+  .kpi-etiqueta { display: block; font-size: var(--t-xs); color: var(--texto-suave); margin-top: 4px; }
+
+  figure.figura { margin: 0 0 8px; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); padding: 16px; }
+  figure.figura svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: var(--t-xs); color: var(--texto-suave); margin-top: 10px; }
+
+  .tabla-scroll { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); margin: 0 0 16px; }
+  table.datos { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+  table.datos th, table.datos td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  table.datos thead th { background: var(--fondo-suave); border-bottom: 1px solid var(--linea-fuerte); }
+  table.datos tbody tr:last-child td { border-bottom: none; }
+  .mono { font-family: var(--mono); font-size: var(--t-xs); }
+  p.mono { overflow-wrap: anywhere; }
+  td.mono, th.mono { white-space: nowrap; }
+  .acciones-fila { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  pre.codigo { background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px 16px; overflow-x: auto; margin: 0 0 16px; }
+  pre.codigo code { font-family: var(--mono); font-size: var(--t-xs); color: var(--texto); white-space: pre-wrap; overflow-wrap: anywhere; }
+  details.desplegable { border: 1px solid var(--borde-control); border-radius: var(--radio-md); background: var(--fondo); padding: 0 16px; margin: 0 0 16px; }
+  details.desplegable summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+  details.desplegable .contenido { padding-bottom: 16px; }
+  .fases { list-style: none; padding: 0; margin: 0 0 16px; counter-reset: fase; }
+  .fases li { border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); padding: 14px 16px; margin-bottom: 10px; }
+  .fases .fase-nombre { font-weight: 700; display: block; margin-bottom: 4px; }
+
+  .site-footer { border-top: 1px solid var(--borde); padding: 14px 16px; font-size: var(--t-xs); color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+
+  .barra-movil { display: none; }
+
+  @media (max-width: 840px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .indice { position: static; }
+    .indice summary { display: flex; align-items: center; min-height: 52px; cursor: pointer; font-weight: 700; font-size: var(--t-base); list-style: none; }
+    .indice summary::-webkit-details-marker { display: none; }
+    .indice summary::after { content: "+"; margin-left: auto; font-size: var(--t-lg); line-height: 1; }
+    .indice[open] summary::after { content: "−"; }
+    .indice:not([open]) .indice-cuerpo { display: none; }
+    .kpis { grid-template-columns: minmax(0, 1fr); }
+    section.bloque { padding: 16px; }
+  }
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .wrap { padding-bottom: 96px; }
+    .barra-movil { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--fondo-panel); border-top: 1px solid var(--borde-control); }
+    .barra-movil a { flex: 1; min-width: 44px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-xs); padding: 6px 2px; }
+    .barra-movil a svg { width: 20px; height: 20px; }
+    .barra-movil a[aria-current="page"] { color: var(--acento-tinta); background: var(--acento-suave); font-weight: 700; }
+    h1 { font-size: var(--t-xl); }
+    figure.figura { overflow-x: auto; }
+    figure.figura svg { min-width: 620px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="marca" href="#/">Data School</a>
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <a href="#/temario">Temario</a>
+    <a href="#/proyectos" aria-current="page">Proyectos</a>
+    <a href="#/rutas">Rutas</a>
+    <a href="#/progreso">Progreso</a>
+  </nav>
+  <div class="head-actions">
+    <a class="icon-btn" href="#/buscar" aria-label="Buscar en Data School">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </a>
+    <button class="icon-btn" id="btn-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+  <aside aria-label="Índice del proyecto">
+    <details class="indice" id="indice" open>
+      <summary>Índice del proyecto: ocho bloques</summary>
+      <div class="indice-cuerpo">
+        <h2 class="indice-titulo">Índice del proyecto</h2>
+        <p class="aviso-demo">Datos de ejemplo: el estado es una demostración</p>
+        <ol class="bloques" id="lista-bloques">
+          <li><a class="bloque-link" href="#bloque-1">1. El encargo</a><button type="button" class="estado-btn" data-bloque="1" data-estado="hecho" aria-label="Cambiar el estado del bloque 1, El encargo. Estado actual: hecho.">Hecho</button></li>
+          <li><a class="bloque-link" href="#bloque-2">2. El resultado que vas a construir</a><button type="button" class="estado-btn" data-bloque="2" data-estado="en-curso" aria-label="Cambiar el estado del bloque 2, El resultado que vas a construir. Estado actual: en curso.">En curso</button></li>
+          <li><a class="bloque-link" href="#bloque-3">3. Preparación</a><button type="button" class="estado-btn" data-bloque="3" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 3, Preparación. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-4">4. Datos y materiales</a><button type="button" class="estado-btn" data-bloque="4" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 4, Datos y materiales. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-5">5. Plan de trabajo</a><button type="button" class="estado-btn" data-bloque="5" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 5, Plan de trabajo. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-6">6. Comprobación</a><button type="button" class="estado-btn" data-bloque="6" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 6, Comprobación. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-7">7. Tu entrega</a><button type="button" class="estado-btn" data-bloque="7" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 7, Tu entrega. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-8">8. Referencia y continuación</a><button type="button" class="estado-btn" data-bloque="8" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 8, Referencia y continuación. Estado actual: sin empezar.">Sin empezar</button></li>
+        </ol>
+        <div class="progreso-demo">
+          <div class="progreso-barra" role="progressbar" aria-label="Avance en este proyecto (datos de ejemplo)" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="progreso-barra"><div class="progreso-relleno" id="progreso-relleno"></div></div>
+          <p class="progreso-texto" id="progreso-texto">1 de 8 bloques hechos. Datos de ejemplo.</p>
+        </div>
+      </div>
+    </details>
+  </aside>
+
+  <main id="principal" tabindex="-1">
+    <p class="migas"><a href="#/proyectos">Proyectos guiados</a> / La factura de la luz: dónde se va el dinero</p>
+    <h1>La factura de la luz: dónde se va el dinero</h1>
+    <p class="pregunta">¿Cuánto cuesta un día de consumo y cuánto se ahorra moviendo el 20&nbsp;% del consumo de las horas caras a las horas baratas?</p>
+    <ul class="meta-ficha">
+      <li><span class="meta-etiqueta">Nivel</span> Intermedio</li>
+      <li><span class="meta-etiqueta">Salida profesional</span> Analista de datos</li>
+      <li><span class="meta-etiqueta">Esfuerzo</span> 6 horas</li>
+      <li><span class="meta-etiqueta">Proyecto</span> P66</li>
+    </ul>
+    <p style="margin:0 0 22px;">
+      <a class="btn-primario" id="cta-principal" href="#bloque-2">Continuar en el bloque 2</a>
+    </p>
+    <p class="cta-nota" style="margin-top:-14px;">El botón sigue al primer bloque que no esté hecho. El estado es de ejemplo.</p>
+
+    <section class="bloque" id="bloque-1" aria-labelledby="t-bloque-1">
+      <h2 id="t-bloque-1">1. El encargo</h2>
+      <p>Convertir 60 días de precios horarios en una decisión de hogar: cuánto cuesta el consumo, qué horas son caras y cuánto se ahorra desplazándolo.</p>
+      <p>Hay una sola pregunta y una sola decisión. La decisión es mover consumo, no consumir menos: si las horas caras no se pueden cambiar por horas baratas, el ahorro no existe.</p>
+      <p><strong>Cuándo estará terminado:</strong> La tabla muestra el coste diario antes y después de mover el 20&nbsp;% del consumo, con el ahorro mensual y las horas elegidas.</p>
+      <p class="suave">Trabajas con un consumo plano de 10&nbsp;kWh al día, repartido a partes iguales entre las 24 horas. El precio es la única diferencia entre una hora y otra.</p>
+    </section>
+
+    <section class="bloque" id="bloque-2" aria-labelledby="t-bloque-2">
+      <h2 id="t-bloque-2">2. El resultado que vas a construir</h2>
+      <p><strong>Entregable:</strong> informe de una página con la factura, las horas caras y el ahorro.</p>
+      <figure class="figura">
+        __FIGURA__
+        <figcaption>Miniatura del entregable: precio medio de cada hora del día, calculado sobre los 60 días del dataset (60 observaciones por hora). En rojo, las horas caras que eliges para retirar consumo (19 a 22). En verde, las horas baratas que reciben ese consumo (12 a 15). Fuente: precios-luz.csv, 1.440 filas sintéticas con licencia CC0-1.0. Cálculo reproducible: script de medición de esta maqueta y, en el paquete P66, factura.py con la misma salida, ejecutado y comprobado al construir la maqueta.</figcaption>
+      </figure>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi-valor">0,4372 <span class="unidad">€/día</span></span><span class="kpi-etiqueta">Coste diario base con 10 kWh y consumo plano</span></div>
+        <div class="kpi"><span class="kpi-valor">0,3328 <span class="unidad">€/día</span></span><span class="kpi-etiqueta">Coste diario después de mover el 20 % del consumo</span></div>
+        <div class="kpi"><span class="kpi-valor">3,13 <span class="unidad">€/mes</span></span><span class="kpi-etiqueta">Ahorro en 30 días: 23,88 % sobre el coste base</span></div>
+      </div>
+      <h3>Salida que produce el paquete</h3>
+      <pre class="codigo"><code>datos: 1440 horas, 60 días, 24 horas del día
+precio medio: 43.72 €/MWh
+horas caras: 19, 20, 21, 22, horas baratas: 12, 13, 14, 15
+coste diario base (10 kWh): 0.4372 €, trasladando el 20 %: 0.3328 €
+ahorro: 0.1044 €/día, 3.13 €/mes, 23.88 %
+lectura: el ahorro sale de mover consumo, no de consumir menos; si no se puede mover, no existe.
+límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuestos ni potencia contratada.</code></pre>
+      <p class="pequeno suave">Los números son los de la salida del programa factura.py del paquete P66 sobre el mismo CSV (los separadores de la salida original se han sustituido por comas para leerlos en la ficha). Al construir esta maqueta se ejecutó de verdad y su verificador dio 17 comprobaciones en verde.</p>
+    </section>
+
+    <section class="bloque" id="bloque-3" aria-labelledby="t-bloque-3">
+      <h2 id="t-bloque-3">3. Preparación</h2>
+      <p>Antes de tocar los datos necesitas tres conceptos del temario. Cada enlace abre la lección correspondiente (rutas de la maqueta).</p>
+      <ul>
+        <li><a href="#/c/eda-pasos">Análisis exploratorio: el método</a> <span class="suave">(eda-pasos, fase 5, nivel básico)</span></li>
+        <li><a href="#/c/frecuencia-y-agregacion-temporal">Frecuencia, granularidad y agregación</a> <span class="suave">(frecuencia-y-agregacion-temporal, fase 5, nivel intermedio)</span></li>
+        <li><a href="#/c/storytelling-con-datos">Contar historias con datos</a> <span class="suave">(storytelling-con-datos, fase 12, nivel intermedio)</span></li>
+      </ul>
+      <h3>Herramientas</h3>
+      <p>Python y CSV. El paquete del proyecto funciona con Python 3.10 o superior, sin dependencias externas y sin conexión a la red.</p>
+      <h3>Qué vas a aprender</h3>
+      <ul>
+        <li>Precio horario: la media de cada hora, no una media global.</li>
+        <li>Traslado de consumo: mover el 20 % de las horas caras a las baratas.</li>
+        <li>Ahorro medido en euros: cuánto se ahorra al día y al mes, y en porcentaje.</li>
+      </ul>
+      <h3>Plantilla de partida</h3>
+      <p class="suave">El informe empieza con estos apartados: Horas caras, Coste base, Traslado y ahorro, y Límite.</p>
+    </section>
+
+    <section class="bloque" id="bloque-4" aria-labelledby="t-bloque-4">
+      <h2 id="t-bloque-4">4. Datos y materiales</h2>
+      <p><strong>Dataset:</strong> precios-luz.csv, «Precio de la luz por horas (práctica)». Sesenta días con precio horario, demanda, eólica y solar: dos picos diarios y el mediodía solar hundiendo el precio.</p>
+      <p><strong>Origen y licencia:</strong> datos sintéticos, deterministas, con licencia CC0-1.0. No son precios reales de ningún mercado. El conjunto tiene 1.440 filas y 7 columnas. Su huella SHA-256 es:</p>
+      <p class="mono">e858a6605c840306c01c19f1343ef9bb2a765cf500b50c043c5a39ba8f244773</p>
+      <h3>Vista previa: las 5 primeras filas</h3>
+      <div class="tabla-scroll">
+        <table class="datos">
+          <caption class="sr">Primeras cinco filas de precios-luz.csv</caption>
+          <thead><tr><th scope="col" class="mono">fecha</th><th scope="col" class="mono">hora</th><th scope="col" class="mono">precio_eur_mwh</th><th scope="col" class="mono">demanda_mw</th><th scope="col" class="mono">eolica_mw</th><th scope="col" class="mono">solar_mw</th><th scope="col" class="mono">dia_semana</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">2026-01-01</td><td class="mono">0</td><td class="mono">48.22</td><td class="mono">19111</td><td class="mono">8366</td><td class="mono">0</td><td class="mono">1</td></tr>
+            <tr><td class="mono">2026-01-01</td><td class="mono">1</td><td class="mono">48.73</td><td class="mono">19308</td><td class="mono">7022</td><td class="mono">0</td><td class="mono">1</td></tr>
+            <tr><td class="mono">2026-01-01</td><td class="mono">2</td><td class="mono">42.59</td><td class="mono">19500</td><td class="mono">8306</td><td class="mono">0</td><td class="mono">1</td></tr>
+            <tr><td class="mono">2026-01-01</td><td class="mono">3</td><td class="mono">47.87</td><td class="mono">20154</td><td class="mono">6904</td><td class="mono">0</td><td class="mono">1</td></tr>
+            <tr><td class="mono">2026-01-01</td><td class="mono">4</td><td class="mono">49.10</td><td class="mono">20151</td><td class="mono">6088</td><td class="mono">0</td><td class="mono">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="acciones-fila">
+        <a class="btn-secundario" href="#consulta-sql">Abrir datos en SQL</a>
+        <button class="btn-secundario" id="btn-csv" type="button">Descargar CSV</button>
+      </div>
+      <p class="pequeno suave" id="csv-nota">El botón descarga el CSV completo del dataset (1.440 filas), generado desde los datos reales en esta misma maqueta.</p>
+      <h3 id="consulta-sql">Consulta para abrir los datos en SQL</h3>
+      <p class="suave">La consulta devuelve la media de precio de cada hora y el número de días. Es la misma tabla que dibuja el gráfico del bloque 2.</p>
+      <pre class="codigo"><code>SELECT hora,
+       ROUND(AVG(precio_eur_mwh), 2) AS media_eur_mwh,
+       COUNT(*) AS dias
+FROM precios_luz
+GROUP BY hora
+ORDER BY hora;</code></pre>
+      <h3>Diccionario de columnas</h3>
+      <div class="tabla-scroll">
+        <table class="datos">
+          <caption class="sr">Diccionario de columnas de precios-luz.csv</caption>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Significado</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">fecha</td><td>Fecha (ISO 8601)</td><td>Día al que pertenece la hora.</td></tr>
+            <tr><td class="mono">hora</td><td>Entero, de 0 a 23</td><td>Hora del día. Cada fecha y hora aparece una sola vez: ese es el grano.</td></tr>
+            <tr><td class="mono">precio_eur_mwh</td><td>Decimal, EUR/MWh</td><td>Precio de la electricidad en esa hora. Es la columna del proyecto.</td></tr>
+            <tr><td class="mono">demanda_mw</td><td>Entero, MW</td><td>Demanda del sistema en esa hora.</td></tr>
+            <tr><td class="mono">eolica_mw</td><td>Entero, MW</td><td>Generación eólica en esa hora.</td></tr>
+            <tr><td class="mono">solar_mw</td><td>Entero, MW</td><td>Generación solar en esa hora. Es 0 de noche.</td></tr>
+            <tr><td class="mono">dia_semana</td><td>Entero, de 1 a 7</td><td>Día de la semana: 1 es lunes y 7 es domingo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bloque" id="bloque-5" aria-labelledby="t-bloque-5">
+      <h2 id="t-bloque-5">5. Plan de trabajo</h2>
+      <h3>Plan de 3 fases</h3>
+      <ol class="fases">
+        <li><span class="fase-nombre">Fase 1: Precio por hora</span>Calcular la media de cada hora del día. Entregable de la fase: tabla de 24 horas.</li>
+        <li><span class="fase-nombre">Fase 2: Coste</span>Pasar los precios a euros para 10 kWh diarios. Entregable de la fase: coste base y horas caras.</li>
+        <li><span class="fase-nombre">Fase 3: Traslado</span>Mover el 20 % del consumo y medir el ahorro. Entregable de la fase: ahorro diario y mensual.</li>
+      </ol>
+      <h3>Hitos</h3>
+      <ol>
+        <li><strong>Perfilar las horas.</strong> Criterio de cierre: media de cada hora con su número de días.</li>
+        <li><strong>Elegir horas caras y baratas.</strong> Criterio de cierre: cuatro de cada, sin solaparse.</li>
+        <li><strong>Medir el coste.</strong> Criterio de cierre: coste base y trasladado en euros.</li>
+        <li><strong>Declarar el límite.</strong> Criterio de cierre: dice qué no incluye la factura.</li>
+      </ol>
+    </section>
+
+    <section class="bloque" id="bloque-6" aria-labelledby="t-bloque-6">
+      <h2 id="t-bloque-6">6. Comprobación</h2>
+      <p><strong>Criterio de terminado:</strong> La tabla muestra el coste diario antes y después de mover el 20&nbsp;% del consumo, con el ahorro mensual y las horas elegidas.</p>
+      <details class="desplegable" id="rubrica">
+        <summary>Rúbrica: cómo se evalúa este proyecto (4 criterios)</summary>
+        <div class="contenido">
+          <p class="suave">La rúbrica está plegada por defecto, pero es la que decide si el proyecto está terminado. Cada criterio vale 3 puntos, hasta un máximo de 12.</p>
+          <div class="tabla-scroll">
+            <table class="datos">
+              <caption class="sr">Rúbrica del proyecto P66</caption>
+              <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué cuenta como logrado</th></tr></thead>
+              <tbody>
+                <tr><td>Calcula el precio medio por hora, no una media global</td><td>3</td><td>El informe trae la media de cada hora del día. Una sola media global no cuenta.</td></tr>
+                <tr><td>Elige horas caras y baratas sin solaparlas</td><td>3</td><td>Cuatro horas caras y cuatro baratas, distintas entre sí, nombradas en el informe.</td></tr>
+                <tr><td>Mide el ahorro en euros y en porcentaje</td><td>3</td><td>El ahorro aparece en euros al día y al mes, y también como porcentaje del coste base.</td></tr>
+                <tr><td>Declara el límite de la tarifa y del consumo plano</td><td>3</td><td>El informe dice qué no incluye la factura: sin tarifas fijas, impuestos ni potencia contratada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Qué se comprueba solo</h3>
+          <ul>
+            <li>El coste base y el trasladado salen del CSV.</li>
+            <li>El ahorro se mide en euros.</li>
+          </ul>
+          <h3>Qué te autoevalúas tú</h3>
+          <ul>
+            <li>Se distingue ahorrar de consumir menos.</li>
+            <li>Se declara el límite de la tarifa plana.</li>
+          </ul>
+        </div>
+      </details>
+      <p class="suave">Publica la rúbrica antes de empezar: en esta ficha está a un toque, plegada para no tapar el encargo.</p>
+    </section>
+
+    <section class="bloque" id="bloque-7" aria-labelledby="t-bloque-7">
+      <h2 id="t-bloque-7">7. Tu entrega</h2>
+      <p><strong>Qué se entrega:</strong> informe de una página con la factura, las horas caras y el ahorro.</p>
+      <h3>Paquete verificable P66-codigo.zip</h3>
+      <p class="suave">23.894 bytes. Huella SHA-256 del ZIP:</p>
+      <p class="mono">7c55f451eee0f3f4dbb3336f71f04cadbf939c584f3e3a1d2c7f1eb08d89cced</p>
+      <p>El paquete incluye:</p>
+      <ul>
+        <li><span class="mono">factura.py</span> (5.532 bytes): el perfil por hora, el coste y el traslado del consumo.</li>
+        <li><span class="mono">verificar.py</span> (2.765 bytes): el verificador con 17 comprobaciones.</li>
+        <li><span class="mono">README.md</span> (3.754 bytes): la pregunta, la salida esperada y los fallos típicos.</li>
+        <li><span class="mono">requirements.txt</span> (201 bytes): declara que no hay dependencias externas.</li>
+        <li><span class="mono">datos-ejemplo/precios-luz.csv</span> (52.041 bytes): las 1.440 horas del dataset.</li>
+        <li><span class="mono">resultados/ejemplo-salida.txt</span> (478 bytes): la salida guardada de la ejecución.</li>
+      </ul>
+      <h3>Cómo se comprueba</h3>
+      <p>Desde la carpeta del paquete, con Python 3.10 o superior y sin conexión:</p>
+      <pre class="codigo"><code>cd P66-codigo
+python factura.py
+python verificar.py</code></pre>
+      <p>El verificador imprime 17 líneas con OK y termina con «RESULTADO: VERDE — todas las comprobaciones pasan» (código de salida 0). Si algo falla, imprime FALLO y sale con código 1. Al construir esta maqueta se ejecutó el paquete real y el resultado fue VERDE.</p>
+      <div class="acciones-fila">
+        <a class="btn-secundario" href="paquetes/P66-codigo.zip" download>Descargar el paquete P66</a>
+      </div>
+      <p class="pequeno suave">En esta maqueta el enlace apunta a la ruta del producto (paquetes/P66-codigo.zip). El ZIP no se ha copiado dentro de la maqueta.</p>
+    </section>
+
+    <section class="bloque" id="bloque-8" aria-labelledby="t-bloque-8">
+      <h2 id="t-bloque-8">8. Referencia y continuación</h2>
+      <h3>Fuente y límite</h3>
+      <p>La muestra local es sintética y el proyecto se hace con ella: no se usa ninguna API. El límite es doble. Primero, 60 días sintéticos con un consumo plano de 10 kWh al día no describen una factura real. Segundo, un cambio de mercado o un evento extremo rompe la estacionalidad aprendida: el ahorro calculado solo vale si el consumo se puede mover de verdad.</p>
+      <h3>Sigue aprendiendo</h3>
+      <ul>
+        <li><a href="#/c/eda-pasos">Análisis exploratorio: el método</a></li>
+        <li><a href="#/c/frecuencia-y-agregacion-temporal">Frecuencia, granularidad y agregación</a></li>
+        <li><a href="#/c/storytelling-con-datos">Contar historias con datos</a></li>
+        <li><a href="#/datasets/precios-luz">El dataset precios-luz en el catálogo de datos</a></li>
+      </ul>
+      <p><a href="#/proyectos">Volver al catálogo de proyectos</a></p>
+    </section>
+  </main>
+</div>
+</div>
+
+<footer class="site-footer">
+  <span>Data School es un proyecto personal de aprendizaje de datos e IA.</span>
+  <span>Datos sintéticos CC0-1.0 o reales con licencia indicada en cada ficha.</span>
+  <a href="#bloque-7">Cómo se verifica</a>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Temario</span></a>
+  <a href="#/proyectos" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><span>Proyectos</span></a>
+  <a href="#/rutas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg><span>Rutas</span></a>
+  <a href="#/progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Progreso</span></a>
+</nav>
+
+<script type="text/plain" id="datos-csv">__CSV__</script>
+<script>
+(function () {
+  var nombres = ["sin empezar", "en curso", "hecho"];
+  var etiquetas = ["Sin empezar", "En curso", "Hecho"];
+  var botones = Array.prototype.slice.call(document.querySelectorAll(".estado-btn"));
+  var nombresBloque = {
+    "1": "El encargo", "2": "El resultado que vas a construir", "3": "Preparación",
+    "4": "Datos y materiales", "5": "Plan de trabajo", "6": "Comprobación",
+    "7": "Tu entrega", "8": "Referencia y continuación"
+  };
+  var cta = document.getElementById("cta-principal");
+  var barra = document.getElementById("progreso-barra");
+  var relleno = document.getElementById("progreso-relleno");
+  var texto = document.getElementById("progreso-texto");
+
+  function refrescar() {
+    var hechos = 0;
+    var siguiente = null;
+    botones.forEach(function (b) {
+      if (b.getAttribute("data-estado") === "hecho") hechos++;
+      if (!siguiente && b.getAttribute("data-estado") !== "hecho") siguiente = b.getAttribute("data-bloque");
+    });
+    barra.setAttribute("aria-valuenow", String(hechos));
+    relleno.style.width = (hechos * 12.5) + "%";
+    texto.textContent = hechos + " de 8 bloques hechos. Datos de ejemplo.";
+    if (siguiente) {
+      cta.textContent = "Continuar en el bloque " + siguiente;
+      cta.setAttribute("href", "#bloque-" + siguiente);
+    } else {
+      cta.textContent = "Empezar de nuevo";
+      cta.setAttribute("href", "#bloque-1");
+    }
+  }
+
+  botones.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var actual = etiquetas.indexOf(b.textContent.trim());
+      var nuevo = (actual + 1) % etiquetas.length;
+      b.textContent = etiquetas[nuevo];
+      b.setAttribute("data-estado", nombres[nuevo]);
+      b.setAttribute("aria-label", "Cambiar el estado del bloque " + b.getAttribute("data-bloque") + ", " + nombresBloque[b.getAttribute("data-bloque")] + ". Estado actual: " + nombres[nuevo] + ".");
+      refrescar();
+    });
+  });
+
+  cta.addEventListener("click", function () {
+    if (cta.textContent === "Empezar de nuevo") {
+      botones.forEach(function (b) {
+        b.textContent = "Sin empezar";
+        b.setAttribute("data-estado", "sin-empezar");
+      });
+      refrescar();
+    }
+  });
+
+  var btnCsv = document.getElementById("btn-csv");
+  btnCsv.addEventListener("click", function () {
+    var csv = document.getElementById("datos-csv").textContent.trim() + "\n";
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "precios-luz.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    document.getElementById("csv-nota").textContent = "Descarga iniciada: precios-luz.csv con las 1.440 filas del dataset.";
+  });
+
+  var btnTema = document.getElementById("btn-tema");
+  btnTema.addEventListener("click", function () {
+    var html = document.documentElement;
+    var oscuro = html.getAttribute("data-tema") === "oscuro";
+    if (oscuro) { html.setAttribute("data-tema", "claro"); btnTema.setAttribute("aria-pressed", "false"); }
+    else { html.setAttribute("data-tema", "oscuro"); btnTema.setAttribute("aria-pressed", "true"); }
+  });
+
+  if (window.innerWidth <= 840) document.getElementById("indice").removeAttribute("open");
+
+  refrescar();
+})();
+</script>
+</body>
+</html>
+
+
