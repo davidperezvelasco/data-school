@@ -112,3 +112,5 @@ proyecto puede pertenecer a varias salidas). Los 4 cierres son un dato del encar
    quiere otro orden (por nivel, por salida o por «cierre primero»), es una línea en el script.
 
 Marco común aplicado (M-07, M-15, M-16): ver MARCO-COMUN.md.
+
+Resuelto 15/12 (D-054): en el producto las miniaturas serán figuras reales (SVG locales, cargadas bajo demanda); esta maqueta conserva glifos por el límite de tamaño.

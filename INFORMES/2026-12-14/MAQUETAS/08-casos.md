@@ -59,3 +59,5 @@ Capturas: `capturas\08-casos-{1280,390}-{claro,oscuro}.png`. La de **móvil es a
 4. **`finanzas` como clave de procedencia.** La tarjeta PVPC muestra `pvpc-luz` como slug de presentación; la carpeta `finanzas` se conserva como origen del fichero en «Cómo se verifica». Si el slug canónico de presentación es otro, se corrige en una línea.
 
 Marco común aplicado (M-07, M-15, M-16): ver MARCO-COMUN.md.
+
+Resuelto 15/12 (D-053): la etiqueta «simulado» solo acompaña a cifras sintéticas; el caso `clasificacion-simulada` usa partidos reales y su nombre se refiere al método Monte Carlo.

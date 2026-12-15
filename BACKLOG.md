@@ -77,3 +77,7 @@ proyectos sin criterios), **calidad del archivo** (enlaces caídos, evidencia de
 figuras sin referencia) y **competencia** (lo que hace bien el sector y aquí falta). Toda
 investigación termina en fichero con propuesta ejecutable de nivel 1 o 2; si cambia el alcance, es
 nivel 3 y se anota.
+
+### Tarea de contenido que dejó la revisión de Astra
+
+- Añadir la fila de empate de fecha a `conceptos/f03/sql-select-y-filtros.md` y a su script de verificación (`conceptos/verificacion/`), regenerar la salida y mantener la paridad con el producto (D-055). Hacerlo antes de construir la lección.

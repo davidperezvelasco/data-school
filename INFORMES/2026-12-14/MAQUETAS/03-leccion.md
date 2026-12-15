@@ -166,3 +166,5 @@ resultados de la maqueta salen de estos números reales:
   acordado, no navegación real de esta entrega.
 
 Marco común aplicado (M-07, M-15, M-16): ver MARCO-COMUN.md.
+
+Resuelto 15/12 (D-055): el empate de fecha se queda en el ejemplo y la ficha del concepto y su verificación se actualizan antes de construir la lección.
