@@ -40,7 +40,7 @@ async function medirContrastes(page) {
       }
       return { r: 255, g: 255, b: 255, a: 1 };
     }
-    const sels = ['h1', '.bajada', '.nav-principal a', '.marca', '#texto-siguiente', '.porque', '.nivel', '.boton-continuar', 'footer .pie', '.selector button', '.selector button small', '#titulo-salida'];
+    const sels = ['h1', '.bajada', '.nav-principal a', '.marca', '#texto-siguiente', '.porque', '.nivel', '.boton-continuar', 'footer .pie', '.selector button', '.selector button small', '#titulo-salida', '.demo-label', '.etiqueta-ejemplo', '.antes-de-empezar'];
     const out = [];
     for (const sel of sels) {
       const elm = document.querySelector(sel);
@@ -74,6 +74,12 @@ async function medirContrastes(page) {
       // interaccion: con progreso (visible en la captura)
       await page.click('#ver-progreso');
       await page.waitForTimeout(250);
+      // captura desde el principio: scroll en 0 y sin desplazamiento suave
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(100);
       const nombre = `02-ruta-${ancho}-${tema}.png`;
       await page.addStyleTag({ content: '.cabecera{position:static!important}.barra-movil{position:static!important}' });
       await page.screenshot({ path: path.join(OUT, nombre), fullPage: true, clip: { x: 0, y: 0, width: ancho, height: 2000 } });
@@ -92,6 +98,14 @@ async function medirContrastes(page) {
           const cs = getComputedStyle(e);
           return cs.backgroundColor === 'rgb(255, 255, 255)';
         }).length;
+        const selectorVisible = (() => {
+          const s = document.getElementById('selector-salidas');
+          return s ? getComputedStyle(s).display !== 'none' : false;
+        })();
+        const desplegables = [...document.querySelectorAll('#esquema-movil details')].map((d) => {
+          const b = d.querySelector('button');
+          return { resumen: d.querySelector('summary').textContent.trim(), boton: b ? b.textContent.trim() : null };
+        });
         return {
           scrollWidth: de.scrollWidth, innerWidth: window.innerWidth,
           desborde: Math.max(0, de.scrollWidth - window.innerWidth),
@@ -107,6 +121,9 @@ async function medirContrastes(page) {
           tieneSeccion: cuerpo.includes('§'),
           cadenasDoblePunto: (cuerpo.match(/·[^·]*·/g) || []).length,
           h1: (document.querySelectorAll('h1') || []).length,
+          selectorVisible, desplegables,
+          sinRecorridoCurado: !cuerpo.includes('recorrido curado') && !cuerpo.includes('se recorta') && !cuerpo.includes('localStorage'),
+          primerPasoY: (() => { const b = document.getElementById('boton-continuar'); return b ? Math.round(b.getBoundingClientRect().top) : null; })(),
         };
       });
       const contr = await medirContrastes(page);
@@ -146,6 +163,58 @@ async function medirContrastes(page) {
         await page.waitForTimeout(300);
         const trasAtras = await page.evaluate(() => ({ t: document.getElementById('titulo-salida').textContent, h: location.hash }));
         resultados.medidas.hash = { trasRecarga, trasClick, trasAtras };
+
+        // M-01: la tarjeta de Analista (P66) no promete los valores viejos y lleva los correctos
+        await page.goto(URL + '#/rutas?salida=analista-de-datos', { waitUntil: 'load' });
+        await page.waitForTimeout(300);
+        resultados.medidas.p66 = await page.evaluate(() => {
+          const d = document.getElementById('descripcion-proyecto').textContent;
+          const p = document.getElementById('enlace-proyecto');
+          return {
+            codigo: p ? p.textContent.trim() : '',
+            prometeViejos: d.includes('3,13') || d.includes('23,9'),
+            trasladoCorrecto: d.includes('20 %') && d.includes('4 horas más caras'),
+            cifras: { dia: d.includes('0,0174'), mes: d.includes('0,52'), pct: d.includes('3,98') },
+          };
+        });
+
+        // editorial: abrir sin parámetros no preselecciona ninguna salida
+        await page.goto(URL, { waitUntil: 'load' });
+        await page.waitForTimeout(300);
+        resultados.medidas.visitaNueva = await page.evaluate(() => {
+          const prensados = [...document.querySelectorAll('#selector-salidas button')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.textContent.trim());
+          return {
+            titulo: document.getElementById('titulo-salida').textContent,
+            continuar: document.getElementById('boton-continuar').textContent.trim(),
+            prensados,
+            detalleOculto: document.getElementById('detalle-salida').hidden,
+          };
+        });
+
+        // M-17: previsualizar (Ver como) no cambia la salida guardada
+        await page.goto(URL + '#/rutas?salida=analista-de-datos', { waitUntil: 'load' });
+        await page.waitForTimeout(300);
+        await page.click('#ver-progreso');
+        await page.waitForTimeout(250);
+        resultados.medidas.previsualizar = await page.evaluate(() => ({
+          tituloTrasVer: document.getElementById('titulo-salida').textContent,
+          hashTrasVer: location.hash,
+        }));
+
+        // M-17: elegir en móvil enfoca el título de la salida
+        const movil = await browser.newPage({ viewport: { width: 390, height: 844 } });
+        await movil.goto(URL + '#/rutas', { waitUntil: 'load' });
+        await movil.waitForTimeout(400);
+        await movil.evaluate(() => document.documentElement.setAttribute('data-tema', 'claro'));
+        await movil.evaluate(() => { document.querySelector('#esquema-movil details:nth-of-type(1)').open = true; });
+        await movil.click('#esquema-movil details:nth-of-type(1) button');
+        await movil.waitForTimeout(400);
+        resultados.medidas.elegirMovil = await movil.evaluate(() => ({
+          titulo: document.getElementById('titulo-salida').textContent,
+          hash: location.hash,
+          foco: document.activeElement && document.activeElement.id,
+        }));
+        await movil.close();
       }
       await page.close();
     }

@@ -1,5 +1,5 @@
-/* Mide los criterios del BRIEF-COMUN, prueba la interaccion y guarda las 4 capturas
-   de la maqueta 06-temario. Uso: node medir-y-capturas.cjs */
+﻿/* Mide los criterios del BRIEF-COMUN, prueba la interaccion y guarda las 4 capturas
+   de la maqueta 06-temario (entrada por nivel: tres columnas). Uso: node medir-y-capturas.cjs */
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('F:/Proyectos/ProyectoServidor/aprender/node_modules/playwright');
@@ -46,10 +46,8 @@ async function medirLayout(page, etiqueta) {
     const principal = document.getElementById('principal');
     principal.focus();
     const mainCs = getComputedStyle(principal);
-    const texto = document.body.innerText;
-    // texto de interfaz: excluye la lista de conceptos (contenido real del repo)
-    const interfaz = ['.cabecera', '.migas', '.recorrido', '.filtros', '.resultado-conteo',
-      '.progreso', '.nota', 'footer.pie', '.barra-movil', '#lede']
+    const interfaz = ['.cabecera', '.migas', '.niveles', '.filtros', '.resultado-conteo',
+      '.progreso', '.nota', 'footer.pie', '.barra-movil', '#lede', '.rutas-breve', '.fases-detalle']
       .map(s => (document.querySelector(s) || {}).innerText || '').join('\n');
     let cajasBlancas = 0;
     document.querySelectorAll('body *').forEach(el => {
@@ -69,8 +67,6 @@ async function medirLayout(page, etiqueta) {
       navFuente: getComputedStyle(navA).fontFamily,
       mainOutline: mainCs.outlineWidth + ' / ' + mainCs.outlineStyle,
       conteos: {
-        seccionTotal: (texto.match(/§/g) || []).length,
-        doblePuntoTotal: (texto.match(/·/g) || []).length,
         seccionInterfaz: (interfaz.match(/§/g) || []).length,
         doblePuntoInterfaz: (interfaz.match(/·/g) || []).length,
         h1: document.querySelectorAll('h1').length
@@ -86,10 +82,14 @@ async function medirContraste(page, etiqueta) {
   const selectores = [
     ['h1', 'titular h1'], ['.lede', 'parrafo principal'],
     ['.nav-principal a[aria-current="page"]', 'navegacion activa'],
-    ['.recorrido-fila .nombre', 'nombre de recorrido'],
-    ['.recorrido-fila .cuenta', 'cuenta de recorrido'],
+    ['.nivel-columna h2', 'titulo de columna de nivel'],
+    ['.nivel-cuenta', 'cuenta de nivel'],
+    ['.nivel-desc', 'descripcion de nivel'],
+    ['.nivel-elegir', 'boton elegir nivel'],
+    ['.nivel-elegir[aria-pressed="true"]', 'nivel seleccionado'],
     ['.segmento button', 'boton de filtro'],
     ['.segmento button[aria-pressed="true"]', 'filtro activo'],
+    ['.ver-como', 'etiqueta ver como'],
     ['.etiqueta-ejemplo', 'etiqueta ejemplo'],
     ['.concepto-titulo', 'titulo de concepto'],
     ['.badge-nivel', 'etiqueta de nivel'],
@@ -98,10 +98,12 @@ async function medirContraste(page, etiqueta) {
     ['.badge-salida.s-de', 'insignia ing. datos'],
     ['.badge-salida.s-ds', 'insignia ciencia datos'],
     ['.badge-salida.s-ia', 'insignia ing. ia'],
+    ['.badge-sin-codigo', 'insignia concepto sin codigo'],
     ['.concepto-resumen', 'resumen de concepto'],
     ['.fase-meta', 'meta de fase'],
     ['footer.pie p', 'pie'],
-    ['.barra-texto', 'texto suave']
+    ['.barra-texto', 'texto suave'],
+    ['.rutas-breve', 'enlace breve de rutas']
   ];
   const out = [];
   for (const [sel, nombre] of selectores) {
@@ -125,11 +127,13 @@ async function medirContraste(page, etiqueta) {
 
 async function abrirTodasLasFases(page) {
   await page.evaluate(() => {
-    document.querySelectorAll('details.fase').forEach(d => {
+    const detalle = document.getElementById('fases-detalle');
+    if (detalle) detalle.open = true;
+    document.querySelectorAll('#fases details.fase').forEach(d => {
       if (!d.open) { d.open = true; d.dispatchEvent(new Event('toggle')); }
     });
   });
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(150);
 }
 
 (async () => {
@@ -156,8 +160,6 @@ async function abrirTodasLasFases(page) {
       if (t === 'oscuro') document.documentElement.setAttribute('data-tema', 'oscuro');
       else document.documentElement.removeAttribute('data-tema');
     }, cfg.tema);
-    // activa el progreso de ejemplo para que la captura enseñe el estado
-    await page.click('#ejemplo-con');
     await page.waitForTimeout(250);
     resultados[cfg.etiqueta] = await medirLayout(page, cfg.etiqueta);
     console.log('\n### ' + cfg.etiqueta);
@@ -173,7 +175,7 @@ async function abrirTodasLasFases(page) {
     await ctx.close();
   }
 
-  // Contraste: dos contextos con todas las fases abiertas (para medir las insignias de salida)
+  // Contraste: dos contextos con todas las fases abiertas (para medir las insignias)
   for (const tema of ['claro', 'oscuro']) {
     const ctx = await browser.newContext({
       viewport: { width: 1280, height: 900 },
@@ -201,42 +203,48 @@ async function abrirTodasLasFases(page) {
   const ok = (nombre, cond) => chequeos.push((cond ? 'OK  ' : 'FALLO ') + nombre);
   await page.goto(URL, { waitUntil: 'load' });
 
-  let txt = await page.textContent('.fase[data-fase="0"] .fase-meta');
-  ok('fase 0 abierta con 14 conceptos', txt.includes('14 conceptos'));
+  let txt = await page.textContent('#resultado-conteo');
+  ok('inicio: 464 de 464', txt.includes('464 de 464'));
 
-  // filtro de nivel
-  await page.click('button[data-nivel="intermedio"]');
+  ok('columna basico 81', (await page.textContent('#cnt-basico')).includes('81'));
+  ok('columna intermedio 185', (await page.textContent('#cnt-intermedio')).includes('185'));
+  ok('columna avanzado 158', (await page.textContent('#cnt-avanzado')).includes('158'));
+  ok('columna experto 40', (await page.textContent('#cnt-experto')).includes('40'));
+
+  await page.click('button[data-nivel="básico"]');
   txt = await page.textContent('#resultado-conteo');
-  ok('filtro intermedio: 185 conceptos', txt.includes('185 de 464'));
+  ok('nivel basico: 81 de 464', txt.includes('81 de 464'));
 
-  // alcance solo recorrido
-  await page.click('button[data-nivel="todos"]');
-  await page.click('button[data-recorrido="solo"]');
+  await page.click('button[data-nivel="básico"]');
+  await page.click('button[data-alcance="solo"]');
   txt = await page.textContent('#resultado-conteo');
-  ok('solo recorrido: 46 conceptos', txt.includes('46 de 464'));
+  ok('solo tronco y salidas: 46 de 464', txt.includes('46 de 464'));
 
-  // progreso de ejemplo
-  await page.click('button[data-recorrido="todo"]');
-  await page.click('#ejemplo-con');
-  const val = await page.getAttribute('#barra-global', 'aria-valuenow');
-  const progTxt = await page.textContent('.progreso');
-  ok('progreso ejemplo: barra > 0 y rotulo', parseInt(val, 10) === 31 && progTxt.includes('Datos de ejemplo'));
+  await page.selectOption('#ver-como', 'ejemplo');
+  txt = await page.textContent('#texto-global');
+  ok('demo: 31 de 46 sin %', txt.includes('31 de 46') && !txt.includes('%'));
 
-  // abrir una fase con salidas y marcar un concepto
+  await page.click('button[data-nivel="experto"]');
+  txt = await page.textContent('#resultado-conteo');
+  ok('experto+solo: 0 de 464', txt.includes('0 de 464'));
+  ok('estado vacio visible', await page.isVisible('#estado-vacio'));
+  ok('barra oculta con cero', !(await page.isVisible('#progreso')));
+
+  await page.click('#quitar-filtros');
+  txt = await page.textContent('#texto-global');
+  ok('quitar filtros: 31 de 464', txt.includes('31 de 464'));
+
+  await page.selectOption('#ver-como', 'sin');
+  await page.click('button[data-nivel="básico"]');
   await page.evaluate(() => {
-    const d = document.querySelector('.fase[data-fase="3"]');
-    d.open = true; d.dispatchEvent(new Event('toggle'));
+    const detalle = document.getElementById('fases-detalle');
+    if (detalle) detalle.open = true;
+    document.querySelectorAll('#fases details.fase').forEach(d => { if (!d.open) { d.open = true; d.dispatchEvent(new Event('toggle')); } });
   });
-  await page.waitForTimeout(120);
-  const hayInsignias = await page.$$eval('.fase[data-fase="3"] .badge-salida', els => els.length);
-  ok('fase 3 muestra insignias de salida', hayInsignias > 0);
+  await page.waitForTimeout(200);
+  const badges = await page.locator('.badge-sin-codigo').count();
+  ok('dos conceptos sin codigo marcados', badges === 2);
 
-  const antes = await page.getAttribute('#barra-global', 'aria-valuenow');
-  await page.check('.fase[data-fase="3"] .marcar input');
-  const despues = await page.getAttribute('#barra-global', 'aria-valuenow');
-  ok('marcar concepto sube la barra', parseInt(despues, 10) === parseInt(antes, 10) + 1);
-
-  // tema
   await page.click('#btnTema');
   const tema = await page.getAttribute('html', 'data-tema');
   ok('tema alterna a oscuro', tema === 'oscuro');

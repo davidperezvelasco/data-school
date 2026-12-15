@@ -1,7 +1,7 @@
-﻿datos: 1440 horas · 60 días · 24 horas del día
+datos: 1440 horas · 60 días · 24 horas del día
 precio medio: 43.72 €/MWh
 horas caras: 19, 20, 21, 22 · horas baratas: 12, 13, 14, 15
-coste diario base (10 kWh): 0.4372 € · trasladando el 20 %: 0.3328 €
-ahorro: 0.1044 €/día · 3.13 €/mes · 23.88 %
+coste diario base (10 kWh): 0.4372 € · trasladando el 20 % de las horas caras: 0.4198 €
+ahorro: 0.0174 €/día · 0.52 €/mes · 3.98 %
 lectura: el ahorro sale de mover consumo, no de consumir menos; si no se puede mover, no existe.
 límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuestos ni potencia contratada.

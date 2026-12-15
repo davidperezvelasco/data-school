@@ -66,20 +66,10 @@ function ratio(c1, c2) {
         if (bg === 'rgb(255, 255, 255)') blancos++;
       });
       const textoCompleto = document.body.innerText;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-        acceptNode(n) {
-          let p = n.parentElement;
-          while (p) { if (p.tagName === 'PRE' || p.tagName === 'CODE' || p.tagName === 'SCRIPT') return NodeFilter.FILTER_REJECT; p = p.parentElement; }
-          return NodeFilter.FILTER_ACCEPT;
-        }
-      });
-      let textoUI = '';
-      while (walker.nextNode()) textoUI += walker.currentNode.textContent + '\n';
       const tablaScroll = document.querySelector('.tabla-scroll');
       const tarjetas = document.querySelector('.tarjetas-datos');
       const filasTabla = document.querySelectorAll('table.datos tbody tr[data-dataset]').length;
       const numTarjetas = document.querySelectorAll('.tarjetas-datos li[data-dataset]').length;
-      const primerRotulo = document.querySelector('.tarjeta-dato .campo dt');
       return {
         scrollWidth: de.scrollWidth, innerWidth: window.innerWidth, clientWidth: de.clientWidth,
         desbordeInner: de.scrollWidth - window.innerWidth,
@@ -93,12 +83,9 @@ function ratio(c1, c2) {
         blancosFijos: blancos,
         seccion: (textoCompleto.match(/§/g) || []).length,
         lineasPuntosCompleto: textoCompleto.split('\n').filter((l) => (l.match(/·/g) || []).length >= 2).length,
-        lineasPuntosUI: textoUI.split('\n').filter((l) => (l.match(/·/g) || []).length >= 2).length,
-        seccionUI: (textoUI.match(/§/g) || []).length,
         tablaVisible: tablaScroll ? getComputedStyle(tablaScroll).display !== 'none' : null,
         tarjetasVisible: tarjetas ? getComputedStyle(tarjetas).display !== 'none' : null,
         filasTabla, numTarjetas,
-        primerRotulo: primerRotulo ? primerRotulo.textContent.trim() : null,
         altoPagina: de.scrollHeight,
       };
     });
@@ -106,16 +93,15 @@ function ratio(c1, c2) {
     const muestras = [
       ['texto body', 'body'],
       ['nav enlace', '.nav-principal a'],
-      ['texto suave', '.suave'],
       ['migas', '.migas'],
       ['intro', '.intro'],
-      ['kpi valor', '.kpi-valor'],
-      ['kpi etiqueta', '.kpi-etiqueta'],
+      ['nota casos', '.nota-casos'],
+      ['buscador label', '.buscador label'],
+      ['cuenta', '.cuenta'],
       ['tabla th', 'table.datos thead th'],
       ['tabla celda', 'table.datos tbody td'],
-      ['tabla hash', 'td.hash'],
-      ['tarjeta dt', '.tarjeta-dato .campo dt'],
-      ['busqueda borde', '#busqueda'],
+      ['summary accion', '.celda-acciones details summary, .tarjeta-acciones details summary'],
+      ['accion sql', '.accion-sql'],
       ['pie', '.site-footer'],
     ];
     const contrastes = {};
@@ -143,7 +129,7 @@ function ratio(c1, c2) {
     m.minContrasteTexto = ratiosTexto.length ? Math.min(...ratiosTexto) : null;
     resultados.configs[cfg.nombre] = m;
 
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(CAPT, `09-datasets-${cfg.nombre}.png`) });
     await ctx.close();
@@ -159,6 +145,13 @@ function ratio(c1, c2) {
     inter.cuentaInicial = await page.innerText('#cuenta');
     inter.tablaVisible1280 = await page.$eval('.tabla-scroll', (e) => getComputedStyle(e).display !== 'none');
     inter.tarjetasOcultas1280 = await page.$eval('.tarjetas-datos', (e) => getComputedStyle(e).display === 'none');
+    inter.nVerDatos = await page.$$eval('.ver-datos', (e) => e.length);
+    inter.nConsultarSQL = await page.$$eval('.accion-sql', (e) => e.length);
+    inter.nVerificar = await page.$$eval('.verificar', (e) => e.length);
+    inter.nCopiarHuella = await page.$$eval('.copiar-huella', (e) => e.length);
+    inter.totalKib = await page.evaluate(() => document.body.innerText.includes('998 KiB'));
+    inter.totalBytes = await page.evaluate(() => document.body.innerText.includes('1.022.240 bytes'));
+    inter.limpiarOcultoInicial = await page.$eval('#limpiar-busqueda', (e) => e.hidden);
     // Tema
     await page.click('#btn-tema');
     inter.dataTemaTrasPulso = await page.evaluate(() => document.documentElement.getAttribute('data-tema'));
@@ -168,19 +161,22 @@ function ratio(c1, c2) {
     await page.waitForTimeout(200);
     inter.cuentaTrasFiltrarFraude = await page.innerText('#cuenta');
     inter.visiblesTrasFraude = await page.evaluate(() => [...document.querySelectorAll('table.datos tbody tr[data-dataset]')].filter((e) => e.style.display !== 'none').length);
-    await page.fill('#busqueda', '');
+    inter.limpiarVisibleTrasBuscar = await page.$eval('#limpiar-busqueda', (e) => !e.hidden);
+    await page.click('#limpiar-busqueda');
     await page.waitForTimeout(200);
     inter.cuentaTrasLimpiar = await page.innerText('#cuenta');
+    inter.campoVacioTrasLimpiar = await page.$eval('#busqueda', (e) => e.value);
     // Filtro sin resultados
     await page.fill('#busqueda', 'zzzzzz');
     await page.waitForTimeout(200);
     inter.vacioVisible = await page.$eval('#vacio', (e) => !e.hidden);
+    inter.limpiarVacioPresente = await page.$eval('#limpiar-vacio', (e) => !!e);
     await page.fill('#busqueda', '');
     resultados.interacciones = inter;
     await ctx.close();
   }
 
-  // Movil 390: tabla -> tarjetas
+  // Movil 390: tabla -> tarjetas con acciones
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await ctx.newPage();
@@ -188,8 +184,8 @@ function ratio(c1, c2) {
     const movil = {};
     movil.tablaOculta390 = await page.$eval('.tabla-scroll', (e) => getComputedStyle(e).display === 'none');
     movil.tarjetasVisibles390 = await page.$eval('.tarjetas-datos', (e) => getComputedStyle(e).display !== 'none');
-    movil.numTarjetas390 = await page.evaluate(() => document.querySelectorAll('.tarjetas-datos li').length);
-    movil.rotulos390 = await page.evaluate(() => [...document.querySelectorAll('.tarjeta-dato .campo dt')].slice(0, 5).map((d) => d.textContent.trim()));
+    movil.numTarjetas390 = await page.evaluate(() => document.querySelectorAll('.tarjeta-dato').length);
+    movil.nAcciones390 = await page.evaluate(() => document.querySelectorAll('.tarjetas-datos .ver-datos').length);
     movil.desborde390 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     movil.barraVisible390 = await page.$eval('.barra-movil', (e) => getComputedStyle(e).display !== 'none');
     movil.barraLinks390 = await page.evaluate(() => [...document.querySelectorAll('.barra-movil a')].map((a) => { const r = a.getBoundingClientRect(); return { texto: a.innerText.trim(), w: Math.round(r.width), h: Math.round(r.height) }; }));

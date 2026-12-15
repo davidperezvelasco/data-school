@@ -1,8 +1,8 @@
 {
   "aplicacion": "data-school",
-  "pantalla": "05-progreso (maqueta)",
   "version": 1,
-  "exportado": "2026-12-14T15:11:04.303Z",
+  "pantalla": "data-school-progreso",
+  "exportado": "2026-12-15T10:29:01.119Z",
   "progreso": {
     "como-estudiar": {
       "visto": true,
@@ -102,18 +102,21 @@
   },
   "repaso": {
     "medidas-de-centralidad": {
-      "reps": 3,
-      "aciertos": 3,
-      "fallos": 0
-    },
-    "sql-select-y-filtros": {
-      "reps": 2,
+      "racha": 2,
+      "venc": 1797202800000,
       "aciertos": 2,
       "fallos": 0
     },
-    "probabilidad-axiomas": {
-      "reps": 1,
+    "sql-select-y-filtros": {
+      "racha": 1,
+      "venc": 1797202800000,
       "aciertos": 1,
+      "fallos": 0
+    },
+    "probabilidad-axiomas": {
+      "racha": 0,
+      "venc": 1797548400000,
+      "aciertos": 0,
       "fallos": 1
     }
   },

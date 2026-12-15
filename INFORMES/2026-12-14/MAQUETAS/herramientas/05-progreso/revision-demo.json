@@ -1,0 +1,146 @@
+{
+  "aplicacion": "data-school",
+  "version": 1,
+  "demo": true,
+  "pantalla": "data-school-progreso (copia de revisión)",
+  "exportado": "2026-12-15T10:29:05.233Z",
+  "progreso": {
+    "como-estudiar": {
+      "visto": true,
+      "dominado": true,
+      "ts": 1765000000000
+    },
+    "entorno-python": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765086400000
+    },
+    "tipos-y-estructuras-python": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765172800000
+    },
+    "ficheros-y-encoding": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765259200000
+    },
+    "numpy-fundamentos": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765345600000
+    },
+    "pandas-fundamentos": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765432000000
+    },
+    "notacion-matematica": {
+      "visto": true,
+      "dominado": true,
+      "ts": 1765518400000
+    },
+    "probabilidad-axiomas": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765604800000
+    },
+    "medidas-de-centralidad": {
+      "visto": true,
+      "dominado": true,
+      "ts": 1765691200000
+    },
+    "medidas-de-dispersion": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765777600000
+    },
+    "sql-select-y-filtros": {
+      "visto": true,
+      "dominado": true,
+      "ts": 1765864000000
+    },
+    "sql-joins": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1765950400000
+    },
+    "sql-agregaciones-y-group-by": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766036800000
+    },
+    "sql-subconsultas-y-cte": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766123200000
+    },
+    "calidad-de-datos": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766209600000
+    },
+    "sql-modelado-y-normalizacion": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766296000000
+    },
+    "probabilidad-condicional": {
+      "visto": true,
+      "dominado": true,
+      "ts": 1766382400000
+    },
+    "covarianza-y-correlacion": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766468800000
+    },
+    "regresion-lineal": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1766555200000
+    }
+  },
+  "repaso": {
+    "medidas-de-centralidad": {
+      "racha": 2,
+      "venc": 1797289200000,
+      "aciertos": 2,
+      "fallos": 0
+    },
+    "sql-select-y-filtros": {
+      "racha": 1,
+      "venc": 1797289200000,
+      "aciertos": 1,
+      "fallos": 0
+    },
+    "probabilidad-axiomas": {
+      "racha": 0,
+      "venc": 1797289200000,
+      "aciertos": 0,
+      "fallos": 0
+    }
+  },
+  "actividad": {
+    "etiquetas": [
+      "Semana 1",
+      "Semana 2",
+      "Semana 3",
+      "Semana 4",
+      "Semana 5",
+      "Semana 6",
+      "Semana 7",
+      "Semana 8"
+    ],
+    "valores": [
+      1,
+      2,
+      2,
+      3,
+      2,
+      4,
+      3,
+      2
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 """P66 · La factura de la luz: dónde se va el dinero.
 
 Convierte 60 días de precios horarios en una decisión de hogar: cuánto cuesta un consumo diario,
-qué horas son las caras y cuánto se ahorra desplazando un 20 % del consumo de las 4 horas más caras
-a las 4 más baratas. Sin librerías: solo la estándar.
+qué horas son las caras y cuánto se ahorra trasladando el 20 % de la energía consumida en las 4 horas
+más caras a las 4 más baratas. Sin librerías: solo la estándar.
 
 Sin dependencias externas. Sin red.
 """
@@ -64,10 +64,10 @@ def perfil(filas: list[dict]) -> list[dict]:
 
 
 def coste(filas: list[dict], perfil_: list[dict]) -> dict:
-    # Paso 3 · Coste diario con consumo repartido y traslado del 20 % de las horas caras.
+    # Paso 3 · Coste diario con consumo repartido y traslado del 20 % de la energía de las horas caras.
     # Por qué: «ahorrar» sin decir cuánto se mueve y a dónde es una promesa vacía.
     # Salida esperada: coste base, coste trasladado y ahorro mensual.
-    # Si falla: las horas caras y baratas se solapan.
+    # Si falla: las horas caras y baratas se solapan, o el traslado deja horas negativas.
     orden = sorted(perfil_, key=lambda x: x["media"], reverse=True)
     caras = {f["hora"] for f in orden[:HORAS_CARAS]}
     baratas = {f["hora"] for f in orden[-HORAS_BARATAS:]}
@@ -75,7 +75,8 @@ def coste(filas: list[dict], perfil_: list[dict]) -> dict:
         raise ValueError("las horas caras y baratas se solapan")
     kwh_hora = CONSUMO_DIA_KWH / 24
     base = sum(kwh_hora * f["media"] for f in perfil_) / 1000
-    a_mover = CONSUMO_DIA_KWH * DESPLAZAR
+    # Se mueve el 20 % de la energía consumida en las cuatro horas caras, no el 20 % de todo el día.
+    a_mover = kwh_hora * HORAS_CARAS * DESPLAZAR
     coste_caras = sum(kwh_hora * f["media"] for f in perfil_ if f["hora"] in caras) / 1000
     # Se retira de cada hora cara una parte proporcional y se reparte entre las baratas.
     retira = a_mover / HORAS_CARAS
@@ -83,12 +84,25 @@ def coste(filas: list[dict], perfil_: list[dict]) -> dict:
     anade = a_mover / HORAS_BARATAS
     coste_baratas = sum(kwh_hora * f["media"] for f in perfil_ if f["hora"] in baratas) / 1000
     coste_baratas_nuevo = sum((kwh_hora + anade) * f["media"] for f in perfil_ if f["hora"] in baratas) / 1000
+    # Validación: 24 consumos no negativos y suma de 10 kWh antes y después del traslado.
+    consumos_antes = [kwh_hora] * len(perfil_)
+    consumos_despues = [
+        (kwh_hora - retira) if f["hora"] in caras
+        else (kwh_hora + anade) if f["hora"] in baratas
+        else kwh_hora
+        for f in perfil_
+    ]
+    if len(consumos_despues) != 24 or any(c < 0 for c in consumos_despues):
+        raise ValueError("el traslado deja un consumo negativo o no reparte 24 horas")
+    if abs(sum(consumos_antes) - CONSUMO_DIA_KWH) > 1e-9 or abs(sum(consumos_despues) - CONSUMO_DIA_KWH) > 1e-9:
+        raise ValueError("el traslado no conserva los 10 kWh diarios")
     trasladado = base - coste_caras + coste_caras_nuevo - coste_baratas + coste_baratas_nuevo
     ahorro_dia = base - trasladado
     return {"caras": sorted(caras), "baratas": sorted(baratas), "base": base,
             "trasladado": trasladado, "ahorro_dia": ahorro_dia,
             "ahorro_mes": ahorro_dia * DIAS_MES,
-            "ahorro_pct": (ahorro_dia / base) * 100 if base else 0.0}
+            "ahorro_pct": (ahorro_dia / base) * 100 if base else 0.0,
+            "consumos_antes": consumos_antes, "consumos_despues": consumos_despues}
 
 
 def main() -> int:
@@ -102,7 +116,7 @@ def main() -> int:
     print(f"datos: {len(filas)} horas · {len({f['fecha'] for f in filas})} días · {len(perfil_)} horas del día")
     print(f"precio medio: {sum(f['media'] for f in perfil_) / 24:.2f} €/MWh")
     print(f"horas caras: {', '.join(map(str, datos['caras']))} · horas baratas: {', '.join(map(str, datos['baratas']))}")
-    print(f"coste diario base (10 kWh): {datos['base']:.4f} € · trasladando el 20 %: {datos['trasladado']:.4f} €")
+    print(f"coste diario base (10 kWh): {datos['base']:.4f} € · trasladando el 20 % de las horas caras: {datos['trasladado']:.4f} €")
     print(f"ahorro: {datos['ahorro_dia']:.4f} €/día · {datos['ahorro_mes']:.2f} €/mes · {datos['ahorro_pct']:.2f} %")
     print("lectura: el ahorro sale de mover consumo, no de consumir menos; si no se puede mover, no existe.")
     print("límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuestos ni potencia contratada.")

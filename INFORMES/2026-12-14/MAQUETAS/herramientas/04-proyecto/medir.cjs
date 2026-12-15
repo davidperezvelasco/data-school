@@ -103,8 +103,8 @@ function ratio(c1, c2) {
       ['migas', '.migas'],
       ['boton primario', '.btn-primario'],
       ['boton secundario', '.btn-secundario'],
-      ['estado sin empezar', '.estado-btn[data-bloque="3"]'],
-      ['estado hecho', '.estado-btn[data-bloque="1"]'],
+      ['estado sin empezar', '.estado-btn[data-bloque="1"]'],
+      ['marcar hecho', '.marcar-hecho'],
       ['pie', '.site-footer'],
       ['tabla th', 'table.datos thead th'],
       ['kpi etiqueta', '.kpi-etiqueta'],
@@ -128,7 +128,7 @@ function ratio(c1, c2) {
     m.minContraste = Math.min(...Object.values(contrastes).map((c) => c.ratio));
     resultados.configs[cfg.nombre] = m;
 
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
     await page.waitForTimeout(250);
     await page.screenshot({ path: path.join(CAPT, `04-proyecto-${cfg.nombre}.png`) });
     await ctx.close();
@@ -139,17 +139,41 @@ function ratio(c1, c2) {
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await ctx.newPage();
+    let dialogo = null;
+    page.on('dialog', async (d) => { dialogo = d.message(); await d.accept(); });
     await page.goto(URL_HTML, { waitUntil: 'load' });
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
     const inter = {};
     inter.ctaInicial = await page.innerText('#cta-principal');
+    inter.progresoInicial = await page.innerText('#progreso-texto');
     inter.rubricaAbiertaInicial = await page.$eval('#rubrica', (d) => d.open);
-    await page.click('.estado-btn[data-bloque="2"]'); // en curso -> hecho
-    inter.bloque2TrasClic = await page.innerText('.estado-btn[data-bloque="2"]');
-    inter.ctaTrasBloque2Hecho = await page.innerText('#cta-principal');
-    await page.click('.estado-btn[data-bloque="3"]'); // sin empezar -> en curso
-    inter.bloque3TrasClic = await page.innerText('.estado-btn[data-bloque="3"]');
-    inter.progresoTexto = await page.innerText('#progreso-texto');
+    inter.reiniciarOcultoInicial = await page.$eval('#btn-reiniciar', (b) => b.hidden);
+    // estado-btn cicla: sin empezar -> en curso -> hecho
+    await page.click('.estado-btn[data-bloque="1"]');
+    inter.bloque1TrasClic = await page.innerText('.estado-btn[data-bloque="1"]');
+    // marcar como hecho y seguir (bloque 1)
+    await page.click('.marcar-hecho[data-bloque="1"]');
+    await page.waitForTimeout(80);
+    inter.bloque1TrasMarcar = await page.innerText('.estado-btn[data-bloque="1"]');
+    inter.ctaTrasBloque1 = await page.innerText('#cta-principal');
+    inter.progresoTrasBloque1 = await page.innerText('#progreso-texto');
     inter.indiceOpenEscritorio = await page.$eval('#indice', (d) => d.open);
+    // marcar del 2 al 8
+    for (let n = 2; n <= 8; n++) {
+      await page.click('.marcar-hecho[data-bloque="' + n + '"]');
+      await page.waitForTimeout(40);
+    }
+    inter.cta8de8 = await page.innerText('#cta-principal');
+    inter.progreso8de8 = await page.innerText('#progreso-texto');
+    inter.reiniciarVisible8de8 = await page.$eval('#btn-reiniciar', (b) => !b.hidden);
+    inter.ariaBloque1Hecho = await page.$eval('.estado-btn[data-bloque="1"]', (b) => b.getAttribute('aria-label'));
+    // reinicio con confirmacion
+    await page.click('#btn-reiniciar');
+    await page.waitForTimeout(80);
+    inter.dialogoReinicio = dialogo;
+    inter.ctaTrasReinicio = await page.innerText('#cta-principal');
+    inter.progresoTrasReinicio = await page.innerText('#progreso-texto');
+    inter.ariaBloque1TrasReinicio = await page.$eval('.estado-btn[data-bloque="1"]', (b) => b.getAttribute('aria-label'));
     // Tema
     await page.click('#btn-tema');
     inter.dataTemaTrasPulso = await page.evaluate(() => document.documentElement.getAttribute('data-tema'));

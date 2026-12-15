@@ -39,10 +39,31 @@
    "hash": "#/rutas?salida=ingenieria-de-datos",
    "continuar": "Continuar: Contratos de datos",
    "textoTronco": "14 de 14 conceptos",
-   "blancosFijos": 65,
+   "blancosFijos": 70,
    "tieneSeccion": false,
    "cadenasDoblePunto": 0,
    "h1": 1,
+   "selectorVisible": true,
+   "desplegables": [
+    {
+     "resumen": "Analista de datos, 6 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de datos, 9 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ciencia de datos, 10 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de IA, 8 conceptos",
+     "boton": "Elegir esta salida"
+    }
+   ],
+   "sinRecorridoCurado": true,
+   "primerPasoY": 517,
    "contrastes": [
     {
      "sel": "h1",
@@ -70,9 +91,9 @@
     },
     {
      "sel": "#texto-siguiente",
-     "ratio": 14,
+     "ratio": 16.07,
      "fg": "rgb(35, 33, 29)",
-     "bg": "rgb(242,239,233)"
+     "bg": "rgb(255,255,255)"
     },
     {
      "sel": ".porque",
@@ -115,6 +136,24 @@
      "ratio": 16.07,
      "fg": "rgb(35, 33, 29)",
      "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".demo-label",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".etiqueta-ejemplo",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".antes-de-empezar",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
     }
    ],
    "focoMain": {
@@ -136,6 +175,31 @@
     "t": "Ciencia de datos",
     "h": "#/rutas?salida=ciencia-de-datos"
    }
+  },
+  "p66": {
+   "codigo": "P66, La factura de la luz: dónde se va el dinero",
+   "prometeViejos": false,
+   "trasladoCorrecto": true,
+   "cifras": {
+    "dia": true,
+    "mes": true,
+    "pct": true
+   }
+  },
+  "visitaNueva": {
+   "titulo": "Elige una salida",
+   "continuar": "Empezar por Cómo estudiar esto",
+   "prensados": [],
+   "detalleOculto": true
+  },
+  "previsualizar": {
+   "tituloTrasVer": "Analista de datos",
+   "hashTrasVer": "#/rutas?salida=analista-de-datos"
+  },
+  "elegirMovil": {
+   "titulo": "Analista de datos",
+   "hash": "#/rutas?salida=analista-de-datos",
+   "foco": "titulo-salida"
   },
   "1280-oscuro": {
    "scrollWidth": 1280,
@@ -174,6 +238,27 @@
    "tieneSeccion": false,
    "cadenasDoblePunto": 0,
    "h1": 1,
+   "selectorVisible": true,
+   "desplegables": [
+    {
+     "resumen": "Analista de datos, 6 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de datos, 9 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ciencia de datos, 10 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de IA, 8 conceptos",
+     "boton": "Elegir esta salida"
+    }
+   ],
+   "sinRecorridoCurado": true,
+   "primerPasoY": 517,
    "contrastes": [
     {
      "sel": "h1",
@@ -201,9 +286,9 @@
     },
     {
      "sel": "#texto-siguiente",
-     "ratio": 11.72,
+     "ratio": 12.75,
      "fg": "rgb(230, 227, 221)",
-     "bg": "rgb(35,39,45)"
+     "bg": "rgb(29,32,37)"
     },
     {
      "sel": ".porque",
@@ -245,6 +330,24 @@
      "sel": "#titulo-salida",
      "ratio": 12.75,
      "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".demo-label",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".etiqueta-ejemplo",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".antes-de-empezar",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
      "bg": "rgb(29,32,37)"
     }
    ],
@@ -290,10 +393,31 @@
    "hash": "#/rutas?salida=ingenieria-de-datos",
    "continuar": "Continuar: Contratos de datos",
    "textoTronco": "14 de 14 conceptos",
-   "blancosFijos": 66,
+   "blancosFijos": 71,
    "tieneSeccion": false,
    "cadenasDoblePunto": 0,
    "h1": 1,
+   "selectorVisible": false,
+   "desplegables": [
+    {
+     "resumen": "Analista de datos, 6 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de datos, 9 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ciencia de datos, 10 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de IA, 8 conceptos",
+     "boton": "Elegir esta salida"
+    }
+   ],
+   "sinRecorridoCurado": true,
+   "primerPasoY": 740,
    "contrastes": [
     {
      "sel": "h1",
@@ -321,9 +445,9 @@
     },
     {
      "sel": "#texto-siguiente",
-     "ratio": 14,
+     "ratio": 16.07,
      "fg": "rgb(35, 33, 29)",
-     "bg": "rgb(242,239,233)"
+     "bg": "rgb(255,255,255)"
     },
     {
      "sel": ".porque",
@@ -365,6 +489,24 @@
      "sel": "#titulo-salida",
      "ratio": 16.07,
      "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".demo-label",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".etiqueta-ejemplo",
+     "ratio": 16.07,
+     "fg": "rgb(35, 33, 29)",
+     "bg": "rgb(255,255,255)"
+    },
+    {
+     "sel": ".antes-de-empezar",
+     "ratio": 5.7,
+     "fg": "rgb(107, 102, 94)",
      "bg": "rgb(255,255,255)"
     }
    ],
@@ -414,6 +556,27 @@
    "tieneSeccion": false,
    "cadenasDoblePunto": 0,
    "h1": 1,
+   "selectorVisible": false,
+   "desplegables": [
+    {
+     "resumen": "Analista de datos, 6 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de datos, 9 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ciencia de datos, 10 conceptos",
+     "boton": "Elegir esta salida"
+    },
+    {
+     "resumen": "Ingeniería de IA, 8 conceptos",
+     "boton": "Elegir esta salida"
+    }
+   ],
+   "sinRecorridoCurado": true,
+   "primerPasoY": 740,
    "contrastes": [
     {
      "sel": "h1",
@@ -441,9 +604,9 @@
     },
     {
      "sel": "#texto-siguiente",
-     "ratio": 11.72,
+     "ratio": 12.75,
      "fg": "rgb(230, 227, 221)",
-     "bg": "rgb(35,39,45)"
+     "bg": "rgb(29,32,37)"
     },
     {
      "sel": ".porque",
@@ -486,6 +649,24 @@
      "ratio": 12.75,
      "fg": "rgb(230, 227, 221)",
      "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".demo-label",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".etiqueta-ejemplo",
+     "ratio": 12.75,
+     "fg": "rgb(230, 227, 221)",
+     "bg": "rgb(29,32,37)"
+    },
+    {
+     "sel": ".antes-de-empezar",
+     "ratio": 5.85,
+     "fg": "rgb(160, 154, 144)",
+     "bg": "rgb(29,32,37)"
     }
    ],
    "focoMain": {
@@ -497,8 +678,8 @@
     "boxShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px"
    }
   },
-  "tamanoKB": 42.9,
-  "bytes": 43978,
+  "tamanoKB": 46.6,
+  "bytes": 47716,
   "refsRed": 0,
   "enlazaTokens": true
  }

@@ -21,4 +21,7 @@ if (re.test(html)) {
   process.exit(1);
 }
 fs.writeFileSync(htmlPath, html);
-console.log('Montado', htmlPath, 'con', indice.total, 'conceptos;', fs.statSync(htmlPath).size, 'bytes');
+const t = indice.total || {};
+console.log('Montado', htmlPath,
+  'con', t.conceptos, 'conceptos,', t.proyectos, 'proyectos,', t.casos, 'casos,', t.datasets, 'datasets;',
+  fs.statSync(htmlPath).size, 'bytes');

@@ -1,6 +1,6 @@
 {
   "html": "F:\\Proyectos\\data-school\\INFORMES\\2026-12-14\\MAQUETAS\\01-portada.html",
-  "tamanoBytes": 28797,
+  "tamanoBytes": 30937,
   "resultados": [
     {
       "viewport": "1280x900",
@@ -17,7 +17,7 @@
         "bajada": 5.46,
         "descripcionRuta": 4.86,
         "etiquetaCifra": 5.46,
-        "cierrePrueba": 5.7,
+        "comoObtenido": 16.07,
         "pie": 5.46,
         "enlaceNav": 15.4,
         "marca": 15.4,
@@ -26,7 +26,10 @@
         "botonSecundario": 16.07,
         "irRuta": 8.74,
         "verificaP": 5.46,
-        "demoP": 4.96
+        "demoP": 4.96,
+        "miniTitulo": 15.4,
+        "miniMes": 15.4,
+        "miniValor": 15.4
       },
       "blancosFijos": 7,
       "barraMovil": [
@@ -57,6 +60,13 @@
       ],
       "pruebaTop": 156,
       "pruebaEnPrimeraPantalla": true,
+      "mini": {
+        "visible": false,
+        "top": 0,
+        "bottom": 0,
+        "barraTop": 0,
+        "sobreBarra": false
+      },
       "foco": {
         "anilloControl": {
           "tag": "A",
@@ -87,7 +97,7 @@
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
       ],
-      "altoPagina": 1917
+      "altoPagina": 1900
     },
     {
       "viewport": "1280x900",
@@ -104,7 +114,7 @@
         "bajada": 6.36,
         "descripcionRuta": 5.05,
         "etiquetaCifra": 6.36,
-        "cierrePrueba": 5.85,
+        "comoObtenido": 12.75,
         "pie": 6.36,
         "enlaceNav": 13.88,
         "marca": 13.88,
@@ -113,7 +123,10 @@
         "botonSecundario": 12.75,
         "irRuta": 7.82,
         "verificaP": 6.36,
-        "demoP": 5.37
+        "demoP": 5.37,
+        "miniTitulo": 13.88,
+        "miniMes": 13.88,
+        "miniValor": 13.88
       },
       "blancosFijos": 0,
       "barraMovil": [
@@ -144,6 +157,13 @@
       ],
       "pruebaTop": 156,
       "pruebaEnPrimeraPantalla": true,
+      "mini": {
+        "visible": false,
+        "top": 0,
+        "bottom": 0,
+        "barraTop": 0,
+        "sobreBarra": false
+      },
       "foco": {
         "anilloControl": {
           "tag": "A",
@@ -174,7 +194,7 @@
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
       ],
-      "altoPagina": 1917
+      "altoPagina": 1900
     },
     {
       "viewport": "390x844",
@@ -191,7 +211,7 @@
         "bajada": 5.46,
         "descripcionRuta": 4.86,
         "etiquetaCifra": 5.46,
-        "cierrePrueba": 5.7,
+        "comoObtenido": 16.07,
         "pie": 5.46,
         "enlaceNav": 15.4,
         "marca": 15.4,
@@ -200,9 +220,12 @@
         "botonSecundario": 16.07,
         "irRuta": 8.74,
         "verificaP": 5.46,
-        "demoP": 4.96
+        "demoP": 4.96,
+        "miniTitulo": 16.07,
+        "miniMes": 5.7,
+        "miniValor": 16.07
       },
-      "blancosFijos": 8,
+      "blancosFijos": 9,
       "barraMovil": [
         {
           "texto": "Temario",
@@ -229,8 +252,15 @@
           "visible": true
         }
       ],
-      "pruebaTop": 702,
+      "pruebaTop": 782,
       "pruebaEnPrimeraPantalla": true,
+      "mini": {
+        "visible": true,
+        "top": 523,
+        "bottom": 659,
+        "barraTop": 787,
+        "sobreBarra": true
+      },
       "foco": {
         "anilloControl": {
           "tag": "A",
@@ -261,7 +291,7 @@
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html",
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
       ],
-      "altoPagina": 3775
+      "altoPagina": 3889
     },
     {
       "viewport": "390x844",
@@ -278,7 +308,7 @@
         "bajada": 6.36,
         "descripcionRuta": 5.05,
         "etiquetaCifra": 6.36,
-        "cierrePrueba": 5.85,
+        "comoObtenido": 12.75,
         "pie": 6.36,
         "enlaceNav": 13.88,
         "marca": 13.88,
@@ -287,7 +317,10 @@
         "botonSecundario": 12.75,
         "irRuta": 7.82,
         "verificaP": 6.36,
-        "demoP": 5.37
+        "demoP": 5.37,
+        "miniTitulo": 12.75,
+        "miniMes": 5.85,
+        "miniValor": 12.75
       },
       "blancosFijos": 0,
       "barraMovil": [
@@ -316,8 +349,15 @@
           "visible": true
         }
       ],
-      "pruebaTop": 702,
+      "pruebaTop": 782,
       "pruebaEnPrimeraPantalla": true,
+      "mini": {
+        "visible": true,
+        "top": 523,
+        "bottom": 659,
+        "barraTop": 787,
+        "sobreBarra": true
+      },
       "foco": {
         "anilloControl": {
           "tag": "A",
@@ -348,7 +388,7 @@
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/01-portada.html?tema=oscuro",
         "file:///F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS/tokens.css"
       ],
-      "altoPagina": 3775
+      "altoPagina": 3889
     }
   ]
 }

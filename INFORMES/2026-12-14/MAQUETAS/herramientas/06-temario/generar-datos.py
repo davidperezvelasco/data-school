@@ -3,15 +3,20 @@
 
 Lee las fichas reales F:/Proyectos/data-school/conceptos/f00..f12/*.md (frontmatter),
 cruza con el recorrido curado de la maqueta 02-ruta (tronco comun y cuatro salidas,
-documentado en 02-ruta.md, seccion 2) y escribe:
+documentado en 02-ruta.md, seccion 2), calcula el estado de evidencia desde
+conceptos/verificacion (igual que tools/cifras.py) y escribe:
 
-  - datos.json            : recuentos y concepto por concepto (para verificacion).
+  - datos.json            : recuentos, recorrido, orden topologico y concepto por concepto.
   - ../../06-temario.html : la maqueta, con los datos embebidos en el <script>.
 
 Todo numero que aparece en pantalla sale de aqui o de las fichas. No inventa nada.
-El recuento "con codigo ejecutado" sale de contar las fichas que contienen al menos
-un bloque de codigo delimitado por ``` (debe dar 462; si difiere, se avisa).
+El estado "con evidencia ejecutada" sale de los ficheros de conceptos/verificacion
+(nombre <id>--NN.ext), no de contar bloques de codigo en el cuerpo (un bloque escrito
+no prueba que se haya ejecutado). Debe dar 462 con evidencia y 2 sin: las dos excepciones
+conceptuales (fuentes-y-canales, rutas-de-aprendizaje), igual que tools/cifras.py.
 """
+import glob
+import heapq
 import json
 import os
 import re
@@ -62,27 +67,32 @@ SALIDAS = {
            "ventanas-de-contexto", "structured-output", "rag-arquitectura",
            "alucinaciones-y-limites"],
 }
+# Salidas aprobadas: NO las etiquetas antiguas (core/de/ds/quant/alg).
 SALIDA_META = {
-    "tronco":   {"nombre": "Tronco común",      "corto": "Tronco",           "color": "var(--acento)"},
-    "analista": {"nombre": "Analista de datos", "corto": "Analista",         "color": "var(--azul)"},
-    "de":       {"nombre": "Ingeniería de datos", "corto": "Ing. de datos",  "color": "var(--ambar)"},
-    "ds":       {"nombre": "Ciencia de datos",  "corto": "Ciencia de datos", "color": "var(--morado)"},
-    "ia":       {"nombre": "Ingeniería de IA",  "corto": "Ing. de IA",       "color": "var(--acento)"},
+    "tronco":   {"nombre": "Tronco común",        "corto": "Tronco",           "color": "var(--acento)"},
+    "analista": {"nombre": "Analista de datos",   "corto": "Analista",         "color": "var(--azul)"},
+    "de":       {"nombre": "Ingeniería de datos", "corto": "Ing. de datos",    "color": "var(--ambar)"},
+    "ds":       {"nombre": "Ciencia de datos",    "corto": "Ciencia de datos", "color": "var(--morado)"},
+    "ia":       {"nombre": "Ingeniería de IA",    "corto": "Ing. de IA",       "color": "var(--acento)"},
+}
+
+DESC_NIVEL = {
+    "básico": "Los fundamentos: método de estudio, matemáticas y el primer Python y SQL.",
+    "intermedio": "El cuerpo del temario: ingeniería de datos, exploración y machine learning.",
+    "avanzado": "Técnicas avanzadas de machine learning, deep learning y modelos de lenguaje.",
+    "experto": "Los conceptos más exigentes, dentro del nivel avanzado.",
 }
 
 
 def leer_ficha(ruta):
-    """Devuelve (campos, tiene_codigo). tiene_codigo: hay un bloque ``` en el cuerpo."""
+    """Devuelve (campos, tiene_codigo). campos incluye 'prerequisitos' como lista."""
     with open(ruta, encoding="utf-8") as f:
         texto = f.read()
-    # "codigo ejecutado": hay al menos un bloque con lenguaje ejecutable
-    # (python, sql o bash). Los bloques ```text/```yaml/```json no cuentan.
-    tiene_codigo = bool(re.search(r"^```(python|sql|bash)\b", texto, re.M))
     if not texto.startswith("---"):
-        return None, tiene_codigo
+        return None
     fin = texto.find("\n---", 3)
     if fin == -1:
-        return None, tiene_codigo
+        return None
     campos = {}
     for linea in texto[3:fin].splitlines():
         linea = linea.rstrip()
@@ -101,7 +111,52 @@ def leer_ficha(ruta):
             if len(valor) >= 2 and valor[0] == '"' and valor[-1] == '"':
                 valor = valor[1:-1]
             campos[clave] = valor
-    return campos, tiene_codigo
+    return campos
+
+
+def evidencias():
+    """Ids con evidencia ejecutada (conceptos/verificacion/<id>--NN.ext), como cifras.py."""
+    carpeta = os.path.join(RAIZ, "verificacion")
+    ev = set()
+    if os.path.isdir(carpeta):
+        for nombre in os.listdir(carpeta):
+            m = re.match(r"^(.*)--\d+\..*$", nombre)
+            if m:
+                ev.add(m.group(1))
+    return ev
+
+
+def orden_topologico(conceptos, prereq):
+    """Orden por fase y prerequisitos (un prerequisito precede a su dependiente),
+    desempate por titulo. Devuelve la lista de ids en orden."""
+    by_id = {c["i"]: c for c in conceptos}
+    indegree = {c["i"]: 0 for c in conceptos}
+    dependientes = {}
+    for c in conceptos:
+        dependientes.setdefault(c["i"], [])
+        for p in prereq.get(c["i"], []):
+            if p in by_id and p != c["i"]:
+                indegree[c["i"]] += 1
+                dependientes.setdefault(p, []).append(c["i"])
+    heap = []
+    for c in conceptos:
+        if indegree[c["i"]] == 0:
+            heapq.heappush(heap, (c["f"], c["t"], c["i"]))
+    orden = []
+    while heap:
+        f, t, cid = heapq.heappop(heap)
+        orden.append(cid)
+        for dep in dependientes.get(cid, []):
+            indegree[dep] -= 1
+            if indegree[dep] == 0:
+                c = by_id[dep]
+                heapq.heappush(heap, (c["f"], c["t"], c["i"]))
+    if len(orden) < len(conceptos):
+        vistos = set(orden)
+        resto = sorted((c for c in conceptos if c["i"] not in vistos),
+                       key=lambda c: (c["f"], c["t"]))
+        orden.extend(c["i"] for c in resto)
+    return orden
 
 
 def main():
@@ -110,15 +165,18 @@ def main():
         for cid in ids:
             miembro.setdefault(cid, []).append(key)
 
+    ev = evidencias()
+
     conceptos = []
     vistos = set()
+    prereq = {}
     sin_codigo = []
     for fase in range(13):
         carpeta = os.path.join(RAIZ, f"f{fase:02d}")
         for nombre in sorted(os.listdir(carpeta)):
             if not nombre.endswith(".md"):
                 continue
-            fm, tiene_codigo = leer_ficha(os.path.join(carpeta, nombre))
+            fm = leer_ficha(os.path.join(carpeta, nombre))
             if not fm:
                 continue
             cid = fm.get("id", nombre[:-3])
@@ -127,16 +185,21 @@ def main():
                 titulo = titulo[1:-1]
             nivel = fm.get("nivel", "")
             resumen = (fm.get("resumen", "") or "").strip()
-            if not tiene_codigo:
+            pre = list(fm.get("prerequisitos", []))
+            prereq[cid] = pre
+            tiene_evidencia = cid in ev
+            if not tiene_evidencia:
                 sin_codigo.append(cid)
             conceptos.append({
                 "i": cid, "t": titulo, "f": fase, "n": nivel,
                 "o": miembro.get(cid, []), "s": resumen,
+                "p": pre, "e": tiene_evidencia,
             })
             vistos.add(cid)
 
-    huérfanos = [c for c in miembro if c not in vistos]
+    huerfanos = [c for c in miembro if c not in vistos]
     conceptos.sort(key=lambda c: (c["f"], c["i"]))
+    orden = orden_topologico(conceptos, prereq)
 
     nivel_cnt = {}
     fase_cnt = {}
@@ -152,7 +215,9 @@ def main():
         "nivel_cnt": nivel_cnt,
         "fase_cnt": {str(k): v for k, v in sorted(fase_cnt.items())},
         "salidas": SALIDA_META,
+        "desc_nivel": DESC_NIVEL,
         "recorrido": {"tronco": TRONCO, **SALIDAS},
+        "orden": orden,
         "conceptos": conceptos,
     }
 
@@ -174,12 +239,13 @@ def main():
 
     res = {
         "total": len(conceptos),
-        "con_codigo": datos["con_codigo"],
-        "sin_codigo": sorted(sin_codigo),
+        "con_evidencia": datos["con_codigo"],
+        "sin_evidencia": sorted(sin_codigo),
         "nivel": nivel_cnt,
         "fase_cnt": fase_cnt,
         "recorrido": {k: len(v) for k, v in datos["recorrido"].items()},
-        "huérfanos": huérfanos,
+        "huerfanos": huerfanos,
+        "orden": len(orden),
         "bytes_json": os.path.getsize(os.path.join(AQUI, "datos.json")),
         "bytes_html": os.path.getsize(destino),
     }

@@ -1,104 +1,61 @@
 # 08-casos — informe de la maqueta de la pantalla «Casos»
 
-Pantalla: `#/casos`. Lista los **7 casos** con análisis sobre datos reales o simulados (el de undercuts y el de fútbol simulado usan datos simulados: pregunta abierta para David si la tarjeta debe llevar una etiqueta «simulado»), cada uno como tarjeta con
-título, una cifra real leída de un fichero del repositorio y enlace a su proyecto.
+Pantalla: `#/casos`. Lista los **7 casos**, cada uno como tarjeta con título enlazado, una cifra real leída de un fichero del repositorio, su población/unidad/periodo y un enlace «Ver el caso de …» con nombre accesible único. Esta es la **segunda pasada**, tras la revisión externa de Astra (15‑dic‑2026).
 
-## 1. Decisiones de diseño y por qué
+## 1. Qué cambió y por qué (M-02, M-03, M-27, editorial)
 
-**Los 7 casos y su fuente real.** Cada tarjeta se construye leyendo un fichero del repositorio con el
-script `herramientas/08-casos/construir.py`. La cifra grande de cada tarjeta **sale de ese fichero**, no
-de una constante escrita a mano; el script también escribe `datos-casos.json` con todo lo leído para poder
-contrastarlo:
+**M-02 · La ventana de undercut ya no muestra el ejemplo sintético.** La tarjeta de undercuts leía `sintetico.json` (22,59 s de media, un dato simulado). Ahora lee el **resultado real** de P63, `proyectos/p63-ventana-de-undercut/codigo/resultados/undercut-real.json`, clave `sensibilidad_horizonte["5"]`:
+- Cifra grande: **7,4 % de éxito** (407 duelos, ventana de 5 vueltas, temporadas 2024–2025).
+- La simulación del tiempo ganado/perdido en pista se **etiqueta aparte** con un chip «Simulación aparte» y una nota, sin mezclarse con la cifra real.
+- Robustez: si falta la fuente, la tarjeta oculta la cifra y avisa «Resultado no disponible»; **nunca** se sustituye por el dato simulado. El `construir.py` envuelve cada lectura en `try/except` y marca `fallo`.
+
+**M-03 · Cada cifra rotula población, unidad y periodo.** Verificado contra las fuentes:
+- Fútbol base → «Media de 6,69 goles por partido al inicio de temporada, sobre **84.427 partidos**» (antes decía 46.933 equipos‑temporada). Clave `tramos_temporada[base/inicio]` de `analisis.json`.
+- Predicción → «Acierto ML **59,56 %** frente al **56,56 %** de Elo: **+3,00 puntos porcentuales**. Reduce la pérdida logarítmica un **6,27 %** frente a Elo». El 6,27 % ya no se presenta como mejora de acierto: es la reducción relativa de *log‑loss* (`mejora_vs_base_pct`, línea 296 de `evaluar.py`).
+- Podio → «85,14 % sin podio en las **5.491 observaciones de prueba desde 2014**» (antes citaba 3.528 podios/1.169 carreras del conjunto completo). Claves `filas_prueba`, `corte` y `tasa_no_podio` de `podio.json`.
+- Taxis y Airbnb → el MAE se llama ahora **«error absoluto medio»** con su unidad (3,11 recogidas; 57,91 €).
+
+**M-27 · Ficha y enlaces accesibles.** Título enlazado (`<h2><a href="#/caso/…">`) y enlace con nombre accesible único «Ver el caso de …» (antes siete «Ver el caso» idénticos). La **ficha común** se describe en la sección «Cómo se verifica»: pregunta, conclusión, gráfico o tabla, método, cobertura, límites, licencia y fuente accesible. Las **rutas de fichero salen del cuerpo de la tarjeta** y viven en la sección global «Cómo se verifica», una por caso.
+
+**Editorial 08.** Ids: `pvpc-luz` (presentación), `finanzas` (clave de procedencia, carpeta de la que se lee), `futbol`, `clasificacion-simulada` y **`f1-podio`** para el podio (antes `f1`, que era el id heredado del GP de España). Migas **«Inicio › Casos»**. El titular ya **no dice «datos reales»** de forma absoluta: el lead aclara que cada cifra indica población/unidad/periodo y que la simulación se etiqueta aparte. Se añadió la **sección de verificación global** y una **captura móvil completa** (full‑page) para revisar las siete tarjetas.
+
+## 2. Fuentes (leídas por `construir.py`, volcadas a `datos-casos.json`)
 
 | Caso (slug) | Fichero leído | Cifra mostrada |
 |---|---|---|
-| `pvpc-luz` | `proyectos/finanzas/data/resultados.json` (control) | 112,14 €/MWh (precio medio de 2.184 horas) |
-| `taxis-nyc` | `proyectos/taxis-nyc/data/resultados.json` | 40.416.525 recogidas (261 zonas, 8.616 horas) |
-| `f1` | `proyectos/f1-adelantamientos/data/podio.json` | 85,14 % sin podio (AUC 0,9205) |
-| `futbol` | `proyectos/futbol-cyl/data/analisis.json` | 6,69 goles por partido (46.933 equipos-temporada) |
-| `airbnb-madrid` | `proyectos/airbnb-madrid/data/resultados.json` | 185,61 €/noche (mediana 150,67 €) |
-| `undercuts` | `proyectos/p63-ventana-de-undercut/codigo/resultados/sintetico.json` | 22,59 s de media (ventana 3–5 vueltas) |
-| `clasificacion-simulada` | `proyectos/clasificacion-simulada/data/evaluacion.json` | 59,56 % de acierto (+6,27 % sobre Elo) |
+| `pvpc-luz` | `proyectos/finanzas/data/resultados.json` (control) | 112,14 €/MWh · 2.184 horas de 2024 |
+| `taxis-nyc` | `proyectos/taxis-nyc/data/resultados.json` | 40.416.525 recogidas · error absoluto medio 3,11 |
+| `f1-podio` | `proyectos/f1-adelantamientos/data/podio.json` | 85,14 % sin podio · 5.491 de prueba desde 2014 · AUC 0,9205 |
+| `futbol` | `proyectos/futbol-cyl/data/analisis.json` | 6,69 goles/partido · 84.427 partidos (inicio) |
+| `airbnb-madrid` | `proyectos/airbnb-madrid/data/resultados.json` | 185,61 €/noche · error absoluto medio 57,91 € |
+| `undercuts` | `proyectos/p63-ventana-de-undercut/…/undercut-real.json` | 7,4 % de éxito · 407 duelos · ventana 5 vueltas · 2024–2025 |
+| `clasificacion-simulada` | `proyectos/clasificacion-simulada/data/evaluacion.json` | 59,56 % acierto · +3,00 pp sobre Elo · −6,27 % log‑loss |
 
-**Todo es real, nada marcado como «ejemplo».** Las 7 cifras se pudieron leer de ficheros que ya están en
-el repo (ninguna salida falló), así que no hace falta el marcador «ejemplo» que el encargo pide para lo que
-no se pueda leer. La nota bajo el h1 lo declara: «Cada cifra se lee de un fichero del repositorio al
-construir esta maqueta».
+## 3. Criterios medidos
 
-**Una sola cifra por tarjeta, con su fuente.** Cada tarjeta tiene: un asunto corto (chip), el título, una
-descripción de una línea, la cifra grande con su unidad y una línea de fuente que cita el fichero exacto
-(en `code`) y el valor que se comparó (por ejemplo, el error medio del mejor modelo). Así la cifra no queda
-«huérfana»: siempre se ve de dónde sale. El enlace «Ver el caso →» apunta a `#/caso/<slug>`.
-
-**Los títulos salen de los H1 reales de los casos.** Consulté los ficheros `INFORMES/*.html` de cada caso y
-adapté sus títulos a formato de tarjeta (más cortos), sin inventar ninguno:
-finanzas → «La factura de la luz (PVPC)», taxis-nyc → «Taxis en Nueva York», f1 → «Podio según la parrilla»,
-futbol-cyl → «El gol en el fútbol base», airbnb-madrid → «Airbnb en Madrid», undercuts → «La ventana de
-undercut», clasificacion-simulada → «Predecir el resultado de un partido».
-
-**Marco común copiado de 04-proyecto.** Cabecera de una línea a 60 px (marca, navegación Temario · Proyectos
-· Rutas · Progreso en sans, buscar e interruptor de tema), pie de una línea, barra inferior móvil con los
-mismos cuatro destinos y «Saltar al contenido». Paleta única de `tokens.css`, sin redefinir colores. Sin
-fuentes ni recursos externos: abre desde `file://`.
-
-**«Casos» no es una de las cuatro pestañas.** La navegación fija tiene cuatro destinos; «Casos» es una
-pantalla que cuelga de la portada (`#/casos`). Por eso la maqueta **no marca ninguna pestaña como activa**
-(no hay pestaña que le corresponda) y orienta con una miga «Portada / Casos» y un h1 «Casos». Esto se apunta
-como pregunta abierta más abajo.
-
-**Números en formato español.** Miles con punto (40.416.525, 46.933) y decimales con coma (112,14, 0,9205),
-igual que el resto de maquetas.
-
-**Tarjetas en rejilla adaptativa.** `repeat(auto-fill, minmax(300px, 1fr))`: tres columnas en escritorio y
-una columna en móvil, sin desborde. Cada tarjeta es una columna flexible con el enlace anclado abajo, para
-que queden alineadas aunque las descripciones tengan distinta longitud.
-
-## 2. Criterios medidos
-
-Medidos con Playwright (Chromium headless) en claro y en oscuro, a 1280 y 390 px de ancho. Script:
-`herramientas/08-casos/medir.cjs`. Datos completos: `herramientas/08-casos/mediciones.json`. Los contrastes
-se calculan por luminancia relativa WCAG sobre los colores computados de elementos reales (10 muestras por
-configuración: cuerpo, navegación, lead, chip, título, cifra, unidad, fuente, enlace y pie).
+Medidos con Playwright (`herramientas/08-casos/medir.cjs`, datos en `mediciones.json`). Contrastes por luminancia WCAG sobre colores computados de elementos reales (10 muestras por configuración).
 
 | Criterio | Umbral | Medido (claro) | Medido (oscuro) | Veredicto |
 |---|---|---|---|---|
-| Contraste de texto | ≥ 4,5:1 | Mínimo 5,46:1 (pie); cuerpo 15,40:1 | Mínimo 5,85:1 (unidad/fuente); cuerpo 13,88:1 | Cumple |
-| Cajas blancas fijas en oscuro | 0 | No aplica (9–10 superficies de panel correctas) | 0 | Cumple |
-| Cabecera | Una línea, ≤ 64 px, sin mono | 60 px, una línea, navegación en sans | Igual | Cumple |
-| Foco | 0 contornos en `<main>`; anillo en controles | `<main>` outline none; botón de tema con anillo de `tokens.css` | Igual, colores de oscuro | Cumple |
-| Texto de interfaz | 0 `§`, 0 eyebrows, 0 cadenas ≥2 `·` | 0, 0 y 0 (también en toda la página) | 0, 0 y 0 | Cumple |
-| Barra móvil | Mismos destinos, objetivos ≥44×44 px | Cuatro destinos, cada uno 98×60 px a 390 | Igual | Cumple |
-| Desbordamiento horizontal | 0 px a 390 y 1280 | 0 px (`scrollWidth` = `innerWidth`) | 0 px | Cumple |
-| Tamaño y red | ≤ 250 KB, sin red | 12.782 bytes, un HTML que enlaza `tokens.css`; 0 errores de consola | Igual | Cumple |
+| Contraste de texto | ≥ 4,5:1 | Mínimo 5,46:1 (pie) | Mínimo 5,85:1 | Cumple |
+| Cajas blancas fijas en oscuro | 0 | No aplica | 0 | Cumple |
+| Cabecera | Una línea ≤ 64 px, sin mono | 60 px, una línea, sans | Igual | Cumple |
+| Foco | 0 contorno en `<main>`; anillo en controles | `<main>` none; botón de tema con anillo | Igual | Cumple |
+| Texto de interfaz | 0 `§`, 0 eyebrows, 0 ≥2 `·` | 0, 0, 0 | 0, 0, 0 | Cumple |
+| Barra móvil | Destinos ≥ 44×44 px | Cuatro, 98×60 px a 390 | Igual | Cumple |
+| Desbordamiento | 0 px a 390 y 1280 | 0 px | 0 px | Cumple |
+| Tamaño y red | ≤ 250 KB, sin red | 15.364 bytes; 0 errores de consola | Igual | Cumple |
 
-Interacciones ejecutadas de verdad (1280, claro): hay 7 tarjetas y 7 enlaces con las rutas
-`#/caso/{pvpc-luz,taxis-nyc,f1,futbol,airbnb-madrid,undercuts,clasificacion-simulada}`; el interruptor de
-tema alterna a oscuro (fondo `rgb(22, 24, 28)`) y devuelve `aria-pressed="true"`. Alturas reales de página:
-1.690 px a 1280 y 3.356 px a 390.
+Interacciones verificadas (1280, claro): 7 tarjetas y 7 enlaces con las rutas
+`#/caso/{pvpc-luz,taxis-nyc,f1-podio,futbol,airbnb-madrid,undercuts,clasificacion-simulada}`; los 7 enlaces llevan `aria-label="Ver el caso de …"` único y los 7 títulos están enlazados; la sección «Cómo se verifica» existe con 7 rutas de fichero; la tarjeta de undercut muestra «7,4» (no «22,59») y no hay ninguna tarjeta en estado «Resultado no disponible». Tema alterna a oscuro (`rgb(22, 24, 28)`, `aria-pressed="true"`). Alturas: 2.085 px a 1280 y 4.061 px a 390.
 
-Capturas: `capturas\08-casos-{1280,390}-{claro,oscuro}.png`. Escritorio: página completa (1.690 px).
-Móvil: los primeros 2.000 px de alto (la página mide 3.356 px), tal como permite el brief para páginas
-largas; la barra inferior fija queda visible al pie de la captura.
+Capturas: `capturas\08-casos-{1280,390}-{claro,oscuro}.png`. La de **móvil es ahora de página completa** (full‑page), para ver las siete tarjetas y la sección de verificación, tal como pide la revisión.
 
-## 3. Lo que no pude resolver y dudas para David
+## 4. Decisiones y preguntas abiertas para David
 
-1. **Pestaña activa para «Casos».** La navegación fija son cuatro destinos y «Casos» no está entre ellos.
-   Decidí no marcar ninguna pestaña y orientar con la miga «Portada / Casos». Opciones: (a) dejarlo así,
-   (b) marcar «Proyectos» como activa y presentar «Casos» como subpestaña, o (c) añadir «Casos» a la
-   navegación (rompería la regla de «misma cuatro destinos» del brief). Dime cuál prefieres.
-2. **Slug `pvpc-luz` frente a la carpeta `finanzas`.** El caso del precio de la luz vive en
-   `proyectos/finanzas/` (el `casos-urls.json` antiguo lo llamaba `finanzas`), pero el encargo lo nombra
-   `pvpc-luz`. He usado la ruta `#/caso/pvpc-luz` y leído los datos de `proyectos/finanzas/`. Confirma el
-   slug canónico.
-3. **«futbol» frente a «clasificacion-simulada».** En el repo hay ambigüedad: `futbol-cyl` tiene datos de
-   goles por partido (el caso «El gol en el fútbol base») y `clasificacion-simulada` tiene la predicción de
-   resultado. Además, `proyectos/ui-casos/fichas_tres.py` etiqueta como `futbol()` la lectura de
-   `clasificacion-simulada/data/evaluacion.json`, lo que parece un cruce heredado. He mapeado por carpetas:
-   `futbol` → `futbol-cyl` y `clasificacion-simulada` → `clasificacion-simulada`. Si el mapa canónico es
-   otro, se corrige en una línea del script.
-4. **Enlace «Cómo se verifica» del pie.** Las otras fichas lo dirigen a un ancla con la sección de
-   verificación; esta pantalla no la tiene, así que apunta a `#/` (portada). Si quieres una sección
-   «Cómo se verifica» en Casos, la añado.
-5. **Captura móvil recortada a 2.000 px.** La página móvil mide 3.356 px; el brief permite capturar los
-   primeros 2.000. Si prefieres ver las 7 tarjetas completas en la captura móvil, puedo emitir una captura
-   de página completa además de la recortada.
+1. **«Simulado» como chip, no como cifra.** El único caso con componente simulado es undercut, y su cifra grande es real; el chip «Simulación aparte» marca la parte simulada (tiempo en pista). `clasificacion-simulada` usa partidos reales (predicción sobre resultados históricos), así que **no** lleva chip de simulado. Si prefieres marcar también `clasificacion-simulada` como «simulado» por su nombre, es un cambio de una línea.
+2. **La ficha `#/caso/<slug>` no está maquetada.** En 08 describo su estructura común (pregunta, conclusión, gráfico/tabla, método, cobertura, límites, licencia, fuente), pero el detalle concreto de cada caso no forma parte de esta maqueta. Si lo quieres, habría que maquetar `#/caso/pvpc-luz` como ejemplo.
+3. **Pestaña activa.** «Casos» no es uno de los cuatro destinos fijos; la página no marca ninguna pestaña y se orienta por la miga «Inicio › Casos». Se mantiene la duda previa de si conviene apoyarla en «Proyectos».
+4. **`finanzas` como clave de procedencia.** La tarjeta PVPC muestra `pvpc-luz` como slug de presentación; la carpeta `finanzas` se conserva como origen del fichero en «Cómo se verifica». Si el slug canónico de presentación es otro, se corrige en una línea.
+
+Marco común aplicado (M-07, M-15, M-16): ver MARCO-COMUN.md.

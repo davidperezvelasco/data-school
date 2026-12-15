@@ -1,46 +1,53 @@
-"""Ejecuta la consulta de la portada sobre el dataset real del portal.
+"""Ejecuta la consulta de la portada sobre el dataset real del portal, con DuckDB.
 
-Dataset: aprender/web/datos/datasets/precios-luz-2024.csv (2184 filas de datos)
-Consulta: precic medio horario PVPC por mes, primer trimestre de 2024.
+Dataset: aprender/web/datos/datasets/precios-luz-2024.csv (2184 observaciones horarias).
+Motor: DuckDB 1.5.6. `fecha` se tipa como DATE y el total sale de GROUPING SETS.
 Salida: salida-consulta.txt junto a este script (resultado exacto, sin redondear a mano).
 """
-import csv
-import sqlite3
 import pathlib
+import duckdb
 
 CSV = pathlib.Path(r"F:\Proyectos\ProyectoServidor\aprender\web\datos\datasets\precios-luz-2024.csv")
 SALIDA = pathlib.Path(__file__).with_name("salida-consulta.txt")
 
-SQL = """SELECT substr(fecha, 1, 7) AS mes,
+SQL = """SELECT strftime(fecha, '%Y-%m') AS mes,
        COUNT(*) AS horas,
-       ROUND(AVG(precio_eur_mwh), 2) AS precio_medio_eur_mwh
+       ROUND(AVG(precio_eur_mwh), 2) AS precio_medio
 FROM precios_luz_2024
-WHERE fecha < '2024-04-01'
-GROUP BY mes
-ORDER BY mes"""
+WHERE fecha < DATE '2024-04-01'
+GROUP BY GROUPING SETS ((mes), ())
+ORDER BY mes NULLS LAST"""
 
-con = sqlite3.connect(":memory:")
-con.execute("CREATE TABLE precios_luz_2024 (fecha TEXT, hora INTEGER, precio_eur_mwh REAL)")
-with CSV.open(encoding="utf-8", newline="") as f:
-    con.executemany(
-        "INSERT INTO precios_luz_2024 VALUES (?, ?, ?)",
-        [(r["fecha"], int(r["hora"]), float(r["precio_eur_mwh"])) for r in csv.DictReader(f)],
-    )
+con = duckdb.connect()
+con.execute(
+    "CREATE TABLE precios_luz_2024 AS "
+    "SELECT CAST(fecha AS DATE) AS fecha, CAST(hora AS INTEGER) AS hora, "
+    "CAST(precio_eur_mwh AS DOUBLE) AS precio_eur_mwh "
+    f"FROM read_csv_auto('{CSV.as_posix()}')"
+)
 
 filas = con.execute(SQL).fetchall()
-n = con.execute("SELECT COUNT(*) FROM precios_luz_2024").fetchone()[0]
-media = con.execute(
-    "SELECT ROUND(AVG(precio_eur_mwh), 2) FROM precios_luz_2024 WHERE fecha < '2024-04-01'"
+total = con.execute("SELECT COUNT(*) FROM precios_luz_2024").fetchone()[0]
+media_trimestre = con.execute(
+    "SELECT ROUND(AVG(precio_eur_mwh), 2) FROM precios_luz_2024 WHERE fecha < DATE '2024-04-01'"
 ).fetchone()[0]
+media_2184 = con.execute(
+    "SELECT ROUND(AVG(precio_eur_mwh), 2) FROM precios_luz_2024"
+).fetchone()[0]
+motor = duckdb.__version__
 
 lineas = [
-    f"Filas en precios-luz-2024.csv: {n} (2183 hasta el 31 de marzo; la última es la hora 0 del 1 de abril)",
-    f"Media enero-marzo 2024 (2183 filas): {media} EUR/MWh",
+    f"Motor: DuckDB {motor}",
+    f"Filas en precios-luz-2024.csv: {total} (2183 hasta el 31 de marzo; la última es la hora 0 del 1 de abril)",
+    f"Media enero-marzo 2024 (2183 horas): {media_trimestre} EUR/MWh",
+    f"Media con las 2184 observaciones (incluye la hora 0 del 1 de abril): {media_2184} EUR/MWh",
     "",
     SQL,
     "",
 ]
-lineas += [" | ".join([str(filas[0][0]), str(filas[0][1]), f"{filas[0][2]:.2f}"])]
-lineas += [f"{m} | {h} | {p:.2f}" for m, h, p in filas[1:]]
+for mes, horas, precio in filas:
+    rotulo = "Total (trimestre)" if mes is None else mes
+    lineas.append(f"{rotulo} | {horas} | {precio:.2f}")
+
 SALIDA.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 print("\n".join(lineas))

@@ -1,5 +1,5 @@
-/* Mide los criterios del BRIEF-COMUN, prueba la interacción y guarda las 4 capturas
-   del catálogo. Uso: node medicion-y-capturas.cjs */
+﻿/* Mide los criterios del BRIEF-COMUN, prueba la interacción y guarda las 4 capturas
+   de la lista filtrable del Temario (07-catalogo). Uso: node medicion-y-capturas.cjs */
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('F:/Proyectos/ProyectoServidor/aprender/node_modules/playwright');
@@ -89,11 +89,12 @@ async function medirPagina(page, etiqueta) {
     ['.tarjeta .resumen', 'resumen de tarjeta'],
     ['.tarjeta .fase', 'etiqueta de fase'],
     ['.chip-nivel', 'chip de nivel'],
-    ['.chip-ruta', 'chip de ruta'],
+    ['.chip-salida', 'chip de salida'],
     ['.chips-filtro label', 'chip de filtro'],
     ['.chips-filtro input:checked + label', 'chip de filtro activo'],
     ['.paginacion button', 'boton de paginacion'],
     ['.paginacion .info-pagina', 'texto de paginacion'],
+    ['.resumen-resultados h2', 'encabezado de resultados'],
     ['.resumen-resultados p', 'contador de resultados'],
     ['.migas', 'migas de pan'],
     ['footer.pie p', 'pie']
@@ -151,7 +152,9 @@ async function medirPagina(page, etiqueta) {
     const destino = path.join(CAPTURAS, '07-catalogo-' + cfg.etiqueta + '.png');
     await page.setViewportSize({ width: cfg.ancho, height: 2000 });
     await page.waitForTimeout(200);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; });
+    await page.waitForTimeout(300);
+    console.log('scrollY', await page.evaluate(() => window.scrollY));
     await page.screenshot({ path: destino });
     console.log('Captura:', destino, fs.statSync(destino).size, 'bytes');
     await ctx.close();
@@ -165,59 +168,70 @@ async function medirPagina(page, etiqueta) {
   const ok = (nombre, cond) => chequeos.push((cond ? 'OK  ' : 'FALLO ') + nombre);
   await page.goto(URL, { waitUntil: 'load' });
   await page.waitForTimeout(300);
+  await page.evaluate(() => { try { localStorage.removeItem('temario-lista-07'); } catch (e) {} });
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForTimeout(300);
 
-  let txt = await page.textContent('.resumen-resultados');
-  ok('primera pagina: 24 de 464', txt.includes('1–24 de 464'));
+  let txt = await page.textContent('#textoRango');
+  ok('primera pagina: 1-24 de 464', txt.includes('1–24 de 464'));
   ok('total real 464', (await page.textContent('#totalConceptos')).trim() === '464');
   ok('primera pagina tiene 24 tarjetas', (await page.locator('.tarjeta').count()) === 24);
 
-  // Búsqueda
+  const migas = await page.textContent('.migas');
+  ok('miga Inicio/Temario (sin Catalogo)', migas.includes('Temario') && !migas.includes('Catálogo'));
+
+  const salidas = await page.textContent('#filtroSalida');
+  ok('salida Analista de datos', salidas.includes('Analista de datos'));
+  ok('salida Ingenieria de datos', salidas.includes('Ingeniería de datos'));
+  ok('salida Ciencia de datos', salidas.includes('Ciencia de datos'));
+  ok('salida Ingenieria de IA', salidas.includes('Ingeniería de IA'));
+  ok('sin etiquetas antiguas en salidas', !/Data engineer|Data scientist|Quant|IA y algoritmos/.test(salidas));
+
   await page.fill('#busqueda', 'sql');
   await page.waitForTimeout(150);
-  txt = await page.textContent('.resumen-resultados');
+  txt = await page.textContent('#textoRango');
   ok('busqueda "sql" filtra', /Mostrando 1–\d+ de \d+ conceptos/.test(txt) && !txt.includes('de 464'));
   await page.fill('#busqueda', '');
   await page.waitForTimeout(150);
 
-  // Filtro por nivel: básico -> 81
-  await page.click('label[for="nivel-basico"]');
+  await page.click('label[for="nivel-básico"]');
   await page.waitForTimeout(150);
-  txt = await page.textContent('.resumen-resultados');
-  ok('filtro nivel básico -> 81', txt.includes('de 81'));
+  txt = await page.textContent('#textoRango');
+  ok('filtro nivel basico -> 81', txt.includes('de 81'));
   await page.click('label[for="nivel-todos"]');
   await page.waitForTimeout(150);
 
-  // Filtro por ruta: quant -> 116
-  await page.click('label[for="ruta-quant"]');
+  await page.click('label[for="salida-tronco"]');
   await page.waitForTimeout(150);
-  txt = await page.textContent('.resumen-resultados');
-  ok('filtro ruta quant -> 116', txt.includes('de 116'));
-  await page.click('label[for="ruta-todas"]');
-  await page.waitForTimeout(150);
-
-  // Búsqueda + filtro combinados: sin resultados
-  await page.fill('#busqueda', 'zzzznada');
-  await page.click('label[for="nivel-experto"]');
-  await page.waitForTimeout(150);
-  txt = await page.textContent('.resumen-resultados');
-  ok('sin resultados muestra 0', txt.includes('0 conceptos'));
-  await page.fill('#busqueda', '');
-  await page.click('label[for="nivel-todos"]');
+  txt = await page.textContent('#textoRango');
+  ok('filtro salida tronco -> 14', txt.includes('de 14'));
+  await page.click('label[for="salida-todas"]');
   await page.waitForTimeout(150);
 
-  // Paginación
   txt = await page.textContent('#infoPagina');
   ok('paginacion pagina 1 de 20', txt.includes('Página 1 de 20'));
   await page.click('#btnSiguiente');
   await page.waitForTimeout(150);
-  txt = await page.textContent('#infoPagina');
-  ok('siguiente -> pagina 2', txt.includes('Página 2 de 20'));
+  txt = await page.textContent('#textoRango');
+  ok('siguiente -> 25-48 de 464', txt.includes('25–48 de 464'));
+  const enfocado = await page.evaluate(() => document.activeElement && document.activeElement.id);
+  ok('foco en cabecera de resultados', enfocado === 'cabecera-resultados');
   await page.click('#btnAnterior');
   await page.waitForTimeout(150);
   txt = await page.textContent('#infoPagina');
   ok('anterior -> pagina 1', txt.includes('Página 1 de 20'));
 
-  // Tema
+  await page.fill('#busqueda', 'zzzznada');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#textoRango');
+  ok('sin resultados muestra 0', txt.includes('0 conceptos'));
+  ok('vacio visible', await page.isVisible('#vacio'));
+  ok('paginacion oculta', !(await page.isVisible('#paginacion')));
+  await page.click('#limpiar-filtros');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#textoRango');
+  ok('limpiar filtros -> 1-24 de 464', txt.includes('1–24 de 464'));
+
   await page.click('#btnTema');
   const tema = await page.getAttribute('html', 'data-tema');
   ok('tema: alterna a oscuro', tema === 'oscuro');

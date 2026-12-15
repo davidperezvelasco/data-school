@@ -1,92 +1,116 @@
-# 10-buscar — pantalla de búsqueda con sus tres estados
+# 10-buscar — pantalla de búsqueda global con estados excluyentes
 
 Maqueta: [10-buscar.html](10-buscar.html) (un solo fichero, enlaza `tokens.css`).
-Pantalla de búsqueda de conceptos construida con el índice real de `F:\Proyectos\data-school\conceptos\f00..f12\*.md`
-(464 conceptos, cifra reconciliada en `CIFRAS.md`).
-Scripts: [datos-busqueda.cjs](herramientas/10-buscar/datos-busqueda.cjs) (consulta y recuento),
-[generar-indice.cjs](herramientas/10-buscar/generar-indice.cjs) (índice embebido),
-[montar-html.cjs](herramientas/10-buscar/montar-html.cjs) (inyecta el índice en el HTML) y
+Pantalla `#/buscar` con **un solo campo** y resultados agrupados por tipo, sobre el índice real de
+conceptos, proyectos, casos y conjuntos de datos. Aplica M-14, M-29 y el criterio editorial 10 de la
+revisión de Astra; **no** toca M-07, M-10, M-15 ni M-16 (segunda pasada común).
+
+Scripts en [herramientas/10-buscar/](herramientas/10-buscar/):
+[generar-indice.cjs](herramientas/10-buscar/generar-indice.cjs) (índice combinado),
+[datos-busqueda.cjs](herramientas/10-buscar/datos-busqueda.cjs) (recuentos),
+[montar-html.cjs](herramientas/10-buscar/montar-html.cjs) (inyecta el índice) y
 [medicion-y-capturas.cjs](herramientas/10-buscar/medicion-y-capturas.cjs) (mide y captura).
 
 ## 1. Decisiones de diseño y por qué
 
-- **Tres estados visibles en la misma página.** La pantalla muestra, juntas y con su propio encabezado,
-  las tres situaciones del resultado de búsqueda: «Con resultados» (consulta real `sql`), «Sin resultados»
-  (consulta real `pyspark`) y «Error de carga» (con botón «Reintentar»). Es una maqueta de revisión, así que
-  los tres estados conviven para que David los vea sin tocar nada; en el producto es un único resultado que
-  cambia de estado.
-- **Datos reales, nada inventado.** El HTML embebe el índice completo de 464 conceptos (`id`, `título`,
-  `fase`, `nivel`, `resumen`, `tags`) generado por `generar-indice.cjs` leyendo el frontmatter de cada `.md`.
-  Las cifras salen del comando `datos-busqueda.cjs`: `sql` da **12** resultados, `pyspark` da **0** (no existe
-  como concepto ni como tag), y el total es **464**. La búsqueda es real e interactiva: escribe en cualquier
-  campo y filtra por título, resumen, `id` o `tags` (normalizando acentos y mayúsculas).
-- **El estado «sin resultados» usa un término real sin coincidencias.** `pyspark` no está en el índice
-  (0 resultados, comprobado). No se inventa un término raro: se elige uno plausible que de verdad no existe,
-  y el mensaje sugiere `sql` (12), `pandas` (10) y `numpy` (5), cifras también del comando.
-- **El estado de error es explícitamente de ejemplo.** El fallo de carga es simulado (rotulado
-  «Datos de ejemplo» en pantalla). El botón «Reintentar» simula la recarga y recupera «Índice cargado. 464
-  conceptos disponibles para buscar», también rotulado como simulación. En el producto ese error aparece
-  cuando el índice no se ha descargado.
-- **Resultados en tarjetas con título, fase, nivel y extracto.** Cada resultado es un enlace `#/c/:id`
-  (misma ruta que la lección 03) con el título en serif (`--serif`), los chips «Fase N» y «nivel» en sans
-  sobre `--fondo-suave`, y el extracto (el `resumen` real) en sans con el término buscado resaltado.
-- **Dos columnas en escritorio.** A ≥760 px la lista pasa a dos columnas para que los tres estados quepan
-  juntos sin un desplazamiento eterno (los 12 resultados en 2 columnas dejan todo dentro de ~2000 px). En
-  móvil, una columna.
-- **Marco común copiado de 03.** Cabecera de una línea (60 px escritorio, 56 px móvil), marca, navegación
-  Temario · Proyectos · Rutas · Progreso, botón de buscar (activo en esta pantalla, sin `aria-current` porque
-  no es pestaña), interruptor de tema funcional (clave `tema-10`), «Saltar al contenido»,
-  `<main id="principal" tabindex="-1">` sin contorno, pie de una línea y barra inferior móvil con los mismos
-  cuatro destinos. El botón de buscar de la cabecera lleva la clase `activo` (fondo acento-suave y borde
-  acento) para indicar que estás en la pantalla de búsqueda.
-- **Sin cifras huérfanas.** El «464» de la intro y de la meta de resultados sale de `INDICE.total`; el
-  número de resultados sale de `buscar(q).length`. Nada está a mano.
+- **Un solo formulario con estados excluyentes (M-14).** La pantalla tiene un único `<form>` con un
+  `<input type="search">` y una zona de resultados (`#zona`) que muestra **un** estado cada vez:
+  inicio neutro → carga → resultados agrupados o vacío o error. No hay tres formularios simultáneos.
+  Los tres ejemplos (con resultados, sin resultados, error) quedan **solo** en la sección «Vista de
+  revisión», claramente rotulada y separada al final, para comparar variantes sin tocar nada.
+- **Carga del índice al enfocar (M-14 + editorial 10).** El índice no se «descarga» al abrir la
+  página: se simula la carga bajo demanda al enfocar el campo (`cargarIndice`, 600 ms de espera con
+  estado «Cargando el índice de búsqueda…»). La intro lo dice: «El índice se descarga al enfocar el
+  campo; en esta maqueta se simula esa carga bajo demanda». En el producto el índice se extrae del
+  HTML y se sirve aparte; aquí está embebido para que funcione desde `file://` sin red.
+- **Resultados agrupados por tipo con recuento y enlace (M-14).** Los resultados se agrupan en
+  **Conceptos**, **Proyectos**, **Casos** y **Datos para practicar**, cada grupo con su recuento y
+  enlaces al destino real de cada tipo: `#/c/:id`, `#/proyectos/:id`, `#/casos?id=:id` y
+  `#/datasets?id=:id`. «luz» distingue las tres naturalezas: el caso real (PVPC, chip «Caso real»),
+  los proyectos (P28 y P66, chip «Proyecto») y el conjunto sintético (precios-luz, chip «Conjunto
+  sintético»).
+- **Alcance real declarado (M-14).** La intro dice «se busca por título, resumen o etiqueta, no en
+  el cuerpo completo de las lecciones». La búsqueda examina exactamente: en conceptos, título,
+  resumen, etiquetas (`tags`) e identificador; en proyectos, título, resumen, salida (`roles`) e
+  identificador; en casos, título, descripción, etiqueta e identificador; en datos, título,
+  procedencia e identificador.
+- **Un fallo preserva la consulta y «Reintentar» recupera (M-14).** Desde la vista de revisión se
+  simula el fallo («Probar el fallo en el formulario»): la zona pasa a error con la consulta
+  conservada («Consulta conservada: «sql»») y el botón «Reintentar» recarga y muestra los resultados
+  reales. El fallo está rotulado «Datos de ejemplo».
+- **Recorte y consulta vacía (M-29).** La consulta se recorta (`trim`) antes de buscar: `sql` y
+  `  sql  ` devuelven los mismos 12 conceptos. La consulta vacía vuelve al estado de inicio, sin el
+  mensaje absurdo «Ningún concepto coincide con «»».
+- **Normalización de tildes y resaltado que preserva el original (M-29).** La búsqueda normaliza
+  acentos y mayúsculas; el resaltado usa una expresión regular por equivalencias de letra
+  (`e`↔`é`, `n`↔`ñ`, …) sobre el texto original, de modo que «regresion» marca «Regresión» en el
+  título sin alterarlo.
+- **Campo que motivó la coincidencia oculta (M-29).** Si el título y el resumen no contienen la
+  consulta pero sí una etiqueta o el identificador, cada tarjeta añade «Coincide por etiqueta …» o
+  «Coincide por identificador …».
+- **Sugerencias de 44 px y primer lote limitado (M-29).** Las sugerencias del estado vacío son
+  botones de 44 px de alto (medido). Cada grupo muestra los primeros 5 resultados y un botón
+  «Ver más (N más)» que despliega el resto; una consulta como «a» no pinta 557 tarjetas de golpe.
+- **Datos reales, nada inventado.** El índice embebe 464 conceptos (de `conceptos/f00..f12/*.md`),
+  63 proyectos P11–P73 (de `aprender/sitio/proyectos.js`), 7 casos (de la maqueta 08) y 23 conjuntos
+  (de la maqueta 09). Los recuentos salen de `datos-busqueda.cjs`, que usa la misma lógica de
+  coincidencia que el HTML.
+
+### Recuentos reales (de `datos-busqueda.cjs`)
+
+| Consulta | Conceptos | Proyectos | Casos | Datasets | Total |
+|---|---|---|---|---|---|
+| `sql` | 12 | 0 | 0 | 0 | 12 |
+| ` sql ` (recortada) | 12 | 0 | 0 | 0 | 12 |
+| `luz` | 0 | 2 (P28, P66) | 1 (pvpc-luz) | 1 (precios-luz) | 4 |
+| `regresion` | 10 | 2 (P60, P65) | 0 | 0 | 12 |
+| `pyspark` | 0 | 0 | 0 | 0 | 0 |
+| `python` | 15 | 0 | 0 | 0 | 15 |
+| `a` | 464 | 63 | 7 | 23 | 557 |
 
 ## 2. Criterios medidos (BRIEF-COMUN)
 
-Medidos con [medicion-y-capturas.cjs](herramientas/10-buscar/medicion-y-capturas.cjs) sobre Chromium local,
-en 1280×900 y 390×844, claro y oscuro. Contrastes por luminancia relativa WCAG sobre los colores calculados.
+Medidos con [medicion-y-capturas.cjs](herramientas/10-buscar/medicion-y-capturas.cjs) sobre Chromium
+local, en 1280×900 y 390×844, claro y oscuro. Contrastes por luminancia relativa WCAG.
 
 | Criterio | Umbral | Valor medido | Veredicto |
 |---|---|---|---|
-| Contraste de texto | ≥ 4,5:1 | Mínimo entre 13 elementos: 5,46:1 en claro (titulares de estado y pie) y 5,85:1 en oscuro (extracto). Titular 15,40/13,88; título de resultado 16,07/12,75; botón primario 5,86/8,20 | Cumple |
-| Bordes de control e iconos | ≥ 3:1 | `--borde-control` del token: 3,48:1 en claro y 4,86:1 en oscuro; la maqueta no define ningún color propio | Cumple (según token) |
-| Cajas de fondo blanco fijo en oscuro | 0 | 0 elementos con fondo `rgb(255,255,255)` en 1280-oscuro y 390-oscuro (en claro hay 17 y 18 por `--fondo-panel`, token del producto) | Cumple |
-| Cabecera | Una línea, ≤64px | 60 px en escritorio y 56 px en móvil; una sola línea | Cumple |
-| Mono en navegación | 0 | Navegación en la pila sans (`-apple-system, Segoe UI, Roboto…`); mono solo en `code` | Cumple |
-| Foco en `<main>` | 0 contornos | Al enfocar: `outline 0px / none`, `box-shadow none` | Cumple |
-| Anillo de foco en controles | Visible | `:focus-visible` con `box-shadow: var(--foco-anillo)` en enlaces, botones y campos | Cumple |
-| Texto de interfaz | 0 `§`, 0 eyebrows, 0 cadenas con ≥2 `·` | `innerText` completo: 0 `§` y 0 `·`; 0 clases/etiquetas en mayúsculas pequeñas | Cumple |
-| Barra móvil | Mismos 4 destinos, ≥44×44px | Temario, Proyectos, Rutas, Progreso: 98×60 px cada uno a 390 px | Cumple |
-| Desbordamiento horizontal | 0px a 390 y a 1280 | `scrollWidth == innerWidth` en las cuatro combinaciones (desborde 0) | Cumple |
-| Tamaño | ≤250KB, sin red | 165.704 bytes, un solo HTML que solo enlaza `tokens.css` local; sin fuentes, librerías ni imágenes remotas | Cumple |
+| Contraste de texto | ≥ 4,5:1 | Mínimo 5,46:1 en claro (alcance/pie) y 5,85:1 en oscuro (extracto). Titular 15,40/13,88; título de resultado 16,07/12,75; botón primario 5,86/8,20 | Cumple |
+| Bordes de control e iconos | ≥ 3:1 | `--borde-control` del token: 3,48:1 claro y 4,86:1 oscuro; la maqueta no define colores propios | Cumple (token) |
+| Cajas blancas fijas en oscuro | 0 | 0 en 1280-oscuro y 390-oscuro | Cumple |
+| Cabecera | Una línea, ≤64 px | 60 px escritorio, 56 px móvil; una línea, nav en sans | Cumple |
+| Foco | 0 contornos en `<main>`; anillo en controles | `outline none`/`box-shadow none` en `<main>`; `:focus-visible` con `var(--foco-anillo)` | Cumple |
+| Texto de interfaz | 0 `§`, 0 eyebrows, 0 cadenas ≥2 `·` | 0, 0 y 0 (un solo `h1`) | Cumple |
+| Barra móvil | Mismos 4 destinos, ≥44×44 | Temario, Proyectos, Rutas, Progreso: 98×60 px a 390 | Cumple |
+| Sugerencia | objetivo ≥44 px (M-29) | 44 px de alto | Cumple |
+| Desbordamiento horizontal | 0 px a 390 y 1280 | 0 px en las cuatro combinaciones | Cumple |
+| Tamaño | ≤250 KB, sin red | 197.760 bytes, un HTML que solo enlaza `tokens.css` local | Cumple |
 
-Interacción probada por el mismo script (8 chequeos, 0 fallos): 12 resultados para `sql` y «464» visibles en
-el estado 1; 0 resultados y sugerencias para `pyspark` en el estado 2; búsqueda interactiva `python` → 15;
-«Reintentar» muestra «Reintentando…» y luego «Índice cargado» con 464; interruptor de tema a oscuro.
+Interacción probada por el mismo script (20 chequeos, 0 fallos): inicio neutro; `sql` → 12 agrupados;
+`  sql  ` → 12 (recorte); `luz` → grupos Proyectos/Casos/Datos con «Caso real» y «Conjunto sintético»;
+`regresion` → 12 y marca «Regresión»; `pyspark` → vacío con sugerencias de 44 px; borrar → inicio;
+fallo simulado con consulta conservada y «Reintentar» que recupera 12; «Ver más» presente; interruptor
+de tema.
 
-Capturas (primeros 2000 px, ancho 1280 y 390, claro y oscuro):
-`capturas\10-buscar-1280-claro.png`, `capturas\10-buscar-1280-oscuro.png`,
-`capturas\10-buscar-390-claro.png`, `capturas\10-buscar-390-oscuro.png`.
-A 1280 px los tres estados entran en los primeros 2000 px (el estado «Error de carga» empieza en ~1622 px).
-A 390 px la página mide 3825 px, así que la captura muestra el arranque (intro y primeros resultados); los
-estados «Sin resultados» y «Error de carga» quedan por debajo y se han verificado por script, no por captura.
+Capturas: `capturas\10-buscar-{1280,390}-{claro,oscuro}.png` (primeros 2000 px, ancho 1280 y 390). El
+estado de la captura es el formulario principal con la consulta real `sql` (12 conceptos) y, debajo, la
+vista de revisión con los tres estados.
 
 ## 3. Lo que no se pudo resolver o dudas para David
 
-- **El marco común no define pestaña activa para «Buscar».** Buscar es un botón de la cabecera, no una de las
-  cuatro pestañas, así que ninguna lleva `aria-current="page"`. Se ha marcado el botón de buscar con una clase
-  `activo` (fondo acento-suave y borde acento). Confirmar si en el producto el buscador es una pantalla con
-  URL propia (`#/buscar`) o un panel desplegable como en la lección 03; aquí se ha hecho pantalla propia.
-- **El resaltado del término es por subcadena simple.** Resalta el texto literal buscado (sin acentos)
-  sobre el título y el extracto ya escapados; no resalta variantes con tildes (p. ej. buscar «sql» resalta
-  «SQL», pero «basico» no resaltaría «básico»). La búsqueda sí normaliza acentos; el resaltado no. Suficiente
-  para la maqueta; en el producto conviene resaltar sobre la coincidencia normalizada.
-- **El índice embebido pesa 144 KB.** Incluye `id`, `título`, `fase`, `nivel`, `resumen` y `tags` de los 464
-  conceptos para que la búsqueda sea real y funcione desde `file://` sin red. Si en el producto se sirve el
-  índice aparte (un JSON descargado), este HTML adelgazaría hasta ~20 KB.
-- **El estado de error es una simulación.** No hay un fallo real que provocar en la maqueta; está rotulado
-  «Datos de ejemplo». El texto y el comportamiento de «Reintentar» (espera de 700 ms y recuperación) son de
-  la maqueta, no del producto.
-- **Las migas y los destinos del marco común** (`#/temario`, etc.) enlazan a rutas de la especificación que
-  en esta maqueta no resuelven, igual que en las otras cinco pantallas.
+- **Enlace de casos.** La maqueta 08 usa `#/caso/:slug`; la revisión (decisión de navegación) propone
+  `#/casos?id=pvpc-luz` para el detalle. Aquí he seguido la propuesta de la revisión (`#/casos?id=`),
+  igual que `#/datasets?id=`. Confirmar cuál es el formato final de integración.
+- **El índice está embebido.** Para cumplir «offline sin red» el índice completo (464+63+7+23) vive
+  dentro del HTML (167 KB del total). En el producto se servirá aparte y se descargará al enfocar;
+  aquí esa descarga se simula con una espera de 600 ms y la nota correspondiente.
+- **El resaltado por equivalencias cubre las tildes del español** (a, e, i, o, u, n) y distingue
+  mayúsculas. No cubre ligaduras ni diacríticos de otros idiomas; suficiente para el alcance actual
+  en español.
+- **La vista de revisión es solo de maqueta.** Convive con el formulario único para que David vea las
+  variantes sin interactuar; en el producto se elimina. Sus sugerencias y su botón «Reintentar» son
+  estáticos salvo «Probar el fallo», que sí afecta al formulario principal.
+- **M-15 y M-16 no se han aplicado aquí** (segunda pasada común): el marco y el interruptor de tema
+  conservan el comportamiento de las maquetas anteriores (clave `tema-10`, sin `matchMedia`).
+
+Marco común aplicado (M-07, M-15, M-16): ver MARCO-COMUN.md.

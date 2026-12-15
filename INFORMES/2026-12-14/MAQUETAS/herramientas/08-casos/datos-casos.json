@@ -4,62 +4,83 @@
     "tag": "Precios de la luz",
     "titulo": "La factura de la luz (PVPC)",
     "desc": "Precio horario PVPC real de 2024: qué horas son caras, cuáles baratas y cuánto se ahorra moviendo el consumo.",
-    "valor": "112,14",
     "unidad": "€/MWh",
-    "fuente": "Precio medio de 2.184 horas (mín. 33,82, máx. 318,42). Fuente: <code>proyectos/finanzas/data/resultados.json</code>."
+    "archivo": "proyectos/finanzas/data/resultados.json",
+    "nota": null,
+    "valor": "112,14",
+    "fuente": "Precio medio de 2.184 horas de 2024 (mín. 33,82, máx. 318,42).",
+    "fallo": false
   },
   {
     "slug": "taxis-nyc",
     "tag": "Movilidad",
     "titulo": "Taxis en Nueva York",
     "desc": "Predecir las recogidas por zona y hora de 2024, y qué modelo se acerca más a la demanda real.",
-    "valor": "40.416.525",
     "unidad": "recogidas",
-    "fuente": "Recogidas en 2024 (261 zonas, 8.616 horas). El mejor modelo (XGBoost) deja un error medio de 3,11 recogidas. Fuente: <code>proyectos/taxis-nyc/data/resultados.json</code>."
+    "archivo": "proyectos/taxis-nyc/data/resultados.json",
+    "nota": null,
+    "valor": "40.416.525",
+    "fuente": "Recogidas en 2024 (261 zonas, 8.616 horas). El mejor modelo (XGBoost) deja un error absoluto medio de 3,11 recogidas.",
+    "fallo": false
   },
   {
-    "slug": "f1",
+    "slug": "f1-podio",
     "tag": "Fórmula 1",
     "titulo": "Podio según la parrilla",
     "desc": "Estimar la probabilidad de podio de cada piloto a partir de su posición de salida.",
-    "valor": "85,14",
     "unidad": "% sin podio",
-    "fuente": "3.528 podios en 1.169 carreras (77 temporadas): el 85,14 % de las salidas no subió al podio. El mejor modelo alcanza un AUC de 0,9205. Fuente: <code>proyectos/f1-adelantamientos/data/podio.json</code>."
+    "archivo": "proyectos/f1-adelantamientos/data/podio.json",
+    "nota": null,
+    "valor": "85,14",
+    "fuente": "El 85,14 % de las salidas no subió al podio en las 5.491 observaciones de prueba desde 2014. El mejor modelo alcanza un AUC de 0,9205.",
+    "fallo": false
   },
   {
     "slug": "futbol",
     "tag": "Fútbol base",
     "titulo": "El gol en el fútbol base",
     "desc": "Cuántos goles marca un equipo del fútbol base de Castilla y León y qué lo explica.",
-    "valor": "6,69",
     "unidad": "goles por partido",
-    "fuente": "Media en el fútbol base, sobre 46.933 equipos-temporada (16.431 evaluados). Fuente: <code>proyectos/futbol-cyl/data/analisis.json</code>."
+    "archivo": "proyectos/futbol-cyl/data/analisis.json",
+    "nota": null,
+    "valor": "6,69",
+    "fuente": "Media de 6,69 goles por partido al inicio de temporada, sobre 84.427 partidos del fútbol base de Castilla y León.",
+    "fallo": false
   },
   {
     "slug": "airbnb-madrid",
     "tag": "Vivienda",
     "titulo": "Airbnb en Madrid",
     "desc": "Estimar el precio por noche de un alojamiento a partir de sus características y su barrio.",
-    "valor": "185,61",
     "unidad": "€/noche",
-    "fuente": "Precio medio por noche (mediana 150,67 €) en 18.689 anuncios válidos. El mejor modelo (XGBoost) acierta con un error medio de 57,91 €. Fuente: <code>proyectos/airbnb-madrid/data/resultados.json</code>."
+    "archivo": "proyectos/airbnb-madrid/data/resultados.json",
+    "nota": null,
+    "valor": "185,61",
+    "fuente": "Precio medio por noche (mediana 150,67 €) en 18.689 anuncios válidos. El mejor modelo (XGBoost) acierta con un error absoluto medio de 57,91 €.",
+    "fallo": false
   },
   {
     "slug": "undercuts",
     "tag": "Fórmula 1",
     "titulo": "La ventana de undercut",
-    "desc": "Medir si adelantar la parada compensa y cuánto tiempo se gana o se pierde en pista.",
-    "valor": "22,59",
-    "unidad": "s de media",
-    "fuente": "Coste medio del undercut (entre 22,40 y 22,68 s), degradación 0,0237 s/vuelta y ventana de 3 a 5 vueltas. Fuente: <code>proyectos/p63-ventana-de-undercut/codigo/resultados/sintetico.json</code>."
+    "desc": "Con qué frecuencia compensa adelantar la parada y cuánto tiempo se gana o se pierde en pista.",
+    "unidad": "% de éxito",
+    "archivo": "proyectos/p63-ventana-de-undercut/codigo/resultados/undercut-real.json",
+    "nota": "La simulación del tiempo ganado o perdido en pista usa datos simulados y se muestra aparte.",
+    "valor": "7,4",
+    "fuente": "Éxito del undercut en 407 duelos con ventana de 5 vueltas, temporadas 2024–2025.",
+    "fallo": false
   },
   {
     "slug": "clasificacion-simulada",
     "tag": "Fútbol",
     "titulo": "Predecir el resultado de un partido",
     "desc": "Adivinar local, empate o visitante y comparar modelos, desde un Elo hasta un modelo de ML.",
-    "valor": "59,56",
     "unidad": "% de acierto",
-    "fuente": "Acierto del mejor modelo (ML) frente al 56,56 % de Elo (+6,27 %). Fuente: <code>proyectos/clasificacion-simulada/data/evaluacion.json</code>."
+    "archivo": "proyectos/clasificacion-simulada/data/evaluacion.json",
+    "nota": null,
+    "valor": "59,56",
+    "fuente": "Acierto del mejor modelo (ML) frente al 56,56 % de Elo: +3,00 puntos porcentuales. Reduce la pérdida logarítmica un 6,27 % frente a Elo.",
+    "fallo": false
   }
 ]

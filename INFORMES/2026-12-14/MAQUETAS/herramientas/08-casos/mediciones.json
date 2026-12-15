@@ -46,8 +46,8 @@
       "seccionUI": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
-      "altoPagina": 2000,
-      "altoContenido": 1690,
+      "altoPagina": 2085,
+      "altoContenido": 2085,
       "nTarjetas": 7,
       "nEnlaces": 7,
       "contrastes": {
@@ -123,7 +123,7 @@
         }
       },
       "minContraste": 5.46,
-      "capturaAlto": 1690
+      "capturaAlto": 2000
     },
     "1280-oscuro": {
       "scrollWidth": 1280,
@@ -171,8 +171,8 @@
       "seccionUI": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
-      "altoPagina": 2000,
-      "altoContenido": 1690,
+      "altoPagina": 2085,
+      "altoContenido": 2085,
       "nTarjetas": 7,
       "nEnlaces": 7,
       "contrastes": {
@@ -248,7 +248,7 @@
         }
       },
       "minContraste": 5.85,
-      "capturaAlto": 1690
+      "capturaAlto": 2000
     },
     "390-claro": {
       "scrollWidth": 390,
@@ -296,8 +296,8 @@
       "seccionUI": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
-      "altoPagina": 3356,
-      "altoContenido": 3356,
+      "altoPagina": 4061,
+      "altoContenido": 4061,
       "nTarjetas": 7,
       "nEnlaces": 7,
       "contrastes": {
@@ -373,7 +373,7 @@
         }
       },
       "minContraste": 5.46,
-      "capturaAlto": 2000
+      "capturaAlto": "fullPage"
     },
     "390-oscuro": {
       "scrollWidth": 390,
@@ -421,8 +421,8 @@
       "seccionUI": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
-      "altoPagina": 3356,
-      "altoContenido": 3356,
+      "altoPagina": 4061,
+      "altoContenido": 4061,
       "nTarjetas": 7,
       "nEnlaces": 7,
       "contrastes": {
@@ -498,7 +498,7 @@
         }
       },
       "minContraste": 5.85,
-      "capturaAlto": 2000
+      "capturaAlto": "fullPage"
     }
   },
   "interacciones": {
@@ -506,7 +506,7 @@
     "enlaces": [
       "#/caso/pvpc-luz",
       "#/caso/taxis-nyc",
-      "#/caso/f1",
+      "#/caso/f1-podio",
       "#/caso/futbol",
       "#/caso/airbnb-madrid",
       "#/caso/undercuts",
@@ -525,8 +525,31 @@
     "fondoClaro": "rgb(251, 250, 247)",
     "dataTemaTrasPulso": "oscuro",
     "fondoOscuro": "rgb(22, 24, 28)",
-    "ariaPressed": "true"
+    "ariaPressed": "true",
+    "ariaLabels": [
+      "Ver el caso de La factura de la luz (PVPC)",
+      "Ver el caso de Taxis en Nueva York",
+      "Ver el caso de Podio según la parrilla",
+      "Ver el caso de El gol en el fútbol base",
+      "Ver el caso de Airbnb en Madrid",
+      "Ver el caso de La ventana de undercut",
+      "Ver el caso de Predecir el resultado de un partido"
+    ],
+    "titulosEnlazados": [
+      "#/caso/pvpc-luz",
+      "#/caso/taxis-nyc",
+      "#/caso/f1-podio",
+      "#/caso/futbol",
+      "#/caso/airbnb-madrid",
+      "#/caso/undercuts",
+      "#/caso/clasificacion-simulada"
+    ],
+    "verificacion": true,
+    "verificacionArchivos": 7,
+    "undercutValor": "7,4",
+    "noDisponible": 0,
+    "migas": "Inicio › Casos"
   },
   "erroresConsola": [],
-  "tamanioHTML": 12782
+  "tamanioHTML": 15364
 }

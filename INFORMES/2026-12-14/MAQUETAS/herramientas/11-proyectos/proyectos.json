@@ -1,0 +1,1548 @@
+[
+  {
+    "id": "P11",
+    "t": "Limpiar y unir la telemetría de una carrera",
+    "q": "¿Cómo dejo comparables las vueltas de dos pilotos sin contar paradas ni salidas de boxes?",
+    "dest": "Analista que empieza con telemetría",
+    "res": "Tabla",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con README, el CSV limpio y la tabla de ritmo comparada",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P11-codigo.zip",
+      "bytes": 9048,
+      "sha256": "dbda89004369efc91f545140172d50d0062881c7c344d0db25464304a98c9642"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Tabla — Limpiar y unir la telemetría de una carrera\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-rojo)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-rojo)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M18 31h40M18 42h40M31 20v32M45 20v32\"/></g></g></svg>"
+  },
+  {
+    "id": "P12",
+    "t": "Un panel de carrera con una sola pregunta",
+    "q": "¿Qué pregunta se puede responder con la telemetría de una carrera en un solo panel?",
+    "dest": "Analista que quiere publicar",
+    "res": "Panel",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "panel publicado con la pregunta, la fuente y el límite",
+    "horas": 7,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P12-codigo.zip",
+      "bytes": 13988,
+      "sha256": "951f751c3d6437c5550457fe891a918b9826febc52c026e01f661a52e6b7f400"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Panel — Un panel de carrera con una sola pregunta\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-morado)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-morado)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"40\" y=\"20\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"18\" y=\"38\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"40\" y=\"38\" width=\"18\" height=\"14\" rx=\"2\"/></g></g></svg>"
+  },
+  {
+    "id": "P13",
+    "t": "¿Le costó la carrera la parada?",
+    "q": "¿Cuánto pierde un piloto por parar, controlando compuesto y desgaste?",
+    "dest": "Ingeniero de rendimiento",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "informe de 2 páginas con la comparación, el intervalo y el límite",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P13-codigo.zip",
+      "bytes": 13410,
+      "sha256": "42f1624a07b281ae2bc57c6b073c1a38afb7ef0fcf74420663c94acc2e617a37"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — ¿Le costó la carrera la parada?\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P14",
+    "t": "El riesgo de una cartera, medido",
+    "q": "¿Cuánto riesgo asume una cartera de cinco acciones frente a su índice?",
+    "dest": "Analista de inversiones",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con la ficha de riesgo y el cálculo reproducible",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P14-codigo.zip",
+      "bytes": 7536,
+      "sha256": "870ce9822bceadb53ed20ca544b033ab605de8412ff0629e0fb6981c9b3f1ddd"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — El riesgo de una cartera, medido\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P15",
+    "t": "¿Batir al índice o asumir más riesgo?",
+    "q": "¿El retorno de una cartera viene del mercado o de acertar?",
+    "dest": "Analista cuantitativo",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "memo de una página con alpha, beta, intervalo y número de pruebas",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P15-codigo.zip",
+      "bytes": 11035,
+      "sha256": "5a49d359d0b6725a1b5b9acb58d0d4c1ebbdb3622178e7fb5a313ad386cced40"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — ¿Batir al índice o asumir más riesgo?\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P16",
+    "t": "Un memo de inversión con supuestos y sensibilidad",
+    "q": "¿Qué recomendación de inversión se sostiene con supuestos y dos escenarios?",
+    "dest": "Analista que asesora",
+    "res": "Memo",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "memo de una página con escenarios, sensibilidad y supuestos",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P16-codigo.zip",
+      "bytes": 12122,
+      "sha256": "02f89d66c417c083d3c13705f2057f63de3cf3f636b1af4737503e1e13a92204"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Memo — Un memo de inversión con supuestos y sensibilidad\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-rosa)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-rosa)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h22M24 40h16M46 20l12 12v20H18V20z\"/></g></g></svg>"
+  },
+  {
+    "id": "P17",
+    "t": "Del API de F1 a un lago, sin romper nada",
+    "q": "¿Cómo ingiero clasificaciones de F1 sin duplicar ni perder carreras?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el pipeline de ingesta, el bruto y la prueba de repetición",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P17-codigo.zip",
+      "bytes": 14701,
+      "sha256": "600cd6918a7d62828e6ec82d58facf368d7d9f0fd6f20ad897a3d7c5a8332a08"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Del API de F1 a un lago, sin romper nada\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P18",
+    "t": "Predecir la clasificación sin mirar la carrera",
+    "q": "¿Se puede predecir la clasificación sin ver la carrera?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "notebook con la partición por carrera y el error fuera de muestra",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P18-codigo.zip",
+      "bytes": 19831,
+      "sha256": "dd650ff1c9ec557521ff8837c4e824e4bccb29643c366df2bf24158bf4ae00a4"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Predecir la clasificación sin mirar la carrera\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P19",
+    "t": "¿Merece la pena el undercut?",
+    "q": "¿Merece la pena adelantar la parada?",
+    "dest": "Analista de estrategia",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "informe con la regla, los dos grupos, el intervalo y el límite causal",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P19-codigo.zip",
+      "bytes": 12042,
+      "sha256": "c38a2e7aa4984805d8730c3988bb102aec0909354c03d7301c77b5fa696062e0"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — ¿Merece la pena el undercut?\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P20",
+    "t": "Fútbol: ingesta y modelo en estrella",
+    "q": "¿Cómo convierto los partidos en un modelo en estrella que cuadre?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el modelo en estrella, el hecho y el cuadre",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P20-codigo.zip",
+      "bytes": 17665,
+      "sha256": "63f6bfd076d6e27a8809b6b9709fbb5c44c66f58183a20e67e17533edcf4be2d"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Fútbol: ingesta y modelo en estrella\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P21",
+    "t": "Fútbol: el xG no es el marcador",
+    "q": "¿El xG explica los resultados mejor que la tabla?",
+    "dest": "Analista de fútbol",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con la línea base, el modelo y la curva de calibración",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P21-codigo.zip",
+      "bytes": 13235,
+      "sha256": "6cf06deb3d444fd7bb1c7eddcc415d0ca6ea79e78cf3d246a96856e406c19837"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Fútbol: el xG no es el marcador\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P22",
+    "t": "Finanzas desde cero: interés, inflación y riesgo",
+    "q": "¿Cuánto rinde de verdad una cartera después de inflación y riesgo?",
+    "dest": "Asesor financiero",
+    "res": "Informe",
+    "n": "básico",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con la tabla de capital, el retorno real y el riesgo",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P22-codigo.zip",
+      "bytes": 7860,
+      "sha256": "a4b4830e7c7a164d6aecbb109ecc95b39f5b28fb5bd248b8a547194c73c7918b"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Finanzas desde cero: interés, inflación y riesgo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P23",
+    "t": "Fútbol: el modelo de fuerzas de la liga",
+    "q": "¿Qué fuerzas explican los goles de una liga?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "repo con las fuerzas, el marcador esperado y la validación por jornada",
+    "horas": 12,
+    "hitos": 5,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P23-codigo.zip",
+      "bytes": 13167,
+      "sha256": "30e9f63021344f0ce0ea34c3926f1547121b3944eacb8739274033b8084936a0"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Fútbol: el modelo de fuerzas de la liga\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P24",
+    "t": "Deporte: un Elo que se valida con la jornada siguiente",
+    "q": "¿Un Elo anticipa la jornada siguiente mejor que la tabla?",
+    "dest": "Analista deportivo",
+    "res": "Modelo",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con el rating jornada a jornada y el acierto fuera de muestra",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P24-codigo.zip",
+      "bytes": 11578,
+      "sha256": "aaabce4be76d9c1826db63f2e349b970ab660b6c6d8964b26065eaa0fd3dc5fd"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Deporte: un Elo que se valida con la jornada siguiente\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P25",
+    "t": "Factores: separar el mercado del estilo",
+    "q": "¿El retorno viene del mercado o del estilo de la cartera?",
+    "dest": "Analista cuantitativo",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "memo con la tabla de coeficientes, el error típico y el alpha",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P25-codigo.zip",
+      "bytes": 12708,
+      "sha256": "7b04fc5e78974ba410207d944e8c0a8b42ae4c60372c1929e62ac4f077dd2580"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Factores: separar el mercado del estilo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P26",
+    "t": "Precios diarios: volatilidad, saltos y caída máxima",
+    "q": "¿Cuándo un salto de precio rompe la volatilidad normal?",
+    "dest": "Analista de riesgo",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con la ficha de volatilidad, saltos y drawdown",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P26-codigo.zip",
+      "bytes": 9716,
+      "sha256": "2c2fd4a011407a4282a1b6b51a34a94d7a5f11eec2da7af70f26c80e57bfe349"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Precios diarios: volatilidad, saltos y caída máxima\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P27",
+    "t": "Energía: de la lectura del sensor a la alerta de deriva",
+    "q": "¿Cuándo una lectura de sensor deja de ser normal?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con las ventanas, el umbral y la alerta probada",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P27-codigo.zip",
+      "bytes": 7742,
+      "sha256": "0c78e1511a310dc3cd259c2c53093c62e05fbb2f1aa16560a1567b4e7317419b"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Energía: de la lectura del sensor a la alerta de deriva\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P28",
+    "t": "Precios de la luz: estacionalidad, picos y previsión",
+    "q": "¿Qué parte del precio de la luz es ciclo y qué parte es pico?",
+    "dest": "Analista de energía",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "informe con las dos previsiones, su error y los picos",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P28-codigo.zip",
+      "bytes": 23624,
+      "sha256": "9a8abc0fdfe58a3ba021bc98e64a73a59b1da003c4132269a057a8326f76b7ad"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Precios de la luz: estacionalidad, picos y previsión\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P29",
+    "t": "Datos en flujo (streaming): eventos tardíos, ventanas y marcas de agua",
+    "q": "¿Cómo cierro ventanas de eventos que llegan tarde?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el consumidor idempotente y la reconciliación con el lote",
+    "horas": 12,
+    "hitos": 5,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P29-codigo.zip",
+      "bytes": 12137,
+      "sha256": "4313d07c3a1825507652f0fde90e17bb8b8b6d112f0c572c4d85b682b9297364"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Datos en flujo (streaming): eventos tardíos, ventanas y marcas de agua\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P30",
+    "t": "Salud: quién abandona el programa de seguimiento y cuándo",
+    "q": "¿Quién abandona un programa de salud y con qué umbral se avisa?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "notebook con el umbral por coste, la calibración y la matriz de confusión",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P30-codigo.zip",
+      "bytes": 8390,
+      "sha256": "c1124a143fd820fc315cc1f08aca137d1f63eb2a9dc97eb3e537b99c5dc0e9ce"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Salud: quién abandona el programa de seguimiento y cuándo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P31",
+    "t": "Datos abiertos: contrato, frescura y linaje",
+    "q": "¿Cómo publico una tabla de ventas con contrato y linaje?",
+    "dest": "Ingeniero de datos",
+    "res": "Tabla",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el contrato de datos, la frescura y el linaje",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P31-codigo.zip",
+      "bytes": 8075,
+      "sha256": "dd2d1cff3978dcecea17c43aa05324b0715ca7b3e56d506d03e8246c425b824c"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Tabla — Datos abiertos: contrato, frescura y linaje\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-rojo)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-rojo)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M18 31h40M18 42h40M31 20v32M45 20v32\"/></g></g></svg>"
+  },
+  {
+    "id": "P32",
+    "t": "NBA: del box score a la eficiencia por posesión",
+    "q": "¿Cuánto rinde un equipo de la NBA por posesión?",
+    "dest": "Analista deportivo",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con la tabla por equipo y partido y la eficiencia por posesión",
+    "horas": 8,
+    "hitos": 5,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P32-codigo.zip",
+      "bytes": 8355,
+      "sha256": "a4c7ddf66697de7fdc7aa2db0a05e919bf257b4da24e9edc1da1c8b3c120bf7c"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — NBA: del box score a la eficiencia por posesión\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P33",
+    "t": "Ciclismo: etapas, perfil y tiempo",
+    "q": "¿Cómo comparo etapas de ciclismo con perfiles distintos?",
+    "dest": "Analista deportivo",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "informe con la comparación por perfil, la muestra y el límite",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P33-codigo.zip",
+      "bytes": 9232,
+      "sha256": "9aa52a519b3cff10b466f4ebe7acdd6d5be6f18381d3b89a174c53d0ff674c08"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Ciclismo: etapas, perfil y tiempo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P34",
+    "t": "Tenis: el saque y los puntos que deciden",
+    "q": "¿Cuánto pesa el saque en cada punto y en cada superficie?",
+    "dest": "Analista de tenis",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con la tasa al saque por superficie y el contraste con el azar",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P34-codigo.zip",
+      "bytes": 9201,
+      "sha256": "6abab17fbe734942074a5b7878e482a08bc466966d85675a3b06ff430faed151"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Tenis: el saque y los puntos que deciden\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P35",
+    "t": "NumPy de verdad: vectorizar un análisis",
+    "q": "¿Cuánto se gana vectorizando el mismo análisis?",
+    "dest": "Analista que empieza con NumPy",
+    "res": "Cuaderno",
+    "n": "básico",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "notebook con la versión vectorizada, la del bucle y los tiempos medidos",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P35-codigo.zip",
+      "bytes": 13633,
+      "sha256": "1fa89aecb396c15cad03360891cb5f91147f27b2d61827c334cca477b8f020c4"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — NumPy de verdad: vectorizar un análisis\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P36",
+    "t": "Pandas: limpiar y agregar sin perder filas",
+    "q": "¿Cómo limpio y agrego sin perder filas?",
+    "dest": "Analista que empieza con pandas",
+    "res": "Cuaderno",
+    "n": "básico",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "notebook con la limpieza documentada y la tabla agregada por tienda",
+    "horas": 7,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P36-codigo.zip",
+      "bytes": 17444,
+      "sha256": "05f1fadc0f0b97b53234915be08c273e7531957dfa8fcc9981b0d5b9b3b84704"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Pandas: limpiar y agregar sin perder filas\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P37",
+    "t": "scikit-learn: un proceso que no se autoengaña",
+    "q": "¿Cómo monto un modelo que no se autoengañe?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "repo con el pipeline, el informe de métricas fuera de muestra y la semilla fija",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P37-codigo.zip",
+      "bytes": 15163,
+      "sha256": "1c89a2042938888879488c1f8238f94936d776542a75cd0d6a8778c1613b6051"
+    },
+    "cierre": "Ciencia de datos",
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — scikit-learn: un proceso que no se autoengaña\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P38",
+    "t": "XGBoost con clases desequilibradas",
+    "q": "¿Qué umbral uso cuando solo el 2 % es fraude?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "repo con el modelo, la matriz de confusión y el umbral por coste",
+    "horas": 12,
+    "hitos": 5,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P38-codigo.zip",
+      "bytes": 48167,
+      "sha256": "3586dea6d0734fa824324e1993872c043111cf64e7c7115094135c4ac0a461bc"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — XGBoost con clases desequilibradas\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P39",
+    "t": "Analítica de producto: embudo y cohortes",
+    "q": "¿Dónde se cae el usuario en el embudo?",
+    "dest": "Analista de producto",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "panel con el embudo, las cohortes y la lectura de la caída",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P39-codigo.zip",
+      "bytes": 22661,
+      "sha256": "b0013c593d0908099cee543ba119574d06fe618a2f9227afa93d4ddbae705825"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Analítica de producto: embudo y cohortes\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P40",
+    "t": "A/B test de principio a fin",
+    "q": "¿Cómo decido un A/B test sin mirar antes de tiempo?",
+    "dest": "Analista de producto",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "informe con el test, el efecto, su intervalo y la decisión",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 5,
+    "paquete": {
+      "archivo": "P40-codigo.zip",
+      "bytes": 23194,
+      "sha256": "ffbd4bb9574d1c654849ccf7a0710cb4eb232603530dcb26452e91c7f4df98b4"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — A/B test de principio a fin\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P41",
+    "t": "Limpieza a escala con contrato de calidad",
+    "q": "¿Cómo limpio a escala sin aceptar datos que no cumplen?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el contrato de calidad, la cuarentena y el informe de recuentos",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P41-codigo.zip",
+      "bytes": 22841,
+      "sha256": "515d22189a3789756ca2b8a754e90feb72371eb1a9450114a661f276eb29abe0"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Limpieza a escala con contrato de calidad\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P42",
+    "t": "Ingesta incremental idempotente",
+    "q": "¿Cómo repito una ingesta sin duplicar filas?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con la ingesta incremental, el bruto y la prueba de repetición",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P42-codigo.zip",
+      "bytes": 26492,
+      "sha256": "3741391cbec83caa5b7737aa91c1deb7707dd7ae1d34b040590fdeca4b69ec55"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Ingesta incremental idempotente\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P43",
+    "t": "Procesamiento de lenguaje (NLP): de bolsa de palabras a vectores semánticos (embeddings)",
+    "q": "¿Bolsa de palabras o embeddings para clasificar reseñas?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con los dos clasificadores, la comparación y el informe de métricas",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P43-codigo.zip",
+      "bytes": 23393,
+      "sha256": "3c7b45388ca506d910b88e079d6c839d762aaacf1b08e8492de7b4afd7975537"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Procesamiento de lenguaje (NLP): de bolsa de palabras a vectores semánticos (embeddings)\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P44",
+    "t": "Modelos de lenguaje por dentro (LLM): tokenizador BPE, atención y generación",
+    "q": "¿Cómo funciona un LLM por dentro?",
+    "dest": "Curioso de IA",
+    "res": "Cuaderno",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA"
+    ],
+    "entrega": "repo con el tokenizador, la atención implementada y un cuaderno de generación",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P44-codigo.zip",
+      "bytes": 25785,
+      "sha256": "2083662b53dd847236cae71e2836c9c81e6620f57d47ba149efed458c1222f7e"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Modelos de lenguaje por dentro (LLM): tokenizador BPE, atención y generación\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P45",
+    "t": "RAG sobre el propio temario",
+    "q": "¿Cómo respondo preguntas con el propio temario?",
+    "dest": "Ingeniero de IA",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA"
+    ],
+    "entrega": "demo que responde preguntas con el contexto recuperado y su evaluación",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P45-codigo.zip",
+      "bytes": 30868,
+      "sha256": "4f2f5c9f03aef7c37e92be0cd2d78cfca358063cc82cf6917a56eb06272e6a47"
+    },
+    "cierre": "Ingeniería de IA",
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — RAG sobre el propio temario\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P46",
+    "t": "Orquestación de agentes con herramientas",
+    "q": "¿Cómo hago que un agente decida cuándo usar una herramienta?",
+    "dest": "Ingeniero de IA",
+    "res": "Cuaderno",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA"
+    ],
+    "entrega": "demo de agente con herramientas, trazas y una batería de pruebas",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P46-codigo.zip",
+      "bytes": 26934,
+      "sha256": "fa8f2764943134ea25e8a2bd8b030a20081b03072f8df83b2ef81282ac10ccca"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Orquestación de agentes con herramientas\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P47",
+    "t": "Orquestación de flujos: un DAG con reintentos y auditoría",
+    "q": "¿Cómo ejecuto un DAG con reintentos y auditoría?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "repo con el DAG, los reintentos y el registro de auditoría",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P47-codigo.zip",
+      "bytes": 26291,
+      "sha256": "47fc707bb2f1f3414c7b77793ec2b93e03bca15d12e23c2d62bf147ed2a91d5a"
+    },
+    "cierre": "Ingeniería de datos",
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Orquestación de flujos: un DAG con reintentos y auditoría\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P48",
+    "t": "Análisis de imágenes: dígitos 8×8 con scikit-learn",
+    "q": "¿Cómo clasifico imágenes de 8×8 sin red neuronal?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "notebook con la matriz de confusión, el acierto y el límite del modelo",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P48-codigo.zip",
+      "bytes": 102789,
+      "sha256": "572b389ae461e0ee6e91d6095ee2f1935c115c3c3d1e3d93c2ae096f55860e0f"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Análisis de imágenes: dígitos 8×8 con scikit-learn\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P49",
+    "t": "Análisis de una empresa y su sector, con ratios",
+    "q": "¿Cómo comparo una empresa con su sector?",
+    "dest": "Analista financiero",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "informe con la comparación de la empresa y su sector, ratios y gráficos",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P49-codigo.zip",
+      "bytes": 86132,
+      "sha256": "66ffbc5259152fbd625c7a1e46c91de159ad1eaed9216b08b6ce5f986b8b81bb"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Análisis de una empresa y su sector, con ratios\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P50",
+    "t": "Modelo financiero de 3 estados con escenarios",
+    "q": "¿Cómo cuadro tres estados financieros con escenarios?",
+    "dest": "Analista financiero",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "modelo de 3 estados en hoja de cálculo y notebook, con dos escenarios",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P50-codigo.zip",
+      "bytes": 14914,
+      "sha256": "fab11519344921e79efa1d8440e6bc7a82eccbbbd361d60cb38010e32a9c6436"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Modelo financiero de 3 estados con escenarios\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P51",
+    "t": "Valoración: DCF, comparables y rango objetivo",
+    "q": "¿Cuánto vale una empresa por DCF y comparables?",
+    "dest": "Analista financiero",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "informe de valoración con DCF, comparables y rango objetivo",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P51-codigo.zip",
+      "bytes": 16207,
+      "sha256": "9b7523b67015bfb76a3f132b03bc4a3d942baa7b290cb712751f2644c6ecf832"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Valoración: DCF, comparables y rango objetivo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P52",
+    "t": "Riesgo de crédito: ratios, scoring y probabilidad de impago",
+    "q": "¿Cómo estimo la probabilidad de impago de un cliente?",
+    "dest": "Analista de riesgo",
+    "res": "Modelo",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "scoring con ratios, PD calibrada, umbral por coste e informe",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P52-codigo.zip",
+      "bytes": 17500,
+      "sha256": "4f0ccfc78225ab64ca6d29181f45be81c573cc5993003f7b2ab611b4b3e4760a"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Riesgo de crédito: ratios, scoring y probabilidad de impago\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P53",
+    "t": "Cuadro de mando de cartera: asignación, riesgo y referencia",
+    "q": "¿Cómo se comporta una cartera frente a su índice?",
+    "dest": "Gestor de cartera",
+    "res": "Panel",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "panel con asignación, riesgo, benchmark y su lectura",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P53-codigo.zip",
+      "bytes": 14562,
+      "sha256": "e46bbb1e5884a369ceab0f2335a1b37cd10e509362fad21dcbc919cb4f50c7b5"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Panel — Cuadro de mando de cartera: asignación, riesgo y referencia\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-morado)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-morado)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"40\" y=\"20\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"18\" y=\"38\" width=\"18\" height=\"14\" rx=\"2\"/><rect x=\"40\" y=\"38\" width=\"18\" height=\"14\" rx=\"2\"/></g></g></svg>"
+  },
+  {
+    "id": "P54",
+    "t": "Simulador de dados: 100.000 tiradas contra el valor esperado",
+    "q": "¿Cuánto se separan 100.000 tiradas del valor esperado?",
+    "dest": "Quien empieza con simulación",
+    "res": "Cuaderno",
+    "n": "básico",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con la simulación, el histograma y la convergencia a 3,5",
+    "horas": 5,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P54-codigo.zip",
+      "bytes": 16997,
+      "sha256": "879009d78e464578dcdc6b00126a98b6ab17a283bacf86eeb98314de2fb2e0af"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Simulador de dados: 100.000 tiradas contra el valor esperado\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P55",
+    "t": "Kelly: qué pasa apostando 5 %, 20 % y 60 % de la banca",
+    "q": "¿Qué fracción de la banca conviene apostar?",
+    "dest": "Quien simula apuestas",
+    "res": "Cuaderno",
+    "n": "básico",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con las tres fracciones de banca, la ruina y el crecimiento",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P55-codigo.zip",
+      "bytes": 16653,
+      "sha256": "a6be49fb7b4f7eef467b4292b0ee71a0f9291e18d649b43c23a2d29a9b03a6d2"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Kelly: qué pasa apostando 5 %, 20 % y 60 % de la banca\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P56",
+    "t": "Backtest de media móvil con costes, Sharpe y lookahead",
+    "q": "¿Un cruce de medias sobrevive a comisiones y lookahead?",
+    "dest": "Analista cuantitativo",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con el backtest, los costes, el Sharpe y la prueba de lookahead",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P56-codigo.zip",
+      "bytes": 81766,
+      "sha256": "3c62b43974f897873ef817a0649897c7566a978a91f5a5c8372e0100a824034f"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Backtest de media móvil con costes, Sharpe y lookahead\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P57",
+    "t": "Opciones: Black-Scholes y un millón de caminos",
+    "q": "¿Cuánto vale una opción: fórmula o Monte Carlo?",
+    "dest": "Analista cuantitativo",
+    "res": "Cuaderno",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con Black-Scholes, Monte Carlo y la comparación de precios",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P57-codigo.zip",
+      "bytes": 19697,
+      "sha256": "6b0e9c24e6d665ed4c649ca75e2fdee9e7af60e7e7eebde63b029d052a7acac3"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Opciones: Black-Scholes y un millón de caminos\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P58",
+    "t": "Ecuación de onda: la membrana de un tambor",
+    "q": "¿Cómo vibra una membrana y cómo se calcula?",
+    "dest": "Curioso de física computacional",
+    "res": "Cuaderno",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "notebook con la animación de la membrana y el error frente a la solución",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P58-codigo.zip",
+      "bytes": 46081,
+      "sha256": "f98b122132b11d424fd845954cb95748c358d4333253dbb6424359f46da805ec"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Ecuación de onda: la membrana de un tambor\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P59",
+    "t": "Red neuronal desde cero en NumPy, y su paisaje de pérdida",
+    "q": "¿Qué aprende una red de una sola capa?",
+    "dest": "Científico de datos",
+    "res": "Cuaderno",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con la red en NumPy, el entrenamiento y el paisaje de pérdida",
+    "horas": 14,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P59-codigo.zip",
+      "bytes": 103169,
+      "sha256": "ddb18d4b5d84cb266d35d479d03fea6eaee1cc7d2274b6e55d10b33c6df573b7"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Red neuronal desde cero en NumPy, y su paisaje de pérdida\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P60",
+    "t": "Regresión por kernel: ancho de banda y compromiso sesgo-varianza",
+    "q": "¿Cuánto suaviza el ancho de banda y qué se pierde?",
+    "dest": "Analista",
+    "res": "Cuaderno",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos"
+    ],
+    "entrega": "notebook con Nadaraya-Watson, el ancho de banda y la curva sesgo-varianza",
+    "horas": 8,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P60-codigo.zip",
+      "bytes": 14257,
+      "sha256": "93c338a280bd782ac2cd1b348b6dd5417049f7fe0faffa36c4a56ea4e8491748"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Cuaderno — Regresión por kernel: ancho de banda y compromiso sesgo-varianza\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-naranja)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-naranja)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"22\" width=\"40\" height=\"30\" rx=\"3\"/><path d=\"M18 30h40M24 38h28M24 44h20\"/></g></g></svg>"
+  },
+  {
+    "id": "P61",
+    "t": "Datos desbalanceados: el umbral es una decisión de negocio",
+    "q": "¿Dónde pongo el umbral si los datos están desbalanceados?",
+    "dest": "Científico de datos",
+    "res": "Modelo",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de IA"
+    ],
+    "entrega": "informe con métricas desbalanceadas, umbral por coste y la pasada sobre el CSV real",
+    "horas": 10,
+    "hitos": 5,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P61-codigo.zip",
+      "bytes": 47456,
+      "sha256": "df57edb18123de98ec07bedd85fad76968dd6ae054a378534285b56ab5f59136"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Datos desbalanceados: el umbral es una decisión de negocio\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P62",
+    "t": "Frenada de dos pilotos en la misma curva",
+    "q": "¿Quién frena antes en la misma curva?",
+    "dest": "Analista de telemetría",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "repo con la comparación de frenadas y las gráficas por curva",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P62-codigo.zip",
+      "bytes": 19560,
+      "sha256": "30edfbd51e11d9628de4f2a2ee9de41266c7336293c82afd2b2d009abacbdbf7"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Frenada de dos pilotos en la misma curva\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P63",
+    "t": "Ventana de undercut: pérdida en boxes y degradación",
+    "q": "¿Cuánto dura la ventana de undercut?",
+    "dest": "Ingeniero de estrategia",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "calculadora de la ventana de undercut con degradación y pérdida en boxes",
+    "horas": 12,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P63-codigo.zip",
+      "bytes": 15020,
+      "sha256": "eb79b6f8719e2d367bb68638d4bdd61e3c27c363b1cd531ff9fd754ee544bef5"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Ventana de undercut: pérdida en boxes y degradación\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P64",
+    "t": "Fútbol: probabilidad de victoria y Monte Carlo del torneo",
+    "q": "¿Quién gana el torneo? Diez mil simulaciones",
+    "dest": "Analista deportivo",
+    "res": "Simulación",
+    "n": "intermedio",
+    "salidas": [
+      "Ciencia de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "repo con la probabilidad de victoria y el Monte Carlo del torneo",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P64-codigo.zip",
+      "bytes": 19693,
+      "sha256": "4260d7ffb6542fec4d6d8082d1560ff3fd6b1c425168e4402a6ff4c09ed64a71"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Simulación — Fútbol: probabilidad de victoria y Monte Carlo del torneo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-morado)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-morado)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"20\" y=\"20\" width=\"36\" height=\"36\" rx=\"4\"/><circle cx=\"30\" cy=\"30\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"46\" cy=\"30\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"30\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"46\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P65",
+    "t": "Detectar regresiones antes de publicar un modelo",
+    "q": "¿Cómo evito publicar un modelo que ha empeorado?",
+    "dest": "Ingeniero de IA",
+    "res": "Pipeline",
+    "n": "avanzado",
+    "salidas": [
+      "Ingeniería de IA",
+      "Ciencia de datos"
+    ],
+    "entrega": "comando local, informe de comparación en JSON y prueba de regresión",
+    "horas": 10,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P65-codigo.zip",
+      "bytes": 10394,
+      "sha256": "7085c8ffdf7c33b0fde5369078c428482e2b8cd30502824f583775e7672e5d7b"
+    },
+    "cierre": null,
+    "sinRef": false,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Detectar regresiones antes de publicar un modelo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P66",
+    "t": "La factura de la luz: dónde se va el dinero",
+    "q": "¿Dónde se va el dinero de la factura de la luz?",
+    "dest": "Cualquier hogar",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos"
+    ],
+    "entrega": "informe de una página con la factura, las horas caras y el ahorro",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P66-codigo.zip",
+      "bytes": 24275,
+      "sha256": "139a79847a24d659e92e673bda253ebf36c42ff4b25b7d09b99440ecde0c459d"
+    },
+    "cierre": "Analista de datos",
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — La factura de la luz: dónde se va el dinero\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P67",
+    "t": "El embudo de activación: dónde se cae el usuario",
+    "q": "¿Dónde se cae el usuario en la activación?",
+    "dest": "Analista de producto",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos",
+      "Ingeniería de datos"
+    ],
+    "entrega": "informe con el embudo, la caída principal y la comparación por canal",
+    "horas": 7,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P67-codigo.zip",
+      "bytes": 17185,
+      "sha256": "f0ffc9315666ddd6663558f768a2e9f181336d1a708257d27399f7f717939ef4"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — El embudo de activación: dónde se cae el usuario\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P68",
+    "t": "Cobertura del precio: un día sin viento",
+    "q": "¿Qué pasa con el precio si un día no hay viento?",
+    "dest": "Analista de energía",
+    "res": "Informe",
+    "n": "avanzado",
+    "salidas": [
+      "Analista de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "informe de cobertura con escenario, intervalo y sensibilidad",
+    "horas": 9,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P68-codigo.zip",
+      "bytes": 24866,
+      "sha256": "7e3b10f5994712abe42593e7cb2043170078f3f32457699983af73c74807c72d"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Cobertura del precio: un día sin viento\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P69",
+    "t": "Amarillas: el partido que se calienta",
+    "q": "¿Qué hace que un partido se caliente?",
+    "dest": "Analista de fútbol",
+    "res": "Modelo",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "informe de una página con el modelo, los extremos y el límite",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P69-codigo.zip",
+      "bytes": 11169,
+      "sha256": "429c79cbd2c29076a717722113c4c6e842aaed25ffaf884b2bf6078dd614220a"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Modelo — Amarillas: el partido que se calienta\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-verde)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-verde)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 46l10-16 8 10 8-16 12 22\"/><circle cx=\"18\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"56\" cy=\"46\" r=\"2\" fill=\"currentColor\" stroke=\"none\"/></g></g></svg>"
+  },
+  {
+    "id": "P70",
+    "t": "Tenis: el saque no lo es todo",
+    "q": "¿El saque lo es todo en tenis?",
+    "dest": "Analista de tenis",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "informe con la ventaja del saque y sus tres desgloses",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P70-codigo.zip",
+      "bytes": 8757,
+      "sha256": "fcb54b85dfb167833846d96be3b92b0b583a21adeb1347e169ed23cde33a10ab"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Tenis: el saque no lo es todo\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P71",
+    "t": "Sensores: la deriva que avisa",
+    "q": "¿Cómo aviso de una deriva antes de que sea un fallo?",
+    "dest": "Ingeniero de datos",
+    "res": "Pipeline",
+    "n": "intermedio",
+    "salidas": [
+      "Ingeniería de datos",
+      "Analista de datos"
+    ],
+    "entrega": "informe con la referencia, las alertas y el límite de anticipación",
+    "horas": 7,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P71-codigo.zip",
+      "bytes": 7877,
+      "sha256": "58b0e532b9622e5132e4034c4c33d0baa68fab0db4c66a4525da32f66c05dc57"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Pipeline — Sensores: la deriva que avisa\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-cian)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-cian)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"38\" y=\"28\" width=\"14\" height=\"10\" rx=\"2\"/><rect x=\"28\" y=\"42\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M32 38v4M45 33h5M38 38h-6\"/></g></g></svg>"
+  },
+  {
+    "id": "P72",
+    "t": "Tiendas: ingresos, ticket y dependencia",
+    "q": "¿De qué depende la caja de una tienda?",
+    "dest": "Analista de retail",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos"
+    ],
+    "entrega": "informe de una página con la tabla por tienda y la dependencia",
+    "horas": 6,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P72-codigo.zip",
+      "bytes": 7715,
+      "sha256": "9361d1e4b2d15a582d87263e20f79929ad6a0d2843e507fc7cc497ebb3212869"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Tiendas: ingresos, ticket y dependencia\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  },
+  {
+    "id": "P73",
+    "t": "Fraude: cuánto cuesta bloquear de más",
+    "q": "¿Cuánto cuesta bloquear de más?",
+    "dest": "Analista de riesgo",
+    "res": "Informe",
+    "n": "intermedio",
+    "salidas": [
+      "Analista de datos",
+      "Ciencia de datos"
+    ],
+    "entrega": "informe con la tabla de umbrales y la decisión costeada",
+    "horas": 7,
+    "hitos": 4,
+    "rubrica": 4,
+    "paquete": {
+      "archivo": "P73-codigo.zip",
+      "bytes": 39837,
+      "sha256": "b633c6b297c34d5100a9854ea7aa9447a234d8acdeb8d17fcbdd4b5dae02d469"
+    },
+    "cierre": null,
+    "sinRef": true,
+    "guiado": true,
+    "m": "<svg class=\"mini\" viewBox=\"0 0 120 76\" role=\"img\" aria-label=\"Resultado: Informe — Fraude: cuánto cuesta bloquear de más\"><rect style=\"fill:var(--fondo-suave)\" width=\"120\" height=\"76\" rx=\"6\"/><rect style=\"fill:var(--fig-azul)\" width=\"4\" height=\"76\" rx=\"2\"/><g transform=\"translate(10,10)\" style=\"color:var(--fig-azul)\"><g stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"20\" width=\"40\" height=\"32\" rx=\"3\"/><path d=\"M24 28h28M24 34h28M24 40h18\"/></g></g></svg>"
+  }
+]

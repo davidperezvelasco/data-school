@@ -129,65 +129,50 @@
   }
   .tarjeta-acento { border-left: 4px solid var(--acento); }
 
-  /* Interruptor de demostración */
-  .fila-demo {
+  /* Controles de revisión de la maqueta: «Ver como» y fecha simulada */
+  .fila-revision {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     gap: var(--e-3);
-    background: var(--acento-suave);
-    border: 1px solid var(--borde);
+    border: 1px solid var(--borde-control);
     border-radius: var(--radio-md);
+    background: var(--fondo-suave);
     padding: var(--e-3) var(--e-4);
     margin-bottom: var(--e-4);
   }
-  .interruptor {
-    min-width: var(--toque);
+  .campo-revision { display: flex; flex-direction: column; gap: var(--e-1); }
+  .campo-revision span { font-size: var(--t-xs); color: var(--texto-suave); }
+  .campo-revision select, .campo-revision input[type="date"] {
     min-height: var(--toque);
-    padding: var(--e-2) var(--e-3);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--e-2);
-    background: var(--fondo-panel);
-    color: var(--texto);
-    border: 1px solid var(--borde-control);
-    border-radius: var(--radio-full);
+    max-width: 100%;
     font-family: var(--sans);
-    font-size: var(--t-sm);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .interruptor .pista {
-    width: 44px;
-    height: 24px;
-    border-radius: var(--radio-full);
-    background: var(--fondo-suave);
+    font-size: var(--t-base);
+    color: var(--texto);
+    background: var(--fondo-panel);
     border: 1px solid var(--borde-control);
-    position: relative;
-    flex: none;
+    border-radius: var(--radio-md);
+    padding: var(--e-2) var(--e-3);
   }
-  .interruptor .pista::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: var(--texto-suave);
-    transition: left var(--transicion), background var(--transicion);
+  .campo-revision select:focus-visible, .campo-revision input[type="date"]:focus-visible {
+    outline: none;
+    box-shadow: var(--foco-anillo);
   }
-  .interruptor[aria-checked="true"] .pista { background: var(--acento); }
-  .interruptor[aria-checked="true"] .pista::after { left: 22px; background: var(--papel); }
+  .revision-nota { margin: 0; flex: 1 1 240px; align-self: center; }
+
+  /* Marca «Datos de ejemplo» junto al avance */
   .etiqueta-ejemplo {
     display: none;
+    font-family: var(--sans);
     font-size: var(--t-xs);
     font-weight: 700;
     color: var(--acento-tinta);
     border: 1px solid var(--borde-control);
     border-radius: var(--radio-full);
-    padding: var(--e-1) var(--e-3);
+    padding: 2px var(--e-3);
     background: var(--fondo-panel);
+    vertical-align: middle;
+    margin-left: var(--e-2);
   }
   .es-ejemplo .etiqueta-ejemplo { display: inline-block; }
 
@@ -225,6 +210,7 @@
     text-decoration: none;
     cursor: pointer;
   }
+  .boton:disabled { opacity: .55; cursor: not-allowed; }
   .boton-primario { background: var(--acento); border-color: var(--acento); color: var(--papel); }
   .boton-peligro { border-color: var(--rojo); color: var(--rojo); }
   .boton-peligro-fuerte { background: var(--rojo); border-color: var(--rojo); color: var(--papel); }
@@ -239,11 +225,23 @@
   .mensaje-error { border-color: var(--rojo); color: var(--rojo); }
   [hidden] { display: none !important; }
 
-  /* Repaso */
-  .opciones-repaso { display: grid; gap: var(--e-2); margin: var(--e-3) 0; }
+  .resumen { margin: var(--e-3) 0; padding-left: var(--e-4); }
+  .resumen li { margin-bottom: var(--e-1); }
+
+  /* Repaso: radios nativos agrupados con leyenda */
+  .opciones-repaso {
+    border: 0;
+    padding: 0;
+    margin: var(--e-3) 0;
+    display: grid;
+    gap: var(--e-2);
+  }
+  .opciones-repaso legend { font-size: var(--t-sm); font-weight: 700; padding: 0; margin-bottom: var(--e-2); }
   .opcion-repaso {
+    display: flex;
+    align-items: center;
+    gap: var(--e-3);
     min-height: var(--toque);
-    text-align: left;
     padding: var(--e-2) var(--e-3);
     background: var(--fondo);
     color: var(--texto);
@@ -253,10 +251,13 @@
     font-size: var(--t-sm);
     cursor: pointer;
   }
-  .opcion-repaso[aria-checked="true"] { border-color: var(--acento); box-shadow: var(--foco-anillo); font-weight: 700; }
+  .opcion-repaso input[type="radio"] { width: 20px; height: 20px; accent-color: var(--acento); flex: none; }
+  .opcion-repaso input[type="radio"]:focus-visible { box-shadow: var(--foco-anillo); border-radius: 50%; }
+  .opcion-repaso:has(input:checked) { border-color: var(--acento); font-weight: 700; }
   .repaso-progreso { color: var(--texto-suave); font-size: var(--t-sm); margin-bottom: var(--e-2); }
   .retro { border-top: 1px solid var(--borde); padding-top: var(--e-3); margin-top: var(--e-3); }
   .intervalo { font-weight: 700; color: var(--acento-tinta); }
+  #pregunta-actual:focus { outline: none; }
   code { font-family: var(--mono); font-size: 0.92em; }
 
   .figura-actividad { width: 100%; height: auto; display: block; }
@@ -311,71 +312,192 @@
     .rejilla .tarjeta { margin-bottom: 0; }
   }
 </style>
+<!--marco:css:inicio-->
+<style id="marco-css">
+/* Marco común Data School (M-15): cabecera, barra móvil y pie idénticos en las 12 maquetas. */
+.marco-saltar {
+  position: absolute; left: var(--e-4); top: -60px; z-index: 60;
+  background: var(--fondo-panel); color: var(--texto);
+  border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+  padding: var(--e-2) var(--e-4); font-weight: 700; text-decoration: none;
+  transition: top var(--transicion);
+}
+.marco-saltar:focus-visible { top: var(--e-2); }
+
+.marco-cabecera {
+  position: sticky; top: 0; z-index: 50; box-sizing: border-box;
+  height: 60px; background: var(--fondo); border-bottom: 1px solid var(--borde);
+}
+.marco-fila {
+  box-sizing: border-box;
+  max-width: 1120px; margin: 0 auto; padding: 0 var(--e-5);
+  height: 100%; display: flex; align-items: center; gap: var(--e-5);
+}
+.marco-marca {
+  font-family: var(--serif); font-size: var(--t-lg); font-weight: 700;
+  color: var(--texto); text-decoration: none; white-space: nowrap; line-height: 1.2;
+}
+.marco-marca:hover { color: var(--acento-tinta); }
+
+.marco-migas { font-size: var(--t-xs); color: var(--texto-suave); }
+.marco-migas ol {
+  display: flex; align-items: center; list-style: none; margin: 0; padding: 0; gap: var(--e-1);
+}
+.marco-migas li { display: inline-flex; align-items: center; gap: var(--e-1); }
+.marco-migas .marco-sep { color: var(--texto-suave); }
+.marco-migas a { color: var(--texto-suave); text-decoration: none; white-space: nowrap; }
+.marco-migas a:hover { color: var(--acento-tinta); text-decoration: underline; }
+.marco-migas [aria-current="page"] { color: var(--texto); font-weight: 600; white-space: nowrap; }
+
+.marco-nav { margin-left: auto; }
+.marco-nav ul { display: flex; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+.marco-nav a {
+  display: inline-flex; align-items: center; min-height: var(--toque);
+  padding: 0 var(--e-3); border-radius: var(--radio-md);
+  color: var(--texto); text-decoration: none; font-weight: 600; font-size: var(--t-sm);
+  border-bottom: 3px solid transparent; white-space: nowrap;
+}
+.marco-nav a:hover { color: var(--acento-tinta); background: var(--fondo-suave); }
+.marco-nav a[aria-current="page"] { color: var(--acento-tinta); border-bottom-color: var(--acento); }
+
+.marco-acciones { display: flex; gap: var(--e-2); align-items: center; }
+.marco-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-width: var(--toque); min-height: var(--toque); padding: 0 var(--e-2);
+  background: transparent; color: var(--texto); cursor: pointer;
+  border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+  font: inherit; text-decoration: none;
+}
+.marco-boton:hover { background: var(--fondo-suave); color: var(--acento-tinta); }
+.marco-boton svg { width: 20px; height: 20px; flex: none; }
+.marco-boton[aria-current="page"] { color: var(--acento-tinta); border-color: var(--acento); }
+.marco-tema-texto { font-size: var(--t-xs); font-weight: 600; white-space: nowrap; }
+.marco-tema-sol { display: none; }
+html[data-tema="oscuro"] .marco-tema-sol { display: inline-flex; }
+html[data-tema="oscuro"] .marco-tema-luna { display: none; }
+
+main [id] { scroll-margin-block-start: 80px; }
+
+.marco-pie {
+  margin-top: var(--e-7); border-top: 1px solid var(--borde);
+  padding: var(--e-4) var(--e-5) var(--e-5);
+}
+.marco-pie .marco-pie-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4);
+  color: var(--texto-suave); font-size: var(--t-xs);
+}
+.marco-pie a { color: var(--acento-tinta); font-weight: 600; text-decoration: none; }
+.marco-pie a:hover { text-decoration: underline; }
+
+.marco-barra-movil { display: none; }
+
+@media (max-width: 640px) {
+  .marco-nav, .marco-migas, .marco-tema-texto { display: none; }
+  body { padding-bottom: 72px; }
+  .marco-barra-movil {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--fondo-panel); border-top: 1px solid var(--borde-control);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .marco-barra-movil a {
+    flex: 1 1 0; min-height: 56px; min-width: 44px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--texto); text-decoration: none; font-size: var(--t-xs); font-weight: 600;
+    padding: var(--e-1);
+  }
+  .marco-barra-movil a svg { width: 20px; height: 20px; }
+  .marco-barra-movil a[aria-current="page"] { color: var(--acento-tinta); box-shadow: inset 0 3px 0 var(--acento); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marco-saltar { transition: none; }
+}
+
+</style>
+<!--marco:css:fin-->
 </head>
 <body>
-<a class="saltar" href="#principal">Saltar al contenido</a>
-
-<header class="cabecera">
-  <div class="cabecera-interna">
-    <a class="marca" href="#/">Data School</a>
-    <nav class="nav-principal" aria-label="Principal">
-      <a href="#/temario">Temario</a>
-      <a href="#/proyectos">Proyectos</a>
-      <a href="#/rutas">Rutas</a>
-      <a href="#/progreso" aria-current="page">Progreso</a>
+<!--marco:inicio-->
+<a class="marco-saltar" href="#principal">Saltar al contenido</a>
+<header class="marco-cabecera">
+  <div class="marco-fila">
+    <a class="marco-marca" href="01-portada.html" data-ruta="#/">Data School</a>
+    <nav class="marco-migas" aria-label="Migas de pan">
+      <ol>
+        <li><a href="01-portada.html" data-ruta="#/">Inicio</a></li>
+        <li class="marco-sep" aria-hidden="true">›</li>
+        <li><span aria-current="page">Progreso</span></li>
+      </ol>
     </nav>
-    <button type="button" class="boton-cabecera" id="boton-buscar" aria-label="Buscar en Data School" title="Buscar en Data School">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-    </button>
-    <button type="button" class="boton-cabecera" id="boton-tema" aria-pressed="false" title="Cambiar el tema">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z"/></svg>
-      <span id="texto-tema">Tema oscuro</span>
-    </button>
+    <nav class="marco-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="06-temario.html" data-ruta="#/temario">Temario</a></li>
+        <li><a href="11-proyectos.html" data-ruta="#/proyectos">Proyectos</a></li>
+        <li><a href="02-ruta.html" data-ruta="#/rutas">Rutas</a></li>
+        <li><a href="05-progreso.html" data-ruta="#/progreso" aria-current="page">Progreso</a></li>
+      </ul>
+    </nav>
+    <div class="marco-acciones">
+      <a class="marco-boton" href="10-buscar.html" data-ruta="#/buscar" aria-label="Buscar en Data School">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </a>
+      <button type="button" class="marco-boton" id="marco-tema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+        <svg class="marco-tema-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        <svg class="marco-tema-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="marco-tema-texto" id="marco-tema-texto">Modo oscuro</span>
+      </button>
+    </div>
   </div>
 </header>
-
+<!--marco:fin-->
 <main id="principal" tabindex="-1">
   <div class="contenedor" id="contenedor-principal">
     <h1>Tu progreso</h1>
-    <p class="lede">Aquí ves qué llevas hecho en el tronco común y en cada salida, qué tocaría ahora y qué repasar hoy. Todo se guarda solo en este navegador. No hay cuentas y nada sale de tu equipo.</p>
+    <p class="lede">Aquí ves qué llevas hecho en el tronco común y en cada salida, qué tocaría ahora y qué repasar hoy. Se guarda en este navegador: no hay cuentas y nada sale de tu equipo.</p>
 
-    <div class="fila-demo">
-      <button type="button" class="interruptor" id="interruptor-demo" role="switch" aria-checked="true" aria-describedby="ayuda-demo">
-        <span class="pista" aria-hidden="true"></span>
-        <span>Datos de ejemplo</span>
-      </button>
-      <span class="etiqueta-ejemplo">Datos de ejemplo, no es tu avance real</span>
-      <p class="nota" id="ayuda-demo" style="margin:0">Enciende o apaga la demostración para ver la página con avance ficticio o tal como estaría en tu primera visita.</p>
+    <div class="fila-revision" aria-label="Controles de revisión de la maqueta">
+      <label class="campo-revision" for="ver-como">
+        <span>Ver como</span>
+        <select id="ver-como">
+          <option value="propio">Mi progreso</option>
+        </select>
+      </label>
+      <label class="campo-revision" for="dia-simulado">
+        <span>Día simulado</span>
+        <input type="date" id="dia-simulado">
+      </label>
+      <p class="nota revision-nota">Controles de revisión: no aparecen en el producto. El progreso real se guarda en este navegador.</p>
     </div>
-    <div class="mensaje" id="mensaje-estado" role="status" aria-live="polite" hidden></div>
 
     <section class="tarjeta" id="bloque-vacio" aria-labelledby="titulo-vacio" hidden>
       <h2 id="titulo-vacio">Todavía no has empezado en este navegador</h2>
       <p>En tu primera visita esta pantalla no muestra cifras inventadas. Muestra esto: nada guardado todavía, y qué se guardará en cuanto marques un concepto como visto o dominado.</p>
       <h3>Qué se guarda</h3>
-      <p>Los conceptos que has visto y los que has dominado, cuándo tocó repasar cada pregunta y si acertaste o fallaste, y el último concepto abierto para poder continuar.</p>
+      <p>Los conceptos que has visto y los que has dominado, cuándo toca repasar cada pregunta y si acertaste o fallaste, y el último concepto abierto para poder continuar.</p>
       <h3>Dónde se guarda</h3>
-      <p>Solo en el <code>localStorage</code> de este navegador, en este equipo. Sin cuentas, sin servidor y sin conexión. Si borras los datos del navegador, se pierde. Por eso abajo puedes descargar una copia JSON y traerla de vuelta cuando quieras.</p>
+      <p>Solo en este navegador, en este equipo. Sin cuentas, sin servidor y sin conexión. Si borras los datos del navegador, se pierde. Por eso puedes descargar una copia y traerla de vuelta cuando quieras.</p>
       <p class="nota">El temario completo tiene 464 conceptos y 462 llevan código ejecutado. El avance de esta página se mide sobre el recorrido dibujado en Rutas: 14 conceptos de tronco común y entre 6 y 10 por salida.</p>
       <div class="fila-acciones">
-        <a class="boton boton-primario" href="#/rutas">Empezar por el tronco común</a>
-        <a class="boton" href="#/temario">Ver el temario</a>
+        <a class="boton boton-primario" href="02-ruta.html" data-ruta="#/rutas">Empezar por el tronco común</a>
+        <a class="boton" href="06-temario.html" data-ruta="#/temario">Ver el temario</a>
+        <button type="button" class="boton" id="boton-importar-vacio">Importar una copia</button>
       </div>
     </section>
 
     <div id="bloque-contenido">
       <section class="tarjeta tarjeta-acento" aria-labelledby="titulo-siguiente">
         <h2 id="titulo-siguiente">Siguiente paso recomendado</h2>
-        <p>Te toca <strong id="siguiente-titulo">Conjuntos de entrenamiento, validación y prueba</strong>, de la fase de aprendizaje automático. Es el último concepto del tronco común y el que abre las cuatro salidas.</p>
-        <p class="nota" id="siguiente-motivo">No lo has empezado y pide tres conjuntos con papeles distintos: entrenar, decidir y medir una sola vez. Cuando lo tengas, el tronco común queda completo.</p>
+        <p id="siguiente-descripcion"></p>
+        <p class="nota" id="siguiente-motivo"></p>
         <div class="fila-acciones">
-          <a class="boton boton-primario" href="#/c/train-val-test" id="siguiente-enlace">Ir a Conjuntos de entrenamiento, validación y prueba</a>
+          <a class="boton boton-primario" href="03-leccion.html" data-ruta="#/c/como-estudiar" id="siguiente-enlace">Ir al siguiente paso</a>
         </div>
       </section>
 
       <section class="tarjeta" aria-labelledby="titulo-avance">
-        <h2 id="titulo-avance">Avance por recorrido</h2>
-        <p class="nota">Cuenta los conceptos marcados como vistos sobre los del recorrido curado de Rutas. El temario completo, con sus 464 conceptos, se consulta en el Temario.</p>
+        <h2 id="titulo-avance">Avance por recorrido <span class="etiqueta-ejemplo">Datos de ejemplo</span></h2>
+        <p class="nota">Cuenta los conceptos con «Visto» sobre el recorrido de Rutas. «Dominado» cuenta como visto y aparece contado aparte. El temario completo, con sus 464 conceptos, se consulta en el Temario.</p>
         <ul class="lista-avance" id="lista-avance"></ul>
         <p class="nota" style="margin-top:var(--e-3)">Conceptos dominados en el recorrido: <strong id="contador-dominados">0</strong>. Dominar un concepto lo marca también como visto.</p>
       </section>
@@ -384,18 +506,18 @@
         <section class="tarjeta" aria-labelledby="titulo-repaso">
           <h2 id="titulo-repaso">Repasar hoy</h2>
           <p class="nota">Regla del repaso: si aciertas, la pregunta vuelve en 1, 3, 7 o 14 días según tus aciertos seguidos; si fallas, vuelve hoy mismo al final de esta sesión.</p>
-          <p class="repaso-progreso" id="repaso-progreso">3 preguntas para hoy</p>
+          <p class="repaso-progreso" id="repaso-progreso"></p>
           <div id="repaso-zona"></div>
         </section>
 
         <section class="tarjeta" aria-labelledby="titulo-actividad">
           <h2 id="titulo-actividad">Tu actividad por semana</h2>
-          <p class="nota">Conceptos completados por semana, solo con los datos de ejemplo de esta maqueta.</p>
+          <p class="nota">Conceptos completados por semana.</p>
           <div id="zona-actividad"></div>
           <details>
             <summary>Ver estos datos en tabla</summary>
             <table class="tabla-datos">
-              <caption class="nota" style="text-align:left">Conceptos completados por semana (datos de ejemplo)</caption>
+              <caption class="nota" style="text-align:left">Conceptos completados por semana</caption>
               <thead><tr><th scope="col">Semana</th><th scope="col">Conceptos completados</th></tr></thead>
               <tbody id="tabla-actividad-cuerpo"></tbody>
             </table>
@@ -406,17 +528,26 @@
 
     <section class="tarjeta" aria-labelledby="titulo-copia">
       <h2 id="titulo-copia">Guardar y recuperar tu progreso</h2>
-      <p>Descarga una copia JSON de todo lo guardado en este navegador y guárdala donde quieras. Para recuperarla, elige ese fichero aquí mismo. Exportar, borrar los datos de este navegador e importar debe dejarlo todo igual que estaba.</p>
-      <p class="nota">La copia incluye los conceptos vistos y dominados, el estado del repaso y la actividad por semana. No incluye contraseñas, porque no hay cuentas.</p>
+      <p>Descarga una copia de lo guardado en este navegador y guárdala donde quieras. Para traerla de vuelta, elige ese fichero aquí mismo.</p>
       <div class="fila-acciones">
         <button type="button" class="boton boton-primario" id="boton-exportar">Exportar progreso</button>
-        <label class="boton" for="fichero-importar" id="etiqueta-importar">Importar progreso</label>
-        <input type="file" id="fichero-importar" accept=".json,application/json" hidden aria-describedby="ayuda-importar">
+        <button type="button" class="boton" id="boton-importar">Importar progreso</button>
         <button type="button" class="boton boton-peligro" id="boton-borrar">Borrar datos de este navegador</button>
+        <button type="button" class="boton" id="boton-exportar-revision" hidden>Descargar copia de revisión</button>
       </div>
-      <p class="nota" id="ayuda-importar">Al importar se sustituye lo que hay en este navegador por lo que trae el fichero. Si el fichero no tiene el formato esperado, no se toca nada y verás un mensaje claro.</p>
+      <input type="file" id="fichero-importar" accept=".json,application/json" hidden>
+      <p class="nota">Al importar se valida la copia (marca, versión y cada registro) y se pide confirmación antes de sustituir. Si algo falla, se conserva lo que ya había. La copia normal solo lleva tu progreso real; para compartir esta maqueta con datos de ejemplo usa la copia de revisión, que al importarla se abre solo como datos de ejemplo.</p>
       <div class="mensaje" id="mensaje-copia" role="status" aria-live="polite" hidden></div>
       <div class="mensaje mensaje-error" id="mensaje-error" role="alert" hidden></div>
+
+      <div id="zona-confirmar-importar" hidden>
+        <p><strong>¿Importar esta copia?</strong> Sustituirá el progreso que hay ahora en este navegador.</p>
+        <ul class="resumen" id="resumen-importar"></ul>
+        <div class="fila-acciones">
+          <button type="button" class="boton boton-primario" id="boton-confirmar-importar">Sí, sustituir</button>
+          <button type="button" class="boton" id="boton-cancelar-importar">Cancelar</button>
+        </div>
+      </div>
 
       <div id="zona-confirmar-borrado" hidden>
         <p><strong>¿Seguro que quieres borrar los datos de este navegador?</strong> Se pierden el avance y el repaso guardados aquí. No se puede deshacer. Si antes descargas una copia, podrás importarla después.</p>
@@ -428,37 +559,117 @@
     </section>
   </div>
 </main>
-
-<footer class="pie">
-  <p>Data School es un proyecto personal de David Pérez Velasco. Los conjuntos de datos del portal son sintéticos con licencia CC0 o reales con licencia indicada. <a href="#/verificacion">Cómo se verifica</a></p>
+<!--marco:pie:inicio-->
+<footer class="marco-pie">
+  <div class="marco-pie-inner">
+    <span>Data School, un proyecto personal de aprendizaje de datos e IA.</span>
+    <span>Datos sintéticos CC0-1.0 o reales con licencia indicada.</span>
+    <a href="08-casos.html" data-ruta="#/casos">Casos</a>
+    <a href="09-datasets.html" data-ruta="#/datasets">Datos para practicar</a>
+    <a href="01-portada.html#como-se-verifica" data-ruta="#/?seccion=como-se-verifica">Cómo se verifica</a>
+  </div>
 </footer>
-
-<nav class="barra-movil" aria-label="Principal en móvil">
-  <a href="#/temario">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
-    <span>Temario</span>
+<nav class="marco-barra-movil" aria-label="Navegación principal en móvil">
+  <a href="06-temario.html" data-ruta="#/temario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+    Temario
   </a>
-  <a href="#/proyectos">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-    <span>Proyectos</span>
+  <a href="11-proyectos.html" data-ruta="#/proyectos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+    Proyectos
   </a>
-  <a href="#/rutas">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h13"/></svg>
-    <span>Rutas</span>
+  <a href="02-ruta.html" data-ruta="#/rutas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1.5"/></svg>
+    Rutas
   </a>
-  <a href="#/progreso" aria-current="page">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
-    <span>Progreso</span>
+  <a href="05-progreso.html" data-ruta="#/progreso" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+    Progreso
   </a>
 </nav>
+<!--marco:pie:fin-->
+<!--perfil:inicio-->
+<script id="perfil-comun">
+/* Perfil común de revisión (M-10): secuencia única por id + estados de continuidad.
+   Generado por herramientas/perfil/generar-secuencia.cjs. No editar a mano. */
+window.PERFIL = {"secuencia":{"tronco":[{"id":"como-estudiar","titulo":"Cómo estudiar esto","fase":0,"faseNombre":"Aprender a aprender","nivel":"básico","resumen":"Recuperar de memoria, repartir los repasos en el tiempo e intercalar temas: eso es estudiar. Releer y subrayar solo dan sensación de aprender."},{"id":"entorno-python","titulo":"Entorno de Python","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"Un intérprete concreto más las versiones exactas de sus librerías: aislarlo por proyecto y fijarlas es lo que hace que tu análisis se pueda repetir."},{"id":"tipos-y-estructuras-python","titulo":"Tipos y estructuras de Python","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"Listas, tuplas, diccionarios y conjuntos guardan varios valores; elegir mal no rompe el programa, lo hace lento o lo llena de errores silenciosos."},{"id":"ficheros-y-encoding","titulo":"Ficheros y codificaciones","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"El mismo dato cambia de significado según la codificación, el formato y el separador; aquí se aprende a no corromperlo ni a perderlo por el camino."},{"id":"numpy-fundamentos","titulo":"NumPy: fundamentos","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"Un ndarray es memoria contigua con un tipo fijo para todos los elementos: la misma operación sobre un millón de números, sin recorrerlos uno a uno en Python."},{"id":"pandas-fundamentos","titulo":"Pandas: fundamentos","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"Un DataFrame es una tabla de columnas con tipo propio y un índice compartido; entender qué devuelve cada corchete evita la mitad de los errores diarios."},{"id":"notacion-matematica","titulo":"Notación matemática","fase":0,"faseNombre":"Aprender a aprender","nivel":"básico","resumen":"Σ, Π, ∈, ∂, ∇ y E[…] no son un idioma aparte: cada símbolo es una abreviatura de una frase. Apréndelos y las fórmulas dejan de dar miedo."},{"id":"probabilidad-axiomas","titulo":"Axiomas de probabilidad","fase":1,"faseNombre":"Fundamentos matemáticos","nivel":"básico","resumen":"Espacio muestral, sucesos, unión e intersección: los tres axiomas de Kolmogorov y las reglas de suma que sostienen toda la estadística."},{"id":"medidas-de-centralidad","titulo":"Medidas de centralidad","fase":1,"faseNombre":"Fundamentos matemáticos","nivel":"básico","resumen":"Media, mediana y moda resumen un conjunto de datos en un solo número, y cada una miente de una forma distinta."},{"id":"medidas-de-dispersion","titulo":"Medidas de dispersión","fase":1,"faseNombre":"Fundamentos matemáticos","nivel":"básico","resumen":"Rango, IQR, varianza, desviación típica y coeficiente de variación miden cuánto se alejan los datos; sin ellos, una media no describe nada."},{"id":"sql-select-y-filtros","titulo":"SQL: consultas y filtros","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"SELECT, WHERE, ORDER BY y LIMIT con su orden de evaluación real, la lógica de tres valores de NULL y lo que cambia entre dialectos."},{"id":"sql-joins","titulo":"SQL: uniones","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"INNER, LEFT, FULL y CROSS, autocombinaciones y el error clásico de duplicar filas al unir antes de agregar."},{"id":"sql-agregaciones-y-group-by","titulo":"SQL: agregaciones y GROUP BY","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"básico","resumen":"Partir la tabla en montones que comparten una clave y resumir cada montón en una fila; donde va cada filtro y por qué los nulos cambian la media."},{"id":"train-val-test","titulo":"Conjuntos de entrenamiento, validación y prueba","fase":6,"faseNombre":"Machine learning clásico","nivel":"básico","resumen":"Tres particiones con tres papeles distintos: entrenar, decidir y medir una sola vez. Mirar el test más de la cuenta lo convierte en validación."}],"salidas":{"analista-de-datos":{"nombre":"Analista de datos","corto":"Analista","cierre":"P66","pasos":[{"id":"sql-subconsultas-y-cte","titulo":"SQL: subconsultas y CTE","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Consultas dentro de consultas y el WITH que les pone nombre; cómo se lee una consulta larga de arriba abajo sin perderse por el camino."},{"id":"pandas-agrupaciones-y-joins","titulo":"Pandas: agrupaciones y uniones","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Agrupar y unir resuelven casi toda la transformación de tablas; el resto es saber cuándo apply es la respuesta equivocada y por qué una clave duplicada infla los totales."},{"id":"calidad-de-datos","titulo":"Calidad de datos","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Nulos, duplicados, rangos imposibles y coherencia entre columnas convertidos en proporciones que se miden, se vigilan y se reclaman al origen."},{"id":"storytelling-con-datos","titulo":"Contar historias con datos","fase":12,"faseNombre":"Comunicación y carrera","nivel":"intermedio","resumen":"Un análisis no convence por tener mas gráficos, sino por decir el mensaje en la primera línea, dar contexto para comparar y no ocultar lo que no sabes."},{"id":"visualizacion-honesta","titulo":"Visualización honesta","fase":12,"faseNombre":"Comunicación y carrera","nivel":"intermedio","resumen":"Un gráfico puede decir la verdad y mentir a la vez: ejes truncados, escalas mal elegidas, agregaciones que invierten la conclusión y colores que engañan sin querer."},{"id":"escribir-un-informe","titulo":"Escribir un informe técnico","fase":12,"faseNombre":"Comunicación y carrera","nivel":"intermedio","resumen":"Un informe técnico se lee en cinco minutos y de arriba abajo: conclusión primero, método reproducible, resultados con su incertidumbre, límites y qué hacer."}]},"ingenieria-de-datos":{"nombre":"Ingeniería de datos","corto":"Ing. de datos","cierre":"P47","pasos":[{"id":"calidad-de-datos","titulo":"Calidad de datos","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Nulos, duplicados, rangos imposibles y coherencia entre columnas convertidos en proporciones que se miden, se vigilan y se reclaman al origen."},{"id":"sql-modelado-y-normalizacion","titulo":"SQL: modelado y normalización","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Que entidades existen, con qué clave se identifican y en qué tabla vive cada hecho; por qué repetir la ciudad del cliente en cada pedido acaba rompiendo los informes."},{"id":"oltp-vs-olap","titulo":"OLTP frente a OLAP","fase":4,"faseNombre":"Ingeniería de datos","nivel":"básico","resumen":"La base que atiende a la aplicación y la que responde preguntas de negocio tienen formas opuestas; usar una para lo otro acaba en bloqueos y consultas eternas."},{"id":"modelado-dimensional","titulo":"Modelado dimensional","fase":4,"faseNombre":"Ingeniería de datos","nivel":"intermedio","resumen":"Organizar los datos analíticos en hechos y dimensiones alrededor de un grano claro: el modelo que entienden las herramientas de BI y que sobrevive a los años."},{"id":"etl-vs-elt","titulo":"ETL frente a ELT","fase":4,"faseNombre":"Ingeniería de datos","nivel":"básico","resumen":"Transformar antes o después de cargar los datos: la misma tubería con las etapas en otro orden, y una decisión que marca dónde vive tu lógica de negocio."},{"id":"contratos-de-datos","titulo":"Contratos de datos","fase":4,"faseNombre":"Ingeniería de datos","nivel":"avanzado","resumen":"El contrato fija esquema, semántica, calidad y política de cambios entre productor y consumidor, y sólo sirve si un test lo comprueba en cada despliegue."},{"id":"orquestacion-y-dag","titulo":"Orquestación y DAG","fase":4,"faseNombre":"Ingeniería de datos","nivel":"intermedio","resumen":"Un grafo dirigido sin ciclos que dice qué tarea depende de cuál, cuándo se ejecuta cada una y qué hacer cuando una falla a las tres de la mañana."},{"id":"apis-y-peticiones-http","titulo":"APIs y peticiones HTTP","fase":3,"faseNombre":"Python, SQL y herramientas","nivel":"intermedio","resumen":"Una API es una promesa por escrito con método, ruta, código de estado y formato; aquí se aprende a leerla, paginarla y reintentarla sin abusar del servidor."},{"id":"idempotencia-y-reintentos","titulo":"Idempotencia y reintentos","fase":4,"faseNombre":"Ingeniería de datos","nivel":"avanzado","resumen":"Una tarea idempotente se puede repetir sin duplicar ni corromper nada; es lo que convierte un reintento en una red de seguridad en vez de en un problema."}]},"ciencia-de-datos":{"nombre":"Ciencia de datos","corto":"Ciencia de datos","cierre":"P37","pasos":[{"id":"probabilidad-condicional","titulo":"Probabilidad condicional","fase":1,"faseNombre":"Fundamentos matemáticos","nivel":"básico","resumen":"La probabilidad de A sabiendo que B ha ocurrido: reduce el espacio muestral al suceso conocido y reescala, y por eso cambia cualquier conclusión."},{"id":"missing-data","titulo":"Datos ausentes","fase":2,"faseNombre":"Inferencia y estadística","nivel":"intermedio","resumen":"MCAR, MAR y MNAR describen por qué falta cada dato, y ese mecanismo —no el porcentaje de nulos— decide si borrar filas sesga el resultado."},{"id":"imputacion-de-datos","titulo":"Imputación de datos","fase":5,"faseNombre":"Exploración y series temporales","nivel":"intermedio","resumen":"Rellenar los huecos con media, mediana, modelo o KNN cambia la distribución; casi siempre hay que dejar además una marca de que el dato faltaba."},{"id":"covarianza-y-correlacion","titulo":"Covarianza y correlación","fase":1,"faseNombre":"Fundamentos matemáticos","nivel":"básico","resumen":"Cuanto tienden dos variables a moverse juntas, la versión sin unidades de esa medida y las tres cosas que la correlación no dice."},{"id":"regresion-lineal","titulo":"Regresión lineal","fase":6,"faseNombre":"Machine learning clásico","nivel":"básico","resumen":"Ajustar la recta que minimiza la suma de errores al cuadrado, leer sus coeficientes con sentido y no confundirla con causalidad."},{"id":"matriz-de-confusion","titulo":"Matriz de confusión","fase":6,"faseNombre":"Machine learning clásico","nivel":"básico","resumen":"La tabla de cuatro casillas que cuenta aciertos y errores de un clasificador binario, y el punto de partida de casi toda métrica."},{"id":"metricas-de-clasificacion","titulo":"Métricas de clasificación","fase":6,"faseNombre":"Machine learning clásico","nivel":"básico","resumen":"Exactitud, precisión, exhaustividad, F1 y balanced accuracy: cuál elegir según lo que cueste cada tipo de error."},{"id":"validacion-cruzada","titulo":"Validación cruzada","fase":6,"faseNombre":"Machine learning clásico","nivel":"intermedio","resumen":"Partir los datos en k pliegues para estimar y elegir sin gastar un conjunto de prueba, con variantes para clases raras, grupos y series temporales."},{"id":"fuga-de-datos","titulo":"Fuga de datos (data leakage)","fase":5,"faseNombre":"Exploración y series temporales","nivel":"avanzado","resumen":"Información que el modelo ve al entrenar y no existirá al predecir: el error que hace que un modelo parezca perfecto en el portátil y falle el primer día en producción."},{"id":"pipelines-de-ml","titulo":"Flujos de aprendizaje automático (pipelines de machine learning)","fase":6,"faseNombre":"Machine learning clásico","nivel":"intermedio","resumen":"Encadenar imputación, escalado y modelo en un solo objeto: la forma practica de que ninguna transformación se ajuste con datos de prueba"}]},"ingenieria-de-ia":{"nombre":"Ingeniería de IA","corto":"Ing. de IA","cierre":"P45","pasos":[{"id":"embeddings","titulo":"Vectores semánticos (embeddings)","fase":7,"faseNombre":"Deep learning","nivel":"intermedio","resumen":"Convertir palabras y categorías en vectores densos donde la distancia significa parecido: la base del texto, los recomendadores y la búsqueda semántica."},{"id":"tokenizacion","titulo":"Tokenización","fase":7,"faseNombre":"Deep learning","nivel":"intermedio","resumen":"Partir el texto en unidades antes de convertirlo en vectores: BPE, WordPiece y por qué los números, los acentos y las palabras raras se fragmentan de más."},{"id":"como-funciona-un-llm","titulo":"Cómo funciona un LLM","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"intermedio","resumen":"Un LLM solo predice el siguiente token; todo lo demás (chat, código, resúmenes) es repetir esa predicción dentro de una ventana de contexto."},{"id":"prompting","titulo":"Ingeniería de prompts","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"básico","resumen":"Un prompt es el enunciado de la tarea: rol, contexto, ejemplos, formato y criterio de exito, y se mejora midiendo, no buscando palabras magicas."},{"id":"ventanas-de-contexto","titulo":"Ventana de contexto","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"intermedio","resumen":"Cuantos tokens caben a la vez, por qué lo del medio se olvida y como trocear y ordenar la información para que el modelo la use de verdad."},{"id":"structured-output","titulo":"Salida estructurada","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"intermedio","resumen":"Pedir al modelo un objeto con campos y tipos, validarlo contra un esquema y reintentar con el error: por qué parsear texto libre con expresiones regulares acaba roto."},{"id":"rag-arquitectura","titulo":"RAG: arquitectura","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"avanzado","resumen":"Recuperar, aumentar y generar: el patron completo de RAG, sus seis etapas y los puntos donde se rompe la cadena antes de llegar al modelo."},{"id":"alucinaciones-y-limites","titulo":"Alucinaciones y límites","fase":8,"faseNombre":"LLMs e IA generativa","nivel":"intermedio","resumen":"Por qué un modelo inventa datos con total seguridad, cómo se detecta una respuesta sin apoyo en las fuentes y qué decisiones no se le deben delegar nunca."}]}},"orden":["analista-de-datos","ingenieria-de-datos","ciencia-de-datos","ingenieria-de-ia"],"fases":{"0":"Aprender a aprender","1":"Fundamentos matemáticos","2":"Inferencia y estadística","3":"Python, SQL y herramientas","4":"Ingeniería de datos","5":"Exploración y series temporales","6":"Machine learning clásico","7":"Deep learning","8":"LLMs e IA generativa","9":"Finanzas cuantitativas","10":"Algoritmos y estructuras","11":"Ingeniería de software","12":"Comunicación y carrera"},"totalUnico":46},"perfil":{"estados":[{"id":"sin-datos","etiqueta":"Sin datos","salida":null,"vistos":[],"dominados":[]},{"id":"leccion-a-medias","etiqueta":"Lección a medias","salida":null,"vistos":["como-estudiar"],"dominados":[]},{"id":"tronco-12","etiqueta":"Primeros 12 del tronco","salida":null,"vistos":["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins"],"dominados":["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros"]},{"id":"tronco-13","etiqueta":"13 del tronco","salida":null,"vistos":["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by"],"dominados":["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros"]},{"id":"tronco-completo","etiqueta":"Tronco completo","salida":null,"vistos":["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by","train-val-test"],"dominados":["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros"]},{"id":"salida-a-medias","etiqueta":"Tronco + Ing. de datos (5)","salida":"ingenieria-de-datos","vistos":["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by","train-val-test","calidad-de-datos","sql-modelado-y-normalizacion","oltp-vs-olap","modelado-dimensional","etl-vs-elt"],"dominados":["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros","calidad-de-datos"]},{"id":"salida-completa","etiqueta":"Analista completa","salida":"analista-de-datos","vistos":["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by","train-val-test","sql-subconsultas-y-cte","pandas-agrupaciones-y-joins","calidad-de-datos","storytelling-con-datos","visualizacion-honesta","escribir-un-informe"],"dominados":["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros","calidad-de-datos","storytelling-con-datos"]}]}};
+
+/* Derivación compartida del perfil (M-10). Recibe un estado y devuelve
+   numerador, denominador, porcentaje y el siguiente paso derivado. */
+window.estadoPerfil = function (id) {
+  var es = window.PERFIL.perfil.estados;
+  for (var i = 0; i < es.length; i++) if (es[i].id === id) return es[i];
+  return es[0];
+};
+window.derivarPerfil = function (estado) {
+  var sec = window.PERFIL.secuencia;
+  var visto = {};
+  (estado.vistos || []).forEach(function (id) { visto[id] = true; });
+  var salida = estado.salida;
+  var tronco = sec.tronco;
+  var hechosTronco = 0;
+  for (var i = 0; i < tronco.length; i++) if (visto[tronco[i].id]) hechosTronco++;
+  var totalTronco = tronco.length;
+  var pctTronco = totalTronco ? Math.round(100 * hechosTronco / totalTronco) : 0;
+
+  var salidaDatos = salida ? sec.salidas[salida] : null;
+  var hechosSalida = 0, totalSalida = 0, pctSalida = 0;
+  if (salidaDatos) {
+    totalSalida = salidaDatos.pasos.length;
+    for (var j = 0; j < salidaDatos.pasos.length; j++) if (visto[salidaDatos.pasos[j].id]) hechosSalida++;
+    pctSalida = totalSalida ? Math.round(100 * hechosSalida / totalSalida) : 0;
+  }
+
+  var siguiente = null;
+  var i, c;
+  for (i = 0; i < tronco.length; i++) { c = tronco[i]; if (!visto[c.id]) { siguiente = { tipo: "concepto", tramo: "tronco", posicion: i + 1, total: totalTronco, concepto: c }; break; } }
+  if (!siguiente && salidaDatos) {
+    var pasos = salidaDatos.pasos;
+    for (i = 0; i < pasos.length; i++) { c = pasos[i]; if (!visto[c.id]) { siguiente = { tipo: "concepto", tramo: "salida", posicion: i + 1, total: pasos.length, concepto: c, salida: salida }; break; } }
+    if (!siguiente) siguiente = { tipo: "proyecto", salida: salida, cierre: salidaDatos.cierre, nombre: salidaDatos.nombre };
+  }
+  if (!siguiente) siguiente = { tipo: "elegir-salida" };
+
+  return {
+    estado: estado.id,
+    etiqueta: estado.etiqueta,
+    salida: salida,
+    salidaNombre: salidaDatos ? salidaDatos.nombre : null,
+    cierre: salidaDatos ? salidaDatos.cierre : null,
+    hechosTronco: hechosTronco, totalTronco: totalTronco, pctTronco: pctTronco,
+    hechosSalida: hechosSalida, totalSalida: totalSalida, pctSalida: pctSalida,
+    siguiente: siguiente
+  };
+};
+window.faseNombre = function (n) { return window.PERFIL.secuencia.fases[String(n)] || ("Fase " + n); };
+/* Sella en window.__perfilActual el estado derivado, para que el validador
+   lea de las cuatro maquetas el mismo numerador, denominador, porcentaje y
+   siguiente paso (ids iguales) sin depender del DOM de cada una. */
+window.resumenPerfil = function (d) {
+  var s = d.siguiente;
+  var sig = s.tipo === "concepto" ? "c:" + s.concepto.id : (s.tipo === "proyecto" ? "p:" + s.cierre : "elegir-salida");
+  window.__perfilActual = {
+    estado: d.estado,
+    tronco: d.hechosTronco + "/" + d.totalTronco,
+    pct: d.pctTronco,
+    salida: (d.salida || "") + ":" + d.hechosSalida + "/" + d.totalSalida,
+    siguiente: sig
+  };
+  return window.__perfilActual;
+};
+</script>
+<!--perfil:fin-->
 
 <script>
 "use strict";
-/* Maqueta 05-progreso. El estado realvive en localStorage con clave propia de la maqueta.
-   La forma exportada es la misma que se guarda y la que se importa, para que el ciclo
-   exportar, borrar e importar restaure exactamente lo mismo. */
+/* Maqueta 05-progreso.
+   La demo (datos de ejemplo) vive en memoria y nunca se guarda en el perfil ni en la copia normal.
+   El perfil real vive en localStorage (clave propia) sin marca de demo. Al abrir sin clave,
+   la vista es "propio" y vacía: no se activa la demo. La copia de revisión lleva la marca
+   demo:true y, al importarla, se abre solo como datos de ejemplo. */
 var CLAVE = "ds05.estado.v1";
-var CLAVE_TEMA = "ds05.tema.v1";
+function $(s) { return document.querySelector(s); }
+function esObjeto(v) { return v && typeof v === "object" && !Array.isArray(v); }
 
 var SECUENCIAS = [
   { id: "tronco", nombre: "Tronco común", ayuda: "Lo necesita toda salida: empezar, leer datos y consultarlos.", ids: ["como-estudiar","entorno-python","tipos-y-estructuras-python","ficheros-y-encoding","numpy-fundamentos","pandas-fundamentos","notacion-matematica","probabilidad-axiomas","medidas-de-centralidad","medidas-de-dispersion","sql-select-y-filtros","sql-joins","sql-agregaciones-y-group-by","train-val-test"] },
@@ -494,81 +705,138 @@ var PREGUNTAS = [
 ];
 var INTERVALOS = [1, 3, 7, 14];
 
-function estadoDemo() {
-  var hechos = [];
-  var tronco = SECUENCIAS[0].ids;
-  tronco.slice(0, 13).forEach(function (id) { hechos.push(id); });
-  ["sql-subconsultas-y-cte","calidad-de-datos","sql-modelado-y-normalizacion","probabilidad-condicional","covarianza-y-correlacion","regresion-lineal"].forEach(function (id) { hechos.push(id); });
-  var dominados = ["como-estudiar","notacion-matematica","medidas-de-centralidad","sql-select-y-filtros","probabilidad-condicional"];
+/* Fecha "hoy", simulada si el revisor fija una, si no la real del equipo. */
+function fechaHoy() {
+  var v = $("#dia-simulado").value;
+  if (v) { var d = new Date(v + "T00:00:00"); if (!isNaN(d.getTime())) return d.getTime(); }
+  var hoy = new Date(); hoy.setHours(0, 0, 0, 0); return hoy.getTime();
+}
+function formatearFecha(ms) {
+  return new Date(ms).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+}
+
+function demoDesdeEstado(estado) {
+  var dominados = {};
+  (estado.dominados || []).forEach(function (id) { dominados[id] = true; });
   var progreso = {};
-  hechos.forEach(function (id, i) { progreso[id] = { visto: true, dominado: dominados.indexOf(id) >= 0, ts: 1765000000000 + i * 86400000 }; });
+  (estado.vistos || []).forEach(function (id, i) {
+    progreso[id] = { visto: true, dominado: !!dominados[id], ts: 1765000000000 + i * 86400000 };
+  });
+  var hoy = fechaHoy();
+  var repaso = {};
+  ["medidas-de-centralidad", "sql-select-y-filtros", "probabilidad-axiomas"].forEach(function (id) {
+    if (progreso[id]) repaso[id] = { racha: 1, venc: hoy, aciertos: 1, fallos: 0 };
+  });
   return {
-    demo: true,
     progreso: progreso,
-    repaso: {
-      "medidas-de-centralidad": { reps: 2, aciertos: 2, fallos: 0 },
-      "sql-select-y-filtros": { reps: 1, aciertos: 1, fallos: 0 },
-      "probabilidad-axiomas": { reps: 0, aciertos: 0, fallos: 0 }
-    },
+    repaso: repaso,
     actividad: { etiquetas: ["Semana 1","Semana 2","Semana 3","Semana 4","Semana 5","Semana 6","Semana 7","Semana 8"], valores: [1,2,2,3,2,4,3,2] }
   };
 }
-function estadoVacio() {
-  return { demo: false, progreso: {}, repaso: {}, actividad: { etiquetas: ["Semana 1","Semana 2","Semana 3","Semana 4","Semana 5","Semana 6","Semana 7","Semana 8"], valores: [0,0,0,0,0,0,0,0] } };
+function perfilVacio() {
+  return { progreso: {}, repaso: {}, actividad: { etiquetas: ["Semana 1","Semana 2","Semana 3","Semana 4","Semana 5","Semana 6","Semana 7","Semana 8"], valores: [0,0,0,0,0,0,0,0] } };
 }
-function esObjeto(v) { return v && typeof v === "object" && !Array.isArray(v); }
-function validarEstado(datos) {
-  if (!esObjeto(datos)) return null;
-  if (datos.aplicacion !== undefined && datos.aplicacion !== "data-school") return null;
-  var progreso = esObjeto(datos.progreso) ? datos.progreso : null;
-  if (!progreso) return null;
-  var limpio = {};
-  Object.keys(progreso).forEach(function (id) {
-    var r = progreso[id];
-    if (esObjeto(r) && (r.visto === true || r.dominado === true)) {
-      limpio[id] = { visto: true, dominado: r.dominado === true, ts: typeof r.ts === "number" ? r.ts : 0 };
-    }
-  });
-  var repaso = {};
-  if (esObjeto(datos.repaso)) {
-    Object.keys(datos.repaso).forEach(function (id) {
-      var r = datos.repaso[id];
-      if (esObjeto(r)) repaso[id] = { reps: Number(r.reps) || 0, aciertos: Number(r.aciertos) || 0, fallos: Number(r.fallos) || 0 };
-    });
-  }
-  var act = estadoVacio().actividad;
-  if (esObjeto(datos.actividad) && Array.isArray(datos.actividad.valores) && datos.actividad.valores.length === 8 && datos.actividad.valores.every(function (n) { return typeof n === "number" && n >= 0; })) {
-    act = { etiquetas: act.etiquetas, valores: datos.actividad.valores.slice() };
-  }
-  return { demo: false, progreso: limpio, repaso: repaso, actividad: act };
-}
-function cargar() {
+function cargarPerfil() {
   try {
     var texto = localStorage.getItem(CLAVE);
-    if (!texto) return estadoDemo();
+    if (!texto) return perfilVacio();
     var datos = JSON.parse(texto);
-    var valido = validarEstado(datos);
-    if (!valido) return estadoDemo();
-    valido.demo = datos.demo === true;
-    return valido;
-  } catch (e) { return estadoDemo(); }
+    if (!esObjeto(datos)) return perfilVacio();
+    var progreso = esObjeto(datos.progreso) ? datos.progreso : {};
+    var repaso = esObjeto(datos.repaso) ? datos.repaso : {};
+    var actividad = esObjeto(datos.actividad) && Array.isArray(datos.actividad.valores) && datos.actividad.valores.length === 8 ? datos.actividad : perfilVacio().actividad;
+    return { progreso: progreso, repaso: repaso, actividad: actividad };
+  } catch (e) { return perfilVacio(); }
 }
-var estado = cargar();
-function guardar() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(estado)); return true; }
+/* Validación estricta para importar: marca, versión, tipos y registros completos.
+   Una copia vacía o con un registro inválido (p. ej. visto:"sí") se rechaza entera. */
+function validarImportacion(datos) {
+  if (!esObjeto(datos)) return { error: "no se puede leer como un objeto JSON" };
+  if (datos.aplicacion !== "data-school") return { error: "falta la marca de la aplicación" };
+  if (datos.version !== 1) return { error: "la versión no está reconocida" };
+  if (datos.demo === true) return { demo: true };
+  if (!esObjeto(datos.progreso) || Array.isArray(datos.progreso)) return { error: "falta el bloque de progreso" };
+  var ids = Object.keys(datos.progreso);
+  if (ids.length === 0) return { error: "no contiene ningún concepto visto" };
+  var limpio = {};
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i];
+    var r = datos.progreso[id];
+    if (!esObjeto(r)) return { error: "el concepto «" + id + "» no tiene un registro válido" };
+    if (typeof r.visto !== "boolean") return { error: "el concepto «" + id + "» tiene «visto» con un tipo inválido" };
+    if (r.dominado !== undefined && typeof r.dominado !== "boolean") return { error: "el concepto «" + id + "» tiene «dominado» con un tipo inválido" };
+    if (r.visto !== true && r.dominado !== true) return { error: "el concepto «" + id + "» no está ni visto ni dominado" };
+    limpio[id] = { visto: true, dominado: r.dominado === true, ts: typeof r.ts === "number" ? r.ts : 0 };
+  }
+  var repaso = {};
+  if (datos.repaso !== undefined) {
+    if (!esObjeto(datos.repaso)) return { error: "el bloque de repaso no es válido" };
+    var idsR = Object.keys(datos.repaso);
+    for (var j = 0; j < idsR.length; j++) {
+      var rr = datos.repaso[idsR[j]];
+      if (!esObjeto(rr)) return { error: "la pregunta «" + idsR[j] + "» del repaso no es válida" };
+      var racha = Number(rr.racha), venc = Number(rr.venc);
+      if (!isFinite(racha) || !isFinite(venc)) return { error: "la pregunta «" + idsR[j] + "» tiene racha o fecha inválida" };
+      repaso[idsR[j]] = { racha: racha, venc: venc, aciertos: isFinite(Number(rr.aciertos)) ? Number(rr.aciertos) : 0, fallos: isFinite(Number(rr.fallos)) ? Number(rr.fallos) : 0 };
+    }
+  }
+  var actividad = perfilVacio().actividad;
+  if (datos.actividad !== undefined) {
+    if (!esObjeto(datos.actividad) || !Array.isArray(datos.actividad.valores) || datos.actividad.valores.length !== 8 || !datos.actividad.valores.every(function (n) { return typeof n === "number" && n >= 0; })) return { error: "la actividad por semana no es válida" };
+    actividad = { etiquetas: actividad.etiquetas, valores: datos.actividad.valores.slice() };
+  }
+  return { perfil: { progreso: limpio, repaso: repaso, actividad: actividad } };
+}
+
+var demo = null;
+var perfil = cargarPerfil();
+var vista = "propio";
+function estadoDemoActual() { return window.estadoPerfil(vista); }
+function estadoActual() {
+  if (vista === "propio") return perfil;
+  if (!demo) demo = demoDesdeEstado(window.estadoPerfil(vista));
+  return demo;
+}
+
+function guardarPerfil(p) {
+  try { localStorage.setItem(CLAVE, JSON.stringify(p)); return true; }
   catch (e) { return false; }
 }
 function contarEn(ids) {
   var n = 0;
-  ids.forEach(function (id) { var r = estado.progreso[id]; if (r && r.visto) n++; });
+  ids.forEach(function (id) { var r = estadoActual().progreso[id]; if (r && r.visto) n++; });
   return n;
 }
-function $(s) { return document.querySelector(s); }
 
+/* Cola de repaso: preguntas trabajadas y vencidas (venc <= hoy). */
 var colaRepaso = [];
 var indiceRepaso = 0;
-var elegida = -1;
 var respondida = false;
+var pendienteImportar = null;
+
+function construirCola() {
+  var hoy = fechaHoy();
+  var cola = [];
+  PREGUNTAS.forEach(function (p) {
+    var r = estadoActual().repaso[p.id];
+    if (r && typeof r.venc === "number" && r.venc <= hoy) cola.push(p);
+  });
+  return cola;
+}
+function iniciarRepaso() {
+  colaRepaso = construirCola();
+  indiceRepaso = 0;
+  respondida = false;
+}
+function proximaFecha() {
+  var hoy = fechaHoy();
+  var min = null;
+  Object.keys(estadoActual().repaso).forEach(function (id) {
+    var v = estadoActual().repaso[id].venc;
+    if (typeof v === "number" && v > hoy && (min === null || v < min)) min = v;
+  });
+  return min;
+}
 
 function pintarAvance() {
   var lista = $("#lista-avance");
@@ -606,34 +874,59 @@ function pintarAvance() {
     lista.appendChild(li);
   });
   var dominados = 0;
-  Object.keys(estado.progreso).forEach(function (id) { if (estado.progreso[id].dominado) dominados++; });
+  Object.keys(estadoActual().progreso).forEach(function (id) { if (estadoActual().progreso[id].dominado) dominados++; });
   $("#contador-dominados").textContent = String(dominados);
 }
 
 function pintarSiguiente() {
-  var tronco = SECUENCIAS[0];
-  var siguiente = null;
-  for (var i = 0; i < tronco.ids.length; i++) {
-    var r = estado.progreso[tronco.ids[i]];
-    if (!r || !r.visto) { siguiente = tronco.ids[i]; break; }
+  var d;
+  if (vista === "propio" || vista === "demo") {
+    var vistos = Object.keys(estadoActual().progreso).filter(function (id) { var r = estadoActual().progreso[id]; return r && r.visto; });
+    d = window.derivarPerfil({ id: vista, etiqueta: "Mi progreso", salida: null, vistos: vistos, dominados: [] });
+  } else {
+    d = window.derivarPerfil(window.estadoPerfil(vista));
   }
-  if (!siguiente) siguiente = tronco.ids[tronco.ids.length - 1];
-  var titulo = TITULOS[siguiente] || siguiente;
-  $("#siguiente-titulo").textContent = titulo;
-  $("#siguiente-enlace").textContent = "Ir a " + titulo;
-  $("#siguiente-enlace").setAttribute("href", "#/c/" + siguiente);
+  var sig = d.siguiente;
+  window.resumenPerfil(d);
+  var desc = $("#siguiente-descripcion");
+  var motivo = $("#siguiente-motivo");
+  var enlace = $("#siguiente-enlace");
+  if (sig.tipo === "concepto") {
+    var c = sig.concepto;
+    var fase = window.faseNombre(c.fase);
+    desc.innerHTML = "Te toca <strong>" + c.titulo + "</strong>, de la fase " + c.fase + " («" + fase + "»).";
+    var tramoTxt = sig.tramo === "tronco"
+      ? "Es el paso " + sig.posicion + " de " + sig.total + " del tronco común."
+      : "Es el paso " + sig.posicion + " de " + sig.total + " de la salida " + d.salidaNombre + ".";
+    motivo.textContent = c.resumen + " " + tramoTxt;
+    enlace.textContent = "Ir a " + c.titulo;
+    enlace.setAttribute("href", "03-leccion.html");
+    enlace.setAttribute("data-ruta", "#/c/" + c.id);
+  } else if (sig.tipo === "elegir-salida") {
+    desc.innerHTML = "Has completado los <strong>" + d.totalTronco + " pasos del tronco común</strong>. Te toca <strong>elegir una salida</strong>.";
+    motivo.textContent = "Sin salida elegida no hay siguiente paso: elige Analista de datos, Ingeniería de datos, Ciencia de datos o Ingeniería de IA para continuar.";
+    enlace.textContent = "Elegir salida";
+    enlace.setAttribute("href", "02-ruta.html");
+    enlace.setAttribute("data-ruta", "#/rutas");
+  } else {
+    desc.innerHTML = "Has completado la salida <strong>" + d.salidaNombre + "</strong>. Te toca <strong>cerrar con su proyecto</strong>.";
+    motivo.textContent = "La salida " + d.salidaNombre + " termina en el proyecto " + sig.cierre + ". Al acabarlo puedes repasar o explorar otra salida sin perder el tronco.";
+    enlace.textContent = "Abrir el proyecto " + sig.cierre;
+    enlace.setAttribute("href", "04-proyecto.html");
+    enlace.setAttribute("data-ruta", "#/proyectos/" + sig.cierre);
+  }
 }
 
 function pintarActividad() {
-  var valores = estado.actividad.valores;
-  var etiquetas = estado.actividad.etiquetas;
+  var valores = estadoActual().actividad.valores;
+  var etiquetas = estadoActual().actividad.etiquetas;
   var maximo = Math.max.apply(null, valores.concat([1]));
   var ancho = 640, alto = 240, margenIzq = 36, margenInf = 34, margenSup = 26;
   var altoPlot = alto - margenInf - margenSup;
   var anchoPlot = ancho - margenIzq - 16;
   var paso = anchoPlot / valores.length;
   var partes = [];
-  partes.push('<svg class="figura-actividad" viewBox="0 0 ' + ancho + ' ' + alto + '" role="img" aria-label="Gr\u00E1fico de barras: conceptos completados por semana, datos de ejemplo. Valores: ' + valores.map(function (v, i) { return etiquetas[i] + " " + v; }).join(", ") + '">');
+  partes.push('<svg class="figura-actividad" viewBox="0 0 ' + ancho + ' ' + alto + '" role="img" aria-label="Gr\u00E1fico de barras: conceptos completados por semana. Valores: ' + valores.map(function (v, i) { return etiquetas[i] + " " + v; }).join(", ") + '">');
   for (var g = 0; g <= maximo; g++) {
     var y = margenSup + altoPlot - (g / maximo) * altoPlot;
     partes.push('<line x1="' + margenIzq + '" y1="' + y + '" x2="' + (margenIzq + anchoPlot) + '" y2="' + y + '" stroke="var(--fig-rejilla)" stroke-width="1"/>');
@@ -662,96 +955,116 @@ function pintarActividad() {
   });
 }
 
-function intervalTexto(reps) {
-  var idx = Math.min(reps - 1, INTERVALOS.length - 1);
-  if (idx < 0) idx = 0;
-  return INTERVALOS[idx];
-}
 function pintarRepaso() {
   var zona = $("#repaso-zona");
   var progresoEl = $("#repaso-progreso");
+  var hoy = fechaHoy();
   if (!colaRepaso.length) {
-    colaRepaso = PREGUNTAS.slice();
-    indiceRepaso = 0;
+    var prox = proximaFecha();
+    progresoEl.textContent = "Al día. No tienes preguntas vencidas.";
+    zona.innerHTML = "";
+    var alDia = document.createElement("p");
+    alDia.textContent = prox ? ("Próxima pregunta: " + formatearFecha(prox) + ".") : "No hay preguntas programadas. Aparecerán a medida que marques conceptos como vistos.";
+    zona.appendChild(alDia);
+    if (Object.keys(estadoActual().repaso).length) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "boton";
+      btn.textContent = "Repasar de nuevo";
+      btn.addEventListener("click", function () { iniciarRepaso(); pintarRepaso(); });
+      zona.appendChild(btn);
+    }
+    return;
   }
   if (indiceRepaso >= colaRepaso.length) {
-    progresoEl.textContent = "Sesión terminada. Nada más para hoy.";
+    var prox2 = proximaFecha();
+    progresoEl.textContent = "Has terminado el repaso de hoy.";
     zona.innerHTML = "";
     var fin = document.createElement("p");
-    fin.textContent = "Has repasado las 3 preguntas de hoy. Las que has acertado volverán en 1, 3, 7 o 14 días; las que has fallado han vuelto en esta misma sesión. Puedes seguir con el siguiente paso recomendado.";
+    fin.textContent = "Las preguntas acertadas vuelven en 1, 3, 7 o 14 días; las falladas han reaparecido en esta misma sesión." + (prox2 ? " Próxima pregunta: " + formatearFecha(prox2) + "." : " No hay más preguntas programadas.");
     zona.appendChild(fin);
-    var btn = document.createElement("button");
-    btn.type = "button"; btn.className = "boton";
-    btn.textContent = "Repasar otra vez en esta demostración";
-    btn.addEventListener("click", function () { colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false; pintarRepaso(); });
-    zona.appendChild(btn);
+    var btn2 = document.createElement("button");
+    btn2.type = "button"; btn2.className = "boton"; btn2.textContent = "Repasar de nuevo";
+    btn2.addEventListener("click", function () { iniciarRepaso(); pintarRepaso(); });
+    zona.appendChild(btn2);
     return;
   }
   var p = colaRepaso[indiceRepaso];
-  var registro = estado.repaso[p.id] || { reps: 0, aciertos: 0, fallos: 0 };
-  progresoEl.textContent = "Pregunta " + (indiceRepaso + 1) + " de " + colaRepaso.length + " hoy. " + p.titulo + ", aciertos seguidos: " + registro.reps + ".";
+  var registro = estadoActual().repaso[p.id] || { racha: 0, venc: 0, aciertos: 0, fallos: 0 };
+  progresoEl.textContent = "Pregunta " + (indiceRepaso + 1) + " de " + colaRepaso.length + " hoy. " + p.titulo + ", aciertos seguidos: " + registro.racha + ".";
   zona.innerHTML = "";
   var titulo = document.createElement("h3");
   titulo.textContent = p.titulo;
+  titulo.setAttribute("tabindex", "-1");
+  titulo.id = "pregunta-actual";
   var pregunta = document.createElement("p");
   pregunta.innerHTML = p.pregunta.replace(/SELECT [^?]*/, function (m) { return "<code>" + m + "</code>"; });
   zona.appendChild(titulo); zona.appendChild(pregunta);
-  var grupo = document.createElement("div");
-  grupo.className = "opciones-repaso";
-  grupo.setAttribute("role", "radiogroup");
-  grupo.setAttribute("aria-label", "Respuestas posibles");
+  var aviso = document.createElement("p");
+  aviso.id = "mensaje-repaso";
+  aviso.className = "nota mensaje-error";
+  aviso.hidden = true;
+  zona.appendChild(aviso);
+  var campo = document.createElement("fieldset");
+  campo.className = "opciones-repaso";
+  var leyenda = document.createElement("legend");
+  leyenda.textContent = "Elige la respuesta";
+  campo.appendChild(leyenda);
   p.opciones.forEach(function (texto, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "opcion-repaso";
-    b.setAttribute("role", "radio");
-    b.setAttribute("aria-checked", elegida === i ? "true" : "false");
-    b.textContent = texto;
-    b.addEventListener("click", function () {
-      if (respondida) return;
-      elegida = i;
-      pintarOpciones(grupo, p);
-    });
-    grupo.appendChild(b);
+    var lab = document.createElement("label");
+    lab.className = "opcion-repaso";
+    var inp = document.createElement("input");
+    inp.type = "radio"; inp.name = "respuesta-repaso"; inp.value = String(i);
+    var span = document.createElement("span");
+    span.textContent = texto;
+    lab.appendChild(inp); lab.appendChild(span);
+    campo.appendChild(lab);
   });
-  zona.appendChild(grupo);
+  campo.addEventListener("change", function () { var m = $("#mensaje-repaso"); if (m) m.hidden = true; });
+  zona.appendChild(campo);
   var acciones = document.createElement("div");
   acciones.className = "fila-acciones";
   var comprobar = document.createElement("button");
   comprobar.type = "button"; comprobar.className = "boton boton-primario";
   comprobar.textContent = "Comprobar respuesta";
-  comprobar.addEventListener("click", function () { responder(p, grupo, acciones); });
+  comprobar.addEventListener("click", function () { responder(p, acciones); });
   acciones.appendChild(comprobar);
   zona.appendChild(acciones);
   var retro = document.createElement("div");
   retro.id = "repaso-retro";
+  retro.setAttribute("aria-live", "polite");
   zona.appendChild(retro);
 }
-function pintarOpciones(grupo, p) {
-  var botones = grupo.querySelectorAll(".opcion-repaso");
-  botones.forEach(function (b, i) { b.setAttribute("aria-checked", elegida === i ? "true" : "false"); });
-}
-function responder(p, grupo, acciones) {
+
+function responder(p, acciones) {
   if (respondida) return;
-  if (elegida < 0) {
-    avisoCopia("Primero elige una respuesta.", true);
+  var elegido = document.querySelector('input[name="respuesta-repaso"]:checked');
+  if (!elegido) {
+    var m = $("#mensaje-repaso");
+    m.textContent = "Primero elige una respuesta.";
+    m.hidden = false;
     return;
   }
+  var indiceElegido = parseInt(elegido.value, 10);
   respondida = true;
-  var acierto = elegida === p.correcta;
-  var registro = estado.repaso[p.id] || { reps: 0, aciertos: 0, fallos: 0 };
+  var acierto = indiceElegido === p.correcta;
+  var est = estadoActual();
+  var registro = est.repaso[p.id] || { racha: 0, venc: 0, aciertos: 0, fallos: 0 };
+  var hoy = fechaHoy();
   var intervalo = null;
   if (acierto) {
-    registro.reps += 1; registro.aciertos += 1;
-    intervalo = intervalTexto(registro.reps);
+    registro.racha += 1; registro.aciertos += 1;
+    intervalo = INTERVALOS[Math.min(registro.racha - 1, INTERVALOS.length - 1)];
+    registro.venc = hoy + intervalo * 86400000;
   } else {
-    registro.reps = 0; registro.fallos += 1;
+    registro.racha = 0; registro.fallos += 1;
+    registro.venc = hoy;
     colaRepaso.push(p);
   }
-  estado.repaso[p.id] = registro;
-  guardar();
+  est.repaso[p.id] = registro;
+  if (est === perfil) guardarPerfil(perfil);
   var retro = $("#repaso-retro");
   retro.className = "retro";
+  retro.innerHTML = "";
   var veredicto = document.createElement("p");
   var fuerte = document.createElement("strong");
   fuerte.textContent = acierto ? "Correcto. " : "No es correcto. ";
@@ -761,14 +1074,14 @@ function responder(p, grupo, acciones) {
   var linea = document.createElement("p");
   var span = document.createElement("span");
   span.className = "intervalo";
-  span.textContent = acierto ? ("Esta pregunta volverá en " + intervalo + (intervalo === 1 ? " día" : " días") + ".") : "Esta pregunta ha vuelto a la cola de hoy y reaparecerá al final de la sesión.";
+  span.textContent = acierto ? ("Volverá en " + intervalo + (intervalo === 1 ? " día" : " días") + " (el " + formatearFecha(registro.venc) + ").") : "Ha vuelto a la cola de hoy y reaparecerá al final de la sesión.";
   linea.appendChild(span);
   retro.appendChild(linea);
   acciones.innerHTML = "";
   var siguiente = document.createElement("button");
   siguiente.type = "button"; siguiente.className = "boton boton-primario";
   siguiente.textContent = "Siguiente pregunta";
-  siguiente.addEventListener("click", function () { indiceRepaso++; elegida = -1; respondida = false; pintarRepaso(); });
+  siguiente.addEventListener("click", function () { indiceRepaso++; respondida = false; pintarRepaso(); var t = $("#pregunta-actual"); if (t) t.focus(); });
   acciones.appendChild(siguiente);
   siguiente.focus();
 }
@@ -784,97 +1097,137 @@ function avisoCopia(texto, esError) {
 }
 function pintarTodo() {
   var cont = $("#contenedor-principal");
-  cont.classList.toggle("es-ejemplo", estado.demo === true);
-  $("#interruptor-demo").setAttribute("aria-checked", estado.demo === true ? "true" : "false");
-  var hayDatos = Object.keys(estado.progreso).length > 0;
-  var mostrarVacio = !estado.demo && !hayDatos;
+  var esDemo = vista !== "propio";
+  cont.classList.toggle("es-ejemplo", esDemo);
+  $("#ver-como").value = vista;
+  var est = estadoActual();
+  var hayDatos = Object.keys(est.progreso).length > 0;
+  var mostrarVacio = !esDemo && !hayDatos;
   $("#bloque-vacio").hidden = !mostrarVacio;
   $("#bloque-contenido").hidden = mostrarVacio;
   if (!mostrarVacio) {
     pintarAvance();
     pintarSiguiente();
     pintarActividad();
-    if (!colaRepaso.length) { colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false; }
     pintarRepaso();
   }
-  var estadoEl = $("#mensaje-estado");
-  if (estado.demo) {
-    estadoEl.textContent = "Estás viendo datos de ejemplo. No son tu avance real. Apaga el interruptor para ver la primera visita.";
-    estadoEl.hidden = false;
-  } else if (hayDatos) {
-    estadoEl.textContent = "Este es tu progreso guardado en este navegador.";
-    estadoEl.hidden = false;
-  } else {
-    estadoEl.hidden = true;
-  }
+  $("#boton-exportar-revision").hidden = !esDemo;
 }
 
-function descargarProgreso() {
-  var copia = {
-    aplicacion: "data-school",
-    pantalla: "05-progreso (maqueta)",
-    version: 1,
-    exportado: new Date().toISOString(),
-    progreso: estado.progreso,
-    repaso: estado.repaso,
-    actividad: estado.actividad
-  };
-  var texto = JSON.stringify(copia, null, 2);
-  var blob = new Blob([texto], { type: "application/json" });
+function descargarJSON(objeto, nombre) {
+  var blob = new Blob([JSON.stringify(objeto, null, 2)], { type: "application/json" });
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
-  a.href = url;
-  a.download = "data-school-progreso.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-  return copia;
+}
+function exportarPerfil() {
+  return { aplicacion: "data-school", version: 1, pantalla: "data-school-progreso", exportado: new Date().toISOString(), progreso: perfil.progreso, repaso: perfil.repaso, actividad: perfil.actividad };
+}
+function exportarRevision() {
+  var est = estadoActual();
+  return { aplicacion: "data-school", version: 1, demo: true, pantalla: "data-school-progreso (copia de revisión)", exportado: new Date().toISOString(), progreso: est.progreso, repaso: est.repaso, actividad: est.actividad };
 }
 
-$("#interruptor-demo").addEventListener("click", function () {
-  if (estado.demo) {
-    estado = estadoVacio();
-  } else {
-    estado = estadoDemo();
-    colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
-  }
-  guardar();
+function pintarResumenImportar(p) {
+  var n = Object.keys(p.progreso).length;
+  var dominados = Object.keys(p.progreso).filter(function (id) { return p.progreso[id].dominado; }).length;
+  var nr = Object.keys(p.repaso).length;
+  $("#resumen-importar").innerHTML = "";
+  [n + " conceptos vistos, " + dominados + " dominados", nr + " preguntas de repaso con sus fechas", "Sustituirá el progreso actual de este navegador"].forEach(function (t) {
+    var li = document.createElement("li"); li.textContent = t; $("#resumen-importar").appendChild(li);
+  });
+}
+
+$("#ver-como").addEventListener("change", function () {
+  vista = this.value;
+  if (vista !== "demo") demo = null;
+  iniciarRepaso();
   pintarTodo();
 });
-$("#boton-exportar").addEventListener("click", function () {
-  var copia = descargarProgreso();
-  var n = Object.keys(copia.progreso).length;
-  avisoCopia("Copia descargada: data-school-progreso.json con " + n + " conceptos guardados. Guárdala: es la única forma de recuperar tu avance en otro navegador o tras borrar los datos.", false);
+$("#dia-simulado").addEventListener("change", function () {
+  iniciarRepaso();
+  pintarTodo();
 });
+
+$("#boton-exportar").addEventListener("click", function () {
+  if (Object.keys(perfil.progreso).length === 0) {
+    avisoCopia("No hay progreso guardado en este navegador. Exporta cuando hayas marcado algún concepto como visto.", false);
+    return;
+  }
+  descargarJSON(exportarPerfil(), "data-school-progreso.json");
+  avisoCopia("Copia descargada: data-school-progreso.json con " + Object.keys(perfil.progreso).length + " conceptos. Guárdala: es la forma de recuperar tu avance en otro navegador o tras borrar los datos.", false);
+});
+$("#boton-exportar-revision").addEventListener("click", function () {
+  descargarJSON(exportarRevision(), "data-school-revision-demo.json");
+  avisoCopia("Copia de revisión descargada, identificada como datos de ejemplo. Al importarla se abrirá solo como datos de ejemplo.", false);
+});
+$("#boton-importar").addEventListener("click", function () { $("#fichero-importar").click(); });
+$("#boton-importar-vacio").addEventListener("click", function () { $("#fichero-importar").click(); });
 $("#fichero-importar").addEventListener("change", function (evento) {
   var fichero = evento.target.files && evento.target.files[0];
   evento.target.value = "";
-  if (!fichero) return;
+  if (!fichero) { $("#boton-importar").focus(); return; }
   var lector = new FileReader();
   lector.onload = function () {
     var datos;
     try { datos = JSON.parse(String(lector.result || "")); }
     catch (e) {
       avisoCopia("Este fichero no es una copia de progreso válida: no se puede leer como JSON. Elige el fichero data-school-progreso.json que descarga el botón Exportar progreso. No se ha tocado nada.", true);
+      $("#boton-importar").focus();
       return;
     }
-    var valido = validarEstado(datos);
-    if (!valido || datos.aplicacion !== "data-school" || datos.version !== 1) {
-      avisoCopia("Este fichero no es una copia de progreso de Data School: falta la marca de la aplicación, la versión o el bloque de progreso. Elige el fichero data-school-progreso.json que descarga el botón Exportar progreso. No se ha tocado nada.", true);
+    var res = validarImportacion(datos);
+    if (res.error) {
+      avisoCopia("Este fichero no se puede importar: " + res.error + ". Elige la copia que descarga Exportar progreso. No se ha tocado nada.", true);
+      $("#boton-importar").focus();
       return;
     }
-    estado = valido;
-    colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
-    guardar();
-    pintarTodo();
-    var n = Object.keys(estado.progreso).length;
-    avisoCopia("Progreso importado: " + n + " conceptos restaurados en este navegador. Esto es lo que había en el fichero, tal cual.", false);
+    if (res.demo) {
+      demo = { progreso: esObjeto(datos.progreso) ? datos.progreso : {}, repaso: esObjeto(datos.repaso) ? datos.repaso : {}, actividad: esObjeto(datos.actividad) && Array.isArray(datos.actividad.valores) ? datos.actividad : perfilVacio().actividad };
+      asegurarOpcionDemo();
+      vista = "demo";
+      iniciarRepaso();
+      pintarTodo();
+      avisoCopia("Copia de revisión abierta como datos de ejemplo. No se ha guardado en este navegador.", false);
+      $("#boton-importar").focus();
+      return;
+    }
+    pendienteImportar = res.perfil;
+    pintarResumenImportar(res.perfil);
+    $("#zona-confirmar-importar").hidden = false;
+    $("#boton-confirmar-importar").focus();
   };
   lector.onerror = function () {
     avisoCopia("No se ha podido leer el fichero elegido. Vuelve a intentarlo con la copia JSON de Exportar progreso. No se ha tocado nada.", true);
+    $("#boton-importar").focus();
   };
   lector.readAsText(fichero);
+});
+$("#fichero-importar").addEventListener("cancel", function () { $("#boton-importar").focus(); });
+$("#boton-confirmar-importar").addEventListener("click", function () {
+  if (!pendienteImportar) return;
+  if (!guardarPerfil(pendienteImportar)) {
+    avisoCopia("No se ha podido guardar el progreso importado: el almacenamiento de este navegador está bloqueado. Se conserva el estado anterior.", true);
+    $("#zona-confirmar-importar").hidden = true;
+    pendienteImportar = null;
+    return;
+  }
+  perfil = pendienteImportar;
+  pendienteImportar = null;
+  vista = "propio";
+  $("#zona-confirmar-importar").hidden = true;
+  iniciarRepaso();
+  pintarTodo();
+  var n = Object.keys(perfil.progreso).length;
+  avisoCopia("Progreso importado: " + n + " conceptos restaurados en este navegador.", false);
+  $("#boton-importar").focus();
+});
+$("#boton-cancelar-importar").addEventListener("click", function () {
+  pendienteImportar = null;
+  $("#zona-confirmar-importar").hidden = true;
+  $("#boton-importar").focus();
 });
 $("#boton-borrar").addEventListener("click", function () {
   $("#zona-confirmar-borrado").hidden = false;
@@ -886,38 +1239,101 @@ $("#boton-cancelar-borrado").addEventListener("click", function () {
 });
 $("#boton-confirmar-borrado").addEventListener("click", function () {
   try { localStorage.removeItem(CLAVE); } catch (e) {}
-  estado = estadoVacio();
-  colaRepaso = PREGUNTAS.slice(); indiceRepaso = 0; elegida = -1; respondida = false;
+  perfil = perfilVacio();
+  vista = "propio";
   $("#zona-confirmar-borrado").hidden = true;
+  iniciarRepaso();
   pintarTodo();
   avisoCopia("Datos borrados de este navegador. La pantalla vuelve al estado de primera visita. Si tienes una copia descargada, impórtala para recuperarlo todo.", false);
 });
 
 /* Tema claro y oscuro */
-function sincronizarBotonTema() {
-  var oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
-  $("#boton-tema").setAttribute("aria-pressed", oscuro ? "true" : "false");
-  $("#texto-tema").textContent = oscuro ? "Tema claro" : "Tema oscuro";
-}
-(function initTema() {
-  var guardado = null;
-  try { guardado = localStorage.getItem(CLAVE_TEMA); } catch (e) {}
-  if (guardado === "oscuro" || guardado === "claro") document.documentElement.setAttribute("data-tema", guardado);
-  sincronizarBotonTema();
-})();
-$("#boton-tema").addEventListener("click", function () {
-  var oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
-  var nuevo = oscuro ? "claro" : "oscuro";
-  document.documentElement.setAttribute("data-tema", nuevo);
-  try { localStorage.setItem(CLAVE_TEMA, nuevo); } catch (e) {}
-  sincronizarBotonTema();
-});
-$("#boton-buscar").addEventListener("click", function () {
-  avisoCopia("La búsqueda de Data School se maqueta en su propia pantalla. Este botón está en la cabecera, como en el resto de pantallas.", false);
-});
 
+/* Poblar «Ver como» con los estados del perfil común (M-10).
+   «Mi progreso» (propio) queda primero; le siguen los 7 estados. */
+function asegurarOpcionDemo() {
+  var sel = $("#ver-como");
+  if (!sel.querySelector('option[value="demo"]')) {
+    var op = document.createElement("option");
+    op.value = "demo"; op.textContent = "Datos de ejemplo (copia importada)";
+    sel.appendChild(op);
+  }
+}
+(function () {
+  var sel = $("#ver-como");
+  window.PERFIL.perfil.estados.forEach(function (e) {
+    var op = document.createElement("option");
+    op.value = e.id; op.textContent = e.etiqueta;
+    sel.appendChild(op);
+  });
+})();
+
+iniciarRepaso();
 pintarTodo();
 </script>
+<!--marco:js:inicio-->
+<script id="marco-js">
+/* Data School — marco común (M-16): resolución del tema efectivo.
+   Un único script, compartido por las 12 maquetas (se inlina en cada HTML
+   para que cada fichero siga siendo autónomo, sin red).
+
+   Reglas:
+   - El tema EFECTIVO es la preferencia guardada en la clave común «ds-tema»
+     (con try/catch por si el almacenamiento está bloqueado) o, si no hay,
+     matchMedia('(prefers-color-scheme: dark)').
+   - El icono y el nombre accesible del botón («Cambiar a modo oscuro» /
+     «Cambiar a modo claro») reflejan el tema efectivo.
+   - Al pulsar se invierte el tema efectivo y se guarda.
+   - Se aplica color-scheme a los controles nativos.
+   - En un sistema oscuro sin clave, la primera pulsación pasa a claro. */
+(function () {
+  "use strict";
+
+  var CLAVE = "ds-tema";
+
+  function leer() {
+    try { return window.localStorage.getItem(CLAVE); }
+    catch (e) { return null; }
+  }
+  function guardar(valor) {
+    try { window.localStorage.setItem(CLAVE, valor); }
+    catch (e) { /* almacenamiento bloqueado: el tema sigue funcionando en memoria */ }
+  }
+
+  function temaEfectivo() {
+    var guardado = leer();
+    if (guardado === "oscuro" || guardado === "claro") return guardado;
+    var oscuroSistema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return oscuroSistema ? "oscuro" : "claro";
+  }
+
+  function aplicar(tema) {
+    var oscuro = tema === "oscuro";
+    var raiz = document.documentElement;
+    raiz.setAttribute("data-tema", oscuro ? "oscuro" : "claro");
+    raiz.style.colorScheme = oscuro ? "dark" : "light";
+
+    var btn = document.getElementById("marco-tema");
+    var texto = document.getElementById("marco-tema-texto");
+    if (btn) {
+      btn.setAttribute("aria-pressed", oscuro ? "true" : "false");
+      btn.setAttribute("aria-label", oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+    }
+    if (texto) texto.textContent = oscuro ? "Modo claro" : "Modo oscuro";
+  }
+
+  aplicar(temaEfectivo());
+
+  var btn = document.getElementById("marco-tema");
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var siguiente = temaEfectivo() === "oscuro" ? "claro" : "oscuro";
+      guardar(siguiente);
+      aplicar(siguiente);
+    });
+  }
+})();
+</script>
+<!--marco:js:fin-->
 </body>
 </html>
-

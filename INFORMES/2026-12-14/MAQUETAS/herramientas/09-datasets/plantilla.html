@@ -17,13 +17,11 @@
   .saltar:focus { left: 0; color: var(--papel); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Cabecera: una linea, 60 px */
   .site-header { position: sticky; top: 0; z-index: 50; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
   .marca { font-family: var(--serif); font-size: var(--t-lg); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
   .nav-principal { display: flex; align-items: center; gap: 2px; }
   .nav-principal a { color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-base); padding: 8px 12px; border-radius: var(--radio); min-height: 44px; display: inline-flex; align-items: center; }
   .nav-principal a:hover { background: var(--fondo-suave); color: var(--texto); }
-  .nav-principal a[aria-current="page"] { background: var(--acento-suave); color: var(--acento-tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--acento); }
   .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
   .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio); cursor: pointer; padding: 0; }
   .icon-btn:hover { background: var(--fondo-suave); }
@@ -34,19 +32,17 @@
   .migas { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 10px; }
   .migas a { color: var(--texto-suave); }
   h1 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15; margin: 0 0 12px; }
-  .intro { max-width: 44em; margin: 0 0 18px; }
+  .intro { max-width: 48em; margin: 0 0 6px; }
+  .nota-casos { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 14px; max-width: 56em; }
 
-  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
-  .kpi { background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px; }
-  .kpi-valor { display: block; font-size: var(--t-xl); font-weight: 700; line-height: 1.2; }
-  .kpi-valor .unidad { font-size: var(--t-sm); font-weight: 400; color: var(--texto-suave); }
-  .kpi-etiqueta { display: block; font-size: var(--t-xs); color: var(--texto-suave); margin-top: 4px; }
-
-  .acciones-fila { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
-  .acciones-fila label { font-size: var(--t-sm); color: var(--texto-suave); }
-  .acciones-fila input[type="search"] { min-height: 44px; padding: 8px 12px; font-family: var(--sans); font-size: var(--t-base); color: var(--texto); background: var(--fondo-panel); border: 1px solid var(--borde-control); border-radius: var(--radio-md); flex: 1; min-width: 200px; }
-  .acciones-fila input[type="search"]:focus { outline: none; box-shadow: var(--foco-anillo); }
+  /* Buscador arriba */
+  .buscador { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 16px; }
+  .buscador label { font-size: var(--t-sm); color: var(--texto-suave); }
+  .buscador input[type="search"] { min-height: 44px; padding: 8px 12px; font-family: var(--sans); font-size: var(--t-base); color: var(--texto); background: var(--fondo-panel); border: 1px solid var(--borde-control); border-radius: var(--radio-md); flex: 1; min-width: 200px; }
+  .buscador input[type="search"]:focus { outline: none; box-shadow: var(--foco-anillo); }
   .cuenta { font-size: var(--t-xs); color: var(--texto-suave); }
+  .btn { min-height: 44px; padding: 8px 14px; font-family: var(--sans); font-size: var(--t-base); color: var(--texto); background: var(--fondo-panel); border: 1px solid var(--borde-control); border-radius: var(--radio-md); cursor: pointer; }
+  .btn:hover { background: var(--fondo-suave); }
 
   .tabla-scroll { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); margin: 0 0 16px; }
   table.datos { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
@@ -56,19 +52,43 @@
   table.datos th[scope="row"] { font-weight: 600; }
   .mono { font-family: var(--mono); font-size: var(--t-xs); }
   td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  td.hash, th.hash { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; min-width: 200px; }
   .id-dato { display: block; font-family: var(--mono); font-size: var(--t-xs); color: var(--texto-suave); font-weight: 400; margin-top: 2px; }
 
-  /* Tarjetas en movil: mismos datos, con rotulos */
+  /* Acciones por conjunto */
+  .celda-acciones, .tarjeta-acciones { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .celda-acciones details, .tarjeta-acciones details { width: 100%; }
+  details summary { cursor: pointer; color: var(--acento-tinta); font-weight: 600; font-size: var(--t-sm); min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 2px; }
+  details summary:hover { color: var(--acento); }
+  details[open] summary { margin-bottom: 6px; }
+  .accion-sql { min-height: 44px; display: inline-flex; align-items: center; color: var(--acento-tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+  .accion-sql:hover { color: var(--acento); }
+
+  .preview { border-collapse: collapse; width: 100%; font-size: var(--t-xs); margin: 0 0 4px; font-family: var(--mono); }
+  .preview th, .preview td { padding: 4px 8px; border: 1px solid var(--borde); text-align: left; overflow-wrap: anywhere; }
+  .preview thead th { background: var(--fondo-suave); font-weight: 600; }
+  .preview-nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 6px; }
+  details h4 { font-family: var(--sans); font-size: var(--t-xs); margin: 8px 0 4px; color: var(--texto-suave); }
+  .diccionario { list-style: none; margin: 0; padding: 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .diccionario li { padding: 2px 0; }
+  .diccionario code { font-family: var(--mono); font-size: var(--t-xs); color: var(--texto); }
+
+  .verif-campos { margin: 0 0 6px; display: grid; gap: 4px 12px; }
+  .verif-campos div { display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 8px; }
+  .verif-campos dt { font-size: var(--t-xs); color: var(--texto-suave); margin: 0; }
+  .verif-campos dd { font-size: var(--t-sm); margin: 0; overflow-wrap: anywhere; }
+  .verif-campos code { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .copiar-huella { min-height: 44px; padding: 8px 14px; font-family: var(--sans); font-size: var(--t-base); color: var(--texto); background: var(--fondo-panel); border: 1px solid var(--borde-control); border-radius: var(--radio-md); cursor: pointer; }
+  .copiar-huella:hover { background: var(--fondo-suave); }
+
+  /* Tarjetas en movil */
   .tarjetas-datos { display: none; list-style: none; margin: 0 0 16px; padding: 0; }
   .tarjeta-dato { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px 16px; margin: 0 0 10px; }
   .tarjeta-titulo { font-family: var(--serif); font-size: var(--t-lg); margin: 0 0 2px; }
   .tarjeta-id { margin: 0 0 10px; color: var(--texto-suave); overflow-wrap: anywhere; }
-  .tarjeta-campos { margin: 0; display: grid; gap: 6px 12px; }
+  .tarjeta-campos { margin: 0 0 8px; display: grid; gap: 6px 12px; }
   .campo { display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 8px; }
   .campo dt { font-size: var(--t-xs); color: var(--texto-suave); margin: 0; }
-  .campo dd { font-size: var(--t-sm); margin: 0; overflow-wrap: anywhere; }
-  .campo dd.mono { overflow-wrap: anywhere; }
+  .campo dd { font-size: var(--t-sm); margin: 0; }
 
   .nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 4px 0 0; }
   #vacio { color: var(--texto-suave); }
@@ -78,7 +98,7 @@
   .barra-movil { display: none; }
 
   @media (max-width: 840px) {
-    .kpis { grid-template-columns: minmax(0, 1fr); }
+    table.datos { min-width: 640px; }
   }
   @media (max-width: 640px) {
     .nav-principal { display: none; }
@@ -91,7 +111,7 @@
     .tabla-scroll { display: none; }
     .tarjetas-datos { display: block; }
     .campo { grid-template-columns: minmax(0, 1fr); }
-    .campo dt { color: var(--texto-suave); }
+    .verif-campos div { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -121,33 +141,27 @@
 
 <div class="wrap">
 <main id="principal" tabindex="-1">
-  <p class="migas"><a href="#/">Inicio</a> / Datos</p>
+  <p class="migas"><a href="#/">Inicio</a> › Datos</p>
   <h1>Datos para practicar</h1>
-  <p class="intro">__TOTAL_CONJUNTOS__ conjuntos sintéticos con licencia CC0-1.0. La tabla trae, para cada uno, licencia, procedencia, filas, tamaño y huella SHA-256, todos medidos sobre los ficheros reales del portal (__NOTA_HUELLA__).</p>
+  <p class="intro">__TOTAL_CONJUNTOS__ conjuntos sintéticos para practicar, licencia CC0-1.0. En total, __TOTAL_FILAS__ filas y __TOTAL_KIB__ __TOTAL_KIB_UNIDAD__ (__TOTAL_BYTES__ bytes). __NOTA_HUELLA__.</p>
+  <p class="nota-casos">Los datos reales (precio de la luz, F1, fútbol…) se enlazan desde sus <a href="#/casos">casos</a> y no se mezclan en este catálogo de práctica.</p>
 
-  <div class="kpis">
-    <div class="kpi"><span class="kpi-valor">__TOTAL_CONJUNTOS__</span><span class="kpi-etiqueta">Conjuntos en el portal</span></div>
-    <div class="kpi"><span class="kpi-valor">__TOTAL_BYTES__ <span class="unidad">__TOTAL_BYTES_UNIDAD__</span></span><span class="kpi-etiqueta">Tamaño total de los CSV</span></div>
-    <div class="kpi"><span class="kpi-valor">__TOTAL_FILAS__ <span class="unidad">filas</span></span><span class="kpi-etiqueta">Filas sumadas de los 23</span></div>
-  </div>
-
-  <p class="acciones-fila">
-    <label for="busqueda">Buscar:</label>
-    <input id="busqueda" type="search" placeholder="título, identificador, licencia o procedencia" autocomplete="off" />
+  <div class="buscador">
+    <label for="busqueda">Filtrar conjuntos:</label>
+    <input id="busqueda" type="search" placeholder="nombre, identificador o tema" autocomplete="off" />
+    <button type="button" class="btn" id="limpiar-busqueda" hidden>Limpiar búsqueda</button>
     <span class="cuenta" id="cuenta" role="status">__TOTAL_CONJUNTOS__ conjuntos</span>
-  </p>
+  </div>
 
   <div class="tabla-scroll">
     <table class="datos" id="tabla-datos">
-      <caption class="sr">Catálogo de __TOTAL_CONJUNTOS__ conjuntos de datos con licencia, procedencia, filas, tamaño y huella SHA-256</caption>
+      <caption class="sr">Catálogo de __TOTAL_CONJUNTOS__ conjuntos de datos con filas, tamaño y acciones para ver los datos o consultarlos en SQL</caption>
       <thead>
         <tr>
           <th scope="col">Conjunto</th>
           <th scope="col" class="num">Filas</th>
-          <th scope="col">Licencia</th>
-          <th scope="col">Procedencia</th>
           <th scope="col" class="num">Tamaño</th>
-          <th scope="col">Huella SHA-256</th>
+          <th scope="col">Acciones</th>
         </tr>
       </thead>
       <tbody>
@@ -160,15 +174,15 @@ __FILAS__
 __TARJETAS__
   </ul>
 
-  <p id="vacio" hidden>Ningún conjunto coincide. Prueba con otra palabra.</p>
-  <p class="nota">Los 23 conjuntos proceden de datos sintéticos generados localmente con semilla fija (no hay datos de personas ni de terceros). En móvil la tabla pasa a tarjetas con los mismos campos, cada uno con su rótulo.</p>
+  <p id="vacio" hidden>Ningún conjunto coincide. <button type="button" class="btn" id="limpiar-vacio">Limpiar búsqueda</button></p>
+  <p class="nota">Los 23 conjuntos proceden de datos sintéticos generados localmente con semilla fija (no hay datos de personas ni de terceros). «Ver datos» abre las cinco primeras filas y el diccionario; «Verificar archivo» muestra el tamaño exacto y la huella SHA-256 para cotejar el fichero descargado.</p>
 </main>
 </div>
 
 <footer class="site-footer">
   <span>Data School es un proyecto personal de aprendizaje de datos e IA.</span>
   <span>Datos sintéticos CC0-1.0 o reales con licencia indicada en cada ficha.</span>
-  <a href="#/datasets">Cómo se verifica</a>
+  <a href="#/casos">Casos</a>
 </footer>
 
 <nav class="barra-movil" aria-label="Navegación principal en móvil">
@@ -191,10 +205,13 @@ __TARJETAS__
   var campo = document.getElementById("busqueda");
   var cuenta = document.getElementById("cuenta");
   var vacio = document.getElementById("vacio");
+  var limpiar = document.getElementById("limpiar-busqueda");
+  var limpiarVacio = document.getElementById("limpiar-vacio");
   var todos = document.querySelectorAll("[data-dataset]");
   var filasTabla = document.querySelectorAll("table.datos tbody tr[data-dataset]");
   var sinAcentos = function (t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
-  campo.addEventListener("input", function () {
+
+  function filtrar() {
     var q = sinAcentos(campo.value.trim());
     todos.forEach(function (el) {
       var coincide = !q || sinAcentos(el.getAttribute("data-texto")).indexOf(q) !== -1;
@@ -204,6 +221,44 @@ __TARJETAS__
     filasTabla.forEach(function (tr) { if (tr.style.display !== "none") visibles++; });
     cuenta.textContent = visibles + (visibles === 1 ? " conjunto" : " conjuntos");
     vacio.hidden = visibles > 0;
+    limpiar.hidden = q === "";
+  }
+
+  function limpiarBusqueda() {
+    campo.value = "";
+    filtrar();
+    campo.focus();
+  }
+
+  campo.addEventListener("input", filtrar);
+  limpiar.addEventListener("click", limpiarBusqueda);
+  limpiarVacio.addEventListener("click", limpiarBusqueda);
+
+  document.querySelectorAll(".copiar-huella").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var texto = btn.getAttribute("data-huella");
+      var code = document.getElementById(btn.getAttribute("data-huella-id"));
+      var orig = btn.textContent;
+      function avisar(msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+      function seleccionar() {
+        if (code) {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        avisar("Seleccionada: cópiala con Ctrl+C");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function () { avisar("Copiada"); }, seleccionar);
+      } else {
+        seleccionar();
+      }
+    });
   });
 })();
 </script>

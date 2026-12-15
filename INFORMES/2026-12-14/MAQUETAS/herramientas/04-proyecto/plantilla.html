@@ -58,11 +58,13 @@
   .meta-ficha { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
   .meta-ficha li { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--borde); border-radius: var(--radio-full); background: var(--fondo-suave); font-size: var(--t-sm); color: var(--texto); }
   .meta-ficha .meta-etiqueta { color: var(--texto-suave); margin-right: 6px; }
+  .cta-area { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; }
   .btn-primario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 24px; background: var(--acento); color: var(--papel); border: 1px solid var(--acento); border-radius: var(--radio-md); font-family: var(--sans); font-size: var(--t-base); font-weight: 700; text-decoration: none; cursor: pointer; }
   .btn-primario:hover { color: var(--papel); filter: brightness(1.07); }
   .btn-secundario { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio-md); font-family: var(--sans); font-size: var(--t-base); font-weight: 600; text-decoration: none; cursor: pointer; }
   .btn-secundario:hover { background: var(--fondo-suave); color: var(--texto); }
-  .cta-nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 8px 0 0; }
+  .btn-primario[hidden], .btn-secundario[hidden] { display: none; }
+  .cta-nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 16px; }
 
   section.bloque { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 22px; margin: 0 0 20px; scroll-margin-top: 76px; }
   section.bloque h2 { font-family: var(--serif); font-size: var(--t-xl); line-height: 1.25; margin: 0 0 14px; }
@@ -82,6 +84,9 @@
   figure.figura { margin: 0 0 8px; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); padding: 16px; }
   figure.figura svg { display: block; width: 100%; height: auto; }
   figcaption { font-size: var(--t-xs); color: var(--texto-suave); margin-top: 10px; }
+  .leyenda { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--t-sm); }
+  .leyenda li { display: inline-flex; align-items: center; gap: 6px; }
+  .leyenda-muestra { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
 
   .tabla-scroll { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); margin: 0 0 16px; }
   table.datos { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
@@ -124,8 +129,6 @@
     .barra-movil a svg { width: 20px; height: 20px; }
     .barra-movil a[aria-current="page"] { color: var(--acento-tinta); background: var(--acento-suave); font-weight: 700; }
     h1 { font-size: var(--t-xl); }
-    figure.figura { overflow-x: auto; }
-    figure.figura svg { min-width: 620px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -163,8 +166,8 @@
         <h2 class="indice-titulo">Índice del proyecto</h2>
         <p class="aviso-demo">Datos de ejemplo: el estado es una demostración</p>
         <ol class="bloques" id="lista-bloques">
-          <li><a class="bloque-link" href="#bloque-1">1. El encargo</a><button type="button" class="estado-btn" data-bloque="1" data-estado="hecho" aria-label="Cambiar el estado del bloque 1, El encargo. Estado actual: hecho.">Hecho</button></li>
-          <li><a class="bloque-link" href="#bloque-2">2. El resultado que vas a construir</a><button type="button" class="estado-btn" data-bloque="2" data-estado="en-curso" aria-label="Cambiar el estado del bloque 2, El resultado que vas a construir. Estado actual: en curso.">En curso</button></li>
+          <li><a class="bloque-link" href="#bloque-1">1. El encargo</a><button type="button" class="estado-btn" data-bloque="1" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 1, El encargo. Estado actual: sin empezar.">Sin empezar</button></li>
+          <li><a class="bloque-link" href="#bloque-2">2. El resultado que vas a construir</a><button type="button" class="estado-btn" data-bloque="2" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 2, El resultado que vas a construir. Estado actual: sin empezar.">Sin empezar</button></li>
           <li><a class="bloque-link" href="#bloque-3">3. Preparación</a><button type="button" class="estado-btn" data-bloque="3" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 3, Preparación. Estado actual: sin empezar.">Sin empezar</button></li>
           <li><a class="bloque-link" href="#bloque-4">4. Datos y materiales</a><button type="button" class="estado-btn" data-bloque="4" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 4, Datos y materiales. Estado actual: sin empezar.">Sin empezar</button></li>
           <li><a class="bloque-link" href="#bloque-5">5. Plan de trabajo</a><button type="button" class="estado-btn" data-bloque="5" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 5, Plan de trabajo. Estado actual: sin empezar.">Sin empezar</button></li>
@@ -173,8 +176,8 @@
           <li><a class="bloque-link" href="#bloque-8">8. Referencia y continuación</a><button type="button" class="estado-btn" data-bloque="8" data-estado="sin-empezar" aria-label="Cambiar el estado del bloque 8, Referencia y continuación. Estado actual: sin empezar.">Sin empezar</button></li>
         </ol>
         <div class="progreso-demo">
-          <div class="progreso-barra" role="progressbar" aria-label="Avance en este proyecto (datos de ejemplo)" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="progreso-barra"><div class="progreso-relleno" id="progreso-relleno"></div></div>
-          <p class="progreso-texto" id="progreso-texto">1 de 8 bloques hechos. Datos de ejemplo.</p>
+          <div class="progreso-barra" role="progressbar" aria-label="Avance en este proyecto (datos de ejemplo)" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progreso-barra"><div class="progreso-relleno" id="progreso-relleno"></div></div>
+          <p class="progreso-texto" id="progreso-texto">0 de 8 bloques hechos. Datos de ejemplo.</p>
         </div>
       </div>
     </details>
@@ -183,24 +186,31 @@
   <main id="principal" tabindex="-1">
     <p class="migas"><a href="#/proyectos">Proyectos guiados</a> / La factura de la luz: dónde se va el dinero</p>
     <h1>La factura de la luz: dónde se va el dinero</h1>
-    <p class="pregunta">¿Cuánto cuesta un día de consumo y cuánto se ahorra moviendo el 20&nbsp;% del consumo de las horas caras a las horas baratas?</p>
+    <p class="pregunta">¿Cuánto cuesta un día de consumo y cuánto se ahorra trasladando el 20&nbsp;% de la energía consumida en las cuatro horas más caras a las cuatro más baratas?</p>
     <ul class="meta-ficha">
       <li><span class="meta-etiqueta">Nivel</span> Intermedio</li>
       <li><span class="meta-etiqueta">Salida profesional</span> Analista de datos</li>
       <li><span class="meta-etiqueta">Esfuerzo</span> 6 horas</li>
+      <li><span class="meta-etiqueta">Datos</span> Sintéticos CC0-1.0</li>
       <li><span class="meta-etiqueta">Proyecto</span> P66</li>
     </ul>
-    <p style="margin:0 0 22px;">
-      <a class="btn-primario" id="cta-principal" href="#bloque-2">Continuar en el bloque 2</a>
-    </p>
-    <p class="cta-nota" style="margin-top:-14px;">El botón sigue al primer bloque que no esté hecho. El estado es de ejemplo.</p>
+    <div class="cta-area">
+      <a class="btn-primario" id="cta-principal" href="#bloque-1">Empezar por el encargo</a>
+      <a class="btn-secundario" href="#bloque-4">Ver datos</a>
+      <a class="btn-secundario" href="#rubrica">Ver la rúbrica</a>
+      <button class="btn-secundario" id="btn-reiniciar" type="button" hidden>Empezar de nuevo</button>
+    </div>
+    <p class="cta-nota">El botón sigue al primer bloque que no esté hecho; con los ocho hechos ofrece revisar la entrega. El estado es de ejemplo.</p>
 
     <section class="bloque" id="bloque-1" aria-labelledby="t-bloque-1">
       <h2 id="t-bloque-1">1. El encargo</h2>
       <p>Convertir 60 días de precios horarios en una decisión de hogar: cuánto cuesta el consumo, qué horas son caras y cuánto se ahorra desplazándolo.</p>
       <p>Hay una sola pregunta y una sola decisión. La decisión es mover consumo, no consumir menos: si las horas caras no se pueden cambiar por horas baratas, el ahorro no existe.</p>
-      <p><strong>Cuándo estará terminado:</strong> La tabla muestra el coste diario antes y después de mover el 20&nbsp;% del consumo, con el ahorro mensual y las horas elegidas.</p>
+      <p><strong>Cuándo estará terminado:</strong> La tabla muestra el coste diario antes y después de trasladar el 20&nbsp;% de la energía de las cuatro horas más caras, con el ahorro mensual y las horas elegidas.</p>
       <p class="suave">Trabajas con un consumo plano de 10&nbsp;kWh al día, repartido a partes iguales entre las 24 horas. El precio es la única diferencia entre una hora y otra.</p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="1">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-2" aria-labelledby="t-bloque-2">
@@ -208,22 +218,40 @@
       <p><strong>Entregable:</strong> informe de una página con la factura, las horas caras y el ahorro.</p>
       <figure class="figura">
         __FIGURA__
-        <figcaption>Miniatura del entregable: precio medio de cada hora del día, calculado sobre los 60 días del dataset (60 observaciones por hora). En rojo, las horas caras que eliges para retirar consumo (19 a 22). En verde, las horas baratas que reciben ese consumo (12 a 15). Fuente: precios-luz.csv, 1.440 filas sintéticas con licencia CC0-1.0. Cálculo reproducible: script de medición de esta maqueta y, en el paquete P66, factura.py con la misma salida, ejecutado y comprobado al construir la maqueta.</figcaption>
+        <ul class="leyenda">
+          <li><span class="leyenda-muestra" style="background: var(--fig-rojo)"></span>Caras (19 a 22)</li>
+          <li><span class="leyenda-muestra" style="background: var(--fig-verde)"></span>Baratas (12 a 15)</li>
+          <li><span class="leyenda-muestra" style="background: var(--fig-azul)"></span>Resto de horas</li>
+        </ul>
+        <figcaption>Miniatura del entregable: precio medio de cada hora del día, calculado sobre los 60 días del dataset (60 observaciones por hora). Las horas caras que eliges para retirar consumo son las de 19 a 22 (en rojo); las baratas que reciben ese consumo son las de 12 a 15 (en verde). Fuente: precios-luz.csv, 1.440 filas sintéticas con licencia CC0-1.0.</figcaption>
       </figure>
+      <details class="desplegable">
+        <summary>Ver valores en tabla</summary>
+        <div class="contenido">__TABLA_HORAS__</div>
+      </details>
       <div class="kpis">
         <div class="kpi"><span class="kpi-valor">0,4372 <span class="unidad">€/día</span></span><span class="kpi-etiqueta">Coste diario base con 10 kWh y consumo plano</span></div>
-        <div class="kpi"><span class="kpi-valor">0,3328 <span class="unidad">€/día</span></span><span class="kpi-etiqueta">Coste diario después de mover el 20 % del consumo</span></div>
-        <div class="kpi"><span class="kpi-valor">3,13 <span class="unidad">€/mes</span></span><span class="kpi-etiqueta">Ahorro en 30 días: 23,88 % sobre el coste base</span></div>
+        <div class="kpi"><span class="kpi-valor">0,4198 <span class="unidad">€/día</span></span><span class="kpi-etiqueta">Coste diario tras trasladar el 20 % de la energía de las horas caras</span></div>
+        <div class="kpi"><span class="kpi-valor">0,52 <span class="unidad">€/mes</span></span><span class="kpi-etiqueta">Ahorro en 30 días: 3,98 % sobre el coste base</span></div>
       </div>
-      <h3>Salida que produce el paquete</h3>
+      <h3>Resumen del cálculo</h3>
       <pre class="codigo"><code>datos: 1440 horas, 60 días, 24 horas del día
-precio medio: 43.72 €/MWh
+precio_medio: 43.72 €/MWh
 horas caras: 19, 20, 21, 22, horas baratas: 12, 13, 14, 15
-coste diario base (10 kWh): 0.4372 €, trasladando el 20 %: 0.3328 €
-ahorro: 0.1044 €/día, 3.13 €/mes, 23.88 %
+coste diario base (10 kWh): 0.4372 €, trasladando el 20 % de las horas caras: 0.4198 €
+ahorro: 0.0174 €/día, 0.52 €/mes, 3.98 %
 lectura: el ahorro sale de mover consumo, no de consumir menos; si no se puede mover, no existe.
 límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuestos ni potencia contratada.</code></pre>
-      <p class="pequeno suave">Los números son los de la salida del programa factura.py del paquete P66 sobre el mismo CSV (los separadores de la salida original se han sustituido por comas para leerlos en la ficha). Al construir esta maqueta se ejecutó de verdad y su verificador dio 17 comprobaciones en verde.</p>
+      <details class="desplegable">
+        <summary>Cómo se obtuvo</summary>
+        <div class="contenido">
+          <p>Estos números salen de ejecutar <span class="mono">factura.py</span> del paquete P66 sobre <span class="mono">precios-luz.csv</span>. La salida literal del programa (con sus separadores originales) está en <span class="mono">resultados/ejemplo-salida.txt</span>; aquí se muestra reformateada para leerse en la ficha. Al construir esta maqueta se ejecutó el paquete real y su verificador dio 21 comprobaciones en verde.</p>
+          <a class="btn-secundario" href="herramientas/04-proyecto/paquete-P66/resultados/ejemplo-salida.txt" download>Ver el archivo literal</a>
+        </div>
+      </details>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="2">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-3" aria-labelledby="t-bloque-3">
@@ -239,11 +267,14 @@ límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuesto
       <h3>Qué vas a aprender</h3>
       <ul>
         <li>Precio horario: la media de cada hora, no una media global.</li>
-        <li>Traslado de consumo: mover el 20 % de las horas caras a las baratas.</li>
+        <li>Traslado de consumo: mover el 20 % de la energía de las horas caras a las baratas.</li>
         <li>Ahorro medido en euros: cuánto se ahorra al día y al mes, y en porcentaje.</li>
       </ul>
       <h3>Plantilla de partida</h3>
       <p class="suave">El informe empieza con estos apartados: Horas caras, Coste base, Traslado y ahorro, y Límite.</p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="3">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-4" aria-labelledby="t-bloque-4">
@@ -251,8 +282,9 @@ límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuesto
       <p><strong>Dataset:</strong> precios-luz.csv, «Precio de la luz por horas (práctica)». Sesenta días con precio horario, demanda, eólica y solar: dos picos diarios y el mediodía solar hundiendo el precio.</p>
       <p><strong>Origen y licencia:</strong> datos sintéticos, deterministas, con licencia CC0-1.0. No son precios reales de ningún mercado. El conjunto tiene 1.440 filas y 7 columnas. Su huella SHA-256 es:</p>
       <p class="mono">e858a6605c840306c01c19f1343ef9bb2a765cf500b50c043c5a39ba8f244773</p>
-      <h3>Vista previa: las 5 primeras filas</h3>
-      <div class="tabla-scroll">
+      <h3 id="ver-datos">Ver datos</h3>
+      <p>Las cinco primeras filas del dataset, con descarga del CSV completo y su diccionario de columnas.</p>
+      <div class="tabla-scroll" role="region" tabindex="0" aria-label="Primeras cinco filas de precios-luz.csv">
         <table class="datos">
           <caption class="sr">Primeras cinco filas de precios-luz.csv</caption>
           <thead><tr><th scope="col" class="mono">fecha</th><th scope="col" class="mono">hora</th><th scope="col" class="mono">precio_eur_mwh</th><th scope="col" class="mono">demanda_mw</th><th scope="col" class="mono">eolica_mw</th><th scope="col" class="mono">solar_mw</th><th scope="col" class="mono">dia_semana</th></tr></thead>
@@ -266,20 +298,12 @@ límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuesto
         </table>
       </div>
       <div class="acciones-fila">
-        <a class="btn-secundario" href="#consulta-sql">Abrir datos en SQL</a>
+        <a class="btn-secundario" href="#consulta-sql">Ver consulta SQL</a>
         <button class="btn-secundario" id="btn-csv" type="button">Descargar CSV</button>
       </div>
       <p class="pequeno suave" id="csv-nota">El botón descarga el CSV completo del dataset (1.440 filas), generado desde los datos reales en esta misma maqueta.</p>
-      <h3 id="consulta-sql">Consulta para abrir los datos en SQL</h3>
-      <p class="suave">La consulta devuelve la media de precio de cada hora y el número de días. Es la misma tabla que dibuja el gráfico del bloque 2.</p>
-      <pre class="codigo"><code>SELECT hora,
-       ROUND(AVG(precio_eur_mwh), 2) AS media_eur_mwh,
-       COUNT(*) AS dias
-FROM precios_luz
-GROUP BY hora
-ORDER BY hora;</code></pre>
       <h3>Diccionario de columnas</h3>
-      <div class="tabla-scroll">
+      <div class="tabla-scroll" role="region" tabindex="0" aria-label="Diccionario de columnas de precios-luz.csv">
         <table class="datos">
           <caption class="sr">Diccionario de columnas de precios-luz.csv</caption>
           <thead><tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Significado</th></tr></thead>
@@ -294,6 +318,18 @@ ORDER BY hora;</code></pre>
           </tbody>
         </table>
       </div>
+      <h3 id="consulta-sql">Ver consulta SQL</h3>
+      <p class="suave">La consulta agrupa por hora y devuelve la media de precio y el número de días de cada hora. Es la misma tabla que dibuja el gráfico del bloque 2.</p>
+      <pre class="codigo"><code>SELECT hora,
+       ROUND(AVG(precio_eur_mwh), 2) AS media_eur_mwh,
+       COUNT(*) AS dias
+FROM precios_luz
+GROUP BY hora
+ORDER BY hora;</code></pre>
+      <p class="pequeno suave">Al ejecutarla devuelve 24 grupos, uno por hora, con 60 días en cada uno (24 × 60 = 1.440 filas). El editor SQL llegará con el motor del navegador; hasta entonces esta ficha muestra la consulta.</p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="4">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-5" aria-labelledby="t-bloque-5">
@@ -302,7 +338,7 @@ ORDER BY hora;</code></pre>
       <ol class="fases">
         <li><span class="fase-nombre">Fase 1: Precio por hora</span>Calcular la media de cada hora del día. Entregable de la fase: tabla de 24 horas.</li>
         <li><span class="fase-nombre">Fase 2: Coste</span>Pasar los precios a euros para 10 kWh diarios. Entregable de la fase: coste base y horas caras.</li>
-        <li><span class="fase-nombre">Fase 3: Traslado</span>Mover el 20 % del consumo y medir el ahorro. Entregable de la fase: ahorro diario y mensual.</li>
+        <li><span class="fase-nombre">Fase 3: Traslado</span>Trasladar el 20 % de la energía de las horas caras y medir el ahorro. Entregable de la fase: ahorro diario y mensual.</li>
       </ol>
       <h3>Hitos</h3>
       <ol>
@@ -311,16 +347,19 @@ ORDER BY hora;</code></pre>
         <li><strong>Medir el coste.</strong> Criterio de cierre: coste base y trasladado en euros.</li>
         <li><strong>Declarar el límite.</strong> Criterio de cierre: dice qué no incluye la factura.</li>
       </ol>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="5">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-6" aria-labelledby="t-bloque-6">
       <h2 id="t-bloque-6">6. Comprobación</h2>
-      <p><strong>Criterio de terminado:</strong> La tabla muestra el coste diario antes y después de mover el 20&nbsp;% del consumo, con el ahorro mensual y las horas elegidas.</p>
+      <p><strong>Criterio de terminado:</strong> La tabla muestra el coste diario antes y después de trasladar el 20&nbsp;% de la energía de las horas caras, con el ahorro mensual y las horas elegidas.</p>
       <details class="desplegable" id="rubrica">
         <summary>Rúbrica: cómo se evalúa este proyecto (4 criterios)</summary>
         <div class="contenido">
           <p class="suave">La rúbrica está plegada por defecto, pero es la que decide si el proyecto está terminado. Cada criterio vale 3 puntos, hasta un máximo de 12.</p>
-          <div class="tabla-scroll">
+          <div class="tabla-scroll" role="region" tabindex="0" aria-label="Rúbrica del proyecto P66">
             <table class="datos">
               <caption class="sr">Rúbrica del proyecto P66</caption>
               <thead><tr><th scope="col">Criterio</th><th scope="col">Peso</th><th scope="col">Qué cuenta como logrado</th></tr></thead>
@@ -345,33 +384,45 @@ ORDER BY hora;</code></pre>
         </div>
       </details>
       <p class="suave">Publica la rúbrica antes de empezar: en esta ficha está a un toque, plegada para no tapar el encargo.</p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="6">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-7" aria-labelledby="t-bloque-7">
       <h2 id="t-bloque-7">7. Tu entrega</h2>
       <p><strong>Qué se entrega:</strong> informe de una página con la factura, las horas caras y el ahorro.</p>
       <h3>Paquete verificable P66-codigo.zip</h3>
-      <p class="suave">23.894 bytes. Huella SHA-256 del ZIP:</p>
-      <p class="mono">7c55f451eee0f3f4dbb3336f71f04cadbf939c584f3e3a1d2c7f1eb08d89cced</p>
+      <p class="suave">24.533 bytes. Huella SHA-256 del ZIP:</p>
+      <p class="mono">a8f9adc4676615a0a63c4418c124d1ca0662feba46d249ee22461e81c49a05a4</p>
       <p>El paquete incluye:</p>
       <ul>
-        <li><span class="mono">factura.py</span> (5.532 bytes): el perfil por hora, el coste y el traslado del consumo.</li>
-        <li><span class="mono">verificar.py</span> (2.765 bytes): el verificador con 17 comprobaciones.</li>
-        <li><span class="mono">README.md</span> (3.754 bytes): la pregunta, la salida esperada y los fallos típicos.</li>
+        <li><span class="mono">factura.py</span> (6.479 bytes): el perfil por hora, el coste y el traslado del consumo.</li>
+        <li><span class="mono">verificar.py</span> (3.202 bytes): el verificador con 21 comprobaciones.</li>
+        <li><span class="mono">README.md</span> (3.810 bytes): la pregunta, la salida esperada y los fallos típicos.</li>
         <li><span class="mono">requirements.txt</span> (201 bytes): declara que no hay dependencias externas.</li>
         <li><span class="mono">datos-ejemplo/precios-luz.csv</span> (52.041 bytes): las 1.440 horas del dataset.</li>
-        <li><span class="mono">resultados/ejemplo-salida.txt</span> (478 bytes): la salida guardada de la ejecución.</li>
+        <li><span class="mono">resultados/ejemplo-salida.txt</span> (486 bytes): la salida guardada de la ejecución.</li>
       </ul>
       <h3>Cómo se comprueba</h3>
       <p>Desde la carpeta del paquete, con Python 3.10 o superior y sin conexión:</p>
       <pre class="codigo"><code>cd P66-codigo
 python factura.py
 python verificar.py</code></pre>
-      <p>El verificador imprime 17 líneas con OK y termina con «RESULTADO: VERDE — todas las comprobaciones pasan» (código de salida 0). Si algo falla, imprime FALLO y sale con código 1. Al construir esta maqueta se ejecutó el paquete real y el resultado fue VERDE.</p>
+      <p>El verificador imprime 21 líneas con OK y termina con «RESULTADO: VERDE — todas las comprobaciones pasan» (código de salida 0). Si algo falla, imprime FALLO y sale con código 1.</p>
+      <details class="desplegable">
+        <summary>Cómo se obtuvo</summary>
+        <div class="contenido">
+          <p>Al construir esta maqueta se corrigió el paquete (M-01) y se ejecutó de verdad: <span class="mono">factura.py</span> salió 0 y <span class="mono">verificar.py</span> imprimió 21 comprobaciones OK y «RESULTADO: VERDE». El tamaño y la huella de esta ficha salen del ZIP corregido en <span class="mono">herramientas/04-proyecto/P66-codigo.zip</span>.</p>
+        </div>
+      </details>
       <div class="acciones-fila">
-        <a class="btn-secundario" href="paquetes/P66-codigo.zip" download>Descargar el paquete P66</a>
+        <a class="btn-secundario" href="herramientas/04-proyecto/P66-codigo.zip" download>Descargar el paquete P66</a>
       </div>
-      <p class="pequeno suave">En esta maqueta el enlace apunta a la ruta del producto (paquetes/P66-codigo.zip). El ZIP no se ha copiado dentro de la maqueta.</p>
+      <p class="pequeno suave">El enlace descarga el ZIP corregido de la maqueta. El ZIP del producto en <span class="mono">paquetes/P66-codigo.zip</span> debe regenerarse con este mismo contenido.</p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="7">Marcar como hecho y seguir</button>
+      </div>
     </section>
 
     <section class="bloque" id="bloque-8" aria-labelledby="t-bloque-8">
@@ -384,8 +435,12 @@ python verificar.py</code></pre>
         <li><a href="#/c/frecuencia-y-agregacion-temporal">Frecuencia, granularidad y agregación</a></li>
         <li><a href="#/c/storytelling-con-datos">Contar historias con datos</a></li>
         <li><a href="#/datasets/precios-luz">El dataset precios-luz en el catálogo de datos</a></li>
+        <li><a href="#/casos?id=pvpc-luz">Comparar con el caso real del precio de la luz</a></li>
       </ul>
       <p><a href="#/proyectos">Volver al catálogo de proyectos</a></p>
+      <div class="acciones-fila">
+        <button type="button" class="btn-secundario marcar-hecho" data-bloque="8">Marcar como hecho y revisar entrega</button>
+      </div>
     </section>
   </main>
 </div>
@@ -407,7 +462,7 @@ python verificar.py</code></pre>
 <script type="text/plain" id="datos-csv">__CSV__</script>
 <script>
 (function () {
-  var nombres = ["sin empezar", "en curso", "hecho"];
+  var nombres = ["sin-empezar", "en-curso", "hecho"];
   var etiquetas = ["Sin empezar", "En curso", "Hecho"];
   var botones = Array.prototype.slice.call(document.querySelectorAll(".estado-btn"));
   var nombresBloque = {
@@ -419,6 +474,19 @@ python verificar.py</code></pre>
   var barra = document.getElementById("progreso-barra");
   var relleno = document.getElementById("progreso-relleno");
   var texto = document.getElementById("progreso-texto");
+  var reiniciar = document.getElementById("btn-reiniciar");
+
+  function marcar(b, estado) {
+    var idx = nombres.indexOf(estado);
+    b.textContent = etiquetas[idx];
+    b.setAttribute("data-estado", nombres[idx]);
+  }
+
+  function etiquetaBotones() {
+    botones.forEach(function (b) {
+      b.setAttribute("aria-label", "Cambiar el estado del bloque " + b.getAttribute("data-bloque") + ", " + nombresBloque[b.getAttribute("data-bloque")] + ". Estado actual: " + b.getAttribute("data-estado").replace(/-/g, " ") + ".");
+    });
+  }
 
   function refrescar() {
     var hechos = 0;
@@ -430,12 +498,18 @@ python verificar.py</code></pre>
     barra.setAttribute("aria-valuenow", String(hechos));
     relleno.style.width = (hechos * 12.5) + "%";
     texto.textContent = hechos + " de 8 bloques hechos. Datos de ejemplo.";
-    if (siguiente) {
+    if (hechos === 0) {
+      cta.textContent = "Empezar por el encargo";
+      cta.setAttribute("href", "#bloque-1");
+      reiniciar.hidden = true;
+    } else if (siguiente) {
       cta.textContent = "Continuar en el bloque " + siguiente;
       cta.setAttribute("href", "#bloque-" + siguiente);
+      reiniciar.hidden = true;
     } else {
-      cta.textContent = "Empezar de nuevo";
-      cta.setAttribute("href", "#bloque-1");
+      cta.textContent = "Revisar entrega";
+      cta.setAttribute("href", "#bloque-7");
+      reiniciar.hidden = false;
     }
   }
 
@@ -443,21 +517,32 @@ python verificar.py</code></pre>
     b.addEventListener("click", function () {
       var actual = etiquetas.indexOf(b.textContent.trim());
       var nuevo = (actual + 1) % etiquetas.length;
-      b.textContent = etiquetas[nuevo];
-      b.setAttribute("data-estado", nombres[nuevo]);
-      b.setAttribute("aria-label", "Cambiar el estado del bloque " + b.getAttribute("data-bloque") + ", " + nombresBloque[b.getAttribute("data-bloque")] + ". Estado actual: " + nombres[nuevo] + ".");
+      marcar(b, nombres[nuevo]);
+      etiquetaBotones();
       refrescar();
     });
   });
 
-  cta.addEventListener("click", function () {
-    if (cta.textContent === "Empezar de nuevo") {
+  document.querySelectorAll(".marcar-hecho").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var bloque = btn.getAttribute("data-bloque");
       botones.forEach(function (b) {
-        b.textContent = "Sin empezar";
-        b.setAttribute("data-estado", "sin-empezar");
+        if (b.getAttribute("data-bloque") === bloque) marcar(b, "hecho");
       });
+      etiquetaBotones();
       refrescar();
-    }
+      var siguienteBloque = parseInt(bloque, 10) + 1;
+      var destino = siguienteBloque <= 8 ? "#bloque-" + siguienteBloque : "#bloque-7";
+      location.hash = destino;
+    });
+  });
+
+  reiniciar.addEventListener("click", function () {
+    if (!window.confirm("¿Empezar de nuevo? Se borrarán los ocho estados de este proyecto.")) return;
+    botones.forEach(function (b) { marcar(b, "sin-empezar"); });
+    etiquetaBotones();
+    refrescar();
+    location.hash = "#bloque-1";
   });
 
   var btnCsv = document.getElementById("btn-csv");
@@ -485,10 +570,9 @@ python verificar.py</code></pre>
 
   if (window.innerWidth <= 840) document.getElementById("indice").removeAttribute("open");
 
+  etiquetaBotones();
   refrescar();
 })();
 </script>
 </body>
 </html>
-
-

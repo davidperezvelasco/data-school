@@ -1,0 +1,600 @@
+{
+  "secuencia": {
+    "tronco": [
+      {
+        "id": "como-estudiar",
+        "titulo": "Cómo estudiar esto",
+        "fase": 0,
+        "faseNombre": "Aprender a aprender",
+        "nivel": "básico",
+        "resumen": "Recuperar de memoria, repartir los repasos en el tiempo e intercalar temas: eso es estudiar. Releer y subrayar solo dan sensación de aprender."
+      },
+      {
+        "id": "entorno-python",
+        "titulo": "Entorno de Python",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "Un intérprete concreto más las versiones exactas de sus librerías: aislarlo por proyecto y fijarlas es lo que hace que tu análisis se pueda repetir."
+      },
+      {
+        "id": "tipos-y-estructuras-python",
+        "titulo": "Tipos y estructuras de Python",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "Listas, tuplas, diccionarios y conjuntos guardan varios valores; elegir mal no rompe el programa, lo hace lento o lo llena de errores silenciosos."
+      },
+      {
+        "id": "ficheros-y-encoding",
+        "titulo": "Ficheros y codificaciones",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "El mismo dato cambia de significado según la codificación, el formato y el separador; aquí se aprende a no corromperlo ni a perderlo por el camino."
+      },
+      {
+        "id": "numpy-fundamentos",
+        "titulo": "NumPy: fundamentos",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "Un ndarray es memoria contigua con un tipo fijo para todos los elementos: la misma operación sobre un millón de números, sin recorrerlos uno a uno en Python."
+      },
+      {
+        "id": "pandas-fundamentos",
+        "titulo": "Pandas: fundamentos",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "Un DataFrame es una tabla de columnas con tipo propio y un índice compartido; entender qué devuelve cada corchete evita la mitad de los errores diarios."
+      },
+      {
+        "id": "notacion-matematica",
+        "titulo": "Notación matemática",
+        "fase": 0,
+        "faseNombre": "Aprender a aprender",
+        "nivel": "básico",
+        "resumen": "Σ, Π, ∈, ∂, ∇ y E[…] no son un idioma aparte: cada símbolo es una abreviatura de una frase. Apréndelos y las fórmulas dejan de dar miedo."
+      },
+      {
+        "id": "probabilidad-axiomas",
+        "titulo": "Axiomas de probabilidad",
+        "fase": 1,
+        "faseNombre": "Fundamentos matemáticos",
+        "nivel": "básico",
+        "resumen": "Espacio muestral, sucesos, unión e intersección: los tres axiomas de Kolmogorov y las reglas de suma que sostienen toda la estadística."
+      },
+      {
+        "id": "medidas-de-centralidad",
+        "titulo": "Medidas de centralidad",
+        "fase": 1,
+        "faseNombre": "Fundamentos matemáticos",
+        "nivel": "básico",
+        "resumen": "Media, mediana y moda resumen un conjunto de datos en un solo número, y cada una miente de una forma distinta."
+      },
+      {
+        "id": "medidas-de-dispersion",
+        "titulo": "Medidas de dispersión",
+        "fase": 1,
+        "faseNombre": "Fundamentos matemáticos",
+        "nivel": "básico",
+        "resumen": "Rango, IQR, varianza, desviación típica y coeficiente de variación miden cuánto se alejan los datos; sin ellos, una media no describe nada."
+      },
+      {
+        "id": "sql-select-y-filtros",
+        "titulo": "SQL: consultas y filtros",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "SELECT, WHERE, ORDER BY y LIMIT con su orden de evaluación real, la lógica de tres valores de NULL y lo que cambia entre dialectos."
+      },
+      {
+        "id": "sql-joins",
+        "titulo": "SQL: uniones",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "INNER, LEFT, FULL y CROSS, autocombinaciones y el error clásico de duplicar filas al unir antes de agregar."
+      },
+      {
+        "id": "sql-agregaciones-y-group-by",
+        "titulo": "SQL: agregaciones y GROUP BY",
+        "fase": 3,
+        "faseNombre": "Python, SQL y herramientas",
+        "nivel": "básico",
+        "resumen": "Partir la tabla en montones que comparten una clave y resumir cada montón en una fila; donde va cada filtro y por qué los nulos cambian la media."
+      },
+      {
+        "id": "train-val-test",
+        "titulo": "Conjuntos de entrenamiento, validación y prueba",
+        "fase": 6,
+        "faseNombre": "Machine learning clásico",
+        "nivel": "básico",
+        "resumen": "Tres particiones con tres papeles distintos: entrenar, decidir y medir una sola vez. Mirar el test más de la cuenta lo convierte en validación."
+      }
+    ],
+    "salidas": {
+      "analista-de-datos": {
+        "nombre": "Analista de datos",
+        "corto": "Analista",
+        "cierre": "P66",
+        "pasos": [
+          {
+            "id": "sql-subconsultas-y-cte",
+            "titulo": "SQL: subconsultas y CTE",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Consultas dentro de consultas y el WITH que les pone nombre; cómo se lee una consulta larga de arriba abajo sin perderse por el camino."
+          },
+          {
+            "id": "pandas-agrupaciones-y-joins",
+            "titulo": "Pandas: agrupaciones y uniones",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Agrupar y unir resuelven casi toda la transformación de tablas; el resto es saber cuándo apply es la respuesta equivocada y por qué una clave duplicada infla los totales."
+          },
+          {
+            "id": "calidad-de-datos",
+            "titulo": "Calidad de datos",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Nulos, duplicados, rangos imposibles y coherencia entre columnas convertidos en proporciones que se miden, se vigilan y se reclaman al origen."
+          },
+          {
+            "id": "storytelling-con-datos",
+            "titulo": "Contar historias con datos",
+            "fase": 12,
+            "faseNombre": "Comunicación y carrera",
+            "nivel": "intermedio",
+            "resumen": "Un análisis no convence por tener mas gráficos, sino por decir el mensaje en la primera línea, dar contexto para comparar y no ocultar lo que no sabes."
+          },
+          {
+            "id": "visualizacion-honesta",
+            "titulo": "Visualización honesta",
+            "fase": 12,
+            "faseNombre": "Comunicación y carrera",
+            "nivel": "intermedio",
+            "resumen": "Un gráfico puede decir la verdad y mentir a la vez: ejes truncados, escalas mal elegidas, agregaciones que invierten la conclusión y colores que engañan sin querer."
+          },
+          {
+            "id": "escribir-un-informe",
+            "titulo": "Escribir un informe técnico",
+            "fase": 12,
+            "faseNombre": "Comunicación y carrera",
+            "nivel": "intermedio",
+            "resumen": "Un informe técnico se lee en cinco minutos y de arriba abajo: conclusión primero, método reproducible, resultados con su incertidumbre, límites y qué hacer."
+          }
+        ]
+      },
+      "ingenieria-de-datos": {
+        "nombre": "Ingeniería de datos",
+        "corto": "Ing. de datos",
+        "cierre": "P47",
+        "pasos": [
+          {
+            "id": "calidad-de-datos",
+            "titulo": "Calidad de datos",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Nulos, duplicados, rangos imposibles y coherencia entre columnas convertidos en proporciones que se miden, se vigilan y se reclaman al origen."
+          },
+          {
+            "id": "sql-modelado-y-normalizacion",
+            "titulo": "SQL: modelado y normalización",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Que entidades existen, con qué clave se identifican y en qué tabla vive cada hecho; por qué repetir la ciudad del cliente en cada pedido acaba rompiendo los informes."
+          },
+          {
+            "id": "oltp-vs-olap",
+            "titulo": "OLTP frente a OLAP",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "básico",
+            "resumen": "La base que atiende a la aplicación y la que responde preguntas de negocio tienen formas opuestas; usar una para lo otro acaba en bloqueos y consultas eternas."
+          },
+          {
+            "id": "modelado-dimensional",
+            "titulo": "Modelado dimensional",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "intermedio",
+            "resumen": "Organizar los datos analíticos en hechos y dimensiones alrededor de un grano claro: el modelo que entienden las herramientas de BI y que sobrevive a los años."
+          },
+          {
+            "id": "etl-vs-elt",
+            "titulo": "ETL frente a ELT",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "básico",
+            "resumen": "Transformar antes o después de cargar los datos: la misma tubería con las etapas en otro orden, y una decisión que marca dónde vive tu lógica de negocio."
+          },
+          {
+            "id": "contratos-de-datos",
+            "titulo": "Contratos de datos",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "avanzado",
+            "resumen": "El contrato fija esquema, semántica, calidad y política de cambios entre productor y consumidor, y sólo sirve si un test lo comprueba en cada despliegue."
+          },
+          {
+            "id": "orquestacion-y-dag",
+            "titulo": "Orquestación y DAG",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "intermedio",
+            "resumen": "Un grafo dirigido sin ciclos que dice qué tarea depende de cuál, cuándo se ejecuta cada una y qué hacer cuando una falla a las tres de la mañana."
+          },
+          {
+            "id": "apis-y-peticiones-http",
+            "titulo": "APIs y peticiones HTTP",
+            "fase": 3,
+            "faseNombre": "Python, SQL y herramientas",
+            "nivel": "intermedio",
+            "resumen": "Una API es una promesa por escrito con método, ruta, código de estado y formato; aquí se aprende a leerla, paginarla y reintentarla sin abusar del servidor."
+          },
+          {
+            "id": "idempotencia-y-reintentos",
+            "titulo": "Idempotencia y reintentos",
+            "fase": 4,
+            "faseNombre": "Ingeniería de datos",
+            "nivel": "avanzado",
+            "resumen": "Una tarea idempotente se puede repetir sin duplicar ni corromper nada; es lo que convierte un reintento en una red de seguridad en vez de en un problema."
+          }
+        ]
+      },
+      "ciencia-de-datos": {
+        "nombre": "Ciencia de datos",
+        "corto": "Ciencia de datos",
+        "cierre": "P37",
+        "pasos": [
+          {
+            "id": "probabilidad-condicional",
+            "titulo": "Probabilidad condicional",
+            "fase": 1,
+            "faseNombre": "Fundamentos matemáticos",
+            "nivel": "básico",
+            "resumen": "La probabilidad de A sabiendo que B ha ocurrido: reduce el espacio muestral al suceso conocido y reescala, y por eso cambia cualquier conclusión."
+          },
+          {
+            "id": "missing-data",
+            "titulo": "Datos ausentes",
+            "fase": 2,
+            "faseNombre": "Inferencia y estadística",
+            "nivel": "intermedio",
+            "resumen": "MCAR, MAR y MNAR describen por qué falta cada dato, y ese mecanismo —no el porcentaje de nulos— decide si borrar filas sesga el resultado."
+          },
+          {
+            "id": "imputacion-de-datos",
+            "titulo": "Imputación de datos",
+            "fase": 5,
+            "faseNombre": "Exploración y series temporales",
+            "nivel": "intermedio",
+            "resumen": "Rellenar los huecos con media, mediana, modelo o KNN cambia la distribución; casi siempre hay que dejar además una marca de que el dato faltaba."
+          },
+          {
+            "id": "covarianza-y-correlacion",
+            "titulo": "Covarianza y correlación",
+            "fase": 1,
+            "faseNombre": "Fundamentos matemáticos",
+            "nivel": "básico",
+            "resumen": "Cuanto tienden dos variables a moverse juntas, la versión sin unidades de esa medida y las tres cosas que la correlación no dice."
+          },
+          {
+            "id": "regresion-lineal",
+            "titulo": "Regresión lineal",
+            "fase": 6,
+            "faseNombre": "Machine learning clásico",
+            "nivel": "básico",
+            "resumen": "Ajustar la recta que minimiza la suma de errores al cuadrado, leer sus coeficientes con sentido y no confundirla con causalidad."
+          },
+          {
+            "id": "matriz-de-confusion",
+            "titulo": "Matriz de confusión",
+            "fase": 6,
+            "faseNombre": "Machine learning clásico",
+            "nivel": "básico",
+            "resumen": "La tabla de cuatro casillas que cuenta aciertos y errores de un clasificador binario, y el punto de partida de casi toda métrica."
+          },
+          {
+            "id": "metricas-de-clasificacion",
+            "titulo": "Métricas de clasificación",
+            "fase": 6,
+            "faseNombre": "Machine learning clásico",
+            "nivel": "básico",
+            "resumen": "Exactitud, precisión, exhaustividad, F1 y balanced accuracy: cuál elegir según lo que cueste cada tipo de error."
+          },
+          {
+            "id": "validacion-cruzada",
+            "titulo": "Validación cruzada",
+            "fase": 6,
+            "faseNombre": "Machine learning clásico",
+            "nivel": "intermedio",
+            "resumen": "Partir los datos en k pliegues para estimar y elegir sin gastar un conjunto de prueba, con variantes para clases raras, grupos y series temporales."
+          },
+          {
+            "id": "fuga-de-datos",
+            "titulo": "Fuga de datos (data leakage)",
+            "fase": 5,
+            "faseNombre": "Exploración y series temporales",
+            "nivel": "avanzado",
+            "resumen": "Información que el modelo ve al entrenar y no existirá al predecir: el error que hace que un modelo parezca perfecto en el portátil y falle el primer día en producción."
+          },
+          {
+            "id": "pipelines-de-ml",
+            "titulo": "Flujos de aprendizaje automático (pipelines de machine learning)",
+            "fase": 6,
+            "faseNombre": "Machine learning clásico",
+            "nivel": "intermedio",
+            "resumen": "Encadenar imputación, escalado y modelo en un solo objeto: la forma practica de que ninguna transformación se ajuste con datos de prueba"
+          }
+        ]
+      },
+      "ingenieria-de-ia": {
+        "nombre": "Ingeniería de IA",
+        "corto": "Ing. de IA",
+        "cierre": "P45",
+        "pasos": [
+          {
+            "id": "embeddings",
+            "titulo": "Vectores semánticos (embeddings)",
+            "fase": 7,
+            "faseNombre": "Deep learning",
+            "nivel": "intermedio",
+            "resumen": "Convertir palabras y categorías en vectores densos donde la distancia significa parecido: la base del texto, los recomendadores y la búsqueda semántica."
+          },
+          {
+            "id": "tokenizacion",
+            "titulo": "Tokenización",
+            "fase": 7,
+            "faseNombre": "Deep learning",
+            "nivel": "intermedio",
+            "resumen": "Partir el texto en unidades antes de convertirlo en vectores: BPE, WordPiece y por qué los números, los acentos y las palabras raras se fragmentan de más."
+          },
+          {
+            "id": "como-funciona-un-llm",
+            "titulo": "Cómo funciona un LLM",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "intermedio",
+            "resumen": "Un LLM solo predice el siguiente token; todo lo demás (chat, código, resúmenes) es repetir esa predicción dentro de una ventana de contexto."
+          },
+          {
+            "id": "prompting",
+            "titulo": "Ingeniería de prompts",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "básico",
+            "resumen": "Un prompt es el enunciado de la tarea: rol, contexto, ejemplos, formato y criterio de exito, y se mejora midiendo, no buscando palabras magicas."
+          },
+          {
+            "id": "ventanas-de-contexto",
+            "titulo": "Ventana de contexto",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "intermedio",
+            "resumen": "Cuantos tokens caben a la vez, por qué lo del medio se olvida y como trocear y ordenar la información para que el modelo la use de verdad."
+          },
+          {
+            "id": "structured-output",
+            "titulo": "Salida estructurada",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "intermedio",
+            "resumen": "Pedir al modelo un objeto con campos y tipos, validarlo contra un esquema y reintentar con el error: por qué parsear texto libre con expresiones regulares acaba roto."
+          },
+          {
+            "id": "rag-arquitectura",
+            "titulo": "RAG: arquitectura",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "avanzado",
+            "resumen": "Recuperar, aumentar y generar: el patron completo de RAG, sus seis etapas y los puntos donde se rompe la cadena antes de llegar al modelo."
+          },
+          {
+            "id": "alucinaciones-y-limites",
+            "titulo": "Alucinaciones y límites",
+            "fase": 8,
+            "faseNombre": "LLMs e IA generativa",
+            "nivel": "intermedio",
+            "resumen": "Por qué un modelo inventa datos con total seguridad, cómo se detecta una respuesta sin apoyo en las fuentes y qué decisiones no se le deben delegar nunca."
+          }
+        ]
+      }
+    },
+    "orden": [
+      "analista-de-datos",
+      "ingenieria-de-datos",
+      "ciencia-de-datos",
+      "ingenieria-de-ia"
+    ],
+    "fases": {
+      "0": "Aprender a aprender",
+      "1": "Fundamentos matemáticos",
+      "2": "Inferencia y estadística",
+      "3": "Python, SQL y herramientas",
+      "4": "Ingeniería de datos",
+      "5": "Exploración y series temporales",
+      "6": "Machine learning clásico",
+      "7": "Deep learning",
+      "8": "LLMs e IA generativa",
+      "9": "Finanzas cuantitativas",
+      "10": "Algoritmos y estructuras",
+      "11": "Ingeniería de software",
+      "12": "Comunicación y carrera"
+    },
+    "totalUnico": 46
+  },
+  "perfil": {
+    "estados": [
+      {
+        "id": "sin-datos",
+        "etiqueta": "Sin datos",
+        "salida": null,
+        "vistos": [],
+        "dominados": []
+      },
+      {
+        "id": "leccion-a-medias",
+        "etiqueta": "Lección a medias",
+        "salida": null,
+        "vistos": [
+          "como-estudiar"
+        ],
+        "dominados": []
+      },
+      {
+        "id": "tronco-12",
+        "etiqueta": "Primeros 12 del tronco",
+        "salida": null,
+        "vistos": [
+          "como-estudiar",
+          "entorno-python",
+          "tipos-y-estructuras-python",
+          "ficheros-y-encoding",
+          "numpy-fundamentos",
+          "pandas-fundamentos",
+          "notacion-matematica",
+          "probabilidad-axiomas",
+          "medidas-de-centralidad",
+          "medidas-de-dispersion",
+          "sql-select-y-filtros",
+          "sql-joins"
+        ],
+        "dominados": [
+          "como-estudiar",
+          "notacion-matematica",
+          "medidas-de-centralidad",
+          "sql-select-y-filtros"
+        ]
+      },
+      {
+        "id": "tronco-13",
+        "etiqueta": "13 del tronco",
+        "salida": null,
+        "vistos": [
+          "como-estudiar",
+          "entorno-python",
+          "tipos-y-estructuras-python",
+          "ficheros-y-encoding",
+          "numpy-fundamentos",
+          "pandas-fundamentos",
+          "notacion-matematica",
+          "probabilidad-axiomas",
+          "medidas-de-centralidad",
+          "medidas-de-dispersion",
+          "sql-select-y-filtros",
+          "sql-joins",
+          "sql-agregaciones-y-group-by"
+        ],
+        "dominados": [
+          "como-estudiar",
+          "notacion-matematica",
+          "medidas-de-centralidad",
+          "sql-select-y-filtros"
+        ]
+      },
+      {
+        "id": "tronco-completo",
+        "etiqueta": "Tronco completo",
+        "salida": null,
+        "vistos": [
+          "como-estudiar",
+          "entorno-python",
+          "tipos-y-estructuras-python",
+          "ficheros-y-encoding",
+          "numpy-fundamentos",
+          "pandas-fundamentos",
+          "notacion-matematica",
+          "probabilidad-axiomas",
+          "medidas-de-centralidad",
+          "medidas-de-dispersion",
+          "sql-select-y-filtros",
+          "sql-joins",
+          "sql-agregaciones-y-group-by",
+          "train-val-test"
+        ],
+        "dominados": [
+          "como-estudiar",
+          "notacion-matematica",
+          "medidas-de-centralidad",
+          "sql-select-y-filtros"
+        ]
+      },
+      {
+        "id": "salida-a-medias",
+        "etiqueta": "Tronco + Ing. de datos (5)",
+        "salida": "ingenieria-de-datos",
+        "vistos": [
+          "como-estudiar",
+          "entorno-python",
+          "tipos-y-estructuras-python",
+          "ficheros-y-encoding",
+          "numpy-fundamentos",
+          "pandas-fundamentos",
+          "notacion-matematica",
+          "probabilidad-axiomas",
+          "medidas-de-centralidad",
+          "medidas-de-dispersion",
+          "sql-select-y-filtros",
+          "sql-joins",
+          "sql-agregaciones-y-group-by",
+          "train-val-test",
+          "calidad-de-datos",
+          "sql-modelado-y-normalizacion",
+          "oltp-vs-olap",
+          "modelado-dimensional",
+          "etl-vs-elt"
+        ],
+        "dominados": [
+          "como-estudiar",
+          "notacion-matematica",
+          "medidas-de-centralidad",
+          "sql-select-y-filtros",
+          "calidad-de-datos"
+        ]
+      },
+      {
+        "id": "salida-completa",
+        "etiqueta": "Analista completa",
+        "salida": "analista-de-datos",
+        "vistos": [
+          "como-estudiar",
+          "entorno-python",
+          "tipos-y-estructuras-python",
+          "ficheros-y-encoding",
+          "numpy-fundamentos",
+          "pandas-fundamentos",
+          "notacion-matematica",
+          "probabilidad-axiomas",
+          "medidas-de-centralidad",
+          "medidas-de-dispersion",
+          "sql-select-y-filtros",
+          "sql-joins",
+          "sql-agregaciones-y-group-by",
+          "train-val-test",
+          "sql-subconsultas-y-cte",
+          "pandas-agrupaciones-y-joins",
+          "calidad-de-datos",
+          "storytelling-con-datos",
+          "visualizacion-honesta",
+          "escribir-un-informe"
+        ],
+        "dominados": [
+          "como-estudiar",
+          "notacion-matematica",
+          "medidas-de-centralidad",
+          "sql-select-y-filtros",
+          "calidad-de-datos",
+          "storytelling-con-datos"
+        ]
+      }
+    ]
+  }
+}

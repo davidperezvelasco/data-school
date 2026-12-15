@@ -1,0 +1,39 @@
+{
+  "aplicacion": "data-school",
+  "version": 1,
+  "progreso": {
+    "como-estudiar": {
+      "visto": true,
+      "dominado": false,
+      "ts": 1
+    },
+    "entorno-python": {
+      "visto": true,
+      "dominado": false,
+      "ts": 2
+    }
+  },
+  "repaso": {},
+  "actividad": {
+    "etiquetas": [
+      "Semana 1",
+      "Semana 2",
+      "Semana 3",
+      "Semana 4",
+      "Semana 5",
+      "Semana 6",
+      "Semana 7",
+      "Semana 8"
+    ],
+    "valores": [
+      1,
+      2,
+      2,
+      3,
+      2,
+      4,
+      3,
+      2
+    ]
+  }
+}

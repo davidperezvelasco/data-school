@@ -4,9 +4,9 @@ Paquete descargable de **Data School** para el proyecto P66. Incluye el CSV de e
 comentado paso a paso y un verificador. No necesita conexión ni dependencias.
 
 La pregunta del proyecto es de hogar, no de mercado: con 10 kWh diarios, **¿cuánto cuesta la
-factura, qué horas son las caras y cuánto se ahorra moviendo el 20 % del consumo** de las 4 horas
-más caras a las 4 más baratas? El resultado: coste base **0,4372 €/día**, trasladado **0,3328 €/día**
-y un ahorro de **3,13 €/mes** (23,9 %). El límite: mover consumo, no consumir menos.
+factura, qué horas son las caras y cuánto se ahorra trasladando el 20 % de la energía consumida**
+en las 4 horas más caras a las 4 más baratas? El resultado: coste base **0,4372 €/día**, trasladado
+**0,4198 €/día** y un ahorro de **0,52 €/mes** (3,98 %). El límite: mover consumo, no consumir menos.
 
 ## Requisitos
 
@@ -35,8 +35,8 @@ python factura.py --csv datos-ejemplo/precios-luz.csv
 datos: 1440 horas · 60 días · 24 horas del día
 precio medio: 43.72 €/MWh
 horas caras: 19, 20, 21, 22 · horas baratas: 12, 13, 14, 15
-coste diario base (10 kWh): 0.4372 € · trasladando el 20 %: 0.3328 €
-ahorro: 0.1044 €/día · 3.13 €/mes · 23.88 %
+coste diario base (10 kWh): 0.4372 € · trasladando el 20 % de las horas caras: 0.4198 €
+ahorro: 0.0174 €/día · 0.52 €/mes · 3.98 %
 lectura: el ahorro sale de mover consumo, no de consumir menos; si no se puede mover, no existe.
 límite: 60 días sintéticos y un consumo plano; no hay tarifas fijas, impuestos ni potencia contratada.
 ```
@@ -58,7 +58,7 @@ La salida real está en `resultados/ejemplo-salida.txt`.
 | 1 · Leer | valida 24 horas por día y precios positivos | el grano antes que la media |
 | 2 · Perfil | media de cada hora, no media global | la factura depende de cuándo consumes |
 | 3 · Coste | coste base de 10 kWh y horas caras/baratas | pasar €/MWh a euros de factura |
-| 4 · Traslado | mover 20 % del consumo y medir ahorro | una promesa con euros, no con adjetivos |
+| 4 · Traslado | mover 20 % de la energía de las horas caras y medir ahorro | una promesa con euros, no con adjetivos |
 
 ## Las trampas que deja a la vista
 
@@ -81,7 +81,7 @@ La salida real está en `resultados/ejemplo-salida.txt`.
 ```text
 P66-codigo/
 ├── factura.py                 # perfil por hora, coste y traslado del consumo
-├── verificar.py               # 17 comprobaciones
+├── verificar.py               # 21 comprobaciones
 ├── requirements.txt
 ├── datos-ejemplo/precios-luz.csv
 └── resultados/ejemplo-salida.txt

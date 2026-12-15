@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catálogo de conceptos — Data School</title>
-<meta name="description" content="Catálogo de los conceptos de Data School con búsqueda, filtros por nivel y ruta, y paginado. Los datos salen de los ficheros reales de conceptos.">
+<title>Temario — Data School</title>
+<meta name="description" content="La lista completa del temario de Data School: 464 conceptos con búsqueda, filtros por nivel y por salida, y paginado. Ordenados por fase y prerrequisitos.">
 <link rel="stylesheet" href="tokens.css">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  html[data-tema="oscuro"] { color-scheme: dark; }
   body {
     margin: 0; background: var(--fondo); color: var(--texto);
     font-family: var(--sans); font-size: var(--t-base); line-height: 1.5;
@@ -26,7 +28,6 @@
   }
   .saltar:focus-visible { top: var(--e-2); }
 
-  /* Cabecera: una línea, máximo 64 px */
   .cabecera {
     position: sticky; top: 0; z-index: 50; height: 60px;
     background: var(--fondo); border-bottom: 1px solid var(--borde);
@@ -61,7 +62,6 @@
   .boton-icono:hover { background: var(--fondo-suave); }
   .boton-icono svg { width: 20px; height: 20px; flex: none; }
 
-  /* Migas de pan */
   .migas { max-width: 1240px; margin: 0 auto; padding: var(--e-4) var(--e-4) 0; }
   .migas ol {
     list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
@@ -82,7 +82,6 @@
   }
   .encabezado-pagina .lead strong { color: var(--texto); }
 
-  /* Barra de herramientas: búsqueda y filtros */
   .herramientas {
     border: 1px solid var(--borde-control); border-radius: var(--radio-md);
     background: var(--fondo-panel); padding: var(--e-4); margin: 0 0 var(--e-5);
@@ -124,11 +123,14 @@
     display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2);
     margin: 0 0 var(--e-4); font-size: var(--t-sm);
   }
-  .resumen-resultados h2 { font-family: var(--serif); font-size: var(--t-lg); margin: 0; }
+  .resumen-resultados h2 {
+    font-family: var(--serif); font-size: var(--t-lg); margin: 0;
+    scroll-margin-top: 76px;
+  }
+  .resumen-resultados h2:focus { outline: none; }
   .resumen-resultados p { margin: 0; color: var(--texto-suave); font-size: var(--t-xs); }
   .resumen-resultados .contador { font-weight: 700; }
 
-  /* Rejilla de tarjetas */
   .rejilla-tarjetas {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: var(--e-4); margin: 0 0 var(--e-5);
@@ -155,11 +157,24 @@
     background: var(--fondo); color: var(--texto); line-height: 1.4;
   }
   .chip-nivel { border-color: var(--acento); color: var(--acento-tinta); background: var(--acento-suave); }
-  .chip-ruta { color: var(--texto-suave); }
+  .chip-salida { color: var(--texto-suave); }
+  .chip-sin-codigo {
+    border-color: var(--acento); color: var(--acento-tinta); background: var(--acento-suave);
+    font-weight: 700; text-decoration: none;
+  }
+  .chip-sin-codigo:hover { text-decoration: underline; }
 
-  .vacio { border: 1px dashed var(--borde-control); border-radius: var(--radio-md); padding: var(--e-6); text-align: center; color: var(--texto-suave); }
+  .vacio {
+    border: 1px dashed var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-6); margin: 0 0 var(--e-5); text-align: center; color: var(--texto-suave);
+  }
+  .vacio button {
+    min-height: var(--toque); padding: var(--e-2) var(--e-4); cursor: pointer;
+    font: inherit; font-size: var(--t-xs); font-weight: 700;
+    color: var(--acento-tinta); background: var(--acento-suave);
+    border: 1px solid var(--acento); border-radius: var(--radio-full); margin-top: var(--e-3);
+  }
 
-  /* Paginación */
   .paginacion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
   .paginacion .info-pagina { font-size: var(--t-xs); color: var(--texto-suave); margin-right: auto; }
   .paginacion button {
@@ -203,6 +218,9 @@
     .barra-movil a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 3px 0 var(--acento); }
     .barra-movil svg { width: 22px; height: 22px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 </style>
 </head>
 <body>
@@ -218,7 +236,7 @@
       <a href="#/progreso">Progreso</a>
     </nav>
     <div class="acciones-cabecera">
-      <button type="button" class="boton-icono" id="btnBuscar" aria-controls="busqueda" aria-label="Buscar en el catálogo">
+      <button type="button" class="boton-icono" id="btnBuscar" aria-controls="busqueda" aria-label="Buscar en el temario">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
       </button>
       <button type="button" class="boton-icono" id="btnTema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
@@ -232,15 +250,14 @@
   <nav class="migas" aria-label="Migas de pan">
     <ol>
       <li><a href="#/">Inicio</a></li>
-      <li><a href="#/temario">Temario</a></li>
-      <li><span aria-current="page">Catálogo de conceptos</span></li>
+      <li><span aria-current="page">Temario</span></li>
     </ol>
   </nav>
 
   <div class="contenido">
     <header class="encabezado-pagina">
-      <h1>Catálogo de conceptos</h1>
-      <p class="lead"><strong id="totalConceptos">…</strong> conceptos repartidos en <strong id="totalFases">…</strong> fases, del f00 al f12. Busca por título o resumen, filtra por nivel o por ruta y explora página a página.</p>
+      <h1>Temario</h1>
+      <p class="lead">La lista completa de los <strong id="totalConceptos">…</strong> conceptos en <strong id="totalFases">…</strong> fases, ordenados por fase y prerrequisitos. Busca por título o resumen, filtra por nivel o por salida y explora página a página.</p>
     </header>
 
     <div class="herramientas" role="search" aria-label="Buscar y filtrar conceptos">
@@ -252,47 +269,28 @@
       <div class="filtros">
         <fieldset class="filtro">
           <legend>Nivel</legend>
-          <div class="chips-filtro" id="filtroNivel">
-            <input type="radio" name="nivel" id="nivel-todos" value="" checked>
-            <label for="nivel-todos">Todos</label>
-            <input type="radio" name="nivel" id="nivel-basico" value="básico">
-            <label for="nivel-basico">Básico</label>
-            <input type="radio" name="nivel" id="nivel-intermedio" value="intermedio">
-            <label for="nivel-intermedio">Intermedio</label>
-            <input type="radio" name="nivel" id="nivel-avanzado" value="avanzado">
-            <label for="nivel-avanzado">Avanzado</label>
-            <input type="radio" name="nivel" id="nivel-experto" value="experto">
-            <label for="nivel-experto">Experto</label>
-          </div>
+          <div class="chips-filtro" id="filtroNivel"></div>
         </fieldset>
         <fieldset class="filtro">
-          <legend>Ruta</legend>
-          <div class="chips-filtro" id="filtroRuta">
-            <input type="radio" name="ruta" id="ruta-todas" value="" checked>
-            <label for="ruta-todas">Todas</label>
-            <input type="radio" name="ruta" id="ruta-core" value="core">
-            <label for="ruta-core">Común</label>
-            <input type="radio" name="ruta-de" value="de">
-            <label for="ruta-de">Data engineer</label>
-            <input type="radio" name="ruta" id="ruta-ds" value="ds">
-            <label for="ruta-ds">Data scientist</label>
-            <input type="radio" name="ruta" id="ruta-quant" value="quant">
-            <label for="ruta-quant">Quant</label>
-            <input type="radio" name="ruta" id="ruta-alg" value="alg">
-            <label for="ruta-alg">IA y algoritmos</label>
-          </div>
+          <legend>Salida</legend>
+          <div class="chips-filtro" id="filtroSalida"></div>
         </fieldset>
       </div>
     </div>
 
-    <div class="resumen-resultados" aria-live="polite">
-      <h2>Conceptos</h2>
-      <p><span class="contador" id="textoRango">…</span></p>
+    <div class="resumen-resultados">
+      <h2 id="cabecera-resultados" tabindex="-1">Conceptos</h2>
+      <p class="contador" id="textoRango" role="status">…</p>
     </div>
 
     <div class="rejilla-tarjetas" id="rejilla"></div>
 
-    <nav class="paginacion" aria-label="Paginación del catálogo">
+    <div class="vacio" id="vacio" hidden>
+      <p>Ningún concepto coincide con la búsqueda y los filtros elegidos.</p>
+      <button type="button" id="limpiar-filtros">Limpiar filtros</button>
+    </div>
+
+    <nav class="paginacion" aria-label="Paginación del temario" id="paginacion">
       <span class="info-pagina" id="infoPagina">…</span>
       <button type="button" id="btnAnterior" aria-label="Página anterior">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
@@ -332,19 +330,13 @@
 (function () {
   "use strict";
 
-  var CONCEPTOS = __DATOS_JSON__;
+  var DATOS = __DATOS_JSON__;
 
-  var FASES = [
-    "Aprender a aprender", "Fundamentos matemáticos", "Inferencia y estadística",
-    "Python, SQL y herramientas", "Ingeniería de datos", "Exploración y series temporales",
-    "Machine learning clásico", "Deep learning", "LLMs e IA generativa",
-    "Finanzas cuantitativas", "Algoritmos y estructuras", "Ingeniería de software",
-    "Comunicación y carrera"
-  ];
   var NIVELES = { "básico": "Básico", "intermedio": "Intermedio", "avanzado": "Avanzado", "experto": "Experto" };
-  var RUTAS = { core: "Común", de: "Data engineer", ds: "Data scientist", quant: "Quant", alg: "IA y algoritmos" };
-  var ORDEN_RUTAS = ["core", "de", "ds", "quant", "alg"];
+  var NIVEL_ORDEN = ["básico", "intermedio", "avanzado", "experto"];
+  var SALIDA_ORDEN = ["tronco", "analista", "de", "ds", "ia"];
   var POR_PAGINA = 24;
+  var CLAVE = "temario-lista-07";
 
   var rejilla = document.getElementById("rejilla");
   var textoRango = document.getElementById("textoRango");
@@ -353,24 +345,67 @@
   var btnAnterior = document.getElementById("btnAnterior");
   var btnSiguiente = document.getElementById("btnSiguiente");
   var campo = document.getElementById("busqueda");
+  var cabeceraResultados = document.getElementById("cabecera-resultados");
+  var vacio = document.getElementById("vacio");
+  var paginacion = document.getElementById("paginacion");
 
-  var busqueda = "", nivel = "", ruta = "", pagina = 1;
+  var busqueda = "", nivel = "", salida = "", pagina = 1;
 
-  document.getElementById("totalConceptos").textContent = String(CONCEPTOS.length);
-  document.getElementById("totalFases").textContent = String(FASES.length);
+  document.getElementById("totalConceptos").textContent = String(DATOS.total);
+  document.getElementById("totalFases").textContent = String(DATOS.fases.length);
 
   function escapar(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function normalizar(s) {
     return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   }
 
+  /* ---- Filtros: chips de nivel y de salida (se crean una sola vez) ---- */
+  function pintarChipsNivel() {
+    var cont = document.getElementById("filtroNivel");
+    cont.innerHTML = "";
+    var opciones = [{ v: "", t: "Todos", n: DATOS.total }];
+    NIVEL_ORDEN.forEach(function (n) {
+      if (DATOS.nivel_cnt[n]) opciones.push({ v: n, t: NIVELES[n], n: DATOS.nivel_cnt[n] });
+    });
+    opciones.forEach(function (o) {
+      var id = "nivel-" + (o.v || "todos");
+      var input = document.createElement("input");
+      input.type = "radio"; input.name = "nivel"; input.id = id; input.value = o.v;
+      if (o.v === nivel) input.checked = true;
+      var label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = o.t + " (" + o.n + ")";
+      cont.appendChild(input);
+      cont.appendChild(label);
+    });
+  }
+  function pintarChipsSalida() {
+    var cont = document.getElementById("filtroSalida");
+    cont.innerHTML = "";
+    var opciones = [{ v: "", t: "Todas", n: DATOS.total }];
+    SALIDA_ORDEN.forEach(function (k) {
+      opciones.push({ v: k, t: DATOS.salidas[k].nombre, n: DATOS.recorrido_cnt[k] });
+    });
+    opciones.forEach(function (o) {
+      var id = "salida-" + (o.v || "todas");
+      var input = document.createElement("input");
+      input.type = "radio"; input.name = "salida"; input.id = id; input.value = o.v;
+      if (o.v === salida) input.checked = true;
+      var label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = o.t + " (" + o.n + ")";
+      cont.appendChild(input);
+      cont.appendChild(label);
+    });
+  }
+
   function filtrados() {
     var q = normalizar(busqueda.trim());
-    return CONCEPTOS.filter(function (c) {
+    return DATOS.conceptos.filter(function (c) {
       if (nivel && c.n !== nivel) return false;
-      if (ruta && c.r.indexOf(ruta) === -1) return false;
+      if (salida && c.o.indexOf(salida) === -1) return false;
       if (q) {
         if (normalizar(c.t).indexOf(q) !== -1) return true;
         if (normalizar(c.s).indexOf(q) !== -1) return true;
@@ -382,16 +417,21 @@
   }
 
   function tarjetaHTML(c) {
-    var rutas = ORDEN_RUTAS.filter(function (r) { return c.r.indexOf(r) !== -1; })
-      .map(function (r) { return '<span class="chip chip-ruta">' + escapar(RUTAS[r]) + "</span>"; }).join("");
+    var salidas = c.o.map(function (k) {
+      return '<span class="chip chip-salida">' + escapar(DATOS.salidas[k].nombre) + "</span>";
+    }).join("");
     var fase = "Fase " + c.f;
     var nivelTxt = NIVELES[c.n] || c.n;
+    var sinCodigo = c.sin
+      ? '<a class="chip chip-sin-codigo" href="#/c/' + escapar(c.i) + '?variante=sin-codigo">Concepto sin código</a>'
+      : "";
+    var href = c.sin ? "#/c/" + escapar(c.i) + "?variante=sin-codigo" : "#/c/" + escapar(c.i);
     return '<article class="tarjeta">' +
-      '<p class="fase">' + escapar(fase) + " — " + escapar(FASES[c.f] || "") + "</p>" +
-      '<h3><a href="#/c/' + escapar(c.i) + '">' + escapar(c.t) + "</a></h3>" +
+      '<p class="fase">' + escapar(fase) + " — " + escapar(DATOS.fases[c.f] || "") + "</p>" +
+      '<h3><a href="' + href + '">' + escapar(c.t) + "</a></h3>" +
       '<p class="resumen">' + escapar(c.s) + "</p>" +
       '<div class="chips-tarjeta">' +
-        '<span class="chip chip-nivel">' + escapar(nivelTxt) + "</span>" + rutas +
+        '<span class="chip chip-nivel">' + escapar(nivelTxt) + "</span>" + salidas + sinCodigo +
       "</div></article>";
   }
 
@@ -410,7 +450,13 @@
     return out;
   }
 
-  function render() {
+  function guardarEstado() {
+    try {
+      window.localStorage.setItem(CLAVE, JSON.stringify({ q: busqueda, n: nivel, s: salida, p: pagina }));
+    } catch (e) {}
+  }
+
+  function render(enfoque) {
     var lista = filtrados();
     var total = lista.length;
     var paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
@@ -420,13 +466,17 @@
     var visibles = lista.slice(inicio, fin);
 
     if (total === 0) {
-      rejilla.innerHTML = '<p class="vacio">Ningún concepto coincide con la búsqueda y los filtros elegidos.</p>';
+      rejilla.innerHTML = "";
+      vacio.hidden = false;
+      paginacion.hidden = true;
+      textoRango.textContent = "0 conceptos";
     } else {
       rejilla.innerHTML = visibles.map(tarjetaHTML).join("");
+      vacio.hidden = true;
+      paginacion.hidden = false;
+      textoRango.textContent = "Mostrando " + (inicio + 1) + "–" + fin + " de " + total +
+        (total === 1 ? " concepto" : " conceptos");
     }
-
-    textoRango.textContent = total === 0 ? "0 conceptos" :
-      "Mostrando " + (inicio + 1) + "–" + fin + " de " + total + (total === 1 ? " concepto" : " conceptos");
     infoPagina.textContent = "Página " + pagina + " de " + paginas;
 
     btnAnterior.disabled = pagina <= 1;
@@ -439,33 +489,47 @@
       if (n === pagina) attrs += ' aria-current="page"';
       return "<button" + attrs + ">" + n + "</button>";
     }).join("");
+
+    if (enfoque) {
+      cabeceraResultados.scrollIntoView({ block: "start" });
+      cabeceraResultados.focus({ preventScroll: true });
+    }
+    guardarEstado();
   }
 
   campo.addEventListener("input", function () {
     busqueda = campo.value;
     pagina = 1;
-    render();
+    render(false);
   });
 
   document.getElementById("filtroNivel").addEventListener("change", function (ev) {
     nivel = ev.target.value;
     pagina = 1;
-    render();
+    render(false);
   });
-  document.getElementById("filtroRuta").addEventListener("change", function (ev) {
-    ruta = ev.target.value;
+  document.getElementById("filtroSalida").addEventListener("change", function (ev) {
+    salida = ev.target.value;
     pagina = 1;
-    render();
+    render(false);
   });
 
-  btnAnterior.addEventListener("click", function () { pagina--; render(); });
-  btnSiguiente.addEventListener("click", function () { pagina++; render(); });
+  btnAnterior.addEventListener("click", function () { pagina--; render(true); });
+  btnSiguiente.addEventListener("click", function () { pagina++; render(true); });
   numerosPagina.addEventListener("click", function (ev) {
     var b = ev.target.closest("button[data-pagina]");
-    if (b) { pagina = parseInt(b.getAttribute("data-pagina"), 10); render(); }
+    if (b) { pagina = parseInt(b.getAttribute("data-pagina"), 10); render(true); }
   });
 
-  /* El botón «buscar» de la cabecera lleva el foco al campo del catálogo */
+  document.getElementById("limpiar-filtros").addEventListener("click", function () {
+    busqueda = ""; nivel = ""; salida = ""; pagina = 1;
+    campo.value = "";
+    pintarChipsNivel();
+    pintarChipsSalida();
+    render(false);
+  });
+
+  /* El botón «buscar» de la cabecera lleva el foco al campo */
   document.getElementById("btnBuscar").addEventListener("click", function () {
     campo.focus();
     campo.scrollIntoView({ block: "center" });
@@ -491,7 +555,24 @@
     try { window.localStorage.setItem("tema-07", siguiente); } catch (e) {}
   });
 
-  render();
+  /* Restaurar estado (búsqueda, filtros y página) si se guardó antes */
+  try {
+    var prev = window.localStorage && window.localStorage.getItem(CLAVE);
+    if (prev) {
+      var p = JSON.parse(prev);
+      if (p && typeof p === "object") {
+        busqueda = typeof p.q === "string" ? p.q : "";
+        nivel = NIVELES[p.n] ? p.n : "";
+        salida = DATOS.salidas[p.s] ? p.s : "";
+        pagina = Math.max(1, parseInt(p.p, 10) || 1);
+        campo.value = busqueda;
+      }
+    }
+  } catch (e) {}
+
+  pintarChipsNivel();
+  pintarChipsSalida();
+  render(false);
 })();
 </script>
 </body>

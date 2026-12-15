@@ -39,15 +39,26 @@
   .casos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
   .caso { display: flex; flex-direction: column; gap: 10px; background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 20px; }
   .caso-tag { align-self: flex-start; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--acento-tinta); background: var(--acento-suave); border-radius: var(--radio-full); padding: 3px 10px; }
+  .caso-tag-simulado { color: var(--texto); background: var(--fondo-suave); box-shadow: inset 0 0 0 1px var(--ambar); }
   .caso h2 { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.25; margin: 0; }
+  .caso h2 a { color: var(--texto); text-decoration: none; }
+  .caso h2 a:hover { color: var(--acento-tinta); text-decoration: underline; }
   .caso-desc { margin: 0; color: var(--texto); }
   .caso-cifra { margin: 6px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
   .caso-cifra .valor { font-family: var(--serif); font-size: var(--t-2xl); font-weight: 700; color: var(--acento-tinta); line-height: 1.1; }
   .caso-cifra .unidad { font-size: var(--t-sm); color: var(--texto-suave); }
   .caso-fuente { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); }
-  .caso-fuente code { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .caso-nota { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .caso-aviso { margin: 6px 0 0; font-weight: 600; color: var(--ambar); }
   .caso-enlace { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--acento-tinta); font-weight: 700; text-decoration: none; }
   .caso-enlace:hover { text-decoration: underline; }
+
+  .verificacion { margin-top: 28px; border-top: 1px solid var(--borde); padding-top: 16px; }
+  .verificacion h2 { font-family: var(--serif); font-size: var(--t-xl); margin: 0 0 8px; }
+  .verificacion p { max-width: 56em; }
+  .verificacion ul { list-style: none; margin: 0; padding: 0; }
+  .verificacion li { font-size: var(--t-sm); color: var(--texto-suave); padding: 4px 0; }
+  .verificacion code { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; }
 
   .site-footer { border-top: 1px solid var(--borde); padding: 14px 16px; font-size: var(--t-xs); color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 
@@ -91,21 +102,29 @@
 
 <div class="wrap">
   <main id="principal" tabindex="-1">
-    <p class="migas"><a href="#/">Portada</a> / Casos</p>
+    <p class="migas"><a href="#/">Inicio</a> › Casos</p>
     <h1>Casos</h1>
-    <p class="lead">Siete análisis, con datos reales o simulados (se indica en cada caso), cada uno con su pregunta, su método y una cifra que se puede volver a calcular.</p>
-    <p class="nota-fuentes">Cada cifra de estas tarjetas se lee de un fichero del repositorio al construir esta maqueta: es la salida guardada de un análisis real, no un número de adorno.</p>
+    <p class="lead">Siete análisis, cada uno con su pregunta, su método y una cifra que se puede volver a calcular. Cada cifra indica su población, su unidad y su periodo; la simulación de un caso se etiqueta aparte.</p>
+    <p class="nota-fuentes">Cada cifra se lee de un fichero del repositorio al construir esta maqueta. Si falta la fuente, la tarjeta avisa «Resultado no disponible» y nunca se sustituye por un dato simulado.</p>
 
     <div class="casos-grid">
 __CASOS__
     </div>
+
+    <section class="verificacion" id="verificacion" aria-labelledby="verificacion-titulo">
+      <h2 id="verificacion-titulo">Cómo se verifica</h2>
+      <p>Cada caso abre una ficha con la misma estructura: pregunta, conclusión, gráfico o tabla, método, cobertura, límites, licencia y fuente accesible. Las cifras de estas tarjetas se leen del fichero indicado a continuación.</p>
+      <ul>
+__VERIFICACION__
+      </ul>
+    </section>
   </main>
 </div>
 
 <footer class="site-footer">
   <span>Data School es un proyecto personal de aprendizaje de datos e IA.</span>
   <span>Datos sintéticos CC0-1.0 o reales con licencia indicada en cada caso.</span>
-  <a href="#/">Cómo se verifica</a>
+  <a href="#verificacion">Cómo se verifica</a>
 </footer>
 
 <nav class="barra-movil" aria-label="Navegación principal en móvil">

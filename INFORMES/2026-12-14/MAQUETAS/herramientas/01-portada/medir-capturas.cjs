@@ -44,10 +44,11 @@ async function medir(browser, vw, vh, tema) {
     const textos = {};
     const selTexto = {
       titular: 'h1', lead: '.lead', nota: '.nota-inicio', bajada: '.seccion .bajada',
-      descripcionRuta: '.rutas .desc', etiquetaCifra: '.cifras .etiqueta', cierrePrueba: '.prueba-cierre',
+      descripcionRuta: '.rutas .desc', etiquetaCifra: '.cifras .etiqueta', comoObtenido: '.como-se-obtuvo summary',
       pie: '.pie p', enlaceNav: '.principal-nav a', marca: '.marca', sello: '.sello',
       botonPrincipal: '.boton-principal', botonSecundario: '.boton-secundario', irRuta: '.rutas .ir',
-      verificaP: '.verifica p', demoP: '.demo p',
+      verificaP: '.verifica p', demoP: '.demo p', miniTitulo: '.mini-prueba .mini-titulo',
+      miniMes: '.mini-prueba .mes', miniValor: '.mini-prueba .valor',
     };
     for (const [k, sel] of Object.entries(selTexto)) {
       const el = document.querySelector(sel);
@@ -76,6 +77,9 @@ async function medir(browser, vw, vh, tema) {
     const botonControl = document.querySelector('.boton-principal');
     const bordeControl = botonControl ? cs(botonControl).borderColor : null;
     const textoPagina = document.body.innerText;
+    const mini = document.querySelector('.mini-prueba');
+    const miniRect = mini.getBoundingClientRect();
+    const barraRect = document.querySelector('.barra-movil').getBoundingClientRect();
     return {
       scrollWidth: document.documentElement.scrollWidth, innerWidth: innerWidth,
       altoCabecera: Math.round(cabecera.height), mismaLinea,
@@ -85,6 +89,10 @@ async function medir(browser, vw, vh, tema) {
       tieneAro: (textoPagina.match(/§/g) || []).length,
       cadenasPunto: (textoPagina.match(/·[^·\n]*·/g) || []).length,
       h1count: document.querySelectorAll('h1').length,
+      miniVisible: miniRect.width > 0 && miniRect.height > 0,
+      miniTop: Math.round(miniRect.top), miniBottom: Math.round(miniRect.bottom),
+      barraTop: Math.round(barraRect.top),
+      miniSobreBarra: miniRect.bottom > 0 && miniRect.bottom <= barraRect.top,
     };
   });
 
@@ -122,6 +130,10 @@ async function medir(browser, vw, vh, tema) {
   // Captura (estado visitante por defecto; si quedo en oscuro por la prueba, se recarga)
   await page.goto(urlBase + (oscuro ? '?tema=oscuro' : ''), { waitUntil: 'load' });
   await page.waitForTimeout(150);
+  await page.evaluate(() => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+  });
   const salida = path.join(CAPTURAS, `01-portada-${vw}-${tema}.png`);
   const altoPagina = await page.evaluate(() => document.documentElement.scrollHeight);
   // En móvil la barra inferior es fija: se amplía el viewport solo para la captura
@@ -151,6 +163,7 @@ async function medir(browser, vw, vh, tema) {
     blancosFijos: r.datos.blancosFijos,
     barraMovil: r.datos.barra,
     pruebaTop: r.datos.pruebaTop, pruebaEnPrimeraPantalla: r.datos.pruebaVisibleEnPrimeraPantalla,
+    mini: { visible: r.datos.miniVisible, top: r.datos.miniTop, bottom: r.datos.miniBottom, barraTop: r.datos.barraTop, sobreBarra: r.datos.miniSobreBarra },
     foco: r.foco, interaccion: r.inter,
     seccion: r.datos.tieneAro, cadenasDoblePunto: r.datos.cadenasPunto, h1: r.datos.h1count,
     peticionesRed: r.peticiones.filter((u) => !u.startsWith('file://')),

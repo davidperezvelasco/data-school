@@ -42,12 +42,12 @@
           "visible": false
         }
       ],
-      "blancosFijos": 14,
+      "blancosFijos": 26,
       "seccion": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
       "seccionUI": 0,
-      "altoPagina": 6184,
+      "altoPagina": 6958,
       "contrastes": {
         "texto body": {
           "ratio": 15.4,
@@ -105,11 +105,11 @@
           "px": "14px",
           "peso": "400"
         },
-        "estado hecho": {
-          "ratio": 8.74,
-          "color": "rgb(23, 73, 58)",
-          "fondo": "rgb(227, 240, 234)",
-          "px": "14px",
+        "marcar hecho": {
+          "ratio": 16.07,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "px": "16px",
           "peso": "600"
         },
         "pie": {
@@ -123,7 +123,7 @@
           "ratio": 14,
           "color": "rgb(35, 33, 29)",
           "fondo": "rgb(242, 239, 233)",
-          "px": "14px",
+          "px": "16px",
           "peso": "700"
         },
         "kpi etiqueta": {
@@ -183,7 +183,7 @@
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
       "seccionUI": 0,
-      "altoPagina": 6184,
+      "altoPagina": 6958,
       "contrastes": {
         "texto body": {
           "ratio": 13.88,
@@ -241,11 +241,11 @@
           "px": "14px",
           "peso": "400"
         },
-        "estado hecho": {
-          "ratio": 7.82,
-          "color": "rgb(127, 209, 176)",
-          "fondo": "rgb(29, 47, 40)",
-          "px": "14px",
+        "marcar hecho": {
+          "ratio": 12.75,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "px": "16px",
           "peso": "600"
         },
         "pie": {
@@ -259,7 +259,7 @@
           "ratio": 11.72,
           "color": "rgb(230, 227, 221)",
           "fondo": "rgb(35, 39, 45)",
-          "px": "14px",
+          "px": "16px",
           "peso": "700"
         },
         "kpi etiqueta": {
@@ -314,12 +314,12 @@
           "visible": true
         }
       ],
-      "blancosFijos": 15,
+      "blancosFijos": 27,
       "seccion": 0,
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
       "seccionUI": 0,
-      "altoPagina": 9384,
+      "altoPagina": 10286,
       "contrastes": {
         "texto body": {
           "ratio": 15.4,
@@ -377,11 +377,11 @@
           "px": "14px",
           "peso": "400"
         },
-        "estado hecho": {
-          "ratio": 8.74,
-          "color": "rgb(23, 73, 58)",
-          "fondo": "rgb(227, 240, 234)",
-          "px": "14px",
+        "marcar hecho": {
+          "ratio": 16.07,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "px": "16px",
           "peso": "600"
         },
         "pie": {
@@ -395,7 +395,7 @@
           "ratio": 14,
           "color": "rgb(35, 33, 29)",
           "fondo": "rgb(242, 239, 233)",
-          "px": "14px",
+          "px": "16px",
           "peso": "700"
         },
         "kpi etiqueta": {
@@ -455,7 +455,7 @@
       "lineasPuntosCompleto": 0,
       "lineasPuntosUI": 0,
       "seccionUI": 0,
-      "altoPagina": 9384,
+      "altoPagina": 10286,
       "contrastes": {
         "texto body": {
           "ratio": 13.88,
@@ -513,11 +513,11 @@
           "px": "14px",
           "peso": "400"
         },
-        "estado hecho": {
-          "ratio": 7.82,
-          "color": "rgb(127, 209, 176)",
-          "fondo": "rgb(29, 47, 40)",
-          "px": "14px",
+        "marcar hecho": {
+          "ratio": 12.75,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "px": "16px",
           "peso": "600"
         },
         "pie": {
@@ -531,7 +531,7 @@
           "ratio": 11.72,
           "color": "rgb(230, 227, 221)",
           "fondo": "rgb(35, 39, 45)",
-          "px": "14px",
+          "px": "16px",
           "peso": "700"
         },
         "kpi etiqueta": {
@@ -546,13 +546,23 @@
     }
   },
   "interacciones": {
-    "ctaInicial": "Continuar en el bloque 2",
+    "ctaInicial": "Empezar por el encargo",
+    "progresoInicial": "0 de 8 bloques hechos. Datos de ejemplo.",
     "rubricaAbiertaInicial": false,
-    "bloque2TrasClic": "Hecho",
-    "ctaTrasBloque2Hecho": "Continuar en el bloque 3",
-    "bloque3TrasClic": "En curso",
-    "progresoTexto": "2 de 8 bloques hechos. Datos de ejemplo.",
+    "reiniciarOcultoInicial": true,
+    "bloque1TrasClic": "En curso",
+    "bloque1TrasMarcar": "Hecho",
+    "ctaTrasBloque1": "Continuar en el bloque 2",
+    "progresoTrasBloque1": "1 de 8 bloques hechos. Datos de ejemplo.",
     "indiceOpenEscritorio": true,
+    "cta8de8": "Revisar entrega",
+    "progreso8de8": "8 de 8 bloques hechos. Datos de ejemplo.",
+    "reiniciarVisible8de8": true,
+    "ariaBloque1Hecho": "Cambiar el estado del bloque 1, El encargo. Estado actual: hecho.",
+    "dialogoReinicio": "¿Empezar de nuevo? Se borrarán los ocho estados de este proyecto.",
+    "ctaTrasReinicio": "Empezar por el encargo",
+    "progresoTrasReinicio": "0 de 8 bloques hechos. Datos de ejemplo.",
+    "ariaBloque1TrasReinicio": "Cambiar el estado del bloque 1, El encargo. Estado actual: sin empezar.",
     "dataTemaTrasPulso": "oscuro",
     "fondoOscuro": "rgb(22, 24, 28)",
     "csvDescargado": {
@@ -562,5 +572,5 @@
     }
   },
   "erroresConsola": [],
-  "tamanioHTML": 94451
+  "tamanioHTML": 101110
 }

@@ -1,0 +1,144 @@
+{
+ "01-portada": {
+  "1280-claro": {
+   "desborde": 0,
+   "cabeceraH": 60,
+   "marcaX": 104,
+   "barraVisible": false,
+   "enlacesBarra": [],
+   "contrasteTexto": {
+    "r": 4.86,
+    "el": "SPAN.desc «Probabilidad, Python, SQL y es»"
+   },
+   "contrasteBorde": {
+    "r": 3.16,
+    "el": "SELECT#ver-como."
+   },
+   "textosMedidos": 87,
+   "cajasBlancas": 0,
+   "enlacesMuertos": 0,
+   "pestanas": "Temario | Proyectos | Rutas | Progreso",
+   "titulo": "Data School — Aprende datos e IA ejecutando de verdad",
+   "erroresConsola": 0,
+   "peticionesRed": 0
+  },
+  "1280-oscuro": {
+   "desborde": 0,
+   "cabeceraH": 60,
+   "marcaX": 104,
+   "barraVisible": false,
+   "enlacesBarra": [],
+   "contrasteTexto": {
+    "r": 5.05,
+    "el": "SPAN.desc «Probabilidad, Python, SQL y es»"
+   },
+   "contrasteBorde": {
+    "r": 4.1,
+    "el": "SELECT#ver-como."
+   },
+   "textosMedidos": 87,
+   "cajasBlancas": 0,
+   "enlacesMuertos": 0,
+   "pestanas": "Temario | Proyectos | Rutas | Progreso",
+   "titulo": "Data School — Aprende datos e IA ejecutando de verdad",
+   "erroresConsola": 0,
+   "peticionesRed": 0
+  },
+  "390-claro": {
+   "desborde": 0,
+   "cabeceraH": 60,
+   "marcaX": 24,
+   "barraVisible": true,
+   "enlacesBarra": [
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    }
+   ],
+   "contrasteTexto": {
+    "r": 4.86,
+    "el": "SPAN.desc «Probabilidad, Python, SQL y es»"
+   },
+   "contrasteBorde": {
+    "r": 3.16,
+    "el": "SELECT#ver-como."
+   },
+   "textosMedidos": 92,
+   "cajasBlancas": 0,
+   "enlacesMuertos": 0,
+   "pestanas": "Temario | Proyectos | Rutas | Progreso",
+   "titulo": "Data School — Aprende datos e IA ejecutando de verdad",
+   "erroresConsola": 0,
+   "peticionesRed": 0
+  },
+  "390-oscuro": {
+   "desborde": 0,
+   "cabeceraH": 60,
+   "marcaX": 24,
+   "barraVisible": true,
+   "enlacesBarra": [
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    },
+    {
+     "w": 98,
+     "h": 56
+    }
+   ],
+   "contrasteTexto": {
+    "r": 5.05,
+    "el": "SPAN.desc «Probabilidad, Python, SQL y es»"
+   },
+   "contrasteBorde": {
+    "r": 4.1,
+    "el": "SELECT#ver-como."
+   },
+   "textosMedidos": 92,
+   "cajasBlancas": 0,
+   "enlacesMuertos": 0,
+   "pestanas": "Temario | Proyectos | Rutas | Progreso",
+   "titulo": "Data School — Aprende datos e IA ejecutando de verdad",
+   "erroresConsola": 0,
+   "peticionesRed": 0
+  },
+  "tema": {
+   "antes": {
+    "tema": "oscuro",
+    "etiqueta": "Cambiar a modo claro"
+   },
+   "despues": {
+    "tema": "claro",
+    "etiqueta": "Cambiar a modo oscuro",
+    "fondo": "rgb(251, 250, 247)"
+   },
+   "ok": true
+  },
+  "temaSinAlmacenamiento": {
+   "antes": "oscuro",
+   "despues": "claro",
+   "errores": 0,
+   "ok": true
+  }
+ }
+}

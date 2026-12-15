@@ -127,16 +127,21 @@ function ratio(c1, c2) {
     m.minContraste = Math.min(...Object.values(contrastes).map((c) => c.ratio));
     resultados.configs[cfg.nombre] = m;
 
-    // Captura adaptativa: alto = min(2000, altoContenido), minimo 900 (escritorio) o 844 (movil)
-    const altoMin = cfg.ancho >= 1000 ? 900 : 844;
-    const altoCorte = Math.min(2000, Math.max(altoMin, m.altoContenido));
-    await page.setViewportSize({ width: cfg.ancho, height: altoCorte });
-    await page.evaluate(() => window.scrollTo(0, 0));
+    // Captura: scroll 0 y scroll-behavior auto. Escritorio adaptativo; movil pagina completa.
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
     await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(CAPT, `08-casos-${cfg.nombre}.png`) });
-    m.capturaAlto = altoCorte;
+    if (cfg.ancho < 1000) {
+      await page.setViewportSize({ width: cfg.ancho, height: 844 });
+      await page.screenshot({ path: path.join(CAPT, `08-casos-${cfg.nombre}.png`), fullPage: true });
+      m.capturaAlto = 'fullPage';
+    } else {
+      const altoCorte = Math.min(2000, Math.max(900, m.altoContenido));
+      await page.setViewportSize({ width: cfg.ancho, height: altoCorte });
+      await page.screenshot({ path: path.join(CAPT, `08-casos-${cfg.nombre}.png`) });
+      m.capturaAlto = altoCorte;
+    }
     await ctx.close();
-    console.log('hecha', cfg.nombre, 'desborde', m.desbordeInner, 'minContraste', m.minContraste, 'alto', m.altoPagina, 'captura', altoCorte);
+    console.log('hecha', cfg.nombre, 'desborde', m.desbordeInner, 'minContraste', m.minContraste, 'alto', m.altoPagina, 'captura', m.capturaAlto);
   }
 
   // Interacciones a 1280 claro
@@ -154,6 +159,18 @@ function ratio(c1, c2) {
     inter.dataTemaTrasPulso = await page.evaluate(() => document.documentElement.getAttribute('data-tema'));
     inter.fondoOscuro = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     inter.ariaPressed = await page.getAttribute('#btn-tema', 'aria-pressed');
+    inter.ariaLabels = await page.$$eval('.caso-enlace', (els) => els.map((a) => a.getAttribute('aria-label')));
+    inter.titulosEnlazados = await page.$$eval('.caso h2 a', (els) => els.map((a) => a.getAttribute('href')));
+    inter.verificacion = await page.$eval('#verificacion', (e) => e.innerText.includes('Cómo se verifica'));
+    inter.verificacionArchivos = await page.$$eval('#verificacion code', (els) => els.length);
+    inter.undercutValor = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('.caso')];
+      const c = cards.find((x) => x.querySelector('h2') && x.querySelector('h2').textContent === 'La ventana de undercut');
+      const v = c && c.querySelector('.caso-cifra .valor');
+      return v ? v.textContent : null;
+    });
+    inter.noDisponible = await page.$$eval('.caso-aviso', (els) => els.length);
+    inter.migas = await page.$eval('.migas', (e) => e.innerText.trim());
     resultados.interacciones = inter;
     await ctx.close();
   }

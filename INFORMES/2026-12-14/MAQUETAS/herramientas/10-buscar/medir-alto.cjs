@@ -9,17 +9,22 @@ const URL = 'file:///' + HTML.split(path.sep).join('/');
     const page = await browser.newPage({ viewport: { width: ancho, height: 900 } });
     await page.goto(URL, { waitUntil: 'load' });
     await page.waitForTimeout(200);
+    await page.focus('#campoBuscar');
+    await page.waitForTimeout(800);
+    await page.fill('#campoBuscar', 'sql');
+    await page.waitForTimeout(200);
     const info = await page.evaluate(() => {
-      const secciones = {};
-      document.querySelectorAll('.estado').forEach((s, i) => {
-        const h2 = s.querySelector('h2');
-        secciones[i + 1] = { titulo: h2.textContent, top: Math.round(s.getBoundingClientRect().top + window.scrollY) };
+      const grupos = {};
+      document.querySelectorAll('.grupo').forEach((g, i) => {
+        const t = g.querySelector('.grupo-titulo');
+        grupos[i + 1] = { titulo: t.textContent.trim(), top: Math.round(g.getBoundingClientRect().top + window.scrollY) };
       });
+      const revision = document.getElementById('revision');
       return {
         altoTotal: document.documentElement.scrollHeight,
-        altoContenido: document.querySelector('.contenido').scrollHeight,
-        secciones,
-        numResultados: document.querySelectorAll('.resultado-item').length
+        grupos,
+        revisionTop: Math.round(revision.getBoundingClientRect().top + window.scrollY),
+        numResultados: document.querySelectorAll('#zona .resultado-item').length
       };
     });
     console.log('ancho', ancho, JSON.stringify(info, null, 1));

@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Temario — Data School</title>
-<meta name="description" content="El temario completo de Data School: 464 conceptos en 13 fases, con el tronco común y las cuatro salidas, filtros por nivel y avance de ejemplo.">
+<meta name="description" content="La entrada al temario de Data School: elige nivel entre básico, intermedio y avanzado (con los 40 de experto), filtra por el tronco y las cuatro salidas y recorre las fases.">
 <link rel="stylesheet" href="tokens.css">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  html[data-tema="oscuro"] { color-scheme: dark; }
   body {
     margin: 0; background: var(--fondo); color: var(--texto);
     font-family: var(--sans); font-size: var(--t-base); line-height: 1.5;
@@ -88,47 +90,51 @@
   }
   .lede {
     font-family: var(--serif); font-size: var(--t-lg); line-height: 1.5;
-    max-width: 72ch; margin: 0 0 var(--e-4);
+    max-width: 72ch; margin: 0 0 var(--e-3);
   }
-  .lede code, .nota code {
-    font-family: var(--mono); font-size: .9em;
-    background: var(--fondo-suave); padding: .05em .3em; border-radius: var(--radio-sm);
+  .rutas-breve {
+    font-size: var(--t-sm); margin: 0 0 var(--e-5); color: var(--texto);
   }
 
-  /* Recorrido: tronco comun y cuatro salidas */
-  .recorrido {
-    border: 1px solid var(--borde); border-radius: var(--radio-md);
-    background: var(--fondo-panel); padding: var(--e-4); margin: 0 0 var(--e-5);
+  /* Tres columnas de nivel */
+  .niveles {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-4); margin: 0 0 var(--e-5);
   }
-  .recorrido h2 {
-    font-family: var(--serif); font-size: var(--t-lg); margin: 0 0 var(--e-2);
+  .nivel-columna {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); padding: var(--e-4);
+    display: flex; flex-direction: column; gap: var(--e-2);
   }
-  .recorrido .sub { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 var(--e-3); max-width: 72ch; }
-  .recorrido-filas { display: grid; gap: var(--e-2); }
-  .recorrido-fila {
-    display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap;
-    padding: var(--e-2) var(--e-3); border-radius: var(--radio-sm);
-    background: var(--fondo); text-decoration: none; color: var(--texto);
-    border: 1px solid var(--borde);
+  .nivel-columna.sel { border-color: var(--acento); box-shadow: inset 0 3px 0 var(--acento); }
+  .nivel-columna h2 {
+    font-family: var(--serif); font-size: var(--t-lg); margin: 0; line-height: 1.2;
   }
-  .recorrido-fila:hover { border-color: var(--borde-control); background: var(--fondo-suave); }
-  .punto { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .recorrido-fila .nombre { font-weight: 600; }
-  .recorrido-fila .cuenta { font-size: var(--t-xs); color: var(--texto-suave); }
-  .recorrido-fila .desc { font-size: var(--t-xs); color: var(--texto-suave); flex-basis: 100%; margin-left: 20px; }
-  .recorrido-fila.tronco { border-left: 4px solid var(--acento); }
-  .recorrido .ir { display: inline-block; margin-top: var(--e-3); font-size: var(--t-xs); font-weight: 600; }
+  .nivel-cuenta { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .nivel-desc { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .nivel-elegir {
+    margin-top: auto; align-self: flex-start; min-height: var(--toque);
+    padding: var(--e-2) var(--e-4); cursor: pointer; font: inherit; font-size: var(--t-xs);
+    font-weight: 600; color: var(--texto); background: var(--fondo);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+  }
+  .nivel-elegir:hover { background: var(--fondo-suave); }
+  .nivel-elegir[aria-pressed="true"] {
+    background: var(--acento); border-color: var(--acento); color: var(--papel); font-weight: 700;
+  }
+  .experto-bloque {
+    border-top: 1px solid var(--borde); margin-top: var(--e-2); padding-top: var(--e-3);
+    display: flex; flex-direction: column; gap: var(--e-2);
+  }
+  .experto-bloque h3 { font-family: var(--serif); font-size: var(--t-base); margin: 0; }
+  .experto-bloque .nivel-elegir { margin-top: 0; }
 
-  /* Filtros */
+  /* Alcance */
   .filtros {
-    display: flex; flex-wrap: wrap; gap: var(--e-4); align-items: flex-start;
-    border-top: 1px solid var(--borde); padding-top: var(--e-4); margin: 0 0 var(--e-4);
+    display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center;
+    border-top: 1px solid var(--borde); padding-top: var(--e-4); margin: 0 0 var(--e-3);
   }
-  .filtro-grupo { min-width: 0; }
-  .filtro-grupo .etiqueta {
-    display: block; font-size: var(--t-xs); font-weight: 700;
-    color: var(--texto-suave); margin: 0 0 var(--e-2);
-  }
+  .filtros .etiqueta { font-size: var(--t-xs); font-weight: 700; color: var(--texto-suave); }
   .segmento { display: flex; flex-wrap: wrap; gap: var(--e-2); }
   .segmento button {
     min-height: var(--toque); padding: var(--e-2) var(--e-3); cursor: pointer;
@@ -142,6 +148,19 @@
   }
   .resultado-conteo { font-size: var(--t-xs); color: var(--texto-suave); margin: var(--e-3) 0 var(--e-4); }
 
+  .estado-vacio {
+    border: 1px dashed var(--borde-control); border-radius: var(--radio-md);
+    padding: var(--e-4); margin: 0 0 var(--e-4); display: flex; flex-wrap: wrap;
+    align-items: center; gap: var(--e-3);
+  }
+  .estado-vacio p { margin: 0; font-size: var(--t-sm); color: var(--texto-suave); }
+  .estado-vacio button {
+    min-height: var(--toque); padding: var(--e-2) var(--e-4); cursor: pointer;
+    font: inherit; font-size: var(--t-xs); font-weight: 700;
+    color: var(--acento-tinta); background: var(--acento-suave);
+    border: 1px solid var(--acento); border-radius: var(--radio-full);
+  }
+
   /* Progreso de ejemplo */
   .progreso {
     border: 1px solid var(--borde-control); border-radius: var(--radio-md);
@@ -149,7 +168,13 @@
     display: grid; gap: var(--e-3);
   }
   .progreso-cab { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: center; }
-  .progreso-cab h2 { margin: 0 auto 0 0; font-size: var(--t-sm); }
+  .progreso-cab h2 { margin: 0 auto 0 0; font-size: var(--t-base); font-family: var(--serif); }
+  .ver-como { display: inline-flex; align-items: center; gap: var(--e-2); font-size: var(--t-xs); color: var(--texto-suave); }
+  .ver-como select {
+    min-height: var(--puntero); font: inherit; color: var(--texto);
+    background: var(--fondo); border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); padding: 0 var(--e-2);
+  }
   .barra { height: 12px; border: 1px solid var(--borde-control); border-radius: var(--radio-full); background: var(--fondo-suave); overflow: hidden; }
   .barra-relleno { height: 100%; width: 0%; background: var(--acento); transition: width .3s ease; }
   .barra-texto { font-size: var(--t-xs); color: var(--texto-suave); margin: 0; }
@@ -157,10 +182,25 @@
     display: inline-block; font-size: var(--t-xs); font-weight: 700;
     border: 1px solid var(--borde-control); border-radius: var(--radio-full);
     padding: 1px var(--e-2); background: var(--fondo-suave); color: var(--texto);
+    margin-right: var(--e-2);
   }
 
-  /* Acordeon de fases */
-  .fases { display: grid; gap: var(--e-3); }
+  /* Acordeon de fases (vista secundaria) */
+  details.fases-detalle {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); overflow: hidden;
+  }
+  details.fases-detalle > summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; gap: var(--e-3); flex-wrap: wrap;
+    padding: var(--e-3) var(--e-4); min-height: var(--toque);
+    font-weight: 700; font-size: var(--t-base);
+  }
+  details.fases-detalle > summary::-webkit-details-marker { display: none; }
+  details.fases-detalle > summary:hover { background: var(--fondo-suave); }
+  .fase-flecha { transition: transform var(--transicion); flex: none; color: var(--texto-suave); }
+  details.fases-detalle[open] > summary .fase-flecha { transform: rotate(90deg); }
+  .fases { display: grid; gap: var(--e-3); padding: 0 var(--e-4) var(--e-4); }
   details.fase {
     border: 1px solid var(--borde-control); border-radius: var(--radio-md);
     background: var(--fondo-panel); overflow: hidden;
@@ -173,8 +213,6 @@
   }
   details.fase > summary::-webkit-details-marker { display: none; }
   details.fase > summary:hover { background: var(--fondo-suave); }
-  .fase-flecha { transition: transform var(--transicion); flex: none; color: var(--texto-suave); }
-  details.fase[open] > summary .fase-flecha { transform: rotate(90deg); }
   .fase-titulo { margin-right: auto; }
   .fase-titulo .num { font-family: var(--mono); font-weight: 700; color: var(--texto-suave); margin-right: var(--e-2); }
   .fase-meta { font-size: var(--t-xs); color: var(--texto-suave); font-weight: 400; }
@@ -197,7 +235,7 @@
     border: 1px solid var(--borde-control); border-radius: var(--radio-full);
     padding: 1px var(--e-2); background: var(--fondo);
   }
-  .badge-nivel .punto { width: 8px; height: 8px; }
+  .badge-nivel .punto { width: 8px; height: 8px; border-radius: 50%; }
   .nivel-básico .punto { background: var(--acento); }
   .nivel-intermedio .punto { background: var(--azul); }
   .nivel-avanzado .punto { background: var(--ambar); }
@@ -211,8 +249,13 @@
   .s-de { color: var(--ambar); border-color: var(--ambar); }
   .s-ds { color: var(--morado); border-color: var(--morado); }
   .s-ia { color: var(--acento-tinta); border-color: var(--acento); }
+  .badge-sin-codigo {
+    font-size: var(--t-xs); font-weight: 600; text-decoration: none;
+    border-radius: var(--radio-full); padding: 1px var(--e-2);
+    color: var(--acento-tinta); background: var(--acento-suave); border: 1px solid var(--acento);
+  }
+  .badge-sin-codigo:hover { text-decoration: underline; }
   .concepto-resumen { grid-column: 1 / -1; margin: 0; font-size: var(--t-xs); color: var(--texto-suave); line-height: 1.5; }
-  .concepto .sin-codigo { font-size: var(--t-xs); color: var(--texto-suave); font-style: italic; }
   .marcar {
     display: inline-flex; align-items: center; gap: var(--e-2);
     font-size: var(--t-xs); color: var(--texto); cursor: pointer;
@@ -240,11 +283,11 @@
     body { padding-bottom: 76px; }
     .temario h1 { font-size: 1.55rem; }
     .lede { font-size: 1.1rem; }
+    .niveles { grid-template-columns: 1fr; }
     .concepto { grid-template-columns: minmax(0,1fr); }
     .marcar { min-height: var(--toque); }
     details.fase > summary { padding: var(--e-3); }
     .fase-barra { display: none; }
-    .recorrido-fila .desc { margin-left: 0; }
     .barra-movil {
       display: grid; grid-template-columns: repeat(4, 1fr);
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -306,48 +349,73 @@
       <h1 id="titulo-temario">Temario</h1>
       <p class="lede" id="lede"></p>
 
-      <section class="recorrido" aria-labelledby="titulo-recorrido">
-        <h2 id="titulo-recorrido">Un tronco común y cuatro salidas</h2>
-        <p class="sub">El temario completo es largo; el recorrido de Rutas lo recorta a un tramo común obligatorio y una salida profesional. Estas filas son el atajo; los conceptos están marcados abajo con su salida.</p>
-        <div class="recorrido-filas" id="recorrido-filas"></div>
-        <a class="ir" href="#/rutas">Ver las rutas</a>
-      </section>
+      <p class="rutas-breve">Un tronco común y cuatro salidas: <a href="#/rutas">ver las rutas</a>.</p>
 
-      <section class="filtros" aria-label="Filtros del temario">
-        <div class="filtro-grupo">
-          <span class="etiqueta" id="etiqueta-nivel">Filtrar por nivel</span>
-          <div class="segmento" role="group" aria-labelledby="etiqueta-nivel" id="filtro-nivel"></div>
-        </div>
-        <div class="filtro-grupo">
-          <span class="etiqueta" id="etiqueta-recorrido">Alcance</span>
-          <div class="segmento" role="group" aria-labelledby="etiqueta-recorrido" id="filtro-recorrido">
-            <button type="button" data-recorrido="todo" aria-pressed="true">Todo el temario</button>
-            <button type="button" data-recorrido="solo" aria-pressed="false">Solo tronco y salidas</button>
+      <div class="niveles" role="group" aria-label="Elegir nivel">
+        <section class="nivel-columna" id="col-basico">
+          <h2>Básico</h2>
+          <p class="nivel-cuenta" id="cnt-basico"></p>
+          <p class="nivel-desc" id="desc-basico"></p>
+          <button type="button" class="nivel-elegir" data-nivel="básico" aria-pressed="false">Ver básico</button>
+        </section>
+        <section class="nivel-columna" id="col-intermedio">
+          <h2>Intermedio</h2>
+          <p class="nivel-cuenta" id="cnt-intermedio"></p>
+          <p class="nivel-desc" id="desc-intermedio"></p>
+          <button type="button" class="nivel-elegir" data-nivel="intermedio" aria-pressed="false">Ver intermedio</button>
+        </section>
+        <section class="nivel-columna" id="col-avanzado">
+          <h2>Avanzado</h2>
+          <p class="nivel-cuenta" id="cnt-avanzado"></p>
+          <p class="nivel-desc" id="desc-avanzado"></p>
+          <button type="button" class="nivel-elegir" data-nivel="avanzado" aria-pressed="false">Ver avanzado</button>
+          <div class="experto-bloque">
+            <h3>Experto</h3>
+            <p class="nivel-cuenta" id="cnt-experto"></p>
+            <p class="nivel-desc" id="desc-experto"></p>
+            <button type="button" class="nivel-elegir" data-nivel="experto" aria-pressed="false">Ver experto</button>
           </div>
+        </section>
+      </div>
+
+      <section class="filtros" aria-label="Alcance del temario">
+        <span class="etiqueta" id="etiqueta-alcance">Alcance</span>
+        <div class="segmento" role="group" aria-labelledby="etiqueta-alcance" id="filtro-alcance">
+          <button type="button" data-alcance="todo" aria-pressed="true">Todo el temario</button>
+          <button type="button" data-alcance="solo" aria-pressed="false">Solo tronco y salidas</button>
         </div>
       </section>
 
-      <p class="resultado-conteo" id="resultado-conteo"></p>
+      <p class="resultado-conteo" id="resultado-conteo" role="status"></p>
 
-      <section class="progreso" aria-labelledby="titulo-progreso">
+      <div class="estado-vacio" id="estado-vacio" hidden>
+        <p id="estado-vacio-texto">No hay conceptos con los filtros actuales.</p>
+        <button type="button" id="quitar-filtros">Quitar filtros</button>
+      </div>
+
+      <section class="progreso" id="progreso" aria-labelledby="titulo-progreso">
         <div class="progreso-cab">
           <h2 id="titulo-progreso">Tu avance</h2>
-          <div class="segmento" role="group" aria-label="Estado de ejemplo">
-            <button type="button" id="ejemplo-sin" aria-pressed="true">Sin progreso</button>
-            <button type="button" id="ejemplo-con" aria-pressed="false">Con progreso de ejemplo</button>
-          </div>
+          <label class="ver-como" for="ver-como">Ver como
+            <select id="ver-como">
+              <option value="sin">Sin progreso</option>
+              <option value="ejemplo">Con datos de ejemplo</option>
+            </select>
+          </label>
         </div>
-        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conceptos vistos, datos de ejemplo" id="barra-global">
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conceptos vistos" id="barra-global">
           <div class="barra-relleno" id="relleno-global"></div>
         </div>
-        <p class="barra-texto"><span class="etiqueta-ejemplo">Datos de ejemplo</span> <span id="texto-global"></span></p>
-        <p class="barra-texto">Marca los conceptos que has visto. El avance es ficticio, solo para esta maqueta, y no se guarda fuera de esta pestaña.</p>
+        <p class="barra-texto"><span class="etiqueta-ejemplo" id="marca-ejemplo" hidden>Datos de ejemplo</span><span id="texto-global"></span></p>
       </section>
 
-      <div class="fases" id="fases" aria-label="Temario por fases"></div>
+      <details class="fases-detalle" id="fases-detalle">
+        <summary><span class="fase-flecha" aria-hidden="true">▶</span> Ver por fases <span class="fase-meta" id="fases-meta"></span></summary>
+        <div class="fases" id="fases" aria-label="Temario por fases"></div>
+      </details>
 
       <div class="nota">
-        <p>Los dos conceptos sin código ejecutado aparecen con la marca «sin código»: son conceptuales y no llevan bloques verificables. Todo lo demás se ejecuta y su salida se guarda en la verificación del producto.</p>
+        <p>Los dos conceptos sin código ejecutado —«Fuentes, canales y datos» y «Rutas de aprendizaje»— aparecen marcados como «Concepto sin código»: son conceptuales y no llevan bloques verificables. Todo lo demás se ejecuta y su salida se guarda en la verificación del producto.</p>
       </div>
     </article>
   </div>
@@ -381,15 +449,16 @@
   var DATOS = /*__DATOS__*/;
 
   var NIVELES = ["básico", "intermedio", "avanzado", "experto"];
+  var ID_NIVEL = { "básico": "basico", "intermedio": "intermedio", "avanzado": "avanzado", "experto": "experto" };
   var SIN_CODIGO = {};
   DATOS.sin_codigo.forEach(function (id) { SIN_CODIGO[id] = true; });
 
   var estado = {
     visto: new Set(),
-    nivel: "todos",
-    recorrido: "todo",
+    nivel: null,
+    alcance: "todo",
     ejemplo: false,
-    abiertas: new Set([0])
+    abiertas: new Set()
   };
 
   function escapar(s) {
@@ -414,132 +483,78 @@
   }
 
   function pasaFiltros(c) {
-    if (estado.nivel !== "todos" && c.n !== estado.nivel) return false;
-    if (estado.recorrido === "solo" && c.o.length === 0) return false;
+    if (estado.nivel && c.n !== estado.nivel) return false;
+    if (estado.alcance === "solo" && c.o.length === 0) return false;
     return true;
   }
-
-  /* ---------- Lede con cifras reales ---------- */
-  function pintarLede() {
-    var nombresSin = DATOS.sin_codigo.map(function (id) {
-      var c = DATOS.conceptos.find(function (x) { return x.i === id; });
-      return c ? c.t : id;
-    });
-    el("lede").textContent = DATOS.total + " conceptos en " + Object.keys(DATOS.fases).length +
-      " fases, del método de estudio (fase 0) a la carrera profesional (fase 12). " +
-      DATOS.con_codigo + " llevan código ejecutado y verificado; los que no (" +
-      nombresSin.join(", ") + ") son conceptuales y están marcados abajo. " +
-      "El recorrido de Rutas recorta esto a un tronco común de " + DATOS.recorrido.tronco.length +
-      " conceptos y cuatro salidas.";
-  }
-
-  /* ---------- Recorrido (tronco + 4 salidas) ---------- */
-  function pintarRecorrido() {
-    var cont = el("recorrido-filas");
-    var orden = ["tronco", "analista", "de", "ds", "ia"];
-    var desc = {
-      tronco: "La base que comparten las cuatro salidas: método, Python, SQL y estadística.",
-      analista: "Consultar, agregar e informar con SQL y tablas limpias.",
-      de: "Que los datos lleguen bien, a tiempo y con contrato.",
-      ds: "Modelos que predicen y resisten datos nuevos.",
-      ia: "Aplicaciones con modelos de lenguaje sobre tus documentos."
-    };
-    cont.innerHTML = "";
-    orden.forEach(function (k) {
-      var meta = DATOS.salidas[k];
-      var n = DATOS.recorrido[k].length;
-      var fila = document.createElement("a");
-      fila.className = "recorrido-fila" + (k === "tronco" ? " tronco" : "");
-      fila.href = "#/rutas";
-      var punto = document.createElement("span");
-      punto.className = "punto";
-      punto.setAttribute("aria-hidden", "true");
-      punto.style.background = meta.color;
-      var nombre = document.createElement("span");
-      nombre.className = "nombre";
-      nombre.textContent = meta.nombre;
-      var cuenta = document.createElement("span");
-      cuenta.className = "cuenta";
-      cuenta.textContent = n + (n === 1 ? " concepto" : " conceptos");
-      var d = document.createElement("span");
-      d.className = "desc";
-      d.textContent = desc[k];
-      fila.appendChild(punto);
-      fila.appendChild(nombre);
-      fila.appendChild(cuenta);
-      fila.appendChild(d);
-      cont.appendChild(fila);
-    });
-  }
-
-  /* ---------- Filtro de nivel ---------- */
-  function pintarFiltroNivel() {
-    var cont = el("filtro-nivel");
-    cont.innerHTML = "";
-    var opciones = [{ v: "todos", t: "Todos", n: DATOS.total }];
-    NIVELES.forEach(function (n) {
-      if (DATOS.nivel_cnt[n]) opciones.push({ v: n, t: n.charAt(0).toUpperCase() + n.slice(1), n: DATOS.nivel_cnt[n] });
-    });
-    opciones.forEach(function (o) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.dataset.nivel = o.v;
-      b.setAttribute("aria-pressed", String(estado.nivel === o.v));
-      b.textContent = o.t + " " + o.n;
-      b.addEventListener("click", function () {
-        estado.nivel = o.v;
-        pintarFiltroNivel();
-        renderFases();
-      });
-      cont.appendChild(b);
-    });
-  }
-
-  function pintarFiltroRecorrido() {
-    el("filtro-recorrido").querySelectorAll("button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(estado.recorrido === b.dataset.recorrido));
-      if (estado.recorrido === b.dataset.recorrido) { b.setAttribute("aria-pressed", "true"); }
-    });
-  }
-  el("filtro-recorrido").querySelectorAll("button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      estado.recorrido = b.dataset.recorrido;
-      pintarFiltroRecorrido();
-      renderFases();
-    });
-  });
-
-  /* ---------- Progreso de ejemplo ---------- */
-  function pintarEjemplo() {
-    el("ejemplo-sin").setAttribute("aria-pressed", String(!estado.ejemplo));
-    el("ejemplo-con").setAttribute("aria-pressed", String(estado.ejemplo));
-  }
-  function totalVisible() {
-    return DATOS.conceptos.filter(pasaFiltros).length;
-  }
+  function visibles() { return DATOS.conceptos.filter(pasaFiltros); }
   function marcadosVisible() {
-    var vis = new Set(DATOS.conceptos.filter(pasaFiltros).map(function (c) { return c.i; }));
+    var vis = new Set(visibles().map(function (c) { return c.i; }));
     var n = 0;
     estado.visto.forEach(function (id) { if (vis.has(id)) n++; });
     return n;
   }
-  function actualizarBarras() {
-    var tot = totalVisible();
+
+  function pintarLede() {
+    var nombresSin = DATOS.sin_codigo.map(function (id) {
+      var c = DATOS.conceptos.find(function (x) { return x.i === id; });
+      return "«" + (c ? c.t : id) + "»";
+    });
+    el("lede").textContent = DATOS.total + " conceptos en " + Object.keys(DATOS.fases).length +
+      " fases, del método de estudio (fase 0) a la carrera profesional (fase 12). " +
+      DATOS.con_codigo + " llevan evidencia ejecutada y verificada; los dos restantes (" +
+      nombresSin.join(" y ") + ") son conceptuales y están marcados como «Concepto sin código».";
+  }
+
+  function pintarColumnas() {
+    NIVELES.forEach(function (n) {
+      var b = document.querySelector('.nivel-elegir[data-nivel="' + n + '"]');
+      if (b) b.setAttribute("aria-pressed", String(estado.nivel === n));
+    });
+    ["basico", "intermedio", "avanzado"].forEach(function (n) {
+      var col = el("col-" + n);
+      if (col) col.classList.toggle("sel", estado.nivel === n);
+    });
+    if (estado.nivel === "experto") el("col-avanzado").classList.add("sel");
+  }
+
+  function pintarAlcance() {
+    el("filtro-alcance").querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(estado.alcance === b.dataset.alcance));
+    });
+  }
+
+  function pintarBarras() {
+    var tot = visibles().length;
     var mar = marcadosVisible();
     var pct = tot ? Math.round(100 * mar / tot) : 0;
-    el("barra-global").setAttribute("aria-valuenow", String(mar));
-    el("barra-global").setAttribute("aria-valuemax", String(tot));
+    var barra = el("barra-global");
+    var hay = tot > 0;
+    el("progreso").style.display = hay ? "" : "none";
+    barra.setAttribute("aria-valuenow", String(mar));
+    barra.setAttribute("aria-valuemax", String(tot));
     el("relleno-global").style.width = pct + "%";
-    el("texto-global").textContent = mar + " de " + tot + " conceptos marcados (" + pct + " % del total mostrado).";
-    document.querySelectorAll("details.fase[data-fase]").forEach(function (det) {
-      var f = parseInt(det.dataset.fase, 10);
-      var vis = porFase()[f].filter(pasaFiltros);
-      var m = vis.filter(function (c) { return estado.visto.has(c.i); }).length;
-      var barra = det.querySelector(".fase-barra > span");
-      if (barra) barra.style.width = (vis.length ? 100 * m / vis.length : 0) + "%";
-      var meta = det.querySelector(".fase-meta");
-      if (meta) meta.textContent = vis.length + " conceptos, " + m + " marcados";
-    });
+    el("texto-global").textContent = hay ? (mar + " de " + tot + " conceptos marcados") : "";
+    el("marca-ejemplo").hidden = !(estado.ejemplo && hay);
+  }
+
+  function pintarConteoYVacio() {
+    var tot = visibles().length;
+    el("resultado-conteo").textContent = "Mostrando " + tot + " de " + DATOS.total + " conceptos.";
+    var vacio = tot === 0;
+    el("estado-vacio").hidden = !vacio;
+    if (vacio) {
+      el("estado-vacio-texto").textContent = "No hay conceptos con los filtros actuales.";
+    }
+  }
+
+  function pintarFaseMeta() {
+    var total = 0;
+    var mapa = porFase();
+    for (var f = 0; f < 13; f++) {
+      total += (mapa[f] || []).filter(pasaFiltros).length;
+    }
+    el("fases-meta").textContent = total + " conceptos en " + 13 + " fases";
   }
 
   /* ---------- Acordeon de fases ---------- */
@@ -601,7 +616,6 @@
       });
       cont.appendChild(det);
     }
-    el("resultado-conteo").textContent = "Mostrando " + total + " de " + DATOS.total + " conceptos.";
   }
 
   function pintarLista(lista, vis) {
@@ -616,7 +630,7 @@
 
       var a = document.createElement("a");
       a.className = "concepto-titulo";
-      a.href = "#/c/" + c.i;
+      a.href = SIN_CODIGO[c.i] ? "#/c/" + c.i + "?variante=sin-codigo" : "#/c/" + c.i;
       a.textContent = c.t;
       cab.appendChild(a);
 
@@ -637,9 +651,10 @@
       });
 
       if (SIN_CODIGO[c.i]) {
-        var sc = document.createElement("span");
-        sc.className = "sin-codigo";
-        sc.textContent = "sin código";
+        var sc = document.createElement("a");
+        sc.className = "badge-sin-codigo";
+        sc.href = "#/c/" + c.i + "?variante=sin-codigo";
+        sc.textContent = "Concepto sin código";
         cab.appendChild(sc);
       }
 
@@ -668,6 +683,66 @@
       lista.appendChild(fila);
     });
   }
+
+  function actualizarBarras() {
+    pintarBarras();
+    document.querySelectorAll("details.fase[data-fase]").forEach(function (det) {
+      var f = parseInt(det.dataset.fase, 10);
+      var vis = (porFase()[f] || []).filter(pasaFiltros);
+      var m = vis.filter(function (c) { return estado.visto.has(c.i); }).length;
+      var barra = det.querySelector(".fase-barra > span");
+      if (barra) barra.style.width = (vis.length ? 100 * m / vis.length : 0) + "%";
+      var meta = det.querySelector(".fase-meta");
+      if (meta) meta.textContent = vis.length + " conceptos, " + m + " marcados";
+    });
+  }
+
+  function renderTodo() {
+    pintarColumnas();
+    pintarAlcance();
+    pintarConteoYVacio();
+    pintarBarras();
+    pintarFaseMeta();
+    renderFases();
+  }
+
+  /* ---------- Seleccion de nivel (columnas, sin reconstruir) ---------- */
+  document.querySelectorAll(".nivel-elegir").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = b.dataset.nivel;
+      estado.nivel = estado.nivel === n ? null : n;
+      if (estado.nivel) {
+        estado.abiertas = new Set([0]);
+        el("fases-detalle").open = true;
+      }
+      renderTodo();
+      if (estado.nivel) {
+        el("fases-detalle").scrollIntoView({ block: "start" });
+      }
+    });
+  });
+
+  /* ---------- Alcance ---------- */
+  el("filtro-alcance").querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      estado.alcance = b.dataset.alcance;
+      renderTodo();
+    });
+  });
+
+  /* ---------- Quitar filtros ---------- */
+  el("quitar-filtros").addEventListener("click", function () {
+    estado.nivel = null;
+    estado.alcance = "todo";
+    renderTodo();
+  });
+
+  /* ---------- Ver como (progreso de ejemplo) ---------- */
+  el("ver-como").addEventListener("change", function (ev) {
+    estado.ejemplo = ev.target.value === "ejemplo";
+    estado.visto = estado.ejemplo ? semillaEjemplo() : new Set();
+    renderTodo();
+  });
 
   /* ---------- Tema claro u oscuro ---------- */
   var btnTema = el("btnTema");
@@ -705,30 +780,25 @@
     }
   });
 
-  /* ---------- Estado de ejemplo ---------- */
-  el("ejemplo-sin").addEventListener("click", function () {
-    estado.ejemplo = false;
-    estado.visto.clear();
-    pintarEjemplo();
-    actualizarBarras();
-    renderFases();
-  });
-  el("ejemplo-con").addEventListener("click", function () {
-    estado.ejemplo = true;
-    estado.visto = semillaEjemplo();
-    pintarEjemplo();
-    actualizarBarras();
-    renderFases();
-  });
-
   /* ---------- Arranque ---------- */
+  function initColumnas() {
+    NIVELES.forEach(function (n) {
+      var suf = ID_NIVEL[n] || n;
+      var cnt = el("cnt-" + suf);
+      var desc = el("desc-" + suf);
+      if (cnt) cnt.textContent = (DATOS.nivel_cnt[n] || 0) + " conceptos";
+      if (desc) desc.textContent = DATOS.desc_nivel[n] || "";
+    });
+  }
+
   pintarLede();
-  pintarRecorrido();
-  pintarFiltroNivel();
-  pintarFiltroRecorrido();
-  pintarEjemplo();
+  initColumnas();
+  pintarColumnas();
+  pintarAlcance();
+  pintarConteoYVacio();
+  pintarBarras();
+  pintarFaseMeta();
   renderFases();
-  actualizarBarras();
 })();
 </script>
 </body>

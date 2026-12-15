@@ -160,7 +160,7 @@ async function medirPagina(page, etiqueta) {
     // Captura de los primeros 2000 px: viewport temporal a 2000 de alto (el ancho es el medido).
     await page.setViewportSize({ width: cfg.ancho, height: 2000 });
     await page.waitForTimeout(200);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
     await page.screenshot({ path: destino });
     console.log('Captura:', destino, fs.statSync(destino).size, 'bytes');
     await ctx.close();
@@ -190,21 +190,22 @@ async function medirPagina(page, etiqueta) {
   ok('bloque 2: suma 445.75', txt.includes('445.75') && txt.includes('111.44'));
 
   await page.click('[data-error-ejemplo]');
-  txt = await page.textContent('[data-resultado-error="1"]');
-  ok('error = NULL visible con 0 filas', txt.includes('0 filas') && txt.includes('IS NULL'));
+  txt = await page.textContent('[data-resultado-null="1"]');
+  ok('= NULL visible con 0 filas (no es error)', txt.includes('0 filas') && txt.includes('IS NULL') && txt.includes('no es un error'));
+  await page.click('[data-sintaxis-ejemplo]');
+  txt = await page.textContent('[data-resultado-sintaxis="1"]');
+  ok('error de sintaxis separado de 0 filas', txt.includes('Parser Error') && txt.includes('Error de sintaxis'));
 
-  // Ejercicio: error inicial, pista, acierto y solucion con confirmacion
-  await page.click('#btnComprobar');
+  // Ejercicio: "Ver resultado esperado" sin veredicto por patrones; solucion con confirmacion
+  const accesos = await page.evaluate(() => ({
+    a: !!document.querySelector('.accesos-rapidos a[href="#codigo"]'),
+    b: !!document.querySelector('.accesos-rapidos a[href="#ejercicio"]')
+  }));
+  ok('accesos rapidos Probar SQL e Ir al ejercicio', accesos.a && accesos.b);
+  await page.click('#btnResultado');
   txt = await page.textContent('#retroEjercicio');
-  ok('ejercicio: = NULL detectado', txt.includes('no devuelve ninguna fila'));
-  await page.fill('#editorSql', "SELECT id, cliente, importe, fecha, ciudad FROM pedidos WHERE ciudad = 'Madrid' ORDER BY fecha, id;");
-  await page.click('#btnComprobar');
-  txt = await page.textContent('#retroEjercicio');
-  ok('ejercicio: pista sin revelar solucion', txt.includes('Pista') && !txt.includes('IS NULL\nORDER'));
-  await page.fill('#editorSql', "SELECT id, cliente, importe, fecha, ciudad\nFROM pedidos\nWHERE ciudad IS NULL\nORDER BY fecha, id;");
-  await page.click('#btnComprobar');
-  txt = await page.textContent('#retroEjercicio');
-  ok('ejercicio: acierto con filas 2 y 5', txt.includes('Correcto') && txt.includes('80.00') && txt.includes('45.25'));
+  ok('ejercicio: resultado esperado filas 2 y 5 con empate de fecha', txt.includes('Resultado esperado') && txt.includes('80.00') && txt.includes('45.25') && (txt.match(/2024-01-06/g) || []).length >= 2);
+  ok('ejercicio: sin veredicto basado en patrones', !txt.includes('Correcto'));
 
   let aceptar = false;
   page.on('dialog', d => { if (aceptar) d.accept(); else d.dismiss(); });
@@ -236,6 +237,12 @@ async function medirPagina(page, etiqueta) {
   const valorBarra = await page.getAttribute('.progreso-caja [data-barra-progreso]', 'aria-valuenow');
   txt = await page.textContent('#btnCompletar');
   ok('completar: aria-pressed y barra al 100', presionado === 'true' && valorBarra === '100' && txt.includes('Completada'));
+
+  // Variante "Concepto sin codigo": marcar visto
+  await page.click('#btnVisto');
+  const visto = await page.getAttribute('#btnVisto', 'aria-pressed');
+  txt = await page.textContent('#btnVisto');
+  ok('concepto sin codigo: marcar visto', visto === 'true' && txt.includes('Visto'));
 
   // Tema
   await page.click('#btnTema');

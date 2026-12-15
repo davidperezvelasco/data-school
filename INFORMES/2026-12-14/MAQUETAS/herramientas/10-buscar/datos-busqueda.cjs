@@ -1,77 +1,71 @@
-/* Lee los conceptos reales de conceptos/f00..f12/*.md y calcula los resultados de una búsqueda.
-   Uso: node datos-busqueda.cjs [consulta]
-   Imprime JSON con el total de conceptos, los resultados de la consulta (titulo, fase, nivel,
-   resumen) y el recuento. No inventa nada: todo sale del frontmatter. */
+/* Calcula los recuentos reales de la búsqueda combinada sobre el índice real.
+   Uso: node datos-busqueda.cjs [consulta]   (sin argumento: tabla de consultas clave)
+   Imprime, para cada consulta, los resultados por tipo (conceptos, proyectos, casos, datasets).
+   Es la MISMA lógica de coincidencia que usa 10-buscar.html, para que las cifras de la
+   memoria coincidan con lo que pinta la maqueta. */
 const fs = require('fs');
 const path = require('path');
 
-const RAIZ = 'F:/Proyectos/data-school/conceptos';
-const consulta = (process.argv[2] || 'sql').toLowerCase();
+const INDICE = JSON.parse(fs.readFileSync(path.join(__dirname, 'indice-busqueda.json'), 'utf8'));
 
-function parseFrontmatter(txt) {
-  const m = txt.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  if (!m) return null;
-  const out = {};
-  let clave = null;
-  for (const linea of m[1].split(/\r?\n/)) {
-    const cm = linea.match(/^(\w+):\s*(.*)$/);
-    if (cm) {
-      clave = cm[1];
-      let v = cm[2].trim();
-      if (v.startsWith('[')) {
-        // array en una linea (puede seguir en varias)
-        out[clave] = v.endsWith(']') && v.length > 2
-          ? v.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean)
-          : [];
-      } else {
-        out[clave] = v.replace(/^"(.*)"$/, '$1');
-        clave = (v === '') ? clave : null; // si vacia, sigue como lista
-      }
-      if (v.startsWith('[') && !v.endsWith(']')) clave = clave; // lista multilinea
-      continue;
-    }
-    // continuacion de una lista
-    if (clave && Array.isArray(out[clave])) {
-      const v = linea.trim().replace(/,\s*$/, '');
-      if (v) out[clave].push(v);
-      if (linea.trim().endsWith(']')) clave = null;
-    }
-  }
+function normalizar(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+// Campos en los que se busca por tipo (título, resumen, etiqueta/rol/tag, id)
+function buscarEn(q) {
+  const nq = normalizar(String(q).trim());
+  const out = { conceptos: [], proyectos: [], casos: [], datasets: [] };
+  if (!nq) return out;
+
+  const coincide = (campos) => campos.some(c => normalizar(c).includes(nq));
+
+  out.conceptos = INDICE.conceptos.filter(c =>
+    coincide([c.titulo, c.resumen, c.id]) || (c.tags || []).some(t => normalizar(t).includes(nq))
+  );
+  out.proyectos = INDICE.proyectos.filter(p =>
+    coincide([p.titulo, p.resumen, p.id]) || (p.roles || []).some(r => normalizar(r).includes(nq))
+  );
+  out.casos = INDICE.casos.filter(c =>
+    coincide([c.titulo, c.desc, c.id, c.tag])
+  );
+  out.datasets = INDICE.datasets.filter(d =>
+    coincide([d.titulo, d.id, d.procedencia])
+  );
   return out;
 }
 
-const campos = [];
-for (let i = 0; i <= 12; i++) {
-  const dir = path.join(RAIZ, 'f' + String(i).padStart(2, '0'));
-  if (!fs.existsSync(dir)) continue;
-  for (const f of fs.readdirSync(dir)) {
-    if (!f.endsWith('.md')) continue;
-    const fm = parseFrontmatter(fs.readFileSync(path.join(dir, f), 'utf8'));
-    if (!fm || !fm.titulo) continue;
-    campos.push({
-      id: fm.id, titulo: fm.titulo, fase: Number(fm.fase), nivel: fm.nivel,
-      rutas: Array.isArray(fm.rutas) ? fm.rutas : [], tags: Array.isArray(fm.tags) ? fm.tags : [],
-      resumen: fm.resumen
-    });
+function ordenar(lista) {
+  // título que empieza por la consulta primero, después alfabético
+  return lista;
+}
+
+function resumen(q) {
+  const r = buscarEn(q);
+  return {
+    consulta: q,
+    conceptos: r.conceptos.length, proyectos: r.proyectos.length,
+    casos: r.casos.length, datasets: r.datasets.length,
+    total: r.conceptos.length + r.proyectos.length + r.casos.length + r.datasets.length
+  };
+}
+
+if (process.argv[2]) {
+  const q = process.argv[2];
+  const r = buscarEn(q);
+  const fila = (c) => c.id + ' | ' + c.titulo;
+  console.log('consulta:', JSON.stringify(q));
+  console.log('  conceptos:', r.conceptos.length);
+  r.conceptos.slice(0, 40).forEach(c => console.log('    -', fila(c)));
+  console.log('  proyectos:', r.proyectos.length);
+  r.proyectos.forEach(c => console.log('    -', fila(c)));
+  console.log('  casos:', r.casos.length);
+  r.casos.forEach(c => console.log('    -', fila(c)));
+  console.log('  datasets:', r.datasets.length);
+  r.datasets.forEach(c => console.log('    -', fila(c)));
+} else {
+  const consultas = ['sql', ' sql ', 'luz', 'regresion', 'pyspark', 'python', 'a'];
+  console.log('consulta | conceptos | proyectos | casos | datasets | total');
+  for (const q of consultas) {
+    const r = resumen(q);
+    console.log(JSON.stringify(q).padEnd(10), '|', r.conceptos, '|', r.proyectos, '|', r.casos, '|', r.datasets, '|', r.total);
   }
 }
-
-function normalizar(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-const q = normalizar(consulta);
-function coincide(c) {
-  return normalizar(c.titulo).includes(q)
-    || normalizar(c.resumen).includes(q)
-    || c.tags.some(t => normalizar(t).includes(q))
-    || normalizar(c.id).includes(q);
-}
-const resultados = campos.filter(coincide);
-
-resultados.sort((a, b) => {
-  const ta = normalizar(a.titulo).includes(q) ? 0 : 1;
-  const tb = normalizar(b.titulo).includes(q) ? 0 : 1;
-  if (ta !== tb) return ta - tb;
-  if (a.fase !== b.fase) return a.fase - b.fase;
-  return a.titulo.localeCompare(b.titulo, 'es');
-});
-
-console.log(JSON.stringify({ consulta, totalConceptos: campos.length, totalResultados: resultados.length, resultados }, null, 2));

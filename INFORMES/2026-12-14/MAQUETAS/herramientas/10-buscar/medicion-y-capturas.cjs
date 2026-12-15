@@ -61,6 +61,10 @@ async function medirPagina(page, etiqueta) {
       const cs = getComputedStyle(el);
       if (cs.backgroundColor === 'rgb(255, 255, 255)' && el.getClientRects().length) cajasBlancas++;
     });
+    const sugerenciaH = (() => {
+      const s = document.querySelector('.sugerencia');
+      return s ? Math.round(s.getBoundingClientRect().height) : null;
+    })();
     return {
       scrollWidth: de.scrollWidth, innerWidth: window.innerWidth,
       desborde: de.scrollWidth - window.innerWidth,
@@ -76,23 +80,24 @@ async function medirPagina(page, etiqueta) {
       },
       barraVisible: visible,
       enlacesBarra: visible ? enlacesBarra : [],
-      cajasBlancas
+      cajasBlancas,
+      sugerenciaH
     };
   });
 
   const selectores = [
     ['h1', 'titular h1'],
     ['.intro', 'texto de introduccion'],
+    ['.alcance', 'texto de alcance'],
     ['.meta-resultado strong', 'numero de resultados'],
     ['.resultado-item .titulo', 'titulo de resultado'],
     ['.extracto', 'extracto de resultado'],
-    ['.chip', 'chip de fase/nivel'],
+    ['.chip', 'chip'],
+    ['.grupo-titulo', 'titulo de grupo'],
     ['.nav-principal a', 'navegacion'],
     ['.boton-primario', 'boton primario'],
-    ['.estado h2', 'titulo de estado'],
-    ['.sin-resultados .sin-aviso', 'aviso sin resultados'],
+    ['.sugerencia', 'sugerencia'],
     ['.error-carga .titulo-error', 'titulo de error'],
-    ['.error-carga p', 'texto de error'],
     ['footer.pie p', 'pie']
   ];
   const contrastes = [];
@@ -142,7 +147,11 @@ async function medirPagina(page, etiqueta) {
       if (t === 'oscuro') document.documentElement.setAttribute('data-tema', 'oscuro');
       else document.documentElement.removeAttribute('data-tema');
     }, cfg.tema);
-    await page.waitForTimeout(250);
+    // Poblar el estado principal con resultados para que la captura muestre la búsqueda real
+    await page.focus('#campoBuscar');
+    await page.waitForTimeout(800);
+    await page.fill('#campoBuscar', 'sql');
+    await page.waitForTimeout(200);
     resultados[cfg.etiqueta] = await medirPagina(page, cfg.etiqueta);
     const destino = path.join(CAPTURAS, '10-buscar-' + cfg.etiqueta + '.png');
     await page.setViewportSize({ width: cfg.ancho, height: 2000 });
@@ -162,31 +171,72 @@ async function medirPagina(page, etiqueta) {
   await page.goto(URL, { waitUntil: 'load' });
   await page.waitForTimeout(200);
 
-  let txt = await page.textContent('[data-resultados="1"]');
-  ok('estado 1: 12 resultados para sql', txt.includes('12') && txt.includes('resultados') && txt.includes('SQL: consultas y filtros'));
-  ok('estado 1: total 464 visible', txt.includes('464'));
+  let txt = await page.textContent('#zona');
+  ok('inicio neutro inicial', txt.includes('Escribe para buscar'));
 
-  txt = await page.textContent('[data-resultados="2"]');
-  ok('estado 2: 0 resultados para pyspark', txt.includes('0 resultados') && txt.includes('Ningún concepto coincide'));
-  ok('estado 2: sugerencias', txt.includes('pandas') && txt.includes('numpy'));
-
-  await page.fill('#campo1', 'python');
-  await page.waitForTimeout(120);
-  txt = await page.textContent('[data-resultados="1"]');
-  ok('busqueda interactiva: python da 15', txt.includes('15 resultados'));
-
-  await page.fill('#campo1', 'sql');
-  await page.waitForTimeout(120);
-
-  // Reintentar
-  await page.click('#btnReintentar');
-  txt = await page.textContent('#btnReintentar');
-  ok('reintentar: estado reintentando', txt.includes('Reintentando'));
+  await page.fill('#campoBuscar', 'sql');
   await page.waitForTimeout(900);
-  txt = await page.textContent('#retroReintento');
-  ok('reintentar: indice cargado 464', txt.includes('Índice cargado') && txt.includes('464'));
+  txt = await page.textContent('#zona');
+  ok('sql: 12 resultados agrupados', txt.includes('12') && txt.includes('Conceptos'));
 
-  // Tema
+  await page.fill('#campoBuscar', '  sql  ');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#zona');
+  ok('sql con espacios: 12 (recorte)', txt.includes('12') && txt.includes('Conceptos'));
+
+  await page.fill('#campoBuscar', 'luz');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#zona');
+  ok('luz: grupo proyectos', txt.includes('Proyectos'));
+  ok('luz: grupo casos', txt.includes('Casos'));
+  ok('luz: grupo datos', txt.includes('Datos para practicar'));
+  ok('luz: distingue caso real', txt.includes('Caso real'));
+  ok('luz: distingue conjunto sintetico', txt.includes('Conjunto sintético'));
+
+  await page.fill('#campoBuscar', 'regresion');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#zona');
+  ok('regresion: total 12', txt.includes('12'));
+  const marks = await page.$$eval('#zona .resultado-item .titulo mark', els => els.map(e => e.textContent));
+  ok('regresion: resalta con tilde (Regresión)', marks.some(m => m === 'Regresión'));
+
+  await page.fill('#campoBuscar', 'pyspark');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#zona');
+  ok('pyspark: vacio', txt.includes('Ningún resultado coincide'));
+  const sugH = await page.evaluate(() => {
+    const s = document.querySelector('.sugerencia');
+    return s ? Math.round(s.getBoundingClientRect().height) : 0;
+  });
+  ok('sugerencia: >= 44px', sugH >= 44);
+
+  await page.fill('#campoBuscar', '');
+  await page.waitForTimeout(100);
+  txt = await page.textContent('#zona');
+  ok('borrar: vuelve al inicio', txt.includes('Escribe para buscar'));
+
+  await page.fill('#campoBuscar', 'sql');
+  await page.waitForTimeout(150);
+  await page.click('#btnProbarFallo');
+  txt = await page.textContent('#zona');
+  ok('fallo: mensaje de error', txt.includes('No se pudo cargar el índice'));
+  ok('fallo: consulta conservada', txt.includes('«sql»'));
+  await page.click('#btnReintentar');
+  await page.waitForTimeout(900);
+  txt = await page.textContent('#zona');
+  ok('reintentar: recupera 12', txt.includes('12') && txt.includes('Conceptos'));
+
+  // Ver más en el estado sql (12 conceptos > 5)
+  await page.fill('#campoBuscar', 'sql');
+  await page.waitForTimeout(150);
+  txt = await page.textContent('#zona');
+  ok('sql: Ver más presente', txt.includes('Ver más'));
+
+  const revision = await page.textContent('#revision-resultados');
+  ok('revision: con resultados sql 12', revision.includes('12'));
+  const revisionSin = await page.textContent('#revision-sin');
+  ok('revision: sin resultados pyspark', revisionSin.includes('Ningún resultado coincide'));
+
   await page.click('#btnTema');
   const tema = await page.getAttribute('html', 'data-tema');
   ok('tema: alterna a oscuro', tema === 'oscuro');

@@ -1,67 +1,53 @@
-/* Lee los ficheros reales de conceptos/f00..f12, extrae el frontmatter de cada
-   concepto y genera 07-catalogo.html inyectando los datos en la plantilla.
-   Uso: node construir.cjs */
+/* Lee el datos.json compartido (generado por herramientas/06-temario/generar-datos.py)
+   y genera 07-catalogo.html, la lista filtrable dentro de Temario. Reutiliza el mismo
+   origen de datos que 06: mismo total, mismos niveles, mismas salidas aprobadas, mismo
+   orden topologico por fase y prerequisitos y el mismo estado de evidencia (conceptos
+   sin codigo). Uso: node construir.cjs */
 const fs = require('fs');
 const path = require('path');
 
-const RAIZ = 'F:/Proyectos/data-school';
-const CONCEPTOS = path.join(RAIZ, 'conceptos');
-const HERR = path.join(RAIZ, 'INFORMES/2026-12-14/MAQUETAS/herramientas/07-catalogo');
+const RAIZ = 'F:/Proyectos/data-school/INFORMES/2026-12-14/MAQUETAS';
+const HERR = path.join(RAIZ, 'herramientas/07-catalogo');
 const PLANTILLA = path.join(HERR, 'plantilla.html');
-const SALIDA = path.join(RAIZ, 'INFORMES/2026-12-14/MAQUETAS', '07-catalogo.html');
-const DATOS = path.join(HERR, 'datos.json');
+const SALIDA = path.join(RAIZ, '07-catalogo.html');
+const ORIGEN = path.join(RAIZ, 'herramientas/06-temario/datos.json');
 
-function leerFrontmatter(txt) {
-  const m = txt.match(/^---\n([\s\S]*?)\n---/);
-  if (!m) return null;
-  const fm = {};
-  for (const line of m[1].split('\n')) {
-    const k = line.match(/^([a-z_]+):\s*(.*)$/);
-    if (k) fm[k[1]] = k[2].trim();
-  }
-  return fm;
-}
+const datos = JSON.parse(fs.readFileSync(ORIGEN, 'utf8'));
 
-const conceptos = [];
-for (let f = 0; f <= 12; f++) {
-  const dir = path.join(CONCEPTOS, 'f' + String(f).padStart(2, '0'));
-  if (!fs.existsSync(dir)) continue;
-  for (const nombre of fs.readdirSync(dir)) {
-    if (!nombre.endsWith('.md')) continue;
-    const txt = fs.readFileSync(path.join(dir, nombre), 'utf8');
-    const fm = leerFrontmatter(txt);
-    if (!fm) continue;
-    const rutas = (fm.rutas || '').replace(/[\[\]]/g, '').split(',').map(s => s.trim()).filter(Boolean);
-    conceptos.push({
-      i: fm.id || nombre.replace(/\.md$/, ''),
-      t: fm.titulo || '',
-      f: parseInt(fm.fase, 10) || 0,
-      n: fm.nivel || '',
-      r: rutas,
-      s: fm.resumen || ''
-    });
-  }
-}
+// Conceptos en el orden topologico (por fase y prerequisitos, desempate por titulo).
+const porId = {};
+datos.conceptos.forEach(c => { porId[c.i] = c; });
+const sinCodigo = {};
+datos.sin_codigo.forEach(id => { sinCodigo[id] = true; });
 
-conceptos.sort((a, b) => a.f - b.f || a.t.localeCompare(b.t, 'es'));
-
-fs.writeFileSync(DATOS, JSON.stringify(conceptos));
-console.log('Total conceptos:', conceptos.length);
-
-const niveles = {}, rutas = {};
-conceptos.forEach(c => {
-  niveles[c.n] = (niveles[c.n] || 0) + 1;
-  c.r.forEach(r => { rutas[r] = (rutas[r] || 0) + 1; });
+const conceptos = datos.orden.map(id => {
+  const c = porId[id];
+  return { i: c.i, t: c.t, f: c.f, n: c.n, s: c.s, o: c.o, sin: !!sinCodigo[c.i] };
 });
-console.log('Niveles:', JSON.stringify(niveles));
-console.log('Rutas:', JSON.stringify(rutas));
 
-const json = JSON.stringify(conceptos);
+// Fases como array (indice = numero de fase).
+const fases = [];
+for (let f = 0; f <= 12; f++) fases.push(datos.fases[String(f)]);
+
+const slim = {
+  total: datos.total,
+  fases: fases,
+  nivel_cnt: datos.nivel_cnt,
+  salidas: datos.salidas,
+  recorrido_cnt: { tronco: datos.recorrido.tronco.length, analista: datos.recorrido.analista.length, de: datos.recorrido.de.length, ds: datos.recorrido.ds.length, ia: datos.recorrido.ia.length },
+  sin_codigo: datos.sin_codigo,
+  conceptos: conceptos
+};
+
 let plantilla = fs.readFileSync(PLANTILLA, 'utf8');
 if (plantilla.indexOf('__DATOS_JSON__') === -1) {
   console.error('No se encontró el marcador __DATOS_JSON__ en la plantilla.');
   process.exit(1);
 }
-plantilla = plantilla.replace('__DATOS_JSON__', json);
+plantilla = plantilla.replace('__DATOS_JSON__', JSON.stringify(slim));
 fs.writeFileSync(SALIDA, plantilla);
+console.log('Total conceptos:', conceptos.length);
+console.log('Niveles:', JSON.stringify(datos.nivel_cnt));
+console.log('Recorrido (salidas):', JSON.stringify(slim.recorrido_cnt));
+console.log('Sin codigo:', JSON.stringify(datos.sin_codigo));
 console.log('Escrito:', SALIDA, fs.statSync(SALIDA).size, 'bytes');
