@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos — Data School</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: var(--t-base); line-height: 1.55; }
+  a { color: var(--azul); text-underline-offset: 2px; }
+  a:hover { color: var(--acento-tinta); }
+  :focus-visible { outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm); }
+  main:focus { outline: none; }
+  .saltar { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--acento); color: var(--papel); padding: 10px 16px; border-radius: 0 0 var(--radio) 0; }
+  .saltar:focus { left: 0; color: var(--papel); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera: una linea, 60 px */
+  .site-header { position: sticky; top: 0; z-index: 50; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+  .marca { font-family: var(--serif); font-size: var(--t-lg); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
+  .nav-principal { display: flex; align-items: center; gap: 2px; }
+  .nav-principal a { color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-base); padding: 8px 12px; border-radius: var(--radio); min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-principal a:hover { background: var(--fondo-suave); color: var(--texto); }
+  .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio); cursor: pointer; padding: 0; }
+  .icon-btn:hover { background: var(--fondo-suave); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 80px; }
+
+  .migas { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 10px; }
+  .migas a { color: var(--texto-suave); }
+  h1 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15; margin: 0 0 12px; }
+  .lead { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.4; margin: 0 0 12px; max-width: 42em; }
+  .nota-fuentes { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 24px; max-width: 56em; }
+
+  .casos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .caso { display: flex; flex-direction: column; gap: 10px; background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 20px; }
+  .caso-tag { align-self: flex-start; font-family: var(--sans); font-size: var(--t-xs); font-weight: 600; color: var(--acento-tinta); background: var(--acento-suave); border-radius: var(--radio-full); padding: 3px 10px; }
+  .caso h2 { font-family: var(--serif); font-size: var(--t-lg); line-height: 1.25; margin: 0; }
+  .caso-desc { margin: 0; color: var(--texto); }
+  .caso-cifra { margin: 6px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .caso-cifra .valor { font-family: var(--serif); font-size: var(--t-2xl); font-weight: 700; color: var(--acento-tinta); line-height: 1.1; }
+  .caso-cifra .unidad { font-size: var(--t-sm); color: var(--texto-suave); }
+  .caso-fuente { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); }
+  .caso-fuente code { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; }
+  .caso-enlace { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--acento-tinta); font-weight: 700; text-decoration: none; }
+  .caso-enlace:hover { text-decoration: underline; }
+
+  .site-footer { border-top: 1px solid var(--borde); padding: 14px 16px; font-size: var(--t-xs); color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+
+  .barra-movil { display: none; }
+
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .wrap { padding-bottom: 96px; }
+    h1 { font-size: var(--t-xl); }
+    .caso { padding: 16px; }
+    .barra-movil { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--fondo-panel); border-top: 1px solid var(--borde-control); }
+    .barra-movil a { flex: 1; min-width: 44px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-xs); padding: 6px 2px; }
+    .barra-movil a svg { width: 20px; height: 20px; }
+    .barra-movil a[aria-current="page"] { color: var(--acento-tinta); background: var(--acento-suave); font-weight: 700; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="marca" href="#/">Data School</a>
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <a href="#/temario">Temario</a>
+    <a href="#/proyectos">Proyectos</a>
+    <a href="#/rutas">Rutas</a>
+    <a href="#/progreso">Progreso</a>
+  </nav>
+  <div class="head-actions">
+    <a class="icon-btn" href="#/buscar" aria-label="Buscar en Data School">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </a>
+    <button class="icon-btn" id="btn-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="principal" tabindex="-1">
+    <p class="migas"><a href="#/">Portada</a> / Casos</p>
+    <h1>Casos</h1>
+    <p class="lead">Siete análisis, con datos reales o simulados (se indica en cada caso), cada uno con su pregunta, su método y una cifra que se puede volver a calcular.</p>
+    <p class="nota-fuentes">Cada cifra de estas tarjetas se lee de un fichero del repositorio al construir esta maqueta: es la salida guardada de un análisis real, no un número de adorno.</p>
+
+    <div class="casos-grid">
+<article class="caso">
+  <span class="caso-tag">Precios de la luz</span>
+  <h2>La factura de la luz (PVPC)</h2>
+  <p class="caso-desc">Precio horario PVPC real de 2024: qué horas son caras, cuáles baratas y cuánto se ahorra moviendo el consumo.</p>
+  <p class="caso-cifra"><span class="valor">112,14</span> <span class="unidad">€/MWh</span></p>
+  <p class="caso-fuente">Precio medio de 2.184 horas (mín. 33,82, máx. 318,42). Fuente: <code>proyectos/finanzas/data/resultados.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/pvpc-luz">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Movilidad</span>
+  <h2>Taxis en Nueva York</h2>
+  <p class="caso-desc">Predecir las recogidas por zona y hora de 2024, y qué modelo se acerca más a la demanda real.</p>
+  <p class="caso-cifra"><span class="valor">40.416.525</span> <span class="unidad">recogidas</span></p>
+  <p class="caso-fuente">Recogidas en 2024 (261 zonas, 8.616 horas). El mejor modelo (XGBoost) deja un error medio de 3,11 recogidas. Fuente: <code>proyectos/taxis-nyc/data/resultados.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/taxis-nyc">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Fórmula 1</span>
+  <h2>Podio según la parrilla</h2>
+  <p class="caso-desc">Estimar la probabilidad de podio de cada piloto a partir de su posición de salida.</p>
+  <p class="caso-cifra"><span class="valor">85,14</span> <span class="unidad">% sin podio</span></p>
+  <p class="caso-fuente">3.528 podios en 1.169 carreras (77 temporadas): el 85,14 % de las salidas no subió al podio. El mejor modelo alcanza un AUC de 0,9205. Fuente: <code>proyectos/f1-adelantamientos/data/podio.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/f1">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Fútbol base</span>
+  <h2>El gol en el fútbol base</h2>
+  <p class="caso-desc">Cuántos goles marca un equipo del fútbol base de Castilla y León y qué lo explica.</p>
+  <p class="caso-cifra"><span class="valor">6,69</span> <span class="unidad">goles por partido</span></p>
+  <p class="caso-fuente">Media en el fútbol base, sobre 46.933 equipos-temporada (16.431 evaluados). Fuente: <code>proyectos/futbol-cyl/data/analisis.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/futbol">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Vivienda</span>
+  <h2>Airbnb en Madrid</h2>
+  <p class="caso-desc">Estimar el precio por noche de un alojamiento a partir de sus características y su barrio.</p>
+  <p class="caso-cifra"><span class="valor">185,61</span> <span class="unidad">€/noche</span></p>
+  <p class="caso-fuente">Precio medio por noche (mediana 150,67 €) en 18.689 anuncios válidos. El mejor modelo (XGBoost) acierta con un error medio de 57,91 €. Fuente: <code>proyectos/airbnb-madrid/data/resultados.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/airbnb-madrid">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Fórmula 1</span>
+  <h2>La ventana de undercut</h2>
+  <p class="caso-desc">Medir si adelantar la parada compensa y cuánto tiempo se gana o se pierde en pista.</p>
+  <p class="caso-cifra"><span class="valor">22,59</span> <span class="unidad">s de media</span></p>
+  <p class="caso-fuente">Coste medio del undercut (entre 22,40 y 22,68 s), degradación 0,0237 s/vuelta y ventana de 3 a 5 vueltas. Fuente: <code>proyectos/p63-ventana-de-undercut/codigo/resultados/sintetico.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/undercuts">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+<article class="caso">
+  <span class="caso-tag">Fútbol</span>
+  <h2>Predecir el resultado de un partido</h2>
+  <p class="caso-desc">Adivinar local, empate o visitante y comparar modelos, desde un Elo hasta un modelo de ML.</p>
+  <p class="caso-cifra"><span class="valor">59,56</span> <span class="unidad">% de acierto</span></p>
+  <p class="caso-fuente">Acierto del mejor modelo (ML) frente al 56,56 % de Elo (+6,27 %). Fuente: <code>proyectos/clasificacion-simulada/data/evaluacion.json</code>.</p>
+  <a class="caso-enlace" href="#/caso/clasificacion-simulada">Ver el caso <span aria-hidden="true">→</span></a>
+</article>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <span>Data School es un proyecto personal de aprendizaje de datos e IA.</span>
+  <span>Datos sintéticos CC0-1.0 o reales con licencia indicada en cada caso.</span>
+  <a href="#/">Cómo se verifica</a>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Temario</span></a>
+  <a href="#/proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><span>Proyectos</span></a>
+  <a href="#/rutas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg><span>Rutas</span></a>
+  <a href="#/progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Progreso</span></a>
+</nav>
+
+<script>
+(function () {
+  var btnTema = document.getElementById("btn-tema");
+  btnTema.addEventListener("click", function () {
+    var html = document.documentElement;
+    var oscuro = html.getAttribute("data-tema") === "oscuro";
+    if (oscuro) { html.setAttribute("data-tema", "claro"); btnTema.setAttribute("aria-pressed", "false"); }
+    else { html.setAttribute("data-tema", "oscuro"); btnTema.setAttribute("aria-pressed", "true"); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+{
+  "configs": {
+    "1280-claro": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "desbordeInner": 0,
+      "cabeceraH": 60,
+      "cabeceraUnaLinea": true,
+      "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "navTextos": [
+        "Temario",
+        "Proyectos",
+        "Rutas",
+        "Progreso"
+      ],
+      "navActuales": [],
+      "mainOutline": "none / 3px",
+      "btnFocusShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px",
+      "barraLinks": [
+        {
+          "texto": "Temario",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Proyectos",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Rutas",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Progreso",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        }
+      ],
+      "blancosFijos": 26,
+      "seccion": 0,
+      "lineasPuntosCompleto": 0,
+      "lineasPuntosUI": 0,
+      "seccionUI": 0,
+      "tablaVisible": true,
+      "tarjetasVisible": false,
+      "filasTabla": 23,
+      "numTarjetas": 23,
+      "primerRotulo": "Licencia",
+      "altoPagina": 2196,
+      "contrastes": {
+        "texto body": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "nav enlace": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "migas": {
+          "ratioTexto": 5.46,
+          "ratioBorde": 5.46,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "intro": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "kpi valor": {
+          "ratioTexto": 14,
+          "ratioBorde": 14,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "20.8px",
+          "peso": "700"
+        },
+        "kpi etiqueta": {
+          "ratioTexto": 4.96,
+          "ratioBorde": 4.96,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tabla th": {
+          "ratioTexto": 14,
+          "ratioBorde": 14,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(138, 134, 124)",
+          "px": "16px",
+          "peso": "700"
+        },
+        "tabla celda": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(224, 219, 210)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "tabla hash": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(224, 219, 210)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tarjeta dt": {
+          "ratioTexto": 5.7,
+          "ratioBorde": 5.7,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(255, 255, 255)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "busqueda borde": {
+          "ratioTexto": 16.07,
+          "ratioBorde": 3.63,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "borde": "rgb(138, 134, 124)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "pie": {
+          "ratioTexto": 5.46,
+          "ratioBorde": 1.32,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(224, 219, 210) rgb(107, 102, 94) rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        }
+      },
+      "minContrasteTexto": 4.96
+    },
+    "1280-oscuro": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "clientWidth": 1280,
+      "desbordeInner": 0,
+      "cabeceraH": 60,
+      "cabeceraUnaLinea": true,
+      "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "navTextos": [
+        "Temario",
+        "Proyectos",
+        "Rutas",
+        "Progreso"
+      ],
+      "navActuales": [],
+      "mainOutline": "none / 3px",
+      "btnFocusShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px",
+      "barraLinks": [
+        {
+          "texto": "Temario",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Proyectos",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Rutas",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        },
+        {
+          "texto": "Progreso",
+          "w": 0,
+          "h": 0,
+          "visible": false
+        }
+      ],
+      "blancosFijos": 0,
+      "seccion": 0,
+      "lineasPuntosCompleto": 0,
+      "lineasPuntosUI": 0,
+      "seccionUI": 0,
+      "tablaVisible": true,
+      "tarjetasVisible": false,
+      "filasTabla": 23,
+      "numTarjetas": 23,
+      "primerRotulo": "Licencia",
+      "altoPagina": 2196,
+      "contrastes": {
+        "texto body": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "nav enlace": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "migas": {
+          "ratioTexto": 6.36,
+          "ratioBorde": 6.36,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "intro": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "kpi valor": {
+          "ratioTexto": 11.72,
+          "ratioBorde": 11.72,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "20.8px",
+          "peso": "700"
+        },
+        "kpi etiqueta": {
+          "ratioTexto": 5.37,
+          "ratioBorde": 5.37,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tabla th": {
+          "ratioTexto": 11.72,
+          "ratioBorde": 11.72,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(125, 135, 144)",
+          "px": "16px",
+          "peso": "700"
+        },
+        "tabla celda": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(51, 56, 63)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "tabla hash": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(51, 56, 63)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tarjeta dt": {
+          "ratioTexto": 5.85,
+          "ratioBorde": 5.85,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(29, 32, 37)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "busqueda borde": {
+          "ratioTexto": 12.75,
+          "ratioBorde": 4.47,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "borde": "rgb(125, 135, 144)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "pie": {
+          "ratioTexto": 6.36,
+          "ratioBorde": 1.5,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(51, 56, 63) rgb(160, 154, 144) rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        }
+      },
+      "minContrasteTexto": 5.37
+    },
+    "390-claro": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "desbordeInner": 0,
+      "cabeceraH": 60,
+      "cabeceraUnaLinea": true,
+      "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "navTextos": [
+        "Temario",
+        "Proyectos",
+        "Rutas",
+        "Progreso"
+      ],
+      "navActuales": [],
+      "mainOutline": "none / 3px",
+      "btnFocusShadow": "rgb(251, 250, 247) 0px 0px 0px 2px, rgb(31, 111, 84) 0px 0px 0px 4px",
+      "barraLinks": [
+        {
+          "texto": "Temario",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Proyectos",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Rutas",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Progreso",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        }
+      ],
+      "blancosFijos": 27,
+      "seccion": 0,
+      "lineasPuntosCompleto": 0,
+      "lineasPuntosUI": 0,
+      "seccionUI": 0,
+      "tablaVisible": false,
+      "tarjetasVisible": true,
+      "filasTabla": 23,
+      "numTarjetas": 23,
+      "primerRotulo": "Licencia",
+      "altoPagina": 11151,
+      "contrastes": {
+        "texto body": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "nav enlace": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "migas": {
+          "ratioTexto": 5.46,
+          "ratioBorde": 5.46,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "intro": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "kpi valor": {
+          "ratioTexto": 14,
+          "ratioBorde": 14,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(35, 33, 29)",
+          "px": "20.8px",
+          "peso": "700"
+        },
+        "kpi etiqueta": {
+          "ratioTexto": 4.96,
+          "ratioBorde": 4.96,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tabla th": {
+          "ratioTexto": 14,
+          "ratioBorde": 14,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(242, 239, 233)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(138, 134, 124)",
+          "px": "16px",
+          "peso": "700"
+        },
+        "tabla celda": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(224, 219, 210)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "tabla hash": {
+          "ratioTexto": 15.4,
+          "ratioBorde": 15.4,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(35, 33, 29) rgb(35, 33, 29) rgb(224, 219, 210)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tarjeta dt": {
+          "ratioTexto": 5.7,
+          "ratioBorde": 5.7,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(255, 255, 255)",
+          "borde": "rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "busqueda borde": {
+          "ratioTexto": 16.07,
+          "ratioBorde": 3.63,
+          "color": "rgb(35, 33, 29)",
+          "fondo": "rgb(255, 255, 255)",
+          "borde": "rgb(138, 134, 124)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "pie": {
+          "ratioTexto": 5.46,
+          "ratioBorde": 1.32,
+          "color": "rgb(107, 102, 94)",
+          "fondo": "rgb(251, 250, 247)",
+          "borde": "rgb(224, 219, 210) rgb(107, 102, 94) rgb(107, 102, 94)",
+          "px": "14px",
+          "peso": "400"
+        }
+      },
+      "minContrasteTexto": 4.96
+    },
+    "390-oscuro": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "desbordeInner": 0,
+      "cabeceraH": 60,
+      "cabeceraUnaLinea": true,
+      "navFont": "-apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "navTextos": [
+        "Temario",
+        "Proyectos",
+        "Rutas",
+        "Progreso"
+      ],
+      "navActuales": [],
+      "mainOutline": "none / 3px",
+      "btnFocusShadow": "rgb(22, 24, 28) 0px 0px 0px 2px, rgb(87, 195, 155) 0px 0px 0px 4px",
+      "barraLinks": [
+        {
+          "texto": "Temario",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Proyectos",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Rutas",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        },
+        {
+          "texto": "Progreso",
+          "w": 98,
+          "h": 60,
+          "visible": true
+        }
+      ],
+      "blancosFijos": 0,
+      "seccion": 0,
+      "lineasPuntosCompleto": 0,
+      "lineasPuntosUI": 0,
+      "seccionUI": 0,
+      "tablaVisible": false,
+      "tarjetasVisible": true,
+      "filasTabla": 23,
+      "numTarjetas": 23,
+      "primerRotulo": "Licencia",
+      "altoPagina": 11151,
+      "contrastes": {
+        "texto body": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "nav enlace": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "migas": {
+          "ratioTexto": 6.36,
+          "ratioBorde": 6.36,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "intro": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "kpi valor": {
+          "ratioTexto": 11.72,
+          "ratioBorde": 11.72,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(230, 227, 221)",
+          "px": "20.8px",
+          "peso": "700"
+        },
+        "kpi etiqueta": {
+          "ratioTexto": 5.37,
+          "ratioBorde": 5.37,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tabla th": {
+          "ratioTexto": 11.72,
+          "ratioBorde": 11.72,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(35, 39, 45)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(125, 135, 144)",
+          "px": "16px",
+          "peso": "700"
+        },
+        "tabla celda": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(51, 56, 63)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "tabla hash": {
+          "ratioTexto": 13.88,
+          "ratioBorde": 13.88,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(230, 227, 221) rgb(230, 227, 221) rgb(51, 56, 63)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "tarjeta dt": {
+          "ratioTexto": 5.85,
+          "ratioBorde": 5.85,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(29, 32, 37)",
+          "borde": "rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        },
+        "busqueda borde": {
+          "ratioTexto": 12.75,
+          "ratioBorde": 4.47,
+          "color": "rgb(230, 227, 221)",
+          "fondo": "rgb(29, 32, 37)",
+          "borde": "rgb(125, 135, 144)",
+          "px": "16px",
+          "peso": "400"
+        },
+        "pie": {
+          "ratioTexto": 6.36,
+          "ratioBorde": 1.5,
+          "color": "rgb(160, 154, 144)",
+          "fondo": "rgb(22, 24, 28)",
+          "borde": "rgb(51, 56, 63) rgb(160, 154, 144) rgb(160, 154, 144)",
+          "px": "14px",
+          "peso": "400"
+        }
+      },
+      "minContrasteTexto": 5.37
+    }
+  },
+  "interacciones": {
+    "cuentaInicial": "23 conjuntos",
+    "tablaVisible1280": true,
+    "tarjetasOcultas1280": true,
+    "dataTemaTrasPulso": "oscuro",
+    "fondoOscuro": "rgb(22, 24, 28)",
+    "cuentaTrasFiltrarFraude": "1 conjunto",
+    "visiblesTrasFraude": 1,
+    "cuentaTrasLimpiar": "23 conjuntos",
+    "vacioVisible": true
+  },
+  "erroresConsola": [],
+  "tamanioHTML": 37836,
+  "movil": {
+    "tablaOculta390": true,
+    "tarjetasVisibles390": true,
+    "numTarjetas390": 23,
+    "rotulos390": [
+      "Licencia",
+      "Procedencia",
+      "Filas",
+      "Tamaño",
+      "Huella SHA-256"
+    ],
+    "desborde390": 0,
+    "barraVisible390": true,
+    "barraLinks390": [
+      {
+        "texto": "Temario",
+        "w": 98,
+        "h": 60
+      },
+      {
+        "texto": "Proyectos",
+        "w": 98,
+        "h": 60
+      },
+      {
+        "texto": "Rutas",
+        "w": 98,
+        "h": 60
+      },
+      {
+        "texto": "Progreso",
+        "w": 98,
+        "h": 60
+      }
+    ]
+  }
+}

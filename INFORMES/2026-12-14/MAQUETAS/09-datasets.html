@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datos para practicar — Data School</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: var(--t-base); line-height: 1.55; }
+  a { color: var(--azul); text-underline-offset: 2px; }
+  a:hover { color: var(--acento-tinta); }
+  :focus-visible { outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm); }
+  main:focus { outline: none; }
+  .saltar { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--acento); color: var(--papel); padding: 10px 16px; border-radius: 0 0 var(--radio) 0; }
+  .saltar:focus { left: 0; color: var(--papel); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera: una linea, 60 px */
+  .site-header { position: sticky; top: 0; z-index: 50; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+  .marca { font-family: var(--serif); font-size: var(--t-lg); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
+  .nav-principal { display: flex; align-items: center; gap: 2px; }
+  .nav-principal a { color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-base); padding: 8px 12px; border-radius: var(--radio); min-height: 44px; display: inline-flex; align-items: center; }
+  .nav-principal a:hover { background: var(--fondo-suave); color: var(--texto); }
+  .nav-principal a[aria-current="page"] { background: var(--acento-suave); color: var(--acento-tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--acento); }
+  .head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--fondo-panel); color: var(--texto); border: 1px solid var(--borde-control); border-radius: var(--radio); cursor: pointer; padding: 0; }
+  .icon-btn:hover { background: var(--fondo-suave); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 80px; }
+
+  .migas { font-size: var(--t-xs); color: var(--texto-suave); margin: 0 0 10px; }
+  .migas a { color: var(--texto-suave); }
+  h1 { font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15; margin: 0 0 12px; }
+  .intro { max-width: 44em; margin: 0 0 18px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { background: var(--fondo-suave); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px; }
+  .kpi-valor { display: block; font-size: var(--t-xl); font-weight: 700; line-height: 1.2; }
+  .kpi-valor .unidad { font-size: var(--t-sm); font-weight: 400; color: var(--texto-suave); }
+  .kpi-etiqueta { display: block; font-size: var(--t-xs); color: var(--texto-suave); margin-top: 4px; }
+
+  .acciones-fila { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
+  .acciones-fila label { font-size: var(--t-sm); color: var(--texto-suave); }
+  .acciones-fila input[type="search"] { min-height: 44px; padding: 8px 12px; font-family: var(--sans); font-size: var(--t-base); color: var(--texto); background: var(--fondo-panel); border: 1px solid var(--borde-control); border-radius: var(--radio-md); flex: 1; min-width: 200px; }
+  .acciones-fila input[type="search"]:focus { outline: none; box-shadow: var(--foco-anillo); }
+  .cuenta { font-size: var(--t-xs); color: var(--texto-suave); }
+
+  .tabla-scroll { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio-md); background: var(--fondo); margin: 0 0 16px; }
+  table.datos { border-collapse: collapse; width: 100%; font-size: var(--t-sm); }
+  table.datos th, table.datos td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  table.datos thead th { background: var(--fondo-suave); border-bottom: 1px solid var(--linea-fuerte); white-space: nowrap; }
+  table.datos tbody tr:last-child td, table.datos tbody tr:last-child th { border-bottom: none; }
+  table.datos th[scope="row"] { font-weight: 600; }
+  .mono { font-family: var(--mono); font-size: var(--t-xs); }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.hash, th.hash { font-family: var(--mono); font-size: var(--t-xs); overflow-wrap: anywhere; min-width: 200px; }
+  .id-dato { display: block; font-family: var(--mono); font-size: var(--t-xs); color: var(--texto-suave); font-weight: 400; margin-top: 2px; }
+
+  /* Tarjetas en movil: mismos datos, con rotulos */
+  .tarjetas-datos { display: none; list-style: none; margin: 0 0 16px; padding: 0; }
+  .tarjeta-dato { background: var(--fondo-panel); border: 1px solid var(--borde); border-radius: var(--radio-md); padding: 14px 16px; margin: 0 0 10px; }
+  .tarjeta-titulo { font-family: var(--serif); font-size: var(--t-lg); margin: 0 0 2px; }
+  .tarjeta-id { margin: 0 0 10px; color: var(--texto-suave); overflow-wrap: anywhere; }
+  .tarjeta-campos { margin: 0; display: grid; gap: 6px 12px; }
+  .campo { display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 8px; }
+  .campo dt { font-size: var(--t-xs); color: var(--texto-suave); margin: 0; }
+  .campo dd { font-size: var(--t-sm); margin: 0; overflow-wrap: anywhere; }
+  .campo dd.mono { overflow-wrap: anywhere; }
+
+  .nota { font-size: var(--t-xs); color: var(--texto-suave); margin: 4px 0 0; }
+  #vacio { color: var(--texto-suave); }
+
+  .site-footer { border-top: 1px solid var(--borde); padding: 14px 16px; font-size: var(--t-xs); color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+
+  .barra-movil { display: none; }
+
+  @media (max-width: 840px) {
+    .kpis { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .wrap { padding-bottom: 96px; }
+    .barra-movil { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--fondo-panel); border-top: 1px solid var(--borde-control); }
+    .barra-movil a { flex: 1; min-width: 44px; min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--texto); text-decoration: none; font-family: var(--sans); font-size: var(--t-xs); padding: 6px 2px; }
+    .barra-movil a svg { width: 20px; height: 20px; }
+    .barra-movil a[aria-current="page"] { color: var(--acento-tinta); background: var(--acento-suave); font-weight: 700; }
+    h1 { font-size: var(--t-xl); }
+    .tabla-scroll { display: none; }
+    .tarjetas-datos { display: block; }
+    .campo { grid-template-columns: minmax(0, 1fr); }
+    .campo dt { color: var(--texto-suave); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="marca" href="#/">Data School</a>
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <a href="#/temario">Temario</a>
+    <a href="#/proyectos">Proyectos</a>
+    <a href="#/rutas">Rutas</a>
+    <a href="#/progreso">Progreso</a>
+  </nav>
+  <div class="head-actions">
+    <a class="icon-btn" href="#/buscar" aria-label="Buscar en Data School">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </a>
+    <button class="icon-btn" id="btn-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+<main id="principal" tabindex="-1">
+  <p class="migas"><a href="#/">Inicio</a> / Datos</p>
+  <h1>Datos para practicar</h1>
+  <p class="intro">23 conjuntos sintéticos con licencia CC0-1.0. La tabla trae, para cada uno, licencia, procedencia, filas, tamaño y huella SHA-256, todos medidos sobre los ficheros reales del portal (23 de 23 huellas coinciden con el manifiesto).</p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="kpi-valor">23</span><span class="kpi-etiqueta">Conjuntos en el portal</span></div>
+    <div class="kpi"><span class="kpi-valor">998 <span class="unidad">KB</span></span><span class="kpi-etiqueta">Tamaño total de los CSV</span></div>
+    <div class="kpi"><span class="kpi-valor">17.700 <span class="unidad">filas</span></span><span class="kpi-etiqueta">Filas sumadas de los 23</span></div>
+  </div>
+
+  <p class="acciones-fila">
+    <label for="busqueda">Buscar:</label>
+    <input id="busqueda" type="search" placeholder="título, identificador, licencia o procedencia" autocomplete="off" />
+    <span class="cuenta" id="cuenta" role="status">23 conjuntos</span>
+  </p>
+
+  <div class="tabla-scroll">
+    <table class="datos" id="tabla-datos">
+      <caption class="sr">Catálogo de 23 conjuntos de datos con licencia, procedencia, filas, tamaño y huella SHA-256</caption>
+      <thead>
+        <tr>
+          <th scope="col">Conjunto</th>
+          <th scope="col" class="num">Filas</th>
+          <th scope="col">Licencia</th>
+          <th scope="col">Procedencia</th>
+          <th scope="col" class="num">Tamaño</th>
+          <th scope="col">Huella SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr data-dataset="ventas-mensuales" data-texto="ventas-mensuales Ventas mensuales por tienda CC0-1.0 sintetico sintetico sintético"><th scope="row">Ventas mensuales por tienda<span class="id-dato">ventas-mensuales</span></th><td class="num">180</td><td>CC0-1.0</td><td>Sintético</td><td class="num">4,8 KB</td><td class="hash">afa71a0b0ae0189e863247ff5a25f4ebe1836742ac7686f929d6a42565ecf7f6</td></tr>
+<tr data-dataset="clientes-churn" data-texto="clientes-churn Clientes y baja CC0-1.0 sintetico sintetico sintético"><th scope="row">Clientes y baja<span class="id-dato">clientes-churn</span></th><td class="num">200</td><td>CC0-1.0</td><td>Sintético</td><td class="num">3,1 KB</td><td class="hash">5290b89e3ecf746e378b01af2e73bb9e39a4297541e5ccbedae19bfc97a9839c</td></tr>
+<tr data-dataset="precios-accion" data-texto="precios-accion Precios diarios de una acción CC0-1.0 sintetico sintetico sintético"><th scope="row">Precios diarios de una acción<span class="id-dato">precios-accion</span></th><td class="num">250</td><td>CC0-1.0</td><td>Sintético</td><td class="num">10,6 KB</td><td class="hash">15c9d071f65b8e34061f757405bb3a74021bd4cb7d8b333364fe215038911de7</td></tr>
+<tr data-dataset="sensores-planta" data-texto="sensores-planta Sensores de planta CC0-1.0 sintetico sintetico sintético"><th scope="row">Sensores de planta<span class="id-dato">sensores-planta</span></th><td class="num">240</td><td>CC0-1.0</td><td>Sintético</td><td class="num">5,1 KB</td><td class="hash">151ed407852ef5ae874afeb18302fa9300a58f090f1302c876422f30732617aa</td></tr>
+<tr data-dataset="encuestas-satisfaccion" data-texto="encuestas-satisfaccion Encuestas de satisfacción CC0-1.0 sintetico sintetico sintético"><th scope="row">Encuestas de satisfacción<span class="id-dato">encuestas-satisfaccion</span></th><td class="num">160</td><td>CC0-1.0</td><td>Sintético</td><td class="num">2,9 KB</td><td class="hash">da16c0e54b3c37555f51947ff9d605aeb07a8051495d23aa708859a12f2e63db</td></tr>
+<tr data-dataset="algoritmos-tiempos" data-texto="algoritmos-tiempos Tiempos de algoritmos CC0-1.0 sintetico sintetico sintético"><th scope="row">Tiempos de algoritmos<span class="id-dato">algoritmos-tiempos</span></th><td class="num">180</td><td>CC0-1.0</td><td>Sintético</td><td class="num">3,5 KB</td><td class="hash">b1965e63ca0a4987ded90cc2d71cb22167c11fa2041673de9484f5f3cdc8cbe7</td></tr>
+<tr data-dataset="telemetria-f1" data-texto="telemetria-f1 Telemetria de una carrera CC0-1.0 sintetico sintetico sintético"><th scope="row">Telemetria de una carrera<span class="id-dato">telemetria-f1</span></th><td class="num">180</td><td>CC0-1.0</td><td>Sintético</td><td class="num">8,9 KB</td><td class="hash">c232e767dc95184fddeb329f6a7c4c72ccb13423a2961bea717cd464150c2c3b</td></tr>
+<tr data-dataset="cartera-acciones" data-texto="cartera-acciones Cartera de acciones frente a un indice CC0-1.0 sintetico sintetico sintético"><th scope="row">Cartera de acciones frente a un indice<span class="id-dato">cartera-acciones</span></th><td class="num">360</td><td>CC0-1.0</td><td>Sintético</td><td class="num">9,9 KB</td><td class="hash">62ccc9a7355a27559024f7e4b725792d2be58a379fad4b4740a8a6fd25eacd51</td></tr>
+<tr data-dataset="f1-clasificacion" data-texto="f1-clasificacion Clasificacion y carrera de F1 CC0-1.0 sintetico sintetico sintético"><th scope="row">Clasificacion y carrera de F1<span class="id-dato">f1-clasificacion</span></th><td class="num">400</td><td>CC0-1.0</td><td>Sintético</td><td class="num">23,9 KB</td><td class="hash">2cd5b45e02b14ad12bae786880bf4a175cfc8d2a2ea13d286e28384779054a93</td></tr>
+<tr data-dataset="futbol-partidos" data-texto="futbol-partidos Partidos de liga con tiros y xG CC0-1.0 sintetico sintetico sintético"><th scope="row">Partidos de liga con tiros y xG<span class="id-dato">futbol-partidos</span></th><td class="num">380</td><td>CC0-1.0</td><td>Sintético</td><td class="num">18,1 KB</td><td class="hash">5cbc8977b6c9d4f7ae66bfcc7642c93a6655faf7b6e6524a6d40480e2e66a12e</td></tr>
+<tr data-dataset="nba-partidos" data-texto="nba-partidos Partidos de baloncesto (práctica) CC0-1.0 sintetico sintetico sintético"><th scope="row">Partidos de baloncesto (práctica)<span class="id-dato">nba-partidos</span></th><td class="num">240</td><td>CC0-1.0</td><td>Sintético</td><td class="num">12,7 KB</td><td class="hash">55f08767ac12c39c79ff3e78439a0bb4b97cfd5d0b3d055bc5b72d2e3b52d949</td></tr>
+<tr data-dataset="etapas-ciclismo" data-texto="etapas-ciclismo Una vuelta de tres semanas (práctica) CC0-1.0 sintetico sintetico sintético"><th scope="row">Una vuelta de tres semanas (práctica)<span class="id-dato">etapas-ciclismo</span></th><td class="num">420</td><td>CC0-1.0</td><td>Sintético</td><td class="num">23,8 KB</td><td class="hash">2f49d731de5f594ce90396fe86348ce18b39db69f39eafa40361cb02ac46d699</td></tr>
+<tr data-dataset="tenis-puntos" data-texto="tenis-puntos Puntos de tenis (práctica) CC0-1.0 sintetico sintetico sintético"><th scope="row">Puntos de tenis (práctica)<span class="id-dato">tenis-puntos</span></th><td class="num">600</td><td>CC0-1.0</td><td>Sintético</td><td class="num">23,8 KB</td><td class="hash">b046074b41d32abd9bbc14ee7889c3dd7b79a3a0f8d19e5f3c11633dc1b915fe</td></tr>
+<tr data-dataset="precios-luz" data-texto="precios-luz Precio de la luz por horas (práctica) CC0-1.0 sintetico sintetico sintético"><th scope="row">Precio de la luz por horas (práctica)<span class="id-dato">precios-luz</span></th><td class="num">1.440</td><td>CC0-1.0</td><td>Sintético</td><td class="num">50,8 KB</td><td class="hash">e858a6605c840306c01c19f1343ef9bb2a765cf500b50c043c5a39ba8f244773</td></tr>
+<tr data-dataset="resenas-texto" data-texto="resenas-texto Reseñas de clientes (texto) CC0-1.0 sintetico sintetico sintético"><th scope="row">Reseñas de clientes (texto)<span class="id-dato">resenas-texto</span></th><td class="num">600</td><td>CC0-1.0</td><td>Sintético</td><td class="num">52,9 KB</td><td class="hash">30f40f0d7ea897cf2ec849ada0e383d8391685113ed92ffab5a6dd1935ee990c</td></tr>
+<tr data-dataset="transacciones-fraude" data-texto="transacciones-fraude Transacciones con fraude CC0-1.0 sintetico sintetico sintético"><th scope="row">Transacciones con fraude<span class="id-dato">transacciones-fraude</span></th><td class="num">3.000</td><td>CC0-1.0</td><td>Sintético</td><td class="num">118 KB</td><td class="hash">830cd8b8e2abf8479702530665490dbe2821dc674403471c3b35c25ee838b2a7</td></tr>
+<tr data-dataset="eventos-app" data-texto="eventos-app Eventos de una app (embudo y cohortes) CC0-1.0 sintetico sintetico sintético"><th scope="row">Eventos de una app (embudo y cohortes)<span class="id-dato">eventos-app</span></th><td class="num">2.000</td><td>CC0-1.0</td><td>Sintético</td><td class="num">83,8 KB</td><td class="hash">f926f5f961c5a338c4479bfbab9398de8986f57d77fd8becada41bee4c054460</td></tr>
+<tr data-dataset="pixeles-digitos" data-texto="pixeles-digitos Dígitos escritos a mano en 8×8 CC0-1.0 sintetico sintetico sintético"><th scope="row">Dígitos escritos a mano en 8×8<span class="id-dato">pixeles-digitos</span></th><td class="num">1.200</td><td>CC0-1.0</td><td>Sintético</td><td class="num">235 KB</td><td class="hash">5b952ad4297923f67284ebab2e377bfcb7ad6fd1511fdf7ad5adfb32fac7928c</td></tr>
+<tr data-dataset="documentos-corpus" data-texto="documentos-corpus Corpus de documentos por tema CC0-1.0 sintetico sintetico sintético"><th scope="row">Corpus de documentos por tema<span class="id-dato">documentos-corpus</span></th><td class="num">120</td><td>CC0-1.0</td><td>Sintético</td><td class="num">35,0 KB</td><td class="hash">8e353108fa59ccb2623502842551732868f583de7f234d9f56f422ddde837c10</td></tr>
+<tr data-dataset="precios-empresa" data-texto="precios-empresa Precios diarios de ocho empresas CC0-1.0 sintetico sintetico sintético"><th scope="row">Precios diarios de ocho empresas<span class="id-dato">precios-empresa</span></th><td class="num">4.000</td><td>CC0-1.0</td><td>Sintético</td><td class="num">229 KB</td><td class="hash">2b01812744dbdc70bd17d2bff85bb4f061c5560993a8fe0c9519eb8af4895e20</td></tr>
+<tr data-dataset="fundamentales-empresa" data-texto="fundamentales-empresa Estados financieros de diez empresas CC0-1.0 sintetico sintetico sintético"><th scope="row">Estados financieros de diez empresas<span class="id-dato">fundamentales-empresa</span></th><td class="num">50</td><td>CC0-1.0</td><td>Sintético</td><td class="num">4,8 KB</td><td class="hash">e05cdc41668342dac3235cc7d8bd8f1871e355f8f720632ce681641c7b63f3cb</td></tr>
+<tr data-dataset="credito-empresas" data-texto="credito-empresas Riesgo de crédito de trescientas empresas CC0-1.0 sintetico sintetico sintético"><th scope="row">Riesgo de crédito de trescientas empresas<span class="id-dato">credito-empresas</span></th><td class="num">300</td><td>CC0-1.0</td><td>Sintético</td><td class="num">11,0 KB</td><td class="hash">9a9ceb45d6d077d1916ff3f34a3db8e70cfd2be77baa62f704d52e9c8eec4926</td></tr>
+<tr data-dataset="frenadas-f1" data-texto="frenadas-f1 Frenadas de dos pilotos en seis curvas CC0-1.0 sintetico sintetico sintético"><th scope="row">Frenadas de dos pilotos en seis curvas<span class="id-dato">frenadas-f1</span></th><td class="num">1.200</td><td>CC0-1.0</td><td>Sintético</td><td class="num">26,8 KB</td><td class="hash">ddddfeec43b9f59c2af11cb5756efef93ce4d2835a205a3869aa61c5822210e8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="tarjetas-datos" id="tarjetas-datos">
+<li class="tarjeta-dato" data-dataset="ventas-mensuales" data-texto="ventas-mensuales Ventas mensuales por tienda CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Ventas mensuales por tienda</h3><p class="tarjeta-id mono">ventas-mensuales</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>180</dd></div><div class="campo"><dt>Tamaño</dt><dd>4,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">afa71a0b0ae0189e863247ff5a25f4ebe1836742ac7686f929d6a42565ecf7f6</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="clientes-churn" data-texto="clientes-churn Clientes y baja CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Clientes y baja</h3><p class="tarjeta-id mono">clientes-churn</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>200</dd></div><div class="campo"><dt>Tamaño</dt><dd>3,1 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">5290b89e3ecf746e378b01af2e73bb9e39a4297541e5ccbedae19bfc97a9839c</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="precios-accion" data-texto="precios-accion Precios diarios de una acción CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Precios diarios de una acción</h3><p class="tarjeta-id mono">precios-accion</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>250</dd></div><div class="campo"><dt>Tamaño</dt><dd>10,6 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">15c9d071f65b8e34061f757405bb3a74021bd4cb7d8b333364fe215038911de7</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="sensores-planta" data-texto="sensores-planta Sensores de planta CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Sensores de planta</h3><p class="tarjeta-id mono">sensores-planta</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>240</dd></div><div class="campo"><dt>Tamaño</dt><dd>5,1 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">151ed407852ef5ae874afeb18302fa9300a58f090f1302c876422f30732617aa</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="encuestas-satisfaccion" data-texto="encuestas-satisfaccion Encuestas de satisfacción CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Encuestas de satisfacción</h3><p class="tarjeta-id mono">encuestas-satisfaccion</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>160</dd></div><div class="campo"><dt>Tamaño</dt><dd>2,9 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">da16c0e54b3c37555f51947ff9d605aeb07a8051495d23aa708859a12f2e63db</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="algoritmos-tiempos" data-texto="algoritmos-tiempos Tiempos de algoritmos CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Tiempos de algoritmos</h3><p class="tarjeta-id mono">algoritmos-tiempos</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>180</dd></div><div class="campo"><dt>Tamaño</dt><dd>3,5 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">b1965e63ca0a4987ded90cc2d71cb22167c11fa2041673de9484f5f3cdc8cbe7</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="telemetria-f1" data-texto="telemetria-f1 Telemetria de una carrera CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Telemetria de una carrera</h3><p class="tarjeta-id mono">telemetria-f1</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>180</dd></div><div class="campo"><dt>Tamaño</dt><dd>8,9 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">c232e767dc95184fddeb329f6a7c4c72ccb13423a2961bea717cd464150c2c3b</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="cartera-acciones" data-texto="cartera-acciones Cartera de acciones frente a un indice CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Cartera de acciones frente a un indice</h3><p class="tarjeta-id mono">cartera-acciones</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>360</dd></div><div class="campo"><dt>Tamaño</dt><dd>9,9 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">62ccc9a7355a27559024f7e4b725792d2be58a379fad4b4740a8a6fd25eacd51</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="f1-clasificacion" data-texto="f1-clasificacion Clasificacion y carrera de F1 CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Clasificacion y carrera de F1</h3><p class="tarjeta-id mono">f1-clasificacion</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>400</dd></div><div class="campo"><dt>Tamaño</dt><dd>23,9 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">2cd5b45e02b14ad12bae786880bf4a175cfc8d2a2ea13d286e28384779054a93</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="futbol-partidos" data-texto="futbol-partidos Partidos de liga con tiros y xG CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Partidos de liga con tiros y xG</h3><p class="tarjeta-id mono">futbol-partidos</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>380</dd></div><div class="campo"><dt>Tamaño</dt><dd>18,1 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">5cbc8977b6c9d4f7ae66bfcc7642c93a6655faf7b6e6524a6d40480e2e66a12e</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="nba-partidos" data-texto="nba-partidos Partidos de baloncesto (práctica) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Partidos de baloncesto (práctica)</h3><p class="tarjeta-id mono">nba-partidos</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>240</dd></div><div class="campo"><dt>Tamaño</dt><dd>12,7 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">55f08767ac12c39c79ff3e78439a0bb4b97cfd5d0b3d055bc5b72d2e3b52d949</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="etapas-ciclismo" data-texto="etapas-ciclismo Una vuelta de tres semanas (práctica) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Una vuelta de tres semanas (práctica)</h3><p class="tarjeta-id mono">etapas-ciclismo</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>420</dd></div><div class="campo"><dt>Tamaño</dt><dd>23,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">2f49d731de5f594ce90396fe86348ce18b39db69f39eafa40361cb02ac46d699</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="tenis-puntos" data-texto="tenis-puntos Puntos de tenis (práctica) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Puntos de tenis (práctica)</h3><p class="tarjeta-id mono">tenis-puntos</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>600</dd></div><div class="campo"><dt>Tamaño</dt><dd>23,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">b046074b41d32abd9bbc14ee7889c3dd7b79a3a0f8d19e5f3c11633dc1b915fe</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="precios-luz" data-texto="precios-luz Precio de la luz por horas (práctica) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Precio de la luz por horas (práctica)</h3><p class="tarjeta-id mono">precios-luz</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>1.440</dd></div><div class="campo"><dt>Tamaño</dt><dd>50,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">e858a6605c840306c01c19f1343ef9bb2a765cf500b50c043c5a39ba8f244773</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="resenas-texto" data-texto="resenas-texto Reseñas de clientes (texto) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Reseñas de clientes (texto)</h3><p class="tarjeta-id mono">resenas-texto</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>600</dd></div><div class="campo"><dt>Tamaño</dt><dd>52,9 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">30f40f0d7ea897cf2ec849ada0e383d8391685113ed92ffab5a6dd1935ee990c</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="transacciones-fraude" data-texto="transacciones-fraude Transacciones con fraude CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Transacciones con fraude</h3><p class="tarjeta-id mono">transacciones-fraude</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>3.000</dd></div><div class="campo"><dt>Tamaño</dt><dd>118 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">830cd8b8e2abf8479702530665490dbe2821dc674403471c3b35c25ee838b2a7</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="eventos-app" data-texto="eventos-app Eventos de una app (embudo y cohortes) CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Eventos de una app (embudo y cohortes)</h3><p class="tarjeta-id mono">eventos-app</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>2.000</dd></div><div class="campo"><dt>Tamaño</dt><dd>83,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">f926f5f961c5a338c4479bfbab9398de8986f57d77fd8becada41bee4c054460</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="pixeles-digitos" data-texto="pixeles-digitos Dígitos escritos a mano en 8×8 CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Dígitos escritos a mano en 8×8</h3><p class="tarjeta-id mono">pixeles-digitos</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>1.200</dd></div><div class="campo"><dt>Tamaño</dt><dd>235 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">5b952ad4297923f67284ebab2e377bfcb7ad6fd1511fdf7ad5adfb32fac7928c</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="documentos-corpus" data-texto="documentos-corpus Corpus de documentos por tema CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Corpus de documentos por tema</h3><p class="tarjeta-id mono">documentos-corpus</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>120</dd></div><div class="campo"><dt>Tamaño</dt><dd>35,0 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">8e353108fa59ccb2623502842551732868f583de7f234d9f56f422ddde837c10</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="precios-empresa" data-texto="precios-empresa Precios diarios de ocho empresas CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Precios diarios de ocho empresas</h3><p class="tarjeta-id mono">precios-empresa</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>4.000</dd></div><div class="campo"><dt>Tamaño</dt><dd>229 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">2b01812744dbdc70bd17d2bff85bb4f061c5560993a8fe0c9519eb8af4895e20</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="fundamentales-empresa" data-texto="fundamentales-empresa Estados financieros de diez empresas CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Estados financieros de diez empresas</h3><p class="tarjeta-id mono">fundamentales-empresa</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>50</dd></div><div class="campo"><dt>Tamaño</dt><dd>4,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">e05cdc41668342dac3235cc7d8bd8f1871e355f8f720632ce681641c7b63f3cb</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="credito-empresas" data-texto="credito-empresas Riesgo de crédito de trescientas empresas CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Riesgo de crédito de trescientas empresas</h3><p class="tarjeta-id mono">credito-empresas</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>300</dd></div><div class="campo"><dt>Tamaño</dt><dd>11,0 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">9a9ceb45d6d077d1916ff3f34a3db8e70cfd2be77baa62f704d52e9c8eec4926</dd></div></dl></li>
+<li class="tarjeta-dato" data-dataset="frenadas-f1" data-texto="frenadas-f1 Frenadas de dos pilotos en seis curvas CC0-1.0 sintetico sintetico sintético"><h3 class="tarjeta-titulo">Frenadas de dos pilotos en seis curvas</h3><p class="tarjeta-id mono">frenadas-f1</p><dl class="tarjeta-campos"><div class="campo"><dt>Licencia</dt><dd>CC0-1.0</dd></div><div class="campo"><dt>Procedencia</dt><dd>Sintético</dd></div><div class="campo"><dt>Filas</dt><dd>1.200</dd></div><div class="campo"><dt>Tamaño</dt><dd>26,8 KB</dd></div><div class="campo"><dt>Huella SHA-256</dt><dd class="mono">ddddfeec43b9f59c2af11cb5756efef93ce4d2835a205a3869aa61c5822210e8</dd></div></dl></li>
+  </ul>
+
+  <p id="vacio" hidden>Ningún conjunto coincide. Prueba con otra palabra.</p>
+  <p class="nota">Los 23 conjuntos proceden de datos sintéticos generados localmente con semilla fija (no hay datos de personas ni de terceros). En móvil la tabla pasa a tarjetas con los mismos campos, cada uno con su rótulo.</p>
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>Data School es un proyecto personal de aprendizaje de datos e IA.</span>
+  <span>Datos sintéticos CC0-1.0 o reales con licencia indicada en cada ficha.</span>
+  <a href="#/datasets">Cómo se verifica</a>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Temario</span></a>
+  <a href="#/proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg><span>Proyectos</span></a>
+  <a href="#/rutas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h1"/></svg><span>Rutas</span></a>
+  <a href="#/progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Progreso</span></a>
+</nav>
+
+<script>
+(function () {
+  var btnTema = document.getElementById("btn-tema");
+  btnTema.addEventListener("click", function () {
+    var html = document.documentElement;
+    var oscuro = html.getAttribute("data-tema") === "oscuro";
+    if (oscuro) { html.setAttribute("data-tema", "claro"); btnTema.setAttribute("aria-pressed", "false"); }
+    else { html.setAttribute("data-tema", "oscuro"); btnTema.setAttribute("aria-pressed", "true"); }
+  });
+
+  var campo = document.getElementById("busqueda");
+  var cuenta = document.getElementById("cuenta");
+  var vacio = document.getElementById("vacio");
+  var todos = document.querySelectorAll("[data-dataset]");
+  var filasTabla = document.querySelectorAll("table.datos tbody tr[data-dataset]");
+  var sinAcentos = function (t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  campo.addEventListener("input", function () {
+    var q = sinAcentos(campo.value.trim());
+    todos.forEach(function (el) {
+      var coincide = !q || sinAcentos(el.getAttribute("data-texto")).indexOf(q) !== -1;
+      el.style.display = coincide ? "" : "none";
+    });
+    var visibles = 0;
+    filasTabla.forEach(function (tr) { if (tr.style.display !== "none") visibles++; });
+    cuenta.textContent = visibles + (visibles === 1 ? " conjunto" : " conjuntos");
+    vacio.hidden = visibles > 0;
+  });
+})();
+</script>
+</body>
+</html>

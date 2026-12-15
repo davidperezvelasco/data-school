@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de conceptos — Data School</title>
+<meta name="description" content="Catálogo de los conceptos de Data School con búsqueda, filtros por nivel y ruta, y paginado. Los datos salen de los ficheros reales de conceptos.">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font-family: var(--sans); font-size: var(--t-base); line-height: 1.5;
+  }
+  a { color: var(--azul); }
+  :focus-visible {
+    outline: none; box-shadow: var(--foco-anillo); border-radius: var(--radio-sm);
+  }
+  main:focus { outline: none; box-shadow: none; }
+  .saltar {
+    position: absolute; left: var(--e-3); top: -60px; z-index: 60;
+    background: var(--fondo-panel); color: var(--texto);
+    padding: var(--e-3) var(--e-4); border: 1px solid var(--borde-control);
+    border-radius: var(--radio-md); text-decoration: none; font-weight: 600;
+  }
+  .saltar:focus-visible { top: var(--e-2); }
+
+  /* Cabecera: una línea, máximo 64 px */
+  .cabecera {
+    position: sticky; top: 0; z-index: 50; height: 60px;
+    background: var(--fondo); border-bottom: 1px solid var(--borde);
+  }
+  .cabecera-interna {
+    max-width: 1240px; margin: 0 auto; height: 100%;
+    display: flex; align-items: center; gap: var(--e-4);
+    padding: 0 var(--e-4);
+  }
+  .marca {
+    font-family: var(--serif); font-size: var(--t-lg); font-weight: 700;
+    color: var(--texto); text-decoration: none; white-space: nowrap;
+  }
+  .nav-principal { display: flex; gap: var(--e-1); margin-right: auto; }
+  .nav-principal a {
+    color: var(--texto); text-decoration: none; font-size: var(--t-xs);
+    padding: var(--e-2) var(--e-3); border-radius: var(--radio-sm);
+    min-height: var(--puntero); display: inline-flex; align-items: center;
+  }
+  .nav-principal a:hover { background: var(--fondo-suave); }
+  .nav-principal a[aria-current="page"] {
+    font-weight: 700; box-shadow: inset 0 -3px 0 var(--acento);
+  }
+  .acciones-cabecera { display: flex; align-items: center; gap: var(--e-2); }
+  .boton-icono {
+    width: var(--toque); height: var(--toque); min-width: var(--toque);
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--texto); cursor: pointer;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    font-size: var(--t-xs); font-family: var(--sans);
+  }
+  .boton-icono:hover { background: var(--fondo-suave); }
+  .boton-icono svg { width: 20px; height: 20px; flex: none; }
+
+  /* Migas de pan */
+  .migas { max-width: 1240px; margin: 0 auto; padding: var(--e-4) var(--e-4) 0; }
+  .migas ol {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
+    gap: var(--e-1); font-size: var(--t-xs); color: var(--texto-suave);
+  }
+  .migas li + li::before { content: "›"; margin-right: var(--e-1); }
+  .migas a { color: var(--texto-suave); }
+  .migas [aria-current="page"] { color: var(--texto); font-weight: 600; text-decoration: none; }
+
+  .contenido { max-width: 1240px; margin: 0 auto; padding: var(--e-5) var(--e-4) var(--e-7); }
+  .encabezado-pagina { margin: 0 0 var(--e-5); }
+  .encabezado-pagina h1 {
+    font-family: var(--serif); font-size: var(--t-2xl); line-height: 1.15;
+    margin: 0 0 var(--e-2);
+  }
+  .encabezado-pagina .lead {
+    margin: 0; font-size: var(--t-sm); color: var(--texto-suave); max-width: 60ch;
+  }
+  .encabezado-pagina .lead strong { color: var(--texto); }
+
+  /* Barra de herramientas: búsqueda y filtros */
+  .herramientas {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); padding: var(--e-4); margin: 0 0 var(--e-5);
+  }
+  .herramientas label.busqueda-label {
+    display: block; font-size: var(--t-xs); font-weight: 700; margin-bottom: var(--e-1);
+  }
+  .busqueda-caja { position: relative; margin: 0 0 var(--e-4); }
+  .busqueda-caja svg {
+    position: absolute; left: var(--e-3); top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--texto-suave); pointer-events: none;
+  }
+  .busqueda-caja input {
+    width: 100%; min-height: var(--toque); padding: var(--e-2) var(--e-3) var(--e-2) 40px;
+    font: inherit; font-size: var(--t-sm); color: var(--texto); background: var(--fondo);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+  }
+  .filtros { display: flex; flex-wrap: wrap; gap: var(--e-4); }
+  fieldset.filtro { border: 0; padding: 0; margin: 0; min-width: 0; }
+  fieldset.filtro legend {
+    font-size: var(--t-xs); font-weight: 700; padding: 0; margin: 0 0 var(--e-2);
+  }
+  .chips-filtro { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+  .chips-filtro input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chips-filtro label {
+    display: inline-flex; align-items: center; min-height: var(--toque);
+    padding: var(--e-1) var(--e-3); font-size: var(--t-xs); cursor: pointer;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    background: var(--fondo); color: var(--texto);
+  }
+  .chips-filtro label:hover { background: var(--fondo-suave); }
+  .chips-filtro input:checked + label {
+    background: var(--acento-suave); color: var(--acento-tinta);
+    border-color: var(--acento); font-weight: 700;
+  }
+  .chips-filtro input:focus-visible + label { box-shadow: var(--foco-anillo); }
+
+  .resumen-resultados {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-2);
+    margin: 0 0 var(--e-4); font-size: var(--t-sm);
+  }
+  .resumen-resultados h2 { font-family: var(--serif); font-size: var(--t-lg); margin: 0; }
+  .resumen-resultados p { margin: 0; color: var(--texto-suave); font-size: var(--t-xs); }
+  .resumen-resultados .contador { font-weight: 700; }
+
+  /* Rejilla de tarjetas */
+  .rejilla-tarjetas {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: var(--e-4); margin: 0 0 var(--e-5);
+  }
+  .tarjeta {
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); padding: var(--e-4);
+    display: flex; flex-direction: column; gap: var(--e-2);
+  }
+  .tarjeta h3 { margin: 0; font-family: var(--serif); font-size: var(--t-lg); line-height: 1.2; }
+  .tarjeta h3 a { color: var(--texto); text-decoration: none; }
+  .tarjeta h3 a:hover { color: var(--acento); text-decoration: underline; }
+  .tarjeta .resumen {
+    margin: 0; font-size: var(--t-xs); color: var(--texto-suave); line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tarjeta .fase {
+    margin: 0; font-size: var(--t-xs); font-weight: 700; color: var(--texto-suave);
+  }
+  .chips-tarjeta { display: flex; flex-wrap: wrap; gap: var(--e-1); margin-top: auto; }
+  .chip {
+    font-size: var(--t-xs); padding: 2px var(--e-2);
+    border: 1px solid var(--borde-control); border-radius: var(--radio-full);
+    background: var(--fondo); color: var(--texto); line-height: 1.4;
+  }
+  .chip-nivel { border-color: var(--acento); color: var(--acento-tinta); background: var(--acento-suave); }
+  .chip-ruta { color: var(--texto-suave); }
+
+  .vacio { border: 1px dashed var(--borde-control); border-radius: var(--radio-md); padding: var(--e-6); text-align: center; color: var(--texto-suave); }
+
+  /* Paginación */
+  .paginacion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
+  .paginacion .info-pagina { font-size: var(--t-xs); color: var(--texto-suave); margin-right: auto; }
+  .paginacion button {
+    min-height: var(--toque); min-width: var(--toque); padding: 0 var(--e-3);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    font: inherit; font-size: var(--t-xs); font-weight: 600;
+    border: 1px solid var(--borde-control); border-radius: var(--radio-md);
+    background: var(--fondo-panel); color: var(--texto);
+  }
+  .paginacion button:hover:not(:disabled) { background: var(--fondo-suave); }
+  .paginacion button:disabled { opacity: .5; cursor: default; }
+  .paginacion button[aria-current="page"] { background: var(--acento); border-color: var(--acento); color: var(--papel); }
+  .paginacion .puntos { color: var(--texto-suave); font-size: var(--t-xs); padding: 0 var(--e-1); }
+
+  .pie {
+    border-top: 1px solid var(--borde); padding: var(--e-4);
+    font-size: var(--t-xs); color: var(--texto-suave); text-align: center;
+  }
+  .barra-movil { display: none; }
+
+  @media (max-width: 640px) {
+    .nav-principal { display: none; }
+    .cabecera { height: 56px; }
+    .encabezado-pagina h1 { font-size: 1.55rem; }
+    .herramientas { padding: var(--e-3); }
+    .rejilla-tarjetas { grid-template-columns: 1fr; gap: var(--e-3); }
+    .paginacion .info-pagina { flex-basis: 100%; }
+    body { padding-bottom: 76px; }
+    .barra-movil {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--fondo-panel); border-top: 1px solid var(--borde-control);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .barra-movil a {
+      min-height: 60px; min-width: 44px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      color: var(--texto); text-decoration: none; font-size: var(--t-xs);
+      padding: var(--e-1);
+    }
+    .barra-movil a[aria-current="page"] { font-weight: 700; box-shadow: inset 0 3px 0 var(--acento); }
+    .barra-movil svg { width: 22px; height: 22px; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cabecera-interna">
+    <a class="marca" href="#/">Data School</a>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="#/temario" aria-current="page">Temario</a>
+      <a href="#/proyectos">Proyectos</a>
+      <a href="#/rutas">Rutas</a>
+      <a href="#/progreso">Progreso</a>
+    </nav>
+    <div class="acciones-cabecera">
+      <button type="button" class="boton-icono" id="btnBuscar" aria-controls="busqueda" aria-label="Buscar en el catálogo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      </button>
+      <button type="button" class="boton-icono" id="btnTema" aria-pressed="false" aria-label="Cambiar a modo oscuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="principal" tabindex="-1">
+  <nav class="migas" aria-label="Migas de pan">
+    <ol>
+      <li><a href="#/">Inicio</a></li>
+      <li><a href="#/temario">Temario</a></li>
+      <li><span aria-current="page">Catálogo de conceptos</span></li>
+    </ol>
+  </nav>
+
+  <div class="contenido">
+    <header class="encabezado-pagina">
+      <h1>Catálogo de conceptos</h1>
+      <p class="lead"><strong id="totalConceptos">…</strong> conceptos repartidos en <strong id="totalFases">…</strong> fases, del f00 al f12. Busca por título o resumen, filtra por nivel o por ruta y explora página a página.</p>
+    </header>
+
+    <div class="herramientas" role="search" aria-label="Buscar y filtrar conceptos">
+      <label class="busqueda-label" for="busqueda">Buscar conceptos</label>
+      <div class="busqueda-caja">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input type="search" id="busqueda" placeholder="Escribe un título o una idea, por ejemplo SQL" autocomplete="off">
+      </div>
+      <div class="filtros">
+        <fieldset class="filtro">
+          <legend>Nivel</legend>
+          <div class="chips-filtro" id="filtroNivel">
+            <input type="radio" name="nivel" id="nivel-todos" value="" checked>
+            <label for="nivel-todos">Todos</label>
+            <input type="radio" name="nivel" id="nivel-basico" value="básico">
+            <label for="nivel-basico">Básico</label>
+            <input type="radio" name="nivel" id="nivel-intermedio" value="intermedio">
+            <label for="nivel-intermedio">Intermedio</label>
+            <input type="radio" name="nivel" id="nivel-avanzado" value="avanzado">
+            <label for="nivel-avanzado">Avanzado</label>
+            <input type="radio" name="nivel" id="nivel-experto" value="experto">
+            <label for="nivel-experto">Experto</label>
+          </div>
+        </fieldset>
+        <fieldset class="filtro">
+          <legend>Ruta</legend>
+          <div class="chips-filtro" id="filtroRuta">
+            <input type="radio" name="ruta" id="ruta-todas" value="" checked>
+            <label for="ruta-todas">Todas</label>
+            <input type="radio" name="ruta" id="ruta-core" value="core">
+            <label for="ruta-core">Común</label>
+            <input type="radio" name="ruta-de" value="de">
+            <label for="ruta-de">Data engineer</label>
+            <input type="radio" name="ruta" id="ruta-ds" value="ds">
+            <label for="ruta-ds">Data scientist</label>
+            <input type="radio" name="ruta" id="ruta-quant" value="quant">
+            <label for="ruta-quant">Quant</label>
+            <input type="radio" name="ruta" id="ruta-alg" value="alg">
+            <label for="ruta-alg">IA y algoritmos</label>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="resumen-resultados" aria-live="polite">
+      <h2>Conceptos</h2>
+      <p><span class="contador" id="textoRango">…</span></p>
+    </div>
+
+    <div class="rejilla-tarjetas" id="rejilla"></div>
+
+    <nav class="paginacion" aria-label="Paginación del catálogo">
+      <span class="info-pagina" id="infoPagina">…</span>
+      <button type="button" id="btnAnterior" aria-label="Página anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <span id="numerosPagina"></span>
+      <button type="button" id="btnSiguiente" aria-label="Página siguiente">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </button>
+    </nav>
+  </div>
+</main>
+
+<footer class="pie">
+  <p>Data School es un proyecto personal de David Pérez Velasco. Los datos de los ejemplos son sintéticos (CC0) o reales con licencia indicada. <a href="#/como-se-verifica">Cómo se verifica</a>.</p>
+</footer>
+
+<nav class="barra-movil" aria-label="Navegación principal en móvil">
+  <a href="#/temario" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>
+    Temario
+  </a>
+  <a href="#/proyectos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+    Proyectos
+  </a>
+  <a href="#/rutas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="5" r="2"></circle><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-6"></path></svg>
+    Rutas
+  </a>
+  <a href="#/progreso">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>
+    Progreso
+  </a>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  var CONCEPTOS = __DATOS_JSON__;
+
+  var FASES = [
+    "Aprender a aprender", "Fundamentos matemáticos", "Inferencia y estadística",
+    "Python, SQL y herramientas", "Ingeniería de datos", "Exploración y series temporales",
+    "Machine learning clásico", "Deep learning", "LLMs e IA generativa",
+    "Finanzas cuantitativas", "Algoritmos y estructuras", "Ingeniería de software",
+    "Comunicación y carrera"
+  ];
+  var NIVELES = { "básico": "Básico", "intermedio": "Intermedio", "avanzado": "Avanzado", "experto": "Experto" };
+  var RUTAS = { core: "Común", de: "Data engineer", ds: "Data scientist", quant: "Quant", alg: "IA y algoritmos" };
+  var ORDEN_RUTAS = ["core", "de", "ds", "quant", "alg"];
+  var POR_PAGINA = 24;
+
+  var rejilla = document.getElementById("rejilla");
+  var textoRango = document.getElementById("textoRango");
+  var infoPagina = document.getElementById("infoPagina");
+  var numerosPagina = document.getElementById("numerosPagina");
+  var btnAnterior = document.getElementById("btnAnterior");
+  var btnSiguiente = document.getElementById("btnSiguiente");
+  var campo = document.getElementById("busqueda");
+
+  var busqueda = "", nivel = "", ruta = "", pagina = 1;
+
+  document.getElementById("totalConceptos").textContent = String(CONCEPTOS.length);
+  document.getElementById("totalFases").textContent = String(FASES.length);
+
+  function escapar(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function normalizar(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function filtrados() {
+    var q = normalizar(busqueda.trim());
+    return CONCEPTOS.filter(function (c) {
+      if (nivel && c.n !== nivel) return false;
+      if (ruta && c.r.indexOf(ruta) === -1) return false;
+      if (q) {
+        if (normalizar(c.t).indexOf(q) !== -1) return true;
+        if (normalizar(c.s).indexOf(q) !== -1) return true;
+        if (normalizar(c.i).indexOf(q) !== -1) return true;
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function tarjetaHTML(c) {
+    var rutas = ORDEN_RUTAS.filter(function (r) { return c.r.indexOf(r) !== -1; })
+      .map(function (r) { return '<span class="chip chip-ruta">' + escapar(RUTAS[r]) + "</span>"; }).join("");
+    var fase = "Fase " + c.f;
+    var nivelTxt = NIVELES[c.n] || c.n;
+    return '<article class="tarjeta">' +
+      '<p class="fase">' + escapar(fase) + " — " + escapar(FASES[c.f] || "") + "</p>" +
+      '<h3><a href="#/c/' + escapar(c.i) + '">' + escapar(c.t) + "</a></h3>" +
+      '<p class="resumen">' + escapar(c.s) + "</p>" +
+      '<div class="chips-tarjeta">' +
+        '<span class="chip chip-nivel">' + escapar(nivelTxt) + "</span>" + rutas +
+      "</div></article>";
+  }
+
+  function numerosDePagina(p, total) {
+    var out = [];
+    if (total <= 7) {
+      for (var i = 1; i <= total; i++) out.push(i);
+      return out;
+    }
+    out.push(1);
+    var izq = Math.max(2, p - 1), der = Math.min(total - 1, p + 1);
+    if (izq > 2) out.push("…");
+    for (var j = izq; j <= der; j++) out.push(j);
+    if (der < total - 1) out.push("…");
+    out.push(total);
+    return out;
+  }
+
+  function render() {
+    var lista = filtrados();
+    var total = lista.length;
+    var paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
+    if (pagina > paginas) pagina = paginas;
+    var inicio = (pagina - 1) * POR_PAGINA;
+    var fin = Math.min(total, inicio + POR_PAGINA);
+    var visibles = lista.slice(inicio, fin);
+
+    if (total === 0) {
+      rejilla.innerHTML = '<p class="vacio">Ningún concepto coincide con la búsqueda y los filtros elegidos.</p>';
+    } else {
+      rejilla.innerHTML = visibles.map(tarjetaHTML).join("");
+    }
+
+    textoRango.textContent = total === 0 ? "0 conceptos" :
+      "Mostrando " + (inicio + 1) + "–" + fin + " de " + total + (total === 1 ? " concepto" : " conceptos");
+    infoPagina.textContent = "Página " + pagina + " de " + paginas;
+
+    btnAnterior.disabled = pagina <= 1;
+    btnSiguiente.disabled = pagina >= paginas;
+
+    var nums = numerosDePagina(pagina, paginas);
+    numerosPagina.innerHTML = nums.map(function (n) {
+      if (n === "…") return '<span class="puntos" aria-hidden="true">…</span>';
+      var attrs = ' type="button" data-pagina="' + n + '"';
+      if (n === pagina) attrs += ' aria-current="page"';
+      return "<button" + attrs + ">" + n + "</button>";
+    }).join("");
+  }
+
+  campo.addEventListener("input", function () {
+    busqueda = campo.value;
+    pagina = 1;
+    render();
+  });
+
+  document.getElementById("filtroNivel").addEventListener("change", function (ev) {
+    nivel = ev.target.value;
+    pagina = 1;
+    render();
+  });
+  document.getElementById("filtroRuta").addEventListener("change", function (ev) {
+    ruta = ev.target.value;
+    pagina = 1;
+    render();
+  });
+
+  btnAnterior.addEventListener("click", function () { pagina--; render(); });
+  btnSiguiente.addEventListener("click", function () { pagina++; render(); });
+  numerosPagina.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-pagina]");
+    if (b) { pagina = parseInt(b.getAttribute("data-pagina"), 10); render(); }
+  });
+
+  /* El botón «buscar» de la cabecera lleva el foco al campo del catálogo */
+  document.getElementById("btnBuscar").addEventListener("click", function () {
+    campo.focus();
+    campo.scrollIntoView({ block: "center" });
+  });
+
+  /* Tema claro u oscuro */
+  var btnTema = document.getElementById("btnTema");
+  function temaActual() { return document.documentElement.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro"; }
+  function aplicarTema(t) {
+    if (t === "oscuro") document.documentElement.setAttribute("data-tema", "oscuro");
+    else document.documentElement.removeAttribute("data-tema");
+    var esOscuro = temaActual() === "oscuro";
+    btnTema.setAttribute("aria-pressed", String(esOscuro));
+    btnTema.setAttribute("aria-label", esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  }
+  try {
+    var guardado = window.localStorage && window.localStorage.getItem("tema-07");
+    if (guardado === "oscuro" || guardado === "claro") aplicarTema(guardado);
+  } catch (e) {}
+  btnTema.addEventListener("click", function () {
+    var siguiente = temaActual() === "oscuro" ? "claro" : "oscuro";
+    aplicarTema(siguiente);
+    try { window.localStorage.setItem("tema-07", siguiente); } catch (e) {}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
