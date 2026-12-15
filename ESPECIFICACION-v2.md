@@ -75,8 +75,8 @@ diciendo cuál es cuál.
 
 1. **Cimientos** (un agente): tokens, router, hojas por vista; congelan los contratos.
 2. **Ola 1**: portada, motor SQL, casos, catálogo de proyectos, ficha de proyecto y rutas.
-3. **Ola 2**: lección, temario y glosario, búsqueda, progreso, datasets, laboratorios, rendimiento, legal y accesibilidad. Motor Python.
-4. **Contenido** en paralelo desde el principio (carpetas distintas de la interfaz): auditoría de fórmulas y erratas, sincronización de los 5 conceptos, los 5 sin código.
+3. **Ola 2**: lección, temario, búsqueda, progreso, datasets, rendimiento, legal y accesibilidad. Motor Python.
+4. **Contenido** en paralelo desde el principio (carpetas distintas de la interfaz): auditoría de fórmulas y erratas, sincronización de los 5 conceptos, los 2 conceptos conceptuales sin código (`fuentes-y-canales` y `rutas-de-aprendizaje`).
 5. **Cierre**: integración, pruebas, dossier de evidencia con cifras medidas, y después la ficha del portfolio.
 
 Reglas: propiedad de carpetas sin solapes; revisor de otra familia de modelos por entrega; maquetas
