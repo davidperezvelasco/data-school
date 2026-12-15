@@ -165,8 +165,9 @@ async function abrirTodasLasFases(page) {
     const destino = path.join(CAPTURAS, '06-temario-' + cfg.etiqueta + '.png');
     await page.setViewportSize({ width: cfg.ancho, height: 2000 });
     await page.waitForTimeout(200);
-    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; });
     await page.waitForTimeout(300);
+    console.log('scrollY', await page.evaluate(() => window.scrollY));
     await page.screenshot({ path: destino });
     console.log('Captura:', destino, fs.statSync(destino).size, 'bytes');
     await ctx.close();
