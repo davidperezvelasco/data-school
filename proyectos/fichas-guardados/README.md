@@ -1,4 +1,4 @@
-# Fichas del lote de guardados · 5 proyectos nacidos de los 325 guardados
+# Fichas del lote de guardados · 6 proyectos nacidos de los 325 guardados
 
 **Qué es esta carpeta.** Las fichas de los **proyectos nuevos** que salen de los 325 guardados que David
 capturó el **2026-11-06** (Instagram 21, TikTok 294, YouTube 10): homelab con Docker, lakehouse local,
@@ -15,7 +15,8 @@ que lo unen: **«Cómo se hace, paso a paso»** (comandos, salida esperada y fal
 El contrato está en [`../COMO-DAR-CODIGO.md`](../COMO-DAR-CODIGO.md) y la puerta en
 `node tools/verificar-codigo-proyectos.mjs --ejecutar`.
 
-**Ids nuevos.** Son **P66–P70**, propuestos para el catálogo vivo. El lote se escribió primero como
+**Ids nuevos.** Son **P66–P70** (lote de guardados) y **P74** (brief I-04 convertido en ficha el
+2026-12-16), propuestos para el catálogo vivo. El lote se escribió primero como
 P65–P69, pero el 2026-11-06 el portal registró **su propio P65** («Detectar regresiones antes de publicar
 un modelo», commit `ee3a198`), así que se renumeró para no pisarlo; su ficha queda pendiente en el
 backlog. La puerta de este repositorio valida estos ids por su propio formato y, cuando el portal los
@@ -33,9 +34,11 @@ Roles: **DE** = ingeniero de datos · **IA** = ingeniero de IA · **CD** = cient
 | [P68](p68-github-fuente-de-datos.md) | GitHub como fuente de datos: ingesta con rate limit, caché y curaduría | intermedio | DE, CD | 8 | datos propios (snapshot y caché) | `github-api` |
 | [P69](p69-auditoria-seguridad.md) | Auditoría de seguridad de tus servicios autoalojados | intermedio | DE, IA | 8 | datos propios (configuración y cabeceras) | — |
 | [P70](p70-modelos-locales.md) | Modelos locales: servir un LLM y medirlo | avanzado | IA, DE | 10 | datos propios (prompts y registro de medidas) | `huggingface-hub` |
+| [P74](p74-mapa-biblioteca-guardados.md) | Mapa de la biblioteca de guardados | básico | CD, DE | 6 | datos propios (biblioteca y clasificación) | — |
 
-**Total: 46 h.** Por nivel: 3 intermedios y 2 avanzados. Por rol: los 5 son de ingeniero de datos, 3 de
-ingeniero de IA y 2 de científico de datos.
+**Total: 52 h.** Por nivel: 1 básico, 3 intermedios y 2 avanzados. Por rol: los 6 son de ingeniero de
+datos, 3 de ingeniero de IA y 3 de científico de datos. P74 convierte el brief I-04 en ficha; el brief
+queda cerrado en `IDEAS-GUARDADOS.md`.
 
 ## De dónde salen
 

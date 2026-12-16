@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "descripcion": "La necesidad con la que se consulta el RAG de Inforepositorios para cada proyecto con ficha por proyecto. La usa tools/sugerir-repos.mjs y la comprueba la puerta: la sección «Repositorios que te sirven para esto» de cada ficha lleva exactamente esta consulta.",
-  "actualizado": "2026-11-06",
+  "actualizado": "2026-12-16",
   "necesidades": {
     "P35": "vectorizar operaciones con NumPy y medir tiempos frente al bucle",
     "P36": "limpiar y agregar tablas con pandas sin perder filas",
@@ -37,6 +37,7 @@
     "P67": "lakehouse local con DuckDB y capas bronze silver gold",
     "P68": "ingesta paginada de la API de GitHub con rate limit y caché",
     "P69": "auditoría de seguridad de servicios autoalojados y cabeceras",
-    "P70": "servir un modelo de lenguaje local y medir su rendimiento"
+    "P70": "servir un modelo de lenguaje local y medir su rendimiento",
+    "P74": "analizar una biblioteca local de guardados: proporción útil, temas, autores, duplicados y panel estático"
   }
 }

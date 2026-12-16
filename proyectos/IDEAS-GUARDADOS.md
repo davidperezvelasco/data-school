@@ -96,6 +96,10 @@ del intermediario no está comprobada), i=5 (análisis bursátil como semilla de
 
 ## I-04 — Mapa de la biblioteca de guardados
 
+**Estado (2026-12-16): convertido en ficha [P74](fichas-guardados/p74-mapa-biblioteca-guardados.md).**
+El enunciado original se conserva debajo como referencia histórica; el alcance y los criterios de cierre
+vigentes están en la ficha P74.
+
 **Qué se construye.** Un análisis reproducible de los **325 guardados**: proporción de útil frente a
 ruido, temas y plataformas, autores que más aportan, duplicados, y un panel estático con las conclusiones.
 Incluye un control de calidad que compara el análisis con el JSON de clasificación y explica cada

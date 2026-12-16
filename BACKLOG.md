@@ -35,20 +35,18 @@ Medidas con `python -I tools/cifras.py F:\Proyectos\ProyectoServidor\aprender-v2
 | 8 | **D-055** | Fila 5 de `pedidos` en `2024-01-06` (empate de fecha) en archivo, scripts y producto; bloques SQL verificados con DuckDB 1.5.6 | `INFORMES/2026-12-16/OLA-2-INTEGRACION.md`; `conceptos/f03/sql-select-y-filtros.md` |
 | 9 | **Licencias de los 4 candidatos** (D-056) | `leyabierta/leyes`: solo enlace (sin LICENSE); FBref: solo enlace (términos prohíben base sustituta y entrenamiento IA); DeepSeek API: API de pago verificada solo con clave en servidor; NVIDIA NIM: solo enlace con cuenta/términos; 0 `propuesta:` pendientes | `INFORMES/2026-12-16/LICENCIAS-CANDIDATOS.md`; `proyectos/guardados-clasificacion.json` |
 | 10 | **3 conceptos ausentes** | `redes-privadas-y-vpn`, `exponer-un-homelab` y `dorking-y-exposicion-de-ficheros` en f11 (37 conceptos), con 6 bloques Python ejecutados y salidas; índices, README, `CONTENIDO-TEMARIO.md`, competencias y producto sincronizados | `INFORMES/2026-12-16/BORRADOR-CONCEPTOS-EMBER/README.md`; `conceptos/f11/`; `test:ola2` y portada actualizados |
-| 11 | Publicación | `https://davidperezvelasco.github.io/data-school-site/` sirve Ola 2 con 467 conceptos: `d7f45ce` en `origin/v2/ola-1` y despliegue `data-school-site@be55b16` (HTTP 200 y Pages `success`) | `INFORMES/2026-12-16/OLA-2-ASTRA-CORRECCIONES.md` |
+| 11 | Publicación | `https://davidperezvelasco.github.io/data-school-site/` sirve Ola 2 con 467 conceptos: `41e1cfc` en `origin/v2/ola-1` y despliegue `data-school-site@deb1e58` (HTTP 200 y Pages `success`) | `INFORMES/2026-12-16/OLA-2-ASTRA-CORRECCIONES.md` |
+| 12 | **Brief I-04 convertido en ficha P74** | `proyectos/fichas-guardados/p74-mapa-biblioteca-guardados.md` con 5 pasos ejecutables, roadmap, hitos, rúbrica y RAG; `IDEAS-GUARDADOS.md` marca I-04 como convertido; puerta `--lote guardados` da P74 OK (72 comprobaciones). No se ha dado de alta en el portal (siguiente paso si se decide publicar como proyecto guiado) | `proyectos/fichas-guardados/p74-mapa-biblioteca-guardados.md`; `tools/verificar-fichas-proyecto.mjs` |
+| 13 | **Rutas y miniaturas** | Rutas lee el avance real del perfil local (sin selector «Datos de ejemplo»); 119/119 en `comprobar-rutas`; revisadas las 63 miniaturas (todas existen) y corregidas las correspondencias evidentes de P54, P58, P62 y P73 | `sitio/v2/vistas/rutas.js`; `comprobar-rutas.mjs`; `proyectos.js` y `proyecto-detalle.js` |
 
 ## Falta
 
-### Contenido y fuentes pendientes
-
-1. **1 brief por convertir en ficha** (recomendación histórica: I-03 o I-04; I-01 e I-02 necesitan claves de LLM; I-05 es local). En `proyectos/IDEAS-GUARDADOS.md` constan **5 briefs** (I-01 a I-05) y ninguno está convertido en ficha. Requiere asignar id libre del catálogo (el siguiente es P74), ficha completa con puerta y, si va al portal, entrada en `sitio/proyectos.js` y sincronización.
-
 ### Mejoras no bloqueantes de las revisiones
 
-2. **Auditoría independiente de la Ola 2 con Astra**: rondas V1–V4 con todos los bloqueantes corregidos (B1–B7); la verificación final V5 sobre `d7f45ce` quedó interrumpida por el límite de uso de Astra antes de emitir veredicto formal. Repetir la auditoría externa cuando haya cuota; las regresiones locales (101/101) y las puertas están en verde.
-3. **Rutas**: conectar el avance al perfil real (hoy estado de ejemplo rotulado) y revisar la correspondencia de miniaturas del catálogo.
-4. **Rendimiento con redes reales** y **lector de pantalla** en los recorridos completos (no medibles con las herramientas locales actuales).
-5. **Datos legales**: `titular.json` sigue vacío; no bloquea mientras el proyecto no sea de pago (D-049). Si se publica como producto de pago, lo rellena David.
+1. **Auditoría independiente de la Ola 2 con Astra**: rondas V1–V4 con todos los bloqueantes corregidos (B1–B7); la verificación final V5 sobre `d7f45ce` quedó interrumpida por el límite de uso de Astra antes de emitir veredicto formal. Repetir la auditoría externa cuando haya cuota; las regresiones locales (101/101) y las puertas están en verde.
+2. **Rendimiento con redes reales** y **lector de pantalla** en los recorridos completos (no medibles con las herramientas locales actuales).
+3. **Datos legales**: `titular.json` sigue vacío; no bloquea mientras el proyecto no sea de pago (D-049). Si se publica como producto de pago, lo rellena David.
+4. **Deuda conocida de la puerta de fichas**: `--lote guardados` con catálogo compara P66–P70 del lote de guardados con proyectos P66–P70 ya registrados en el portal con otros títulos (colisión histórica); P74 pasa por su formato (72 comprobaciones). No afecta al producto publicado.
 
 ## Depende de David
 

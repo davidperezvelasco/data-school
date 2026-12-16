@@ -141,6 +141,7 @@ const LOTES = [
       ["P68", "p68-github-fuente-de-datos"],
       ["P69", "p69-auditoria-seguridad"],
       ["P70", "p70-modelos-locales"],
+      ["P74", "p74-mapa-biblioteca-guardados"],
     ],
     indice: {
       palabras: ["guardados", "Cómo se hace", "dataset", "API"],

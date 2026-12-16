@@ -16,7 +16,7 @@ enunciados para leer. Se importó el **2026-11-04** desde el portal vivo (`apren
   fases, dataset o API con licencia y rúbrica. Ver [`fichas-ideas/`](fichas-ideas/README.md).
 - `fichas-portfolio/`: las **14 fichas de proyecto** de la tanda de portfolio (P35–P48), con el mismo
   formato y los mismos ids del catálogo. Ver [`fichas-portfolio/`](fichas-portfolio/README.md).
-- `fichas-guardados/`: las **5 fichas nuevas** nacidas de los 325 guardados de David (P66–P70), con una
+- `fichas-guardados/`: las **6 fichas nuevas** nacidas de los 325 guardados de David (P66–P70 y P74), con una
   sección extra —«Cómo se hace, paso a paso»— que enseña a construirlas con comandos y salidas reales.
   Ver [`fichas-guardados/`](fichas-guardados/README.md).
 - `COMO-DAR-CODIGO.md`: el **contrato del código ejecutable** — carpeta descargable, README, datos de
@@ -140,7 +140,7 @@ las del lote de ideas y los mismos ids del catálogo.
 - **Puerta:** `node tools/verificar-fichas-proyecto.mjs --lote portfolio`, la misma que verifica el
   lote de ideas (sin `--lote`, los dos).
 
-## 5. Las 5 fichas del lote de guardados (P66–P70) → [`fichas-guardados/`](fichas-guardados/README.md)
+## 5. Las 6 fichas del lote de guardados (P66–P70 y P74) → [`fichas-guardados/`](fichas-guardados/README.md)
 
 David capturó **325 guardados** (Instagram 21, TikTok 294, YouTube 10) el 2026-11-06. Se clasificaron
 todos —proyecto, concepto, dataset, API, herramienta, fuente, idea suelta o ruido— y de lo que se repite
