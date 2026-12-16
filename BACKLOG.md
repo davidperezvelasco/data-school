@@ -80,4 +80,4 @@ nivel 3 y se anota.
 
 ### Tarea de contenido que dejó la revisión de Astra
 
-- Añadir la fila de empate de fecha a `conceptos/f03/sql-select-y-filtros.md` y a su script de verificación (`conceptos/verificacion/`), regenerar la salida y mantener la paridad con el producto (D-055). Hacerlo antes de construir la lección.
+- [x] Añadir la fila de empate de fecha a `conceptos/f03/sql-select-y-filtros.md` y a su script de verificación (`conceptos/verificacion/`), regenerar la salida y mantener la paridad con el producto (D-055). Hecho el 2026-12-16: fila 5 de `pedidos` en `2024-01-06`; ficha, scripts y copia del producto actualizados; bloques SQL verificados con DuckDB 1.5.6.

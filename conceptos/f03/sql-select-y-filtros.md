@@ -100,7 +100,7 @@ id | cliente | importe | fecha      | ciudad
 2  | Luis    |   80.00 | 2024-01-06 | NULL
 3  | Ana     |  200.00 | 2024-01-06 | Madrid
 4  | Marta   |    NULL | 2024-01-07 | Sevilla
-5  | Luis    |   45.25 | 2024-01-08 | NULL
+5  | Luis    |   45.25 | 2024-01-06 | NULL
 ```
 
 Consultas de una en una:
@@ -135,7 +135,7 @@ INSERT INTO pedidos VALUES
   (2, 'Luis',   80.00, DATE '2024-01-06', NULL),
   (3, 'Ana',   200.00, DATE '2024-01-06', 'Madrid'),
   (4, 'Marta',   NULL, DATE '2024-01-07', 'Sevilla'),
-  (5, 'Luis',    45.25, DATE '2024-01-08', NULL);
+  (5, 'Luis',    45.25, DATE '2024-01-06', NULL);
 
 -- El filtro deja fuera los nulos: desconocido no es verdadero.
 SELECT id, cliente, importe
@@ -168,7 +168,7 @@ INSERT INTO pedidos VALUES
   (2, 'Luis',   80.00, DATE '2024-01-06', NULL),
   (3, 'Ana',   200.00, DATE '2024-01-06', 'Madrid'),
   (4, 'Marta',   NULL, DATE '2024-01-07', 'Sevilla'),
-  (5, 'Luis',    45.25, DATE '2024-01-08', NULL);
+  (5, 'Luis',    45.25, DATE '2024-01-06', NULL);
 
 -- Varias condiciones: el parentesis cambia el resultado, no es decorativo.
 SELECT id, ciudad, importe
@@ -198,7 +198,7 @@ CREATE TABLE pedidos (id INTEGER, fecha DATE, importe DOUBLE);
 INSERT INTO pedidos VALUES
   (1, DATE '2024-01-05', 120.50), (2, DATE '2024-01-06', 80.00),
   (3, DATE '2024-01-06', 200.00), (4, DATE '2024-01-07', NULL),
-  (5, DATE '2024-01-08', 45.25);
+  (5, DATE '2024-01-06', 45.25);
 
 -- Fechas y tipos: se comparan con el tipo correcto, no con una cadena.
 SELECT fecha, count(*) AS pedidos, round(sum(importe), 2) AS total
