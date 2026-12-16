@@ -46,6 +46,10 @@ Astra pasó los siete bloqueantes anteriores pero encontró tres nuevos, tambié
 
 También se hizo explícito en `test:estados` que el contraste de filtro activo e inactivo se mide (8,74:1 y 15,4:1) y no se omite si falta el selector.
 
+### Cuarta revisión de Astra: GO (`ff3112e`)
+
+Astra aprobó la Ola 1 sin bloqueantes: confirmó la corrección de la URL al desmontar, los filtros/página al volver atrás, el CSV retenido y las dos pestañas reales, y comprobó que las regresiones detectan los cuatro fallos al reintroducir el código anterior. Avisos no bloqueantes para Ola 2: sustituir esperas fijas por condiciones observables en `comprobar-casos.mjs:78` y `comprobar-ola1-regresiones.mjs:108`, y añadir tiempo límite al CSV retenido.
+
 ### Tercera revisión de Astra y corrección (`ff3112e`)
 
 Astra confirmó los tres bloqueantes anteriores y encontró una regresión: al desmontarse el catálogo, `guardar()` actualizaba la URL con los filtros viejos y pisaba un destino como `#/proyectos?rol=ingeniero-de-datos` abierto en la misma pestaña. Ahora `guardar()` solo escribe en sesión; la URL se actualiza únicamente cuando cambian filtros, búsqueda o página. Las regresiones se reforzaron con:
@@ -84,4 +88,4 @@ Notas: `docs/revision-ui/estados-2026-11-13.json` se restaura tras ejecutar `tes
 - **Ola 2:** lección, temario, búsqueda diferida, datasets, progreso real por tronco y salida, exportación e importación, repaso local y Pyodide.
 - **Contenido:** D-055 (fila del empate de fecha en `sql-select-y-filtros` antes de construir la lección SQL), licencias pendientes, conceptos propuestos y briefs.
 - **No medible con estas herramientas:** lector de pantalla, Safari/Firefox en todos los recorridos y redes reales.
-- **Revisión de cierre:** queda la re-revisión de `ff3112e` por Astra antes de aprobar la Ola 1.
+- **Revisión de cierre:** Astra dio **GO** a la Ola 1 en `ff3112e`, sin bloqueantes (Ola 1 23/23 y todas las puertas verdes). La revisión independiente queda cerrada; el push y el despliegue siguen pendientes del visto bueno de David.
