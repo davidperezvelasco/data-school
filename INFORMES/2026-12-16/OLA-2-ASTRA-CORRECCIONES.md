@@ -1,12 +1,14 @@
 # Ola 2: correcciones de la auditoría Astra y contenido de cierre (2026-12-16)
 
-Commits del producto: `0d7bf60` (primera corrección), `9379848` (segunda ronda), `cb0bd80` (tercera ronda), `d7f45ce` (cierre de V4) y `2d2931a` (cierre de V5), sobre `73aac16`, rama `v2/ola-1`, worktree `F:\Proyectos\ProyectoServidor\aprender-v2`.
+Commits del producto: `0d7bf60` (primera corrección), `9379848` (segunda ronda), `cb0bd80` (tercera ronda), `d7f45ce` (cierre de V4), `2d2931a` (cierre de V5) y `557d433` (cierre de V6), sobre `73aac16`, rama `v2/ola-1`, worktree `F:\Proyectos\ProyectoServidor\aprender-v2`.
 Informe de la primera auditoría: [`REVISION-ASTRA-OLA2.md`](REVISION-ASTRA-OLA2.md) (NO-GO con 7 bloqueantes).
 Re-auditoría intermedia: [`REVISION-ASTRA-OLA2-V2.md`](REVISION-ASTRA-OLA2-V2.md) (B4, B6 y B7 cerrados; quedaban B1, B2, B3 y B5).
 Auditoría V3: [`REVISION-ASTRA-OLA2-V3.md`](REVISION-ASTRA-OLA2-V3.md) (B4–B7 cerrados; quedaban B1 seguridad, B2 Inicio/Proyectos y B3 integridad de copias).
 Auditoría V4: [`REVISION-ASTRA-OLA2-V4.md`](REVISION-ASTRA-OLA2-V4.md) (B2 y B4–B7 cerrados; quedaban B1 historial lleno y B3 horas del Plan).
 Verificación V5 sobre `41e1cfc`: [`REVISION-ASTRA-OLA2-V5.md`](REVISION-ASTRA-OLA2-V5.md) (**NO-GO** con 4 bloqueantes: duplicación al terminar Repaso, modo interactivo sin salida, vistos fuera de orden en Rutas y copia de emergencia truncada ante fallo de lectura). El primer intento de V5 sobre `d7f45ce` había quedado interrumpido por el límite de uso de Astra; el reintento tras la cuota emitió el informe completo.
-Correcciones de V5 en `2d2931a`, desplegadas en `data-school-site@d4b50af`; verificación V6 lanzada sobre ese commit.
+Correcciones de V5 en `2d2931a`, desplegadas en `data-school-site@d4b50af`.
+Verificación V6 sobre `2d2931a`: [`REVISION-ASTRA-OLA2-V6.md`](REVISION-ASTRA-OLA2-V6.md) (**NO-GO** con 3 bloqueantes en Repaso diferido: doble entrega desde dos pestañas, examen entregado que reaparece tras restaurar una copia y cambio de modo que borra sin confirmar). Los cuatro bloqueantes de V5 quedaron confirmados como corregidos.
+Correcciones de V6 en `557d433`, desplegadas en `data-school-site@fc58daa`; verificación V7 lanzada sobre ese commit.
 
 ## Bloqueantes corregidos (tabla Before | After | Why)
 
@@ -59,6 +61,15 @@ También se corrigieron los avisos P1/P2: `Dominado` implica `Visto` y ambos bot
 | B3: una lectura fallida durante la copia de emergencia se capturaba y se descargaba una copia parcial que al importarse borraba las claves ausentes | Una lectura fallida cancela la descarga, muestra el error y deja reintentar; solo se descarga una copia con al menos una clave leída y las seis leídas intactas | Inyectando fallo en cada una de las seis lecturas no hay descarga, el aviso explica el fallo y las claves no cambian; el reintento produce una copia completa importable. Los perfiles parciales legítimos siguen exportándose |
 | Avisos no bloqueantes: concordancia «1 respuesta de quiz registradas»; pendientes de diferida contados con `correcta` booleana; restos de estados de ejemplo en Rutas; intercepciones y aserciones SQL laxas en las pruebas; descripción de `package.json` con 459 fichas | Se corrige la concordancia y el aviso de emergencia describe las seis claves; los pendientes de diferida cuentan elecciones presentes (`elegidaEnBorrador`) y la sesión guardada también; se retiran `ESTADOS` y `estadoPorId`; las pruebas instalan rutas antes de abrir, exigen solicitud observada y resultado SQL negativo; `package.json` declara 467 fichas | Se mantiene la compatibilidad de perfiles parciales y las puertas pasan con aserciones más estrictas |
 
+### Sexta ronda sobre `2d2931a` (cierre de V6)
+
+| Before | After | Why |
+|---|---|---|
+| B1: dos pestañas podían entregar el mismo borrador diferido; la segunda volvía a crear intentos y reprogramar tarjetas | Cada borrador compartido tiene un `id` estable; entregar se serializa por perfil con Web Locks, se comprueba el registro de entregas y la vigencia del borrador, se retira el borrador al entregar y una segunda entrega avisa sin duplicar. El registro de entregas es una clave interna separada, fuera de las seis claves exportables | Invitado y Ana, en ambos órdenes y en entrega casi simultánea: permanecen dos intentos, un acierto e intervalo de un día por tarjeta y actividad 2; una sesión legítima posterior con la misma cola se entrega bien |
+| B1/B3: tras restaurar una copia previa reaparecía el examen entregado, bloqueando preguntas pendientes | El borrador se retira al entregar (`limpiarSesionRepaso`), el registro de entregas se consulta al buscar trabajo pendiente y los registros `entregado:true` de versiones anteriores se descartan; el aviso de sesión a medias y el de descartada se pintan dentro de la pregunta y ya no se borran al repintar | Tras importar la copia previa aparecen dos preguntas contestables sin selecciones antiguas ni tarjetas, también al recargar, y la reanudación de un borrador genuino conserva sus botones |
+| B1: cambiar de modo borraba las respuestas diferidas sin confirmar porque se contaban con `respondida` (que exige `correcta` booleana) | El cambio de modo cuenta elecciones presentes con `elegidaEnBorrador` y pide confirmación con el número real; el selector explica el efecto | Cancelar conserva modo, selección y continuación tras recargar; aceptar descarta el borrador y cambia el modo; probado con una y dos elecciones hacia inmediata e interactiva |
+| Avisos V6: `aria-pressed` viejo en interactiva, contador de intentos «se han agotado · acertada», preámbulo y pie de diferida desincronizados, confirmación «Quedan 1 pregunta» | La selección se actualiza al revelar, el contador prioriza «acertada», preámbulo y pie comparten el contador con singular correcto y la confirmación dice «Queda 1 pregunta» | Regresiones añadidas y comprobaciones exactas de resumen e identificadores |
+
 ## Contenido integrado (Ember)
 
 Los 3 conceptos que faltaban entran en `f11` con fase, prerrequisitos y 6 bloques Python ejecutados:
@@ -75,11 +86,11 @@ Los 3 conceptos que faltaban entran en `f11` con fase, prerrequisitos y 6 bloque
 - **RAG de Inforepositorios:** consultas documentadas en `INFORMES/2026-12-16/RAG-CONSULTAS.md`; sin candidato útil para Pyodide, con referencias para repaso, homelab/VPN y búsqueda local.
 - **D-055:** ya integrado en `73aac16`; el comprobador de la lección SQL ahora lo ejerce en el navegador.
 
-## Puertas ejecutadas sobre el estado corregido (`2d2931a`)
+## Puertas ejecutadas sobre el estado corregido (`557d433`)
 
 | Puerta | Resultado |
 |---|---|
-| `npm run test:ola2-regresiones` | **206/206** (B1–B7, P1/P2, V5: repaso, interactiva, rutas y emergencia; cuota real, dos pestañas, perfiles, integridad de copias y horas del Plan) |
+| `npm run test:ola2-regresiones` | **276/276** (B1–B7, P1/P2, V5 y V6: entrega única diferida, dos pestañas, simultánea, copia restaurada, cambio de modo, repaso, interactiva, rutas y emergencia; cuota real y horas del Plan) |
 | `npm run test:ola2` | 40/40 |
 | `npm run test:v2` | 34/34 |
 | `npm run test:ola1` | 23/23 |
@@ -101,7 +112,7 @@ Nota: `docs/revision-ui/estados-2026-11-13.json` se restaura tras `test:estados`
 
 - Pyodide sigue cargándose desde CDN bajo demanda (requiere conexión la primera vez; no vendorizado).
 - El brief por convertir en ficha y las mejoras no bloqueantes de Rutas/rendimiento/lector de pantalla siguen anotados en `BACKLOG.md`.
-- La verificación V5 emitió **NO-GO** sobre `41e1cfc` con cuatro bloqueantes; todos corregidos en `2d2931a`, con regresiones nuevas y puertas en verde. La verificación V6 sobre `2d2931a` queda lanzada y pendiente de veredicto.
-- **Publicación:** `2d2931a` subido a `origin/v2/ola-1`; `scripts/publicar-github-pages.ps1` desplegó `data-school-site@d4b50af` y GitHub Pages terminó en `success` (`https://davidperezvelasco.github.io/data-school-site/`). El script sigue mostrando el aviso inocuo `fatal: unable to stat 'README.md'`.
+- La verificación V5 emitió **NO-GO** sobre `41e1cfc` (4 bloqueantes) y V6 **NO-GO** sobre `2d2931a` (3 bloqueantes en Repaso diferido, con los cuatro de V5 confirmados como corregidos). Todos corregidos en `557d433`, con regresiones nuevas y puertas en verde. La verificación V7 sobre `557d433` queda lanzada y pendiente de veredicto.
+- **Publicación:** `557d433` subido a `origin/v2/ola-1`; `scripts/publicar-github-pages.ps1` desplegó `data-school-site@fc58daa` y GitHub Pages terminó en `success` (`https://davidperezvelasco.github.io/data-school-site/`). El script sigue mostrando el aviso inocuo `fatal: unable to stat 'README.md'`.
 - **Cierre de pendientes (2026-12-16):** brief I-04 convertido en ficha P74 en `proyectos/fichas-guardados/` (5 pasos ejecutables, rúbrica y RAG; puerta P74 OK, 72 comprobaciones; no dado de alta en el portal); Rutas lee el avance real del perfil local (119/119 en `comprobar-rutas`); revisadas las 63 miniaturas de proyectos (todas existen) y corregidas las correspondencias de P54, P58, P62 y P73. Deuda conocida: la puerta `--lote guardados` con catálogo compara los P66–P70 del lote con proyectos P66–P70 ya registrados en el portal con otros títulos (colisión histórica); P74 pasa por formato. `comprobar-rutas` 119/119 y `comprobar-proyectos` 87/87.
 ato. `comprobar-rutas` 119/119 y `comprobar-proyectos` 87/87.
