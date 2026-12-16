@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-16.
 Repositorio del producto: `F:\Proyectos\ProyectoServidor\aprender-v2` (worktree de `aprender`, rama `v2/ola-1`).
-Commits locales: `e6f5345` (integración y activación), `2333299` (correcciones de la primera revisión independiente) y `af51e95` (segunda revisión). Sin push y sin despliegue.
+Commits locales: `e6f5345` (integración y activación), `2333299` (correcciones de la primera revisión independiente), `af51e95` (segunda revisión) y `ff3112e` (tercera revisión). Sin push y sin despliegue.
 Las seis ramas de la Ola 1 estaban ya integradas en los commits de merge `f82d0ee` (sql), `cfdf0d3` (portada), `8fde395` (casos), `d92e26b` (rutas) y `1408a21` (proyectos), además del marco común en `c389584`.
 
 ## Qué se hizo en la integración
@@ -46,6 +46,15 @@ Astra pasó los siete bloqueantes anteriores pero encontró tres nuevos, tambié
 
 También se hizo explícito en `test:estados` que el contraste de filtro activo e inactivo se mide (8,74:1 y 15,4:1) y no se omite si falta el selector.
 
+### Tercera revisión de Astra y corrección (`ff3112e`)
+
+Astra confirmó los tres bloqueantes anteriores y encontró una regresión: al desmontarse el catálogo, `guardar()` actualizaba la URL con los filtros viejos y pisaba un destino como `#/proyectos?rol=ingeniero-de-datos` abierto en la misma pestaña. Ahora `guardar()` solo escribe en sesión; la URL se actualiza únicamente cuando cambian filtros, búsqueda o página. Las regresiones se reforzaron con:
+
+- CSV retenido de forma determinista y liberado tras montar Casos.
+- Dos pestañas reales con perfiles Ana y Luis.
+- Atrás desde una ficha con filtro previo, búsqueda y página (Ingeniería de datos, página 2 de 3).
+- Abrir consecutivamente dos enlaces de salida y recargar conservando el último filtro.
+
 Pendiente de Ola 2 (avisos no bloqueantes de Astra): conectar el avance de Rutas al perfil real (hoy es estado de ejemplo rotulado), revisar la correspondencia de miniaturas del catálogo, recuperar cobertura explícita del diagrama/verificador de P20 si se conserva en Ola 2 y medir rendimiento con redes reales. El primer clic SQL en frío depende de la carga de la máquina (1,2–2,2 s); la consulta con el motor arrancado queda por debajo de 1,5 s (27–67 ms).
 
 ## Puertas finales (después de `npm run build`)
@@ -75,4 +84,4 @@ Notas: `docs/revision-ui/estados-2026-11-13.json` se restaura tras ejecutar `tes
 - **Ola 2:** lección, temario, búsqueda diferida, datasets, progreso real por tronco y salida, exportación e importación, repaso local y Pyodide.
 - **Contenido:** D-055 (fila del empate de fecha en `sql-select-y-filtros` antes de construir la lección SQL), licencias pendientes, conceptos propuestos y briefs.
 - **No medible con estas herramientas:** lector de pantalla, Safari/Firefox en todos los recorridos y redes reales.
-- **Revisión de cierre:** queda la re-revisión de `af51e95` por Astra antes de aprobar la Ola 1.
+- **Revisión de cierre:** queda la re-revisión de `ff3112e` por Astra antes de aprobar la Ola 1.
