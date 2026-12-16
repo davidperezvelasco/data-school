@@ -1,19 +1,42 @@
-# Ola 1 v2: integración, activación y puertas
+# Ola 1 v2: integración, activación, revisión Astra y correcciones
 
 Fecha: 2026-12-16.
 Repositorio del producto: `F:\Proyectos\ProyectoServidor\aprender-v2` (worktree de `aprender`, rama `v2/ola-1`).
-Commit local: `e6f5345` (sin push y sin despliegue). Las seis ramas de la Ola 1 estaban ya integradas en los commits de merge `f82d0ee` (sql), `cfdf0d3` (portada), `8fde395` (casos), `d92e26b` (rutas) y `1408a21` (proyectos), además del marco común en `c389584`.
+Commits locales: `e6f5345` (integración y activación) y `2333299` (correcciones de la revisión independiente). Sin push y sin despliegue.
+Las seis ramas de la Ola 1 estaban ya integradas en los commits de merge `f82d0ee` (sql), `cfdf0d3` (portada), `8fde395` (casos), `d92e26b` (rutas) y `1408a21` (proyectos), además del marco común en `c389584`.
 
-## Qué se hizo
+## Qué se hizo en la integración
 
 - **Activación de las vistas.** `sitio/v2/ruteo.js` activa `["portada", "casos", "proyectos", "proyecto-detalle", "rutas"]`. Temario, lección, datasets, progreso y buscar siguen en el monolito.
-- **Arranque compatible con la vuelta temprana de v2.** El registro v2 sale de `render()` antes de ejecutar el resto del render antiguo. Por eso se movió el registro del service worker a `iniciar()` y, en la rama v2, se llaman `prepararMedidasUI()` (anclas, tablas apiladas, indicadores de desbordes) y `Offline.conectar()` (panel de descarga sin conexión). El service worker vuelve a instalarse aunque la primera ruta sea v2, y la ficha de proyecto v2 conserva su panel offline.
-- **SQL en la portada v2.** Se añadió a `sitio/v2/vistas/portada.js` el bloque SQL ejecutable `#sql-portada` con la consulta exacta de precios de la luz, cargado bajo demanda al pulsar «Ejecutar». La ficha de proyecto y los datasets mantienen el componente reutilizable.
-- **Escala tipográfica y ajustes de las vistas.** Las vistas v2 usan `--t-h1`, `--t-h2` y `--t-h3` de forma consistente; se corrigió el alto de los radios ocultos de filtros, el apilado de tablas dinámicas en la ficha, los ids de anclas de contenido dinámico, la pregunta duplicada del bloque 1 de la ficha y el estado de error accesible con id, `role="alert"` y dos salidas.
-- **Puertas actualizadas a la interfaz v2.** Las puertas de tipografía, usabilidad, interfaz, estados y offline que aún buscaban selectores del monolito en portada, proyectos, ficha de proyecto y rutas se adaptaron a los selectores y contratos v2. No se relajaron los criterios: se comprueban los mismos requisitos sobre la interfaz vigente.
-- **Pruebas de vistas.** `comprobar-v2.mjs` añade comprobaciones de que las cinco vistas activas montan sin `?v2` por defecto. `comprobar-portada.mjs`, `comprobar-rutas.mjs` y `probar-offline.mjs` se ajustaron a la activación y a la ficha v2.
+- **Arranque compatible con la vuelta temprana de v2.** El registro v2 sale de `render()` antes de ejecutar el resto del render antiguo. Se movió el registro del service worker a `iniciar()`, y en la rama v2 se llaman `prepararMedidasUI()`, `Offline.conectar()`, `montarProgresoLectura()` y `mostrarAvisoMigracion()`. La migración de entidades se ejecuta al arrancar, no dentro de `render()`.
+- **SQL en la portada v2.** Se añadió el bloque SQL ejecutable `#sql-portada` con la consulta exacta de precios de la luz, cargado bajo demanda al pulsar «Ejecutar».
+- **Escala tipográfica y ajustes de las vistas.** Las vistas v2 usan `--t-h1`, `--t-h2` y `--t-h3`; se corrigieron el alto de los radios ocultos de filtros, el apilado de tablas dinámicas, las anclas de contenido dinámico, la pregunta duplicada de la ficha y el estado de error accesible.
+- **Puertas y pruebas actualizadas a la interfaz v2.** Los selectores de las puertas heredadas se adaptaron a las vistas v2; se añadió `scripts/comprobar-ola1-regresiones.mjs` (`npm run test:ola1`) con regresiones para los defectos de la revisión.
 
-## Puertas (después de `npm run build`)
+## Revisión independiente de Astra y correcciones (`2333299`)
+
+Astra emitió **NO-GO** sobre `e6f5345` y señaló siete bloqueantes. Todos se corrigieron y tienen regresión:
+
+| Bloqueante | Corrección | Evidencia |
+|---|---|---|
+| 5 de 7 casos daban «Proyecto no disponible» | El índice `#/casos` enlaza a las páginas reales `casos/*.html` (`f1-podio` → `f1.html`) | `comprobar-casos`: 7 destinos abiertos y comprobados |
+| Navegación lenta pisaba la ruta actual; doble montaje por un hash | Turno de petición en `sitio/v2/registro.js`, token de render y comprobación de hash en `app.js`; deduplicación de `hashchange`/`popstate` | `test:ola1`: rutas lentas y un solo montaje |
+| Faltaba «Abrir datos en SQL» en la ficha de proyecto | Bloque SQL `#sql-proyecto-<id>` en el bloque 4 de la ficha v2 | `comprobar-sql`: consulta real sobre P20 (`COUNT(*) = 380`) |
+| Rutas perdía el filtro al abrir proyectos asociados | `sitio/v2/vistas/proyectos.js` lee `rol`/`salida`/`nivel`/`q` de la URL | `test:ola1`: `#/proyectos?rol=analista-de-datos` deja 8 |
+| Portada sin «Continuar» con progreso guardado | La portada lee `aprender.v1.ultimo`/`progreso` con sufijo de perfil | `test:ola1`: Continuar enlaza al último concepto |
+| La vuelta temprana omitía migración y aviso de versión futura | Migración al arranque y aviso compartido para rutas v2 y monolito | `test:ola1` + `_probar-migracion-ui-t41.mjs` (12/12) |
+| Progreso de proyectos compartido entre perfiles | Clave de bloques con sufijo `aprender.perfil` | `test:ola1`: ana/luis aislados |
+
+Avisos corregidos además:
+
+- **Offline en primera visita.** Las vistas v2 se incluyen en la lista base del manifiesto del service worker (`scripts/generar-offline.mjs`); una primera visita a P20 recarga sin red con la ficha v2 completa.
+- **Ciclo de lectura.** Al salir de una lección hacia Casos se retiran `#progreso-lectura` y `#volver-arriba`.
+- **Cobertura recuperada.** Se restauraron en las pruebas la figura, salida, ocho bloques y rúbrica de P20, y el contraste de filtros activos e inactivos; los destinos de casos se recorren de verdad.
+- **Tiempo SQL.** La prueba exige ahora que la consulta resuelva en menos de 1,5 s con el motor arrancado (medido 27–67 ms); el arranque en frío del wasm (1–2 s según carga de máquina) se informa aparte, sin confundirlo con la consulta.
+
+Pendiente de Ola 2 (avisos no bloqueantes de Astra): conectar el avance de Rutas al perfil real (hoy es estado de ejemplo rotulado), revisar la correspondencia de miniaturas del catálogo y medir rendimiento con redes reales.
+
+## Puertas finales (después de `npm run build`)
 
 | Puerta | Resultado |
 |---|---|
@@ -21,24 +44,23 @@ Commit local: `e6f5345` (sin push y sin despliegue). Las seis ramas de la Ola 1 
 | `npm run test:tipografia` | 69/69 |
 | `npm run test:usabilidad` | 131/131 |
 | `npm run test:interfaz` | 21/21 |
-| `npm run test:estados` | 35/35 |
+| `npm run test:estados` | 37/37 |
 | `npm run test:offline` | 100 comprobaciones (`OFFLINE CORRECTO`) |
-| `npm run test:v2` | 28/28 (`V2 CORRECTO`) |
+| `npm run test:v2` | 28/28 |
+| `npm run test:ola1` | 18/18 |
 | `scripts/comprobar-portada.mjs` | 48/48 |
-| `scripts/comprobar-casos.mjs` | 112/112 |
+| `scripts/comprobar-casos.mjs` | 119/119 |
 | `scripts/comprobar-proyectos.mjs` | 87/87 |
 | `scripts/comprobar-rutas.mjs` | 117/117 |
-| `scripts/comprobar-sql.mjs` | 19/19 |
+| `scripts/comprobar-sql.mjs` | 24/24 |
 | `scripts/probar-portada.mjs` | verde |
 
-Notas de ejecución:
-- `comprobar-casos.mjs` dio un falso fallo puntual en el alto de 44 px de enlaces a 390 coincidiendo con carga de la máquina; repetido de forma aislada y tras la integración pasa 112/112.
-- En `test:sql` la primera ejecución fría de la portada midió ~1,2 s (motor ya iniciado y caché caliente ~53 ms); los tiempos dependen de la carga de la máquina, como ya reflejó el informe del prototipo.
-- `docs/revision-ui/estados-2026-11-13.json` se restauró tras la última ejecución de `test:estados` para no commitear fecha/puerto de la prueba.
+Notas: `docs/revision-ui/estados-2026-11-13.json` se restaura tras ejecutar `test:estados` para no commitear fecha/puerto de prueba. `comprobar-casos` puede fallar de forma puntual por carga de máquina en el alto de 44 px a 390; repetido pasa 119/119.
 
-## Límites y pendientes
+## Límites y siguientes pasos
 
-- **Sin push ni despliegue.** La rama `v2/ola-1` queda con el commit local `e6f5345`; publicar o desplegar necesita el visto bueno de David (regla del ap. 6 de `ESPECIFICACION-v2.md`).
-- **Revisión cruzada de otra familia de modelos.** No se pudo lanzar en esta sesión por cuotas agotadas (Claude semanal hasta el 18/12 3:00, Antigravity y OpenCode gratuito). El repaso de integración y las puertas se hicieron en local; queda pendiente la revisión independiente antes de ningún despliegue.
-- **No medible con estas herramientas:** ejecución de DuckDB-WASM/Pyodide en todos los navegadores, comportamiento real con lector de pantalla y rendimiento con red lenta. El test SQL sí ejecuta DuckDB-WASM y la prueba offline del service worker, pero no sustituye esas comprobaciones.
-- **Ola 2:** temario, lección, búsqueda, progreso, datasets y Pyodide siguen fuera de esta activación.
+- **Sin push ni despliegue.** Todo queda en commits locales de `v2/ola-1`; publicar requiere el visto bueno de David.
+- **Ola 2:** lección, temario, búsqueda diferida, datasets, progreso real por tronco y salida, exportación e importación, repaso local y Pyodide.
+- **Contenido:** D-055 (fila del empate de fecha en `sql-select-y-filtros` antes de construir la lección SQL), licencias pendientes, conceptos propuestos y briefs.
+- **No medible con estas herramientas:** lector de pantalla, Safari/Firefox en todos los recorridos y redes reales.
+- **Revisión de cierre:** queda la re-revisión independiente de estos cambios por Astra antes de aprobar la Ola 1.
