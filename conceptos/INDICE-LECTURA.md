@@ -2,13 +2,13 @@
 
 **Fecha:** 2026-11-04
 
-**Total:** 464 conceptos repartidos en 13 fases (f00–f12).
+**Total:** 467 conceptos repartidos en 13 fases (f00–f12).
 
-**Qué es este documento.** El orden recomendado para leer los conceptos de cada fase, calculado a partir del campo `prerequisitos` del frontmatter de los 464 `.md`. No es una regla ni un requisito: es una recomendación derivada de los prerequisitos. Si un concepto se entiende sin haber leído los anteriores (o si ya los sabes), puedes leerlo antes; el orden solo evita empezar por el tejado.
+**Qué es este documento.** El orden recomendado para leer los conceptos de cada fase, calculado a partir del campo `prerequisitos` del frontmatter de los 467 `.md`. No es una regla ni un requisito: es una recomendación derivada de los prerequisitos. Si un concepto se entiende sin haber leído los anteriores (o si ya los sabes), puedes leerlo antes; el orden solo evita empezar por el tejado.
 
 ## Cómo se ha calculado
 
-1. Se lee el frontmatter (`id`, `titulo`, `fase`, `prerequisitos`) de los 464 `.md`; `prerequisitos` es una lista de `id` de otros conceptos.
+1. Se lee el frontmatter (`id`, `titulo`, `fase`, `prerequisitos`) de los 467 `.md`; `prerequisitos` es una lista de `id` de otros conceptos.
 2. Dentro de cada fase se construyen las aristas `prerequisito → concepto` usando **solo** prerequisitos que pertenecen a la misma fase.
 3. Se aplica el **orden topológico de Kahn**: en cada paso se elige el concepto sin prerequisitos pendientes cuyo `id` es alfabéticamente menor (desempate determinista). El mismo conjunto de entrada produce siempre el mismo orden.
 4. Los prerequisitos que están en **otra fase** no bloquean el orden dentro de la fase: se anotan como *prerequisitos externos* en la última columna, para que sepas qué conviene llevar leído de antes.
@@ -16,7 +16,7 @@
 
 ## Comprobaciones
 
-- Filas por fase: f00=14, f01=41, f02=26, f03=43, f04=62, f05=29, f06=49, f07=33, f08=25, f09=61, f10=32, f11=34, f12=15; suma **464**.
+- Filas por fase: f00=14, f01=41, f02=26, f03=43, f04=62, f05=29, f06=49, f07=33, f08=25, f09=61, f10=32, f11=37, f12=15; suma **467**.
 - Conceptos sin prerequisitos dentro de su fase (puntos de entrada): **66**.
 - Conceptos con prerequisitos de otra fase: **232** (398 referencias externas en total).
 - `id` de prerrequisito que no existe como concepto: **0**.
@@ -37,9 +37,9 @@
 | f08 | LLMs e IA generativa | 25 | 2 | 17 | 19 |
 | f09 | Finanzas cuantitativas | 61 | 11 | 37 | 38 |
 | f10 | Algoritmos y estructuras | 32 | 3 | 8 | 11 |
-| f11 | Ingeniería de software | 34 | 6 | 21 | 20 |
+| f11 | Ingeniería de software | 37 | 6 | 21 | 20 |
 | f12 | Comunicación y carrera | 15 | 5 | 8 | 13 |
-| **Total** | **13 fases** | **464** | **66** | **232** | — |
+| **Total** | **13 fases** | **467** | **66** | **232** | — |
 
 ---
 
@@ -557,7 +557,7 @@
 | 31 | `indices-y-busqueda-en-texto` | Índices y búsqueda en texto | `ordenacion`, `tablas-hash`, `tries` | `procesamiento-de-texto-clasico` (f06) |
 | 32 | `union-find` | Conjuntos disjuntos (union-find) | `analisis-amortizado`, `arboles-binarios`, `grafos-representacion` | — |
 
-## f11 — Ingeniería de software (34 conceptos)
+## f11 — Ingeniería de software (37 conceptos)
 
 **Puntos de entrada (sin prerequisitos dentro de la fase):** `apis-rest`, `contenedores`, `gestion-de-memoria`, `git-avanzado`, `principios-solid`, `testing-piramide`.
 
@@ -579,26 +579,29 @@
 | 12 | `colas-y-mensajeria` | Colas y mensajería | `apis-rest`, `idempotencia-en-apis` | `batch-vs-streaming` (f04) |
 | 13 | `principios-solid` | Principios SOLID | — | `tipado-y-linters` (f03), `tipos-y-estructuras-python` (f03) |
 | 14 | `patrones-de-diseno` | Patrones de diseño | `principios-solid` | `tipos-y-estructuras-python` (f03) |
-| 15 | `rendimiento-y-perfilado` | Rendimiento y perfilado | `concurrencia-async-hilos-procesos`, `gestion-de-memoria` | `numpy-fundamentos` (f03) |
-| 16 | `logging-y-trazas` | Registro y trazas | `apis-rest`, `rendimiento-y-perfilado` | — |
-| 17 | `metricas-y-alertas` | Métricas, SLO y alertas | `apis-rest`, `cache-y-redis`, `logging-y-trazas` | `observabilidad-de-datos` (f04) |
-| 18 | `incidentes-y-postmortem` | Incidentes y postmortem | `git-avanzado`, `logging-y-trazas`, `metricas-y-alertas` | `errores-y-depuracion` (f03) |
-| 19 | `copias-de-seguridad-y-recuperacion` | Copias de seguridad y recuperación ante desastres | `incidentes-y-postmortem` | `almacenamiento-de-objetos` (f04), `gobierno-y-privacidad` (f04) |
-| 20 | `resiliencia-de-servicios` | Resiliencia de servicios: cortacircuitos y degradación | `apis-rest`, `cache-y-redis`, `idempotencia-en-apis`, `metricas-y-alertas` | — |
-| 21 | `secretos-y-configuracion` | Secretos y configuración | `autenticacion-y-autorizacion` | `entorno-python` (f03), `git-para-datos` (f03) |
-| 22 | `seguridad-owasp` | Seguridad de aplicaciones | `apis-rest`, `autenticacion-y-autorizacion`, `secretos-y-configuracion` | — |
-| 23 | `privacidad-y-gdpr` | Privacidad y RGPD | `seguridad-owasp` | `kafka-y-colas` (f04) |
-| 24 | `sistemas-distribuidos-bases` | Sistemas distribuidos: bases | `cache-y-redis`, `colas-y-mensajeria` | `particionado-y-clustering` (f04) |
-| 25 | `cap-y-consistencia` | CAP y modelos de consistencia | `cache-y-redis`, `sistemas-distribuidos-bases` | — |
-| 26 | `consenso-y-replicacion` | Consenso y replicación | `cap-y-consistencia`, `sistemas-distribuidos-bases` | — |
-| 27 | `exactamente-una-vez` | Entrega exactamente una vez | `cap-y-consistencia`, `colas-y-mensajeria`, `idempotencia-en-apis` | — |
-| 28 | `sesgo-y-etica-en-datos` | Sesgo y ética en datos | `exactamente-una-vez` | `metricas-de-clasificacion` (f06), `train-val-test` (f06) |
-| 29 | `testing-piramide` | La pirámide de pruebas | — | `testing-con-pytest` (f03) |
-| 30 | `arquitectura-de-aplicaciones` | Arquitectura de aplicaciones: capas, límites y dependencias | `patrones-de-diseno`, `principios-solid`, `sistemas-distribuidos-bases`, `testing-piramide` | — |
-| 31 | `ci-cd` | Integración y despliegue continuos | `testing-piramide` | `git-para-datos` (f03) |
-| 32 | `code-review` | Revisión de código | `git-avanzado`, `testing-piramide` | — |
-| 33 | `tdd` | Desarrollo guiado por pruebas | `testing-piramide` | `testing-con-pytest` (f03) |
-| 34 | `refactorizacion` | Refactorización | `principios-solid`, `tdd`, `testing-piramide` | — |
+| 15 | `redes-privadas-y-vpn` | Redes privadas y VPN | `contenedores` | — |
+| 16 | `rendimiento-y-perfilado` | Rendimiento y perfilado | `concurrencia-async-hilos-procesos`, `gestion-de-memoria` | `numpy-fundamentos` (f03) |
+| 17 | `logging-y-trazas` | Registro y trazas | `apis-rest`, `rendimiento-y-perfilado` | — |
+| 18 | `metricas-y-alertas` | Métricas, SLO y alertas | `apis-rest`, `cache-y-redis`, `logging-y-trazas` | `observabilidad-de-datos` (f04) |
+| 19 | `incidentes-y-postmortem` | Incidentes y postmortem | `git-avanzado`, `logging-y-trazas`, `metricas-y-alertas` | `errores-y-depuracion` (f03) |
+| 20 | `copias-de-seguridad-y-recuperacion` | Copias de seguridad y recuperación ante desastres | `incidentes-y-postmortem` | `almacenamiento-de-objetos` (f04), `gobierno-y-privacidad` (f04) |
+| 21 | `resiliencia-de-servicios` | Resiliencia de servicios: cortacircuitos y degradación | `apis-rest`, `cache-y-redis`, `idempotencia-en-apis`, `metricas-y-alertas` | — |
+| 22 | `secretos-y-configuracion` | Secretos y configuración | `autenticacion-y-autorizacion` | `entorno-python` (f03), `git-para-datos` (f03) |
+| 23 | `exponer-un-homelab` | Exponer un homelab | `contenedores`, `redes-privadas-y-vpn`, `secretos-y-configuracion` | — |
+| 24 | `seguridad-owasp` | Seguridad de aplicaciones | `apis-rest`, `autenticacion-y-autorizacion`, `secretos-y-configuracion` | — |
+| 25 | `dorking-y-exposicion-de-ficheros` | Dorking y exposición de ficheros | `exponer-un-homelab`, `seguridad-owasp` | — |
+| 26 | `privacidad-y-gdpr` | Privacidad y RGPD | `seguridad-owasp` | `kafka-y-colas` (f04) |
+| 27 | `sistemas-distribuidos-bases` | Sistemas distribuidos: bases | `cache-y-redis`, `colas-y-mensajeria` | `particionado-y-clustering` (f04) |
+| 28 | `cap-y-consistencia` | CAP y modelos de consistencia | `cache-y-redis`, `sistemas-distribuidos-bases` | — |
+| 29 | `consenso-y-replicacion` | Consenso y replicación | `cap-y-consistencia`, `sistemas-distribuidos-bases` | — |
+| 30 | `exactamente-una-vez` | Entrega exactamente una vez | `cap-y-consistencia`, `colas-y-mensajeria`, `idempotencia-en-apis` | — |
+| 31 | `sesgo-y-etica-en-datos` | Sesgo y ética en datos | `exactamente-una-vez` | `metricas-de-clasificacion` (f06), `train-val-test` (f06) |
+| 32 | `testing-piramide` | La pirámide de pruebas | — | `testing-con-pytest` (f03) |
+| 33 | `arquitectura-de-aplicaciones` | Arquitectura de aplicaciones: capas, límites y dependencias | `patrones-de-diseno`, `principios-solid`, `sistemas-distribuidos-bases`, `testing-piramide` | — |
+| 34 | `ci-cd` | Integración y despliegue continuos | `testing-piramide` | `git-para-datos` (f03) |
+| 35 | `code-review` | Revisión de código | `git-avanzado`, `testing-piramide` | — |
+| 36 | `tdd` | Desarrollo guiado por pruebas | `testing-piramide` | `testing-con-pytest` (f03) |
+| 37 | `refactorizacion` | Refactorización | `principios-solid`, `tdd`, `testing-piramide` | — |
 
 ## f12 — Comunicación y carrera (15 conceptos)
 

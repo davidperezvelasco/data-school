@@ -1,0 +1,11 @@
+   192.168.1.20  privada RFC 1918 (solo tu red local/VPN)
+       10.8.0.7  privada RFC 1918 (solo tu red local/VPN)
+     172.16.5.4  privada RFC 1918 (solo tu red local/VPN)
+     100.64.3.9  CGNAT 100.64/10 (compartida por el operador)
+        8.8.8.8  publica (enrutable en Internet)
+      127.0.0.1  loopback (solo esta maquina)
+    169.254.1.1  link-local 169.254/16 (sin DHCP, mismo enlace)
+   198.51.100.7  documentacion RFC 5737 (no enrutable, para ejemplos)
+/24: 256 direcciones, 254 hosts utiles
+/26: 64 direcciones, 62 hosts utiles
+/30: 4 direcciones, 2 hosts utiles

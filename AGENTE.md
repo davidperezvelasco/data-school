@@ -16,7 +16,7 @@ Data School dejó de ser un producto aparte: el portal es **Muestra**. Esta carp
 | Carpeta | Qué va | Estado 2026-11-04 |
 |---|---|---|
 | `fuentes/` | catálogo de fuentes con licencia, coste, idioma y estado, trío principal + alternativas por tramo y plantilla de alta | **32 fuentes** (31 vivas, 1 muerta) + plantilla y 10 ejemplos |
-| `conceptos/` | conceptos de datos e IA, con definición, código ejecutado, figuras, evidencia de ejecución e índices de consulta y lectura | **464 conceptos** en 13 fases (459 importados + 5 nuevos del 2026-11-06), 2 índices |
+| `conceptos/` | conceptos de datos e IA, con definición, código ejecutado, figuras, evidencia de ejecución e índices de consulta y lectura | **467 conceptos** en 13 fases (459 importados + 5 nuevos del 2026-11-06 + 3 nuevos del 2026-12-16), 2 índices |
 | `proyectos/` | proyectos prácticos con enunciado, nivel y criterio de terminado; los que tienen código, con su carpeta ejecutable y su ZIP | **2 completos + 22 de catálogo + 8 labs + 4 fichas + 16 del lote de ideas + 14 de portfolio + 5 del lote de guardados; los 35 con ficha tienen código ejecutable** |
 | `datasets/` | conjuntos de datos con licencia y procedencia, ficha de uso y perfil verificado; los externos, enlazados | **10 CSV CC0-1.0 de la consolidación + 4 del lote 2026-11-05**, con ficha y verificación |
 | `investigacion/` | cómo lo hacen otros, APIs gratuitas, qué adoptamos y qué no | 1 estudio + 23 ficheros + registro de diseño |

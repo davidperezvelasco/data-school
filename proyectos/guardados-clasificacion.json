@@ -426,8 +426,8 @@
     "url": "https://www.tiktok.com/@fransotodev/video/7630511271670074646",
     "bucket": "dataset",
     "tema": "datos",
-    "destino": "propuesta: repositorio de leyes españolas versionado en GitHub",
-    "nota": "Fuente ideal para P67 (el historial de commits es el dato)"
+    "destino": "enlace: leyabierta/leyes (sin licencia declarada; no se copia)",
+    "nota": "Revisado 2026-12-16: repo sin README ni LICENSE en la ra?z; los textos legales oficiales son p?blicos, pero la compilaci?n Markdown no declara licencia. Solo enlace; no alta como dataset/API (D-056)."
   },
   {
     "i": 43,
@@ -2006,8 +2006,8 @@
     "url": "https://www.tiktok.com/@lluisjimenez.ugc/video/7685468069279436065",
     "bucket": "api",
     "tema": "llm",
-    "destino": "propuesta: DeepSeek API",
-    "nota": "API de modelos a céntimos por millón de tokens"
+    "destino": "api-verificada: DeepSeek Open Platform (clave en servidor, coste; no para proyectos guiados)",
+    "nota": "Revisado 2026-12-16: t?rminos del 22/04/2026 asignan salidas al desarrollador y permiten uso amplio; la clave no puede ir en cliente y el servicio es de pago. Sin alta en proyectos sin backend (D-056)."
   },
   {
     "i": 201,
@@ -2836,8 +2836,8 @@
     "url": "https://www.tiktok.com/@objetivoanalist/video/7701024535121857824",
     "bucket": "dataset",
     "tema": "futbol",
-    "destino": "propuesta: FBref, export a Excel; revisar términos",
-    "nota": "Datos de fútbol públicos, licencia por confirmar"
+    "destino": "enlace: FBref (solo consulta; sin dataset/API por t?rminos)",
+    "nota": "Revisado 2026-12-16: t?rminos de Sports Reference proh?ben crear bases de datos sustitutas o competidoras y usar el contenido para entrenar IA; el scraping automatizado requiere permiso. Solo enlace con atribuci?n (D-056)."
   },
   {
     "i": 284,
@@ -3126,8 +3126,8 @@
     "url": "https://www.tiktok.com/@bobbby.rn/video/7704319429428972832",
     "bucket": "api",
     "tema": "llm",
-    "destino": "propuesta: NVIDIA NIM",
-    "nota": "80 modelos con API gratuita de NVIDIA"
+    "destino": "enlace: NVIDIA NIM (API con cuenta y t?rminos; no proyecto sin clave)",
+    "nota": "Revisado 2026-12-16: build.nvidia.com ofrece prototipado gratuito limitado por RPM, pero el servicio se rige por acuerdos NVIDIA (licencia enterprise/trial, sin redistribuci?n) y requiere cuenta/clave. No alta como API abierta (D-056)."
   },
   {
     "i": 313,

@@ -1,0 +1,10 @@
+SECRETO    assets/.env                      configuracion con credenciales: fuera de la raiz web
+SECRETO    .git/config                      historial completo del repo (incluye secretos borrados)
+SECRETO    certificados-locales/clave.key   clave privada: rotarla es lo primero si se publico
+SENSIBLE   copia-seguridad.sql              volcado de base de datos: datos y estructura
+SENSIBLE   informes/memoria.pdf.bak         copia de trabajo olvidada junto al fichero bueno
+PUBLICABLE index.html                       sin patron sensible
+PUBLICABLE assets/app.js                    sin patron sensible
+PUBLICABLE foto-vacaciones.jpg              sin patron sensible
+PUBLICABLE .env.example                     sin patron sensible
+rutas a mover o proteger: 5 de 9

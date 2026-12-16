@@ -1,0 +1,6 @@
+cabecera propia: 5 | recibidas del servidor: 3
+faltan por poner: ['permissions-policy', 'referrer-policy', 'strict-transport-security']
+  - permissions-policy: camera=(), microphone=(), geolocation=()
+  - referrer-policy: strict-origin-when-cross-origin
+  - strict-transport-security: max-age=31536000; includeSubDomains
+el servidor ya cumple: False

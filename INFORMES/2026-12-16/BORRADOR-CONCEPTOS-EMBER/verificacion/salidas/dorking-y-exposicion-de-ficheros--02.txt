@@ -1,0 +1,3 @@
+hallazgos servibles sin autenticacion: 4
+  SECRETO  .git/config              512 bytes
+  SECRETO  assets/.env              340 bytes

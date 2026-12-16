@@ -14,7 +14,7 @@ están en `f00/` … `f12/`; la evidencia de ejecución del código, en `verific
 | `figuras/` (`.svg`) | 370 | 349 | 21 |
 | `figuras-fuente/` (`.py`) | 350 | 347 scripts de figura | 3 módulos |
 
-- Los **349 bloques `:::figura`** de los 464 conceptos citan **349 figuras distintas**: cada bloque
+- Los **349 bloques `:::figura`** de los 467 conceptos citan **349 figuras distintas**: cada bloque
   tiene una línea `fichero:` y las 349 resuelven a un SVG de `figuras/` (0 ausencias). Ningún bloque
   repite figura.
 - Esos 349 bloques apuntan con su línea `fuente:` a **347 scripts distintos**: dos scripts generan
@@ -27,7 +27,7 @@ están en `f00/` … `f12/`; la evidencia de ejecución del código, en `verific
 
 ## 2. Criterio: figura en uso o variante
 
-Una figura está **en uso** si y solo si algún bloque `:::figura` de los 464 `.md` la enlaza. La vía
+Una figura está **en uso** si y solo si algún bloque `:::figura` de los 467 `.md` la enlaza. La vía
 es siempre la misma: la línea `fichero: <nombre>` del bloque se lee como `figuras/<nombre>.svg`.
 
 ```
@@ -46,7 +46,7 @@ fuente: figuras/asimetria-y-curtosis-1.py
 
 ## 3. Las 21 figuras sin bloque
 
-Ningún bloque `:::figura` ni ningún texto de los 464 conceptos menciona estas 21 figuras; están en
+Ningún bloque `:::figura` ni ningún texto de los 467 conceptos menciona estas 21 figuras; están en
 `figuras/` y no las sirve ninguna página del temario.
 
 ### 3.1 Veinte variantes con tilde

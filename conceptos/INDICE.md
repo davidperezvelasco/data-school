@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-11-04
 
-**Total:** 464 conceptos repartidos en 13 fases (f00–f12).
+**Total:** 467 conceptos repartidos en 13 fases (f00–f12).
 
 **Procedencia:** contenido propio del proyecto Data School, escrito en el portal vivo y
 importado el 2026-11-04. La fuente se ha leído en modo solo lectura; en esta carpeta no se
@@ -481,7 +481,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `tries` | Árboles de prefijos (tries) | avanzado | `alg`, `de` | Un árbol con un carácter por arista que permite buscar, insertar y autocompletar por prefijo en tiempo proporcional a… |
 | `union-find` | Conjuntos disjuntos (union-find) | avanzado | `alg` | Mantiene una partición en grupos que se van fusionando, con dos optimizaciones que dejan cada operación en un coste… |
 
-## f11 — Ingeniería de software (34 conceptos)
+## f11 — Ingeniería de software (37 conceptos)
 
 | id | título | nivel | rutas | resumen |
 | --- | --- | --- | --- | --- |
@@ -498,7 +498,9 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `consenso-y-replicacion` | Consenso y replicación | experto | `de`, `alg` | Cómo un clúster se pone de acuerdo en un valor y en su orden: mayorías, términos, elección de líder y por qué un… |
 | `contenedores` | Contenedores | intermedio | `de`, `alg` | Un contenedor no es una máquina virtual pequeña: es un proceso normal con namespaces, límites de recursos y un sistema… |
 | `copias-de-seguridad-y-recuperacion` | Copias de seguridad y recuperación ante desastres | intermedio | `de`, `alg` | Cuánto dato puedes permitirte perder y cuánto tardas en volver: RPO y RTO, la regla 3-2-1, copias inmutables y la… |
+| `dorking-y-exposicion-de-ficheros` | Dorking y exposición de ficheros | intermedio | `de`, `alg` | Cómo aparecen tus ficheros en un buscador (listados, copias y .env servidos) y cómo auditar tu propio árbol antes de publicar. |
 | `exactamente-una-vez` | Entrega exactamente una vez | experto | `alg`, `de` | Reintentar da al menos una vez y no reintentar da como mucho una vez; exactamente una vez se consigue deduplicando el… |
+| `exponer-un-homelab` | Exponer un homelab | avanzado | `de`, `alg` | Publicar un servicio de casa sin publicar la casa: qué nunca se expone, cuándo basta la VPN y cómo se publica lo demás. |
 | `fastapi` | FastAPI | intermedio | `alg`, `ds` | Rutas, validación con Pydantic, inyección de dependencias y documentación automática: el marco para servir un modelo… |
 | `gestion-de-memoria` | Gestión de memoria | avanzado | `alg`, `de` | Como se reserva y se libera la memoria de un proceso, por qué el recolector no lo arregla todo y por qué un trabajo de… |
 | `git-avanzado` | Git avanzado | avanzado | `alg` | Rebase, bisect y reflog: reescribir la historia con criterio, encontrar el commit que rompió algo y recuperar trabajo… |
@@ -510,6 +512,7 @@ de modo que `id`, `título`, `nivel`, `rutas` y `resumen` son los del propio con
 | `patrones-de-diseno` | Patrones de diseño | avanzado | `alg` | Estrategia, fábrica, observador y repositorio: nombres cortos para problemas de diseño que ya se han resuelto mil… |
 | `principios-solid` | Principios SOLID | intermedio | `alg` | Cinco reglas sobre dónde poner las fronteras del código para que añadir algo nuevo no obligue a repasar todo lo que ya… |
 | `privacidad-y-gdpr` | Privacidad y RGPD | avanzado | `alg`, `de` | Base legal, minimización, derechos del interesado y retención: cómo se recogen datos personales en una analítica sin… |
+| `redes-privadas-y-vpn` | Redes privadas y VPN | intermedio | `de`, `alg` | Dirección privada, CGNAT y túnel VPN: cómo dar acceso remoto a tu casa sin abrir puertos a Internet. |
 | `refactorizacion` | Refactorización | intermedio | `alg` | Cambiar la forma del código sin cambiar lo que hace: pasos pequeños, olores que dicen dónde mirar y una red de pruebas… |
 | `rendimiento-y-perfilado` | Rendimiento y perfilado | avanzado | `alg`, `de` | Medir antes de optimizar: dónde se va el tiempo, cuánta memoria ocupa cada objeto y qué cuello de botella atacar… |
 | `resiliencia-de-servicios` | Resiliencia de servicios: cortacircuitos y degradación | avanzado | `alg`, `de` | Qué hacer cuando una dependencia se pone lenta: timeouts medidos, reintentos con espera creciente y azar,… |

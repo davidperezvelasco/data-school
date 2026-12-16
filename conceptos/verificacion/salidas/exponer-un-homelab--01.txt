@@ -1,0 +1,7 @@
+PUBLICAR     web-publica: tras proxy inverso con TLS y cabeceras
+SOLO LAN/VPN fotos-privadas: queda dentro, sin puerto abierto
+SOLO LAN/VPN panel-proxy: detras de VPN, con 2FA si la tiene
+NO PUBLICAR  postgres: un base-datos no se publica nunca
+NO PUBLICAR  socket-docker: un docker-socket no se publica nunca
+NO PUBLICAR  blog-viejo-http: publico sin TLS deja el trafico legible
+servicios que saldrian a Internet: 1 de 6

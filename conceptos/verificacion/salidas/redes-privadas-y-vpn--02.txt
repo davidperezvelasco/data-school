@@ -1,0 +1,5 @@
+Internet -> base de datos                  8.8.8.8 -> 192.168.1.10   :5432  DENEGAR
+VPN -> panel web                          10.8.0.7 -> 192.168.1.10   :443   PERMITIR
+VPN -> base de datos                      10.8.0.7 -> 192.168.1.10   :5432  DENEGAR
+LAN -> servicio interno               192.168.1.30 -> 192.168.1.10   :8080  PERMITIR
+Internet -> panel sin VPN                  8.8.8.8 -> 192.168.1.10   :443   DENEGAR
