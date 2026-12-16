@@ -1,11 +1,12 @@
 # Ola 2: correcciones de la auditoría Astra y contenido de cierre (2026-12-16)
 
-Commits del producto: `0d7bf60` (primera corrección), `9379848` (segunda ronda), `cb0bd80` (tercera ronda) y `d7f45ce` (cierre de V4), sobre `73aac16`, rama `v2/ola-1`, worktree `F:\Proyectos\ProyectoServidor\aprender-v2`.
+Commits del producto: `0d7bf60` (primera corrección), `9379848` (segunda ronda), `cb0bd80` (tercera ronda), `d7f45ce` (cierre de V4) y `2d2931a` (cierre de V5), sobre `73aac16`, rama `v2/ola-1`, worktree `F:\Proyectos\ProyectoServidor\aprender-v2`.
 Informe de la primera auditoría: [`REVISION-ASTRA-OLA2.md`](REVISION-ASTRA-OLA2.md) (NO-GO con 7 bloqueantes).
 Re-auditoría intermedia: [`REVISION-ASTRA-OLA2-V2.md`](REVISION-ASTRA-OLA2-V2.md) (B4, B6 y B7 cerrados; quedaban B1, B2, B3 y B5).
 Auditoría V3: [`REVISION-ASTRA-OLA2-V3.md`](REVISION-ASTRA-OLA2-V3.md) (B4–B7 cerrados; quedaban B1 seguridad, B2 Inicio/Proyectos y B3 integridad de copias).
 Auditoría V4: [`REVISION-ASTRA-OLA2-V4.md`](REVISION-ASTRA-OLA2-V4.md) (B2 y B4–B7 cerrados; quedaban B1 historial lleno y B3 horas del Plan).
-Verificación final V5 sobre `d7f45ce`: **interrumpida por el límite de uso de Astra** antes de emitir informe; sus últimas comprobaciones comunicadas fueron 12 restauraciones desde el Plan correctas (invitado y Ana, incluido cambio de duración antes de importar y recarga) y 58 copias inválidas rechazadas sin alterar el almacenamiento; quedó contrastando un comportamiento del modo interactivo. No hay `REVISION-ASTRA-OLA2-V5.md` ni veredicto GO formal de V5.
+Verificación V5 sobre `41e1cfc`: [`REVISION-ASTRA-OLA2-V5.md`](REVISION-ASTRA-OLA2-V5.md) (**NO-GO** con 4 bloqueantes: duplicación al terminar Repaso, modo interactivo sin salida, vistos fuera de orden en Rutas y copia de emergencia truncada ante fallo de lectura). El primer intento de V5 sobre `d7f45ce` había quedado interrumpido por el límite de uso de Astra; el reintento tras la cuota emitió el informe completo.
+Correcciones de V5 en `2d2931a`, desplegadas en `data-school-site@d4b50af`; verificación V6 lanzada sobre ese commit.
 
 ## Bloqueantes corregidos (tabla Before | After | Why)
 
@@ -48,6 +49,16 @@ También se corrigieron los avisos P1/P2: `Dominado` implica `Visto` y ambos bot
 | B1: si el intento pendiente de seguridad ya salió del historial de cinco, el respaldo por opción cambiaba el último intento ajeno o añadía uno nuevo y expulsaba uno reciente | Si hay `idIntento`, se actualiza exclusivamente la coincidencia exacta; si no existe, no se toca el mapa de intentos (se conservan los cinco recientes). Se elimina la inferencia por opción y la recreación. La lección v2 añade `id` a sus intentos y el quiz heredado deja de programar dos veces al pedir seguridad | Dos pestañas con la misma pregunta y cinco respuestas en B no alteran ni expulsan los cinco registros recientes al declarar A; probado con opción 1 y opción 2 |
 | B3: la validación de `pref` exigía entero a `horasDia`, pero el Plan ofrece 0,5 y 1,5 h | `horasDia` se valida aparte como número positivo finito; los contadores siguen siendo enteros. Se corrigen los plurales de «1 respuesta» y «1 clave restaurada» | Las copias con 0,5 / 1 / 1,5 h se exportan e reimportan sin rechazo; probado con descarga y restauración real |
 
+### Quinta ronda sobre `41e1cfc` (cierre de V5)
+
+| Before | After | Why |
+|---|---|---|
+| B1: «Terminar la sesión» en Repaso volvía a llamar a `apuntarIntento`, incrementaba aciertos y programaba otra vez en inmediata e interactiva; con el historial lleno reinsertaba la respuesta expulsada | `cerrarSesion` separa el cierre: en diferida corrige y registra las respuestas una sola vez; en inmediata e interactiva solo calcula el resumen y programa una vez las respuestas con seguridad omitida. Cada respuesta guarda `programada` y conserva su `intentoId` | Dos aciertos siguen siendo dos intentos, intervalo de un día, actividad 2 y resumen 2/2; los cinco intentos recientes de otra pestaña quedan intactos también al terminar y recargar |
+| B1: el modo interactivo programaba la tarjeta en cada fallo y, al agotar intentos, deshabilitaba las opciones sin ofrecer salida; al acertar seguían visibles «Probar otra vez», «Pedir una pista» y el contador caducado | Los fallos intermedios quedan en el historial como intentos reales pero no programan; la tarjeta se actualiza una sola vez con el acierto o el agotamiento. Al agotar o acertar se revela, se retiran los controles caducados y aparece «Siguiente pregunta» / «Terminar la sesión»; con seguridad, el acierto espera a declararla | Tres fallos, fallo y acierto y agotamiento con pista (con y sin seguridad) llegan a la segunda pregunta y al resumen sin duplicar tarjetas ni eventos diarios |
+| Rutas: las listas recibían solo el número de hechos y marcaban por posición, asignando los vistos fuera de orden a otros conceptos | `derivar` entrega el mapa de identificadores vistos y `renderSecuencia` marca cada fila por pertenencia y destaca el primer pendiente real de cada tramo | Perfiles con huecos, desmarcado intermedio y dos pestañas muestran marcas, fila destacada y botón principal coherentes con el perfil |
+| B3: una lectura fallida durante la copia de emergencia se capturaba y se descargaba una copia parcial que al importarse borraba las claves ausentes | Una lectura fallida cancela la descarga, muestra el error y deja reintentar; solo se descarga una copia con al menos una clave leída y las seis leídas intactas | Inyectando fallo en cada una de las seis lecturas no hay descarga, el aviso explica el fallo y las claves no cambian; el reintento produce una copia completa importable. Los perfiles parciales legítimos siguen exportándose |
+| Avisos no bloqueantes: concordancia «1 respuesta de quiz registradas»; pendientes de diferida contados con `correcta` booleana; restos de estados de ejemplo en Rutas; intercepciones y aserciones SQL laxas en las pruebas; descripción de `package.json` con 459 fichas | Se corrige la concordancia y el aviso de emergencia describe las seis claves; los pendientes de diferida cuentan elecciones presentes (`elegidaEnBorrador`) y la sesión guardada también; se retiran `ESTADOS` y `estadoPorId`; las pruebas instalan rutas antes de abrir, exigen solicitud observada y resultado SQL negativo; `package.json` declara 467 fichas | Se mantiene la compatibilidad de perfiles parciales y las puertas pasan con aserciones más estrictas |
+
 ## Contenido integrado (Ember)
 
 Los 3 conceptos que faltaban entran en `f11` con fase, prerrequisitos y 6 bloques Python ejecutados:
@@ -64,11 +75,11 @@ Los 3 conceptos que faltaban entran en `f11` con fase, prerrequisitos y 6 bloque
 - **RAG de Inforepositorios:** consultas documentadas en `INFORMES/2026-12-16/RAG-CONSULTAS.md`; sin candidato útil para Pyodide, con referencias para repaso, homelab/VPN y búsqueda local.
 - **D-055:** ya integrado en `73aac16`; el comprobador de la lección SQL ahora lo ejerce en el navegador.
 
-## Puertas ejecutadas sobre el estado corregido (`d7f45ce`)
+## Puertas ejecutadas sobre el estado corregido (`2d2931a`)
 
 | Puerta | Resultado |
 |---|---|
-| `npm run test:ola2-regresiones` | **101/101** (B1–B7, P1/P2, cuota real, dos pestañas, perfiles, integridad de copias y horas del Plan) |
+| `npm run test:ola2-regresiones` | **206/206** (B1–B7, P1/P2, V5: repaso, interactiva, rutas y emergencia; cuota real, dos pestañas, perfiles, integridad de copias y horas del Plan) |
 | `npm run test:ola2` | 40/40 |
 | `npm run test:v2` | 34/34 |
 | `npm run test:ola1` | 23/23 |
@@ -79,7 +90,9 @@ Los 3 conceptos que faltaban entran en `f11` con fase, prerrequisitos y 6 bloque
 | `npm run test:sql` | 24/24 |
 | `npm run test:offline` | 100 comprobaciones (`OFFLINE CORRECTO`) |
 | `scripts/comprobar-portada.mjs` | 48/48 |
-| `npm test` | verde (smoke de sesión, API y recursos) |
+| `scripts/comprobar-rutas.mjs` | 131/131 (huecos, desmarcado intermedio y dos pestañas) |
+| `scripts/comprobar-proyectos.mjs` | 87/87 |
+| `npm test` | verde (smoke de sesión, API aislada y recursos) |
 | `node generar.mjs --validar` | Contenido válido (467/467) |
 
 Nota: `docs/revision-ui/estados-2026-11-13.json` se restaura tras `test:estados` antes de commitear.
@@ -88,6 +101,7 @@ Nota: `docs/revision-ui/estados-2026-11-13.json` se restaura tras `test:estados`
 
 - Pyodide sigue cargándose desde CDN bajo demanda (requiere conexión la primera vez; no vendorizado).
 - El brief por convertir en ficha y las mejoras no bloqueantes de Rutas/rendimiento/lector de pantalla siguen anotados en `BACKLOG.md`.
-- La verificación final independiente de Astra quedó interrumpida por su límite de uso antes de emitir veredicto formal sobre `d7f45ce`; las puertas locales y las regresiones de los siete bloqueantes están en verde. Queda pendiente repetir la auditoría externa cuando Astra tenga cuota.
-- **Publicación:** `41e1cfc` subido a `origin/v2/ola-1`; `scripts/publicar-github-pages.ps1` desplegó `data-school-site@deb1e58` y GitHub Pages terminó en `success` (`https://davidperezvelasco.github.io/data-school-site/`). El script sigue mostrando el aviso inocuo `fatal: unable to stat 'README.md'`.
+- La verificación V5 emitió **NO-GO** sobre `41e1cfc` con cuatro bloqueantes; todos corregidos en `2d2931a`, con regresiones nuevas y puertas en verde. La verificación V6 sobre `2d2931a` queda lanzada y pendiente de veredicto.
+- **Publicación:** `2d2931a` subido a `origin/v2/ola-1`; `scripts/publicar-github-pages.ps1` desplegó `data-school-site@d4b50af` y GitHub Pages terminó en `success` (`https://davidperezvelasco.github.io/data-school-site/`). El script sigue mostrando el aviso inocuo `fatal: unable to stat 'README.md'`.
 - **Cierre de pendientes (2026-12-16):** brief I-04 convertido en ficha P74 en `proyectos/fichas-guardados/` (5 pasos ejecutables, rúbrica y RAG; puerta P74 OK, 72 comprobaciones; no dado de alta en el portal); Rutas lee el avance real del perfil local (119/119 en `comprobar-rutas`); revisadas las 63 miniaturas de proyectos (todas existen) y corregidas las correspondencias de P54, P58, P62 y P73. Deuda conocida: la puerta `--lote guardados` con catálogo compara los P66–P70 del lote con proyectos P66–P70 ya registrados en el portal con otros títulos (colisión histórica); P74 pasa por formato. `comprobar-rutas` 119/119 y `comprobar-proyectos` 87/87.
+ato. `comprobar-rutas` 119/119 y `comprobar-proyectos` 87/87.
