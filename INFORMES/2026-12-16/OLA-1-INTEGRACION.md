@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-16.
 Repositorio del producto: `F:\Proyectos\ProyectoServidor\aprender-v2` (worktree de `aprender`, rama `v2/ola-1`).
-Commits locales: `e6f5345` (integración y activación) y `2333299` (correcciones de la revisión independiente). Sin push y sin despliegue.
+Commits locales: `e6f5345` (integración y activación), `2333299` (correcciones de la primera revisión independiente) y `af51e95` (segunda revisión). Sin push y sin despliegue.
 Las seis ramas de la Ola 1 estaban ya integradas en los commits de merge `f82d0ee` (sql), `cfdf0d3` (portada), `8fde395` (casos), `d92e26b` (rutas) y `1408a21` (proyectos), además del marco común en `c389584`.
 
 ## Qué se hizo en la integración
@@ -34,7 +34,19 @@ Avisos corregidos además:
 - **Cobertura recuperada.** Se restauraron en las pruebas la figura, salida, ocho bloques y rúbrica de P20, y el contraste de filtros activos e inactivos; los destinos de casos se recorren de verdad.
 - **Tiempo SQL.** La prueba exige ahora que la consulta resuelva en menos de 1,5 s con el motor arrancado (medido 27–67 ms); el arranque en frío del wasm (1–2 s según carga de máquina) se informa aparte, sin confundirlo con la consulta.
 
-Pendiente de Ola 2 (avisos no bloqueantes de Astra): conectar el avance de Rutas al perfil real (hoy es estado de ejemplo rotulado), revisar la correspondencia de miniaturas del catálogo y medir rendimiento con redes reales.
+### Segunda revisión de Astra y correcciones (`af51e95`)
+
+Astra pasó los siete bloqueantes anteriores pero encontró tres nuevos, también corregidos con regresión:
+
+| Bloqueante | Corrección | Evidencia |
+|---|---|---|
+| Un CSV lento de Datasets pisaba Casos tras el último `await` | Comprobación del turno de render justo después de resolver la vista monolítica | `test:ola1`: CSV lento y navegación a Casos |
+| Dos pestañas podían sobrescribir el progreso de otro perfil | El perfil se fija al montar la ficha y las escrituras usan ese perfil | `test:ola1`: ana/luis con pestañas y cambio de perfil |
+| Atrás desde una ficha perdía búsqueda, filtro y página del catálogo | La URL del catálogo guarda nivel/salida/q/página con `replaceState` y se restaura al volver | `test:ola1`: atrás conserva filtros y página |
+
+También se hizo explícito en `test:estados` que el contraste de filtro activo e inactivo se mide (8,74:1 y 15,4:1) y no se omite si falta el selector.
+
+Pendiente de Ola 2 (avisos no bloqueantes de Astra): conectar el avance de Rutas al perfil real (hoy es estado de ejemplo rotulado), revisar la correspondencia de miniaturas del catálogo, recuperar cobertura explícita del diagrama/verificador de P20 si se conserva en Ola 2 y medir rendimiento con redes reales. El primer clic SQL en frío depende de la carga de la máquina (1,2–2,2 s); la consulta con el motor arrancado queda por debajo de 1,5 s (27–67 ms).
 
 ## Puertas finales (después de `npm run build`)
 
@@ -44,10 +56,10 @@ Pendiente de Ola 2 (avisos no bloqueantes de Astra): conectar el avance de Rutas
 | `npm run test:tipografia` | 69/69 |
 | `npm run test:usabilidad` | 131/131 |
 | `npm run test:interfaz` | 21/21 |
-| `npm run test:estados` | 37/37 |
+| `npm run test:estados` | 38/38 |
 | `npm run test:offline` | 100 comprobaciones (`OFFLINE CORRECTO`) |
 | `npm run test:v2` | 28/28 |
-| `npm run test:ola1` | 18/18 |
+| `npm run test:ola1` | 23/23 |
 | `scripts/comprobar-portada.mjs` | 48/48 |
 | `scripts/comprobar-casos.mjs` | 119/119 |
 | `scripts/comprobar-proyectos.mjs` | 87/87 |
@@ -63,4 +75,4 @@ Notas: `docs/revision-ui/estados-2026-11-13.json` se restaura tras ejecutar `tes
 - **Ola 2:** lección, temario, búsqueda diferida, datasets, progreso real por tronco y salida, exportación e importación, repaso local y Pyodide.
 - **Contenido:** D-055 (fila del empate de fecha en `sql-select-y-filtros` antes de construir la lección SQL), licencias pendientes, conceptos propuestos y briefs.
 - **No medible con estas herramientas:** lector de pantalla, Safari/Firefox en todos los recorridos y redes reales.
-- **Revisión de cierre:** queda la re-revisión independiente de estos cambios por Astra antes de aprobar la Ola 1.
+- **Revisión de cierre:** queda la re-revisión de `af51e95` por Astra antes de aprobar la Ola 1.
